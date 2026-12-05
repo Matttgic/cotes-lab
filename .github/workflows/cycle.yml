@@ -2,7 +2,7 @@ name: Cycle simulation et mise à jour Pages
 
 on:
   schedule:
-    - cron: "*/15 * * * *"
+    - cron: "7 * * * *"
   workflow_dispatch:
 
 permissions: {}
@@ -19,7 +19,10 @@ jobs:
       contents: write
     outputs:
       artefact: pages-lab-${{ github.run_attempt }}
+      debut: ${{ steps.horloge.outputs.debut }}
     steps:
+      - id: horloge
+        run: echo "debut=$(date +%s)" >> "$GITHUB_OUTPUT"
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
         with:
@@ -47,6 +50,7 @@ jobs:
           PUSHOVER_STRATEGIES: ${{ vars.PUSHOVER_STRATEGIES }}
           BETFAIR_RELAIS_URL: ${{ secrets.BETFAIR_RELAIS_URL }}
           BETFAIR_RELAIS_SECRET: ${{ secrets.BETFAIR_RELAIS_SECRET }}
+          BETFAIR_RELAIS_REGION: ${{ vars.BETFAIR_RELAIS_REGION || 'eu-west-1' }}
         run: python -m lab cycle --donnees donnees
 
       - name: Pousser les données mises à jour sur la branche donnees
@@ -57,6 +61,7 @@ jobs:
           git add -A
           if ! git diff --cached --quiet; then
             git commit -m "Cycle simulation $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+            git pull --rebase origin donnees || true
             git push origin donnees
           fi
 
@@ -84,3 +89,26 @@ jobs:
       - uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346
         with:
           artifact_name: ${{ needs.cycle.outputs.artefact }}
+
+  relancer:
+    needs: cycle
+    if: always() && vars.COLLECTE_AUTO == 'oui' && needs.cycle.result != 'skipped'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    permissions:
+      actions: write
+      contents: read
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          sparse-checkout: scripts/relancer_cycle.py
+          sparse-checkout-cone-mode: false
+      - name: Relancer le cycle dans 15 minutes
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          DEPOT: ${{ github.repository }}
+          DEBUT: ${{ needs.cycle.outputs.debut }}
+          INTERVALLE_S: "900"
+          REF: ${{ github.ref_name }}
+          RUN_ID: ${{ github.run_id }}
+        run: python3 -u scripts/relancer_cycle.py

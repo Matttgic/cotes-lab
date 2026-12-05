@@ -1,10 +1,13 @@
-"""Collecteur PMU Hippique (API officielle TurfInfo) et support optionnel Betfair Exchange."""
+"""Collecteur PMU Hippique (API officielle TurfInfo) et support Betfair Exchange via relais."""
 from __future__ import annotations
 
+import json
 import logging
 import os
+import re
 import time
 from datetime import datetime, timedelta, timezone
+from typing import Any
 
 from ..correspondance import instant_utc
 from ..http import HttpClient
@@ -12,12 +15,131 @@ from ..http import HttpClient
 logger = logging.getLogger(__name__)
 
 BASE = "https://online.turfinfo.api.pmu.fr/rest/client/61"
+AK_DEFAUT_BETFAIR = "nzIFcwyWhrlwYMrh"
+_RE_NUM_CHEVAL = re.compile(r"^\s*\d+\s*[\.\)]\s*")
+_RE_PAYS_CHEVAL = re.compile(r"\s*\([A-Z]{2,4}\)\s*$")
+_RE_MOTIFS_AK = (
+    re.compile(r"""["']?appKey["']?\s*[:=]\s*["']([A-Za-z0-9]{16})["']"""),
+    re.compile(r"""[?&]_ak=([A-Za-z0-9]{16})"""),
+)
 
 
 def _date_pmu(dt: datetime) -> str:
     # Heure de Paris approximée (+1h hiver / +2h) : pour le programme du jour, +1h suffit largement
     paris = dt.astimezone(timezone(timedelta(hours=1)))
     return paris.strftime("%d%m%Y")
+
+
+def _nettoyer_nom_cheval(nom: str | None) -> str:
+    """Nettoie « 1. Ouragan (FR) » -> « Ouragan » pour comparaison PMU / Betfair."""
+    s = str(nom or "").strip()
+    s = _RE_NUM_CHEVAL.sub("", s)
+    while _RE_PAYS_CHEVAL.search(s):
+        s = _RE_PAYS_CHEVAL.sub("", s)
+    return re.sub(r"\s+", " ", s).strip()
+
+
+def _nombre(v: Any) -> float | None:
+    if v is None or isinstance(v, bool):
+        return None
+    try:
+        return float(v)
+    except (TypeError, ValueError):
+        return None
+
+
+def parser_bymarket_betfair_turf(
+    doc: dict[str, Any] | None,
+    maintenant: datetime | None = None,
+) -> list[dict[str, Any]]:
+    """Normalise une réponse ``ero.betfair.com/.../bymarket`` pour les courses WIN pré-départ."""
+    if not isinstance(doc, dict):
+        return []
+    out: list[dict[str, Any]] = []
+    for et in doc.get("eventTypes") or []:
+        if not isinstance(et, dict):
+            continue
+        for noeud in et.get("eventNodes") or []:
+            if not isinstance(noeud, dict):
+                continue
+            ev = noeud.get("event") or {}
+            event_id = str(noeud.get("eventId") or ev.get("eventId") or "")
+            venue = str(ev.get("venue") or "").strip()
+            country = str(ev.get("countryCode") or "").strip()
+            open_date = ev.get("openDate")
+
+            for m in noeud.get("marketNodes") or []:
+                if not isinstance(m, dict):
+                    continue
+                etat = m.get("state") or {}
+                desc = m.get("description") or {}
+                if etat.get("status") != "OPEN" or etat.get("inplay"):
+                    continue
+
+                start_dt = instant_utc(desc.get("marketTime") or open_date)
+                total_matched = _nombre(etat.get("totalMatched")) or 0.0
+
+                bruts: list[dict[str, Any]] = []
+                for runner in m.get("runners") or []:
+                    if not isinstance(runner, dict):
+                        continue
+                    r_state = runner.get("state") or {}
+                    if r_state.get("status", "ACTIVE") != "ACTIVE":
+                        continue
+                    r_desc = runner.get("description") or {}
+                    nom_brut = str(r_desc.get("runnerName") or "")
+                    nom = _nettoyer_nom_cheval(nom_brut)
+                    if not nom:
+                        continue
+                    ex = runner.get("exchange") or {}
+                    backs = ex.get("availableToBack") or []
+                    lays = ex.get("availableToLay") or []
+                    if not backs or not lays:
+                        continue
+                    b = _nombre(backs[0].get("price")) if isinstance(backs[0], dict) else None
+                    l = _nombre(lays[0].get("price")) if isinstance(lays[0], dict) else None
+                    if b is None or l is None or not (1.01 < b <= l):
+                        continue
+                    if (l - b) / b > 0.25:
+                        continue
+                    mid = round(0.5 * (b + l), 4)
+                    bruts.append({
+                        "selection_id": runner.get("selectionId"),
+                        "nom": nom,
+                        "nom_brut": nom_brut,
+                        "back": round(b, 4),
+                        "lay": round(l, 4),
+                        "mid": mid,
+                        "inv_raw": 1.0 / mid,
+                    })
+
+                if not bruts:
+                    continue
+
+                somme_inv = sum(x["inv_raw"] for x in bruts)
+                normaliser = len(bruts) >= 2 and 0.85 <= somme_inv <= 1.35
+                runners_norm = [
+                    {
+                        "selection_id": x["selection_id"],
+                        "nom": x["nom"],
+                        "back": x["back"],
+                        "lay": x["lay"],
+                        "mid": x["mid"],
+                        "proba_juste": round(x["inv_raw"] / somme_inv, 5) if normaliser else round(x["inv_raw"], 5),
+                    }
+                    for x in bruts
+                ]
+                out.append({
+                    "market_id": str(m.get("marketId") or ""),
+                    "event_id": event_id,
+                    "venue": venue,
+                    "country": country,
+                    "market_name": str(desc.get("marketName") or "").strip(),
+                    "start_time": start_dt.isoformat() if start_dt else None,
+                    "total_matched": round(total_matched, 2),
+                    "runners": runners_norm,
+                })
+    return out
 
 
 def lire_rapports_definitifs(
@@ -53,47 +175,193 @@ def lire_rapports_definitifs(
     return {"simple_gagnant": gagnant, "simple_place": place, "rembourse": rembourse}
 
 
-def _collecter_betfair_turf(http: HttpClient) -> list[dict]:
-    """Optionnel : lit Betfair Exchange Horse Racing si ``BETFAIR_RELAIS_URL`` est configuré."""
-    url = os.environ.get("BETFAIR_RELAIS_URL", "").strip()
-    secret = os.environ.get("BETFAIR_RELAIS_SECRET", "").strip()
-    if not url or not secret:
-        return []
-    payload = {
-        "method": "POST",
-        "url": "https://ero.betfair.com/www/sports/exchange/readonly/v1/bymarket",
-        "headers": {"X-Application": "nzIFcwyWhrlwYMrh", "Accept": "application/json"},
+def _appel_betfair_relais(
+    http: HttpClient,
+    url_relais: str,
+    secret: str,
+    region: str,
+    methode: str,
+    url_bf: str,
+    params: dict[str, Any] | None = None,
+    corps: dict[str, Any] | None = None,
+    timeout: float = 12.0,
+) -> tuple[int, str]:
+    payload: dict[str, Any] = {
+        "methode": methode,
+        "url": url_bf,
+        "params": params or {},
     }
-    # Requête de recherche de marchés Win (eventTypeId=7) via scan-inbf
+    if corps is not None:
+        payload["corps"] = corps
+    code, doc, err = http.post_json(
+        url_relais,
+        payload,
+        headers={"x-secret": secret, "x-region": region},
+        timeout=timeout,
+    )
+    if err or code != 200 or not isinstance(doc, dict):
+        return 0, ""
+    st = doc.get("status")
+    return (int(st) if isinstance(st, int) else 0), str(doc.get("corps") or "")
+
+
+def _relire_ak_betfair(
+    http: HttpClient,
+    url_relais: str,
+    secret: str,
+    region: str,
+) -> str | None:
+    st, html = _appel_betfair_relais(
+        http,
+        url_relais,
+        secret,
+        region,
+        "GET",
+        "https://www.betfair.com/exchange/plus/",
+        timeout=10.0,
+    )
+    if st != 200 or not html:
+        return None
+    for motif in _RE_MOTIFS_AK:
+        trouves = motif.findall(html)
+        if trouves:
+            return str(trouves[0])
+    return None
+
+
+def _collecter_betfair_turf(
+    http: HttpClient,
+    erreurs: list[str] | None = None,
+    horizon_minutes: int = 150,
+) -> list[dict[str, Any]]:
+    """Lit Betfair Exchange Horse Racing via ``BETFAIR_RELAIS_URL`` (Irlande ``eu-west-1``)."""
+    url_relais = os.environ.get("BETFAIR_RELAIS_URL", "").strip()
+    secret = os.environ.get("BETFAIR_RELAIS_SECRET", "").strip()
+    if not url_relais.lower().startswith("https://") or not secret:
+        return []
+
+    region = os.environ.get("BETFAIR_RELAIS_REGION", "").strip() or "eu-west-1"
+    ak = os.environ.get("BETFAIR_AK", "").strip() or AK_DEFAUT_BETFAIR
+
     search_body = {
         "filter": {
-            "eventTypeIds": [7],
+            "marketBettingTypes": ["ODDS"],
+            "productTypes": ["EXCHANGE"],
             "marketTypeCodes": ["WIN"],
+            "selectBy": "FIRST_TO_START",
+            "contentGroup": {"language": "en", "regionCode": "UK"},
             "turnInPlayEnabled": True,
+            "maxResults": 0,
+            "eventTypeIds": [7],
         },
-        "maxResults": 40,
-        "facets": [{"type": "EVENT", "maxValues": 40}],
-    }
-    try:
-        code, res, err = http.post_json(
-            url,
+        "facets": [
             {
-                "url": "https://scan-inbf.betfair.com/www/sports/navigation/facet/v1/search",
-                "method": "POST",
-                "body": search_body,
-                "headers": {"X-Application": "nzIFcwyWhrlwYMrh", "Content-Type": "application/json"},
-            },
-            headers={"x-secret": secret},
+                "type": "EVENT",
+                "skipValues": 0,
+                "maxValues": 60,
+                "next": {"type": "MARKET", "skipValues": 0, "maxValues": 12},
+            }
+        ],
+        "currencyCode": "EUR",
+        "locale": "en_GB",
+    }
+
+    try:
+        st, corps = _appel_betfair_relais(
+            http,
+            url_relais,
+            secret,
+            region,
+            "POST",
+            "https://scan-inbf.betfair.com/www/sports/navigation/facet/v1/search",
+            params={"_ak": ak, "alt": "json"},
+            corps=search_body,
             timeout=10.0,
         )
-        if err or code != 200 or not isinstance(res, dict):
+        if st in (400, 401):
+            nouv_ak = _relire_ak_betfair(http, url_relais, secret, region)
+            if nouv_ak and nouv_ak != ak:
+                ak = nouv_ak
+                st, corps = _appel_betfair_relais(
+                    http,
+                    url_relais,
+                    secret,
+                    region,
+                    "POST",
+                    "https://scan-inbf.betfair.com/www/sports/navigation/facet/v1/search",
+                    params={"_ak": ak, "alt": "json"},
+                    corps=search_body,
+                    timeout=10.0,
+                )
+        if st != 200 or not corps:
+            if erreurs is not None:
+                erreurs.append(f"Betfair search HTTP {st}")
             return []
-        out = []
-        for m in (res.get("attachments", {}).get("markets") or {}).values():
-            if isinstance(m, dict):
-                out.append(m)
-        return out
-    except Exception:
+
+        doc1 = json.loads(corps)
+        mkts_att = (doc1.get("attachments") or {}).get("markets") or {}
+        if not isinstance(mkts_att, dict) or not mkts_att:
+            return []
+
+        maintenant = datetime.now(timezone.utc)
+        cibles: list[tuple[float, float, str]] = []
+        sans_heure: list[tuple[float, str]] = []
+        for mid_key, m in mkts_att.items():
+            if not isinstance(m, dict):
+                continue
+            mid = str(m.get("marketId") or mid_key or "")
+            if not mid or m.get("inplay"):
+                continue
+            if str(m.get("marketType") or "WIN") != "WIN":
+                continue
+            if str(m.get("marketStatus") or "OPEN") not in ("OPEN", ""):
+                continue
+            matched = _nombre(m.get("totalMatched")) or 0.0
+            dt = instant_utc(m.get("marketTime") or m.get("marketStartTime"))
+            if dt is not None:
+                diff_min = (dt - maintenant).total_seconds() / 60.0
+                if -5.0 <= diff_min <= horizon_minutes:
+                    cibles.append((diff_min, -matched, mid))
+            else:
+                sans_heure.append((-matched, mid))
+
+        cibles.sort(key=lambda x: (x[0], x[1]))
+        market_ids = [x[2] for x in cibles[:40]]
+        if not market_ids and sans_heure:
+            sans_heure.sort()
+            market_ids = [x[1] for x in sans_heure[:30]]
+        if not market_ids:
+            return []
+
+        marches: list[dict[str, Any]] = []
+        for idx in range(0, len(market_ids), 20):
+            lot = market_ids[idx:idx + 20]
+            st_b, corps_b = _appel_betfair_relais(
+                http,
+                url_relais,
+                secret,
+                region,
+                "GET",
+                "https://ero.betfair.com/www/sports/exchange/readonly/v1/bymarket",
+                params={
+                    "_ak": ak,
+                    "alt": "json",
+                    "marketIds": ",".join(lot),
+                    "types": "MARKET_STATE,MARKET_DESCRIPTION,EVENT,RUNNER_DESCRIPTION,RUNNER_STATE,RUNNER_EXCHANGE_PRICES_BEST",
+                },
+                timeout=12.0,
+            )
+            if st_b != 200 or not corps_b:
+                if erreurs is not None:
+                    erreurs.append(f"Betfair bymarket HTTP {st_b}")
+                continue
+            doc_b = json.loads(corps_b)
+            marches.extend(parser_bymarket_betfair_turf(doc_b, maintenant=maintenant))
+
+        return marches
+    except Exception as exc:  # noqa: BLE001
+        if erreurs is not None:
+            erreurs.append(f"Betfair erreur: {type(exc).__name__}")
         return []
 
 
@@ -103,7 +371,7 @@ def collecter(
     horizon_minutes: int = 120,
     max_courses: int = 16,
 ) -> dict:
-    """Collecte les courses PMU à venir et leurs partants/rapports directs."""
+    """Collecte les courses PMU à venir et leurs partants/rapports directs + Betfair Exchange."""
     t0 = time.monotonic()
     client = http or HttpClient(timeout=10.0)
     maintenant_dt = datetime.now(timezone.utc)
@@ -192,7 +460,9 @@ def collecter(
             "partants": partants,
         })
 
-    betfair_turf = _collecter_betfair_turf(client)
+    betfair_turf = _collecter_betfair_turf(client, erreurs=erreurs)
+    nb_bf_runners = sum(len(m.get("runners") or []) for m in betfair_turf)
+    bf_txt = f"{len(betfair_turf)} courses ({nb_bf_runners} partants)" if betfair_turf else "0"
 
     return {
         "courses": courses_detail,
@@ -201,8 +471,8 @@ def collecter(
         "sante": {
             "source": "PMU Turf",
             "ok": True,
-            "nb_items": nb_partants,
-            "details": f"{len(courses_detail)} courses à venir ({nb_partants} partants), Betfair={len(betfair_turf)}",
+            "nb_items": nb_partants + nb_bf_runners,
+            "details": f"{len(courses_detail)} courses à venir ({nb_partants} partants), Betfair={bf_txt}",
             "erreurs": erreurs,
             "duree_s": round(time.monotonic() - t0, 2),
         },

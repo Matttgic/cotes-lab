@@ -74,7 +74,7 @@ FICHES_STRATEGIES: dict[str, dict[str, Any]] = {
             "À chaque cycle, le collecteur interroge le programme officiel PMU Turf (réunions du jour) pour toutes les courses à moins de 45 minutes du départ.",
             "On compare la cote en direct (``direct``) à la cote de référence matinale (``cote_ref``) et on vérifie l'indicateur officiel PMU ``grosse_prise``.",
             "En parallèle, le modèle mathématique de Harville (gamma 0,85) calcule la probabilité théorique de podium à partir des probabilités de victoire sans marge.",
-            "Optionnel : si un relais Betfair Exchange est connecté, on croise directement la cote PMU avec le carnet d'ordres anglais.",
+            "Croisement actif via le relais Betfair Exchange en Irlande (région eu-west-1, endpoints scan-inbf + bymarket) : chaque course PMU est appariée par horaire (±20 min), hippodrome, partants et liquidité échangée (≥ 150 £) pour repérer les chevaux sous-cotés sur la masse anglaise.",
         ],
         "exemple_concret": {
             "titre": "Exemple réel du 1er cycle : R1C2 Vincennes — Ouragan de la Côte",
@@ -93,11 +93,12 @@ FICHES_STRATEGIES: dict[str, dict[str, Any]] = {
             "La cote affichée au moment du pari n'est pas garantie : seul compte le rapport définitif à l'arrivée (la chute continue parfois jusqu'au départ).",
             "Privilégier les grosses réunions (R1/R2) où la masse suffit à éviter les faux signaux d'un unique gros ticket.",
         ],
-        "quand_ca_sonne": "Dans les 45 minutes avant le départ d'une course (≥ 5 partants) quand une cote ≤ 16 chute d'au moins 28 % (ou 15 % avec Grosse Prise PMU).",
+        "quand_ca_sonne": "Dans les 45 minutes avant le départ d'une course (≥ 5 partants) quand une cote ≤ 16 chute d'au moins 28 % (ou 15 % avec Grosse Prise PMU), ou lorsqu'un cheval apparié sur Betfair Exchange (≥ 150 £ de volume) affiche une surcote PMU significative.",
         "lecture_metriques": [
             {"terme": "Chute (×1,35)", "sens": "Ratio entre la cote de référence du matin et la cote actuelle en direct."},
             {"terme": "Harville Placé", "sens": "Probabilité estimée de finir sur le podium (top 3 si ≥ 8 partants, sinon top 2)."},
             {"terme": "Grosse Prise", "sens": "Indicateur officiel PMU signalant un afflux de mise inhabituel."},
+            {"terme": "Betfair Exchange", "sens": "Cote de référence du carnet anglais (relais Irlande eu-west-1) après contrôle de liquidité et appariement de la course."},
         ],
     },
     "derives_modeles": {

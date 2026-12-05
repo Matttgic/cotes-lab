@@ -1138,9 +1138,9 @@
       </div>
       <div class="paper-box">
         <ol class="lead-steps">
-          <li><strong>Collecte automatique (15 min) :</strong> dans <em>Settings → Secrets and variables → Actions → Variables</em>, la variable <code>COLLECTE_AUTO=oui</code> lance automatiquement le workflow <code>cycle.yml</code> et met à jour ce site.</li>
+          <li><strong>Collecte automatique fiable (15 min) :</strong> lorsque la variable <code>COLLECTE_AUTO=oui</code> est définie dans <em>Settings → Secrets and variables → Actions → Variables</em>, le workflow <code>cycle.yml</code> s'auto-relance toutes les 15 minutes (avec veille horaire <code>7 * * * *</code>) et met à jour ce site.</li>
           <li><strong>Alertes Pushover sélectives :</strong> une fois qu'une stratégie dépasse 30 paris décidés avec succès, renseigner les secrets <code>PUSHOVER_USER</code>, <code>PUSHOVER_TOKEN</code> et la variable <code>PUSHOVER_STRATEGIES</code> (ex. <code>mutualise_fdj,regles_speciales</code>).</li>
-          <li><strong>Optionnel — Betfair Exchange Hippique :</strong> ajouter les secrets <code>BETFAIR_RELAIS_URL</code> et <code>BETFAIR_RELAIS_SECRET</code> (relais Irlande) pour croiser le turf PMU face au carnet anglais.</li>
+          <li><strong>Betfair Exchange Hippique (Actif — Irlande <code>eu-west-1</code>) :</strong> relais dédié <code>cotes-lab-betfair-relais</code> branché via <code>BETFAIR_RELAIS_URL</code> et <code>BETFAIR_RELAIS_SECRET</code> pour croiser les cotes PMU avec le carnet anglais (<code>scan-inbf</code> + <code>bymarket</code>).</li>
         </ol>
       </div>`;
   }
