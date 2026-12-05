@@ -6,7 +6,6 @@ import json
 import logging
 from pathlib import Path
 
-from .pipeline import executer_cycle, executer_reglement_seul
 from .site import construire_site
 from .stats import calculer_bilans
 from .stockage import lire_json
@@ -33,6 +32,7 @@ def main(argv: list[str] | None = None) -> int:
 
     args = parser.parse_args(argv)
     if args.cmd == "cycle":
+        from .pipeline import executer_cycle
         res = executer_cycle(Path(args.donnees), envoyer_pushover=not args.sans_pushover)
         s = res["sante"]
         print(
@@ -43,6 +43,7 @@ def main(argv: list[str] | None = None) -> int:
             print(f"  - {src['source']:28s} | ok={src['ok']} | {src['details']} ({src['duree_s']}s)")
         return 0
     if args.cmd == "regler":
+        from .pipeline import executer_reglement_seul
         res = executer_reglement_seul(Path(args.donnees))
         print(f"Règlement terminé : {res['nb_regles']} paris réglés.")
         return 0
