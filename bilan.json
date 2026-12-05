@@ -1,11 +1,11 @@
 {
  "global": {
   "nb_paris": 208,
-  "nb_regles": 65,
-  "nb_en_cours": 143,
-  "mises_totales": 269.14,
-  "gain_net": -30.49,
-  "roi": -0.1133
+  "nb_regles": 74,
+  "nb_en_cours": 134,
+  "mises_totales": 278.14,
+  "gain_net": -39.49,
+  "roi": -0.142
  },
  "strategies": [
   {
@@ -15,19 +15,19 @@
    "description": "Grilles FDJ Loto Foot et Winamax (7/9/12) : probabilités Pinnacle vs foule publique + reports/overlays.",
    "limitation_anj": "Nulle (jeu mutualisé)",
    "nb_paris": 97,
-   "nb_regles": 0,
-   "nb_decides": 0,
-   "nb_en_cours": 97,
-   "mises_totales": 0,
-   "gain_net": 0,
-   "bankroll_actuelle": 1000.0,
-   "roi": 0.0,
+   "nb_regles": 9,
+   "nb_decides": 9,
+   "nb_en_cours": 88,
+   "mises_totales": 9.0,
+   "gain_net": -9.0,
+   "bankroll_actuelle": 991.0,
+   "roi": -1.0,
    "ev_moyenne": 0.8008,
    "gagnes_reels": 0,
-   "gagnes_attendus": 0,
-   "brier_score": null,
-   "z_score": 0.0,
-   "p_value": 1.0,
+   "gagnes_attendus": 0.0,
+   "brier_score": 0.0,
+   "z_score": -0.04,
+   "p_value": 0.9715,
    "clv_moyenne": null,
    "nb_clv": 0,
    "statut": "En collecte",
@@ -36,6 +36,51 @@
      "t": "Départ",
      "bankroll": 1000.0,
      "profit_cumule": 0.0
+    },
+    {
+     "t": "2026-12-05T22:28",
+     "bankroll": 999.0,
+     "profit_cumule": -1.0
+    },
+    {
+     "t": "2026-12-05T22:28",
+     "bankroll": 998.0,
+     "profit_cumule": -2.0
+    },
+    {
+     "t": "2026-12-05T22:28",
+     "bankroll": 997.0,
+     "profit_cumule": -3.0
+    },
+    {
+     "t": "2026-12-05T22:28",
+     "bankroll": 996.0,
+     "profit_cumule": -4.0
+    },
+    {
+     "t": "2026-12-05T22:28",
+     "bankroll": 995.0,
+     "profit_cumule": -5.0
+    },
+    {
+     "t": "2026-12-05T22:28",
+     "bankroll": 994.0,
+     "profit_cumule": -6.0
+    },
+    {
+     "t": "2026-12-05T22:28",
+     "bankroll": 993.0,
+     "profit_cumule": -7.0
+    },
+    {
+     "t": "2026-12-05T22:28",
+     "bankroll": 992.0,
+     "profit_cumule": -8.0
+    },
+    {
+     "t": "2026-12-05T22:28",
+     "bankroll": 991.0,
+     "profit_cumule": -9.0
     }
    ]
   },
