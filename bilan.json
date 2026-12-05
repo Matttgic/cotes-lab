@@ -1,11 +1,11 @@
 {
  "global": {
-  "nb_paris": 123,
-  "nb_regles": 5,
-  "nb_en_cours": 118,
-  "mises_totales": 39.1,
-  "gain_net": 28.48,
-  "roi": 0.7284
+  "nb_paris": 154,
+  "nb_regles": 45,
+  "nb_en_cours": 109,
+  "mises_totales": 185.35,
+  "gain_net": -43.19,
+  "roi": -0.233
  },
  "strategies": [
   {
@@ -14,15 +14,15 @@
    "categorie": "Mutualisé",
    "description": "Grilles FDJ Loto Foot et Winamax (7/9/12) : probabilités Pinnacle vs foule publique + reports/overlays.",
    "limitation_anj": "Nulle (jeu mutualisé)",
-   "nb_paris": 69,
+   "nb_paris": 77,
    "nb_regles": 0,
    "nb_decides": 0,
-   "nb_en_cours": 69,
+   "nb_en_cours": 77,
    "mises_totales": 0,
    "gain_net": 0,
    "bankroll_actuelle": 1000.0,
    "roi": 0.0,
-   "ev_moyenne": 0.8423,
+   "ev_moyenne": 0.8306,
    "gagnes_reels": 0,
    "gagnes_attendus": 0,
    "brier_score": null,
@@ -45,22 +45,22 @@
    "categorie": "Mutualisé",
    "description": "Écarts Simple Placé (Harville/Stern) & Simple Gagnant tardifs (+ Betfair Exchange si relais configuré).",
    "limitation_anj": "Nulle (jeu mutualisé)",
-   "nb_paris": 12,
-   "nb_regles": 5,
-   "nb_decides": 5,
-   "nb_en_cours": 7,
-   "mises_totales": 39.1,
-   "gain_net": 28.48,
-   "bankroll_actuelle": 1028.48,
-   "roi": 0.7284,
-   "ev_moyenne": 0.147,
-   "gagnes_reels": 3,
-   "gagnes_attendus": 2.05,
-   "brier_score": 0.347,
-   "z_score": 1.2,
-   "p_value": 0.2311,
-   "clv_moyenne": -0.0585,
-   "nb_clv": 3,
+   "nb_paris": 13,
+   "nb_regles": 12,
+   "nb_decides": 12,
+   "nb_en_cours": 1,
+   "mises_totales": 87.82,
+   "gain_net": 2.64,
+   "bankroll_actuelle": 1002.64,
+   "roi": 0.0301,
+   "ev_moyenne": 0.1993,
+   "gagnes_reels": 4,
+   "gagnes_attendus": 4.32,
+   "brier_score": 0.2483,
+   "z_score": 0.07,
+   "p_value": 0.9424,
+   "clv_moyenne": -0.0504,
+   "nb_clv": 4,
    "statut": "En collecte",
    "courbe": [
     {
@@ -92,6 +92,41 @@
      "t": "2026-12-05T14:33",
      "bankroll": 1028.48,
      "profit_cumule": 28.48
+    },
+    {
+     "t": "2026-12-05T17:57",
+     "bankroll": 1022.41,
+     "profit_cumule": 22.41
+    },
+    {
+     "t": "2026-12-05T17:57",
+     "bankroll": 1017.75,
+     "profit_cumule": 17.75
+    },
+    {
+     "t": "2026-12-05T17:57",
+     "bankroll": 996.64,
+     "profit_cumule": -3.36
+    },
+    {
+     "t": "2026-12-05T17:57",
+     "bankroll": 993.35,
+     "profit_cumule": -6.65
+    },
+    {
+     "t": "2026-12-05T17:57",
+     "bankroll": 988.57,
+     "profit_cumule": -11.43
+    },
+    {
+     "t": "2026-12-05T17:57",
+     "bankroll": 985.78,
+     "profit_cumule": -14.22
+    },
+    {
+     "t": "2026-12-05T17:57",
+     "bankroll": 1002.64,
+     "profit_cumule": 2.64
     }
    ]
   },
@@ -163,28 +198,193 @@
    "categorie": "Règlements",
    "description": "Meilleure cote FR sur Early Payout +2 (Winamax, Betclic, OlyBet, Vbet), Garantie Buteur (Winamax/PMU) et Abandon Tennis.",
    "limitation_anj": "Faible",
-   "nb_paris": 42,
-   "nb_regles": 0,
-   "nb_decides": 0,
-   "nb_en_cours": 42,
-   "mises_totales": 0,
-   "gain_net": 0,
-   "bankroll_actuelle": 1000.0,
-   "roi": 0.0,
-   "ev_moyenne": 0.0446,
-   "gagnes_reels": 0,
-   "gagnes_attendus": 0,
-   "brier_score": null,
-   "z_score": 0.0,
-   "p_value": 1.0,
+   "nb_paris": 63,
+   "nb_regles": 33,
+   "nb_decides": 33,
+   "nb_en_cours": 30,
+   "mises_totales": 97.53,
+   "gain_net": -45.83,
+   "bankroll_actuelle": 954.17,
+   "roi": -0.4699,
+   "ev_moyenne": 0.0473,
+   "gagnes_reels": 8,
+   "gagnes_attendus": 15.62,
+   "brier_score": 0.236,
+   "z_score": -2.25,
+   "p_value": 0.0246,
    "clv_moyenne": null,
    "nb_clv": 0,
-   "statut": "En collecte",
+   "statut": "Sous-performant",
    "courbe": [
     {
      "t": "Départ",
      "bankroll": 1000.0,
      "profit_cumule": 0.0
+    },
+    {
+     "t": "2026-12-05T17:57",
+     "bankroll": 997.88,
+     "profit_cumule": -2.12
+    },
+    {
+     "t": "2026-12-05T17:57",
+     "bankroll": 995.83,
+     "profit_cumule": -4.17
+    },
+    {
+     "t": "2026-12-05T17:57",
+     "bankroll": 993.55,
+     "profit_cumule": -6.45
+    },
+    {
+     "t": "2026-12-05T17:57",
+     "bankroll": 991.43,
+     "profit_cumule": -8.57
+    },
+    {
+     "t": "2026-12-05T17:57",
+     "bankroll": 988.53,
+     "profit_cumule": -11.47
+    },
+    {
+     "t": "2026-12-05T17:57",
+     "bankroll": 994.49,
+     "profit_cumule": -5.51
+    },
+    {
+     "t": "2026-12-05T17:57",
+     "bankroll": 992.03,
+     "profit_cumule": -7.97
+    },
+    {
+     "t": "2026-12-05T17:57",
+     "bankroll": 988.96,
+     "profit_cumule": -11.04
+    },
+    {
+     "t": "2026-12-05T17:57",
+     "bankroll": 986.01,
+     "profit_cumule": -13.99
+    },
+    {
+     "t": "2026-12-05T17:57",
+     "bankroll": 989.09,
+     "profit_cumule": -10.91
+    },
+    {
+     "t": "2026-12-05T17:57",
+     "bankroll": 982.06,
+     "profit_cumule": -17.94
+    },
+    {
+     "t": "2026-12-05T17:57",
+     "bankroll": 975.62,
+     "profit_cumule": -24.38
+    },
+    {
+     "t": "2026-12-05T17:57",
+     "bankroll": 973.57,
+     "profit_cumule": -26.43
+    },
+    {
+     "t": "2026-12-05T17:57",
+     "bankroll": 971.01,
+     "profit_cumule": -28.99
+    },
+    {
+     "t": "2026-12-05T17:57",
+     "bankroll": 967.94,
+     "profit_cumule": -32.06
+    },
+    {
+     "t": "2026-12-05T17:57",
+     "bankroll": 965.01,
+     "profit_cumule": -34.99
+    },
+    {
+     "t": "2026-12-05T17:57",
+     "bankroll": 962.45,
+     "profit_cumule": -37.55
+    },
+    {
+     "t": "2026-12-05T17:57",
+     "bankroll": 959.99,
+     "profit_cumule": -40.01
+    },
+    {
+     "t": "2026-12-05T17:57",
+     "bankroll": 963.06,
+     "profit_cumule": -36.94
+    },
+    {
+     "t": "2026-12-05T17:57",
+     "bankroll": 966.13,
+     "profit_cumule": -33.87
+    },
+    {
+     "t": "2026-12-05T17:57",
+     "bankroll": 969.2,
+     "profit_cumule": -30.8
+    },
+    {
+     "t": "2026-12-05T17:57",
+     "bankroll": 972.27,
+     "profit_cumule": -27.73
+    },
+    {
+     "t": "2026-12-05T17:57",
+     "bankroll": 969.4,
+     "profit_cumule": -30.6
+    },
+    {
+     "t": "2026-12-05T17:57",
+     "bankroll": 966.94,
+     "profit_cumule": -33.06
+    },
+    {
+     "t": "2026-12-05T17:57",
+     "bankroll": 970.01,
+     "profit_cumule": -29.99
+    },
+    {
+     "t": "2026-12-05T17:57",
+     "bankroll": 966.81,
+     "profit_cumule": -33.19
+    },
+    {
+     "t": "2026-12-05T17:57",
+     "bankroll": 969.89,
+     "profit_cumule": -30.11
+    },
+    {
+     "t": "2026-12-05T17:57",
+     "bankroll": 966.55,
+     "profit_cumule": -33.45
+    },
+    {
+     "t": "2026-12-05T17:57",
+     "bankroll": 963.6,
+     "profit_cumule": -36.4
+    },
+    {
+     "t": "2026-12-05T17:57",
+     "bankroll": 961.41,
+     "profit_cumule": -38.59
+    },
+    {
+     "t": "2026-12-05T17:57",
+     "bankroll": 958.85,
+     "profit_cumule": -41.15
+    },
+    {
+     "t": "2026-12-05T17:57",
+     "bankroll": 956.29,
+     "profit_cumule": -43.71
+    },
+    {
+     "t": "2026-12-05T17:57",
+     "bankroll": 954.17,
+     "profit_cumule": -45.83
     }
    ]
   },
@@ -287,15 +487,15 @@
    "categorie": "Ingénierie",
    "description": "Combo Booster optimisé par bookmaker (5 books FR), conversion Freebets sur la meilleure cote Exacte et Outrights Polymarket.",
    "limitation_anj": "Très faible (combinés) / Moyenne",
-   "nb_paris": 0,
+   "nb_paris": 1,
    "nb_regles": 0,
    "nb_decides": 0,
-   "nb_en_cours": 0,
+   "nb_en_cours": 1,
    "mises_totales": 0,
    "gain_net": 0,
    "bankroll_actuelle": 1000.0,
    "roi": 0.0,
-   "ev_moyenne": 0.0,
+   "ev_moyenne": 0.3825,
    "gagnes_reels": 0,
    "gagnes_attendus": 0,
    "brier_score": null,
