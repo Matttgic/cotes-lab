@@ -45,9 +45,23 @@ def construire_site(dossier_donnees: Path, dossier_sortie: Path) -> Path:
 
     template = (dossier_web / "template.html").read_text(encoding="utf-8")
     html_final = template.replace("__LAB_DATA_JSON__", _json_html_sur(payload))
+    version_payload = {
+        "dernier_cycle": sante.get("dernier_cycle"),
+        "duree_s": sante.get("duree_s", 0),
+        "nb_opportunites": len(opportunites),
+        "nb_paris": len(paris),
+    }
 
     dossier_sortie.mkdir(parents=True, exist_ok=True)
     (dossier_sortie / "index.html").write_text(html_final, encoding="utf-8")
+    (dossier_sortie / "data.json").write_text(
+        json.dumps(payload, ensure_ascii=False, separators=(",", ":")),
+        encoding="utf-8",
+    )
+    (dossier_sortie / "version.json").write_text(
+        json.dumps(version_payload, ensure_ascii=False, separators=(",", ":")),
+        encoding="utf-8",
+    )
     (dossier_sortie / ".nojekyll").write_text("", encoding="utf-8")
     shutil.copy2(dossier_web / "style.css", dossier_sortie / "style.css")
     shutil.copy2(dossier_web / "app.js", dossier_sortie / "app.js")

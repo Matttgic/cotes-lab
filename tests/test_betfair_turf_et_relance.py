@@ -231,40 +231,66 @@ def test_relancer_cycle_classer_et_existe_plus_recent(monkeypatch):
             cmd,
             0,
             stdout=json.dumps([
-                {"databaseId": 1002, "status": "queued"},
-                {"databaseId": 1000, "status": "in_progress"},
+                {"databaseId": 1004, "createdAt": "2026-12-05T18:20:00Z", "status": "completed", "conclusion": "cancelled"},
+                {"databaseId": 1003, "createdAt": "2026-12-05T18:19:00Z", "status": "completed", "conclusion": "startup_failure"},
+                {"databaseId": 1002, "createdAt": "2026-12-05T18:18:00Z", "status": "queued", "conclusion": None},
+                {"databaseId": 1000, "createdAt": "2026-12-05T18:00:00Z", "status": "in_progress", "conclusion": None},
             ]),
             stderr="",
         )
 
     monkeypatch.setattr(relancer_cycle.subprocess, "run", fake_run_newer)
-    assert relancer_cycle.existe_plus_recent("Matttgic/cotes-lab", "1000") is True
-    assert relancer_cycle.existe_plus_recent("Matttgic/cotes-lab", "1002") is False
+    assert relancer_cycle.existe_plus_recent("Matttgic/cotes-lab", "1000", "2026-12-05T18:00:00Z") == (True, 0, "")
+    assert relancer_cycle.existe_plus_recent("Matttgic/cotes-lab", "1002", "2026-12-05T18:18:00Z") == (False, 0, "")
 
+    # Si gh échoue, l'erreur est propagée au lieu d'être avalée silencieusement
     def fake_run_fail(cmd, **_kwargs):
         return subprocess.CompletedProcess(cmd, 1, stdout="", stderr="network timeout")
 
     monkeypatch.setattr(relancer_cycle.subprocess, "run", fake_run_fail)
-    assert relancer_cycle.existe_plus_recent("Matttgic/cotes-lab", "1000") is False
+    existe, code, err = relancer_cycle.existe_plus_recent("Matttgic/cotes-lab", "1000")
+    assert existe is False
+    assert code == relancer_cycle.PASSAGER
+    assert "timeout" in err
 
 
 def test_relancer_cycle_arret_et_retry(monkeypatch):
     monkeypatch.setattr(relancer_cycle.time, "sleep", lambda _s: None)
+    monkeypatch.delenv("COLLECTE_AUTO", raising=False)
     appels = []
 
     def fake_run_dispatch(cmd, **_kwargs):
         appels.append(cmd)
-        if cmd[:3] == ["gh", "api", "repos/Matttgic/cotes-lab/actions/variables/COLLECTE_AUTO"]:
-            return subprocess.CompletedProcess(cmd, 0, stdout="oui\n", stderr="")
+        assert not any("actions/variables" in str(x) for x in cmd), "Ne doit jamais appeler actions/variables"
+        if cmd[:3] == ["gh", "api", "repos/Matttgic/cotes-lab/actions/workflows/cycle.yml"]:
+            return subprocess.CompletedProcess(cmd, 0, stdout="active\n", stderr="")
+        if cmd[:3] == ["gh", "api", "repos/Matttgic/cotes-lab/actions/runs/500"]:
+            return subprocess.CompletedProcess(cmd, 0, stdout="2026-12-05T18:00:00Z\n", stderr="")
         if cmd[:3] == ["gh", "run", "list"]:
+            nb_dispatches = len([c for c in appels if c[:3] == ["gh", "workflow", "run"]])
+            if nb_dispatches >= 2:
+                return subprocess.CompletedProcess(
+                    cmd,
+                    0,
+                    stdout=json.dumps([
+                        {"databaseId": 501, "createdAt": "2026-12-05T18:14:35Z", "status": "in_progress", "conclusion": None},
+                        {"databaseId": 500, "createdAt": "2026-12-05T18:00:00Z", "status": "completed", "conclusion": "success"},
+                    ]),
+                    stderr="",
+                )
             return subprocess.CompletedProcess(
-                cmd, 0, stdout='[{"databaseId": 500, "status": "in_progress"}]', stderr=""
+                cmd,
+                0,
+                stdout=json.dumps([
+                    {"databaseId": 500, "createdAt": "2026-12-05T18:00:00Z", "status": "completed", "conclusion": "success"}
+                ]),
+                stderr="",
             )
         if cmd[:3] == ["gh", "workflow", "run"]:
             if len([c for c in appels if c[:3] == ["gh", "workflow", "run"]]) == 1:
                 return subprocess.CompletedProcess(cmd, 1, stdout="", stderr="HTTP 503 Service Unavailable")
             return subprocess.CompletedProcess(cmd, 0, stdout="", stderr="")
-        return subprocess.CompletedProcess(cmd, 1, stdout="", stderr="unexpected")
+        return subprocess.CompletedProcess(cmd, 1, stdout="", stderr=f"unexpected cmd: {cmd}")
 
     monkeypatch.setattr(relancer_cycle.subprocess, "run", fake_run_dispatch)
     rc = relancer_cycle.relancer(
@@ -273,13 +299,45 @@ def test_relancer_cycle_arret_et_retry(monkeypatch):
         intervalle_s=900,
         ref="main",
         run_id="500",
+        poll_s=0,
     )
     assert rc == 0
     assert len([c for c in appels if c[:3] == ["gh", "workflow", "run"]]) == 2
 
-    # Arrêt propre si COLLECTE_AUTO != oui
-    def fake_run_off(cmd, **_kwargs):
-        return subprocess.CompletedProcess(cmd, 0, stdout="non\n", stderr="")
+    # Arrêt propre si COLLECTE_AUTO env != oui
+    monkeypatch.setenv("COLLECTE_AUTO", "non")
+    appels.clear()
+    assert relancer_cycle.relancer(depot="Matttgic/cotes-lab", debut=0, intervalle_s=900, run_id="500", poll_s=0) == 0
+    assert appels == []
 
-    monkeypatch.setattr(relancer_cycle.subprocess, "run", fake_run_off)
-    assert relancer_cycle.relancer(depot="Matttgic/cotes-lab", debut=0, intervalle_s=900, run_id="500") == 0
+
+def test_verifier_demarrage_fantome_et_startup_failure(monkeypatch):
+    # Cas 1 : startup_failure -> relance puis succès
+    dispatches = []
+    etats_startup = iter([
+        ("701", "completed", "startup_failure"),
+        ("702", "in_progress", ""),
+    ])
+    monkeypatch.setattr(relancer_cycle, "etat_dernier_apres", lambda *_a, **_kw: next(etats_startup))
+    monkeypatch.setattr(
+        relancer_cycle,
+        "_executer_gh",
+        lambda args: dispatches.append(args) or subprocess.CompletedProcess(args, 0, stdout="", stderr=""),
+    )
+    rc1 = relancer_cycle.verifier_demarrage("Matttgic/cotes-lab", "main", "2026-12-05T18:00:00Z", "700", poll_s=0)
+    assert rc1 == 0
+    assert len(dispatches) == 1
+
+    # Cas 2 : fantôme (queued avec 0 job pendant FANTOME_MINUTES tours) -> relance puis démarre
+    dispatches.clear()
+    etats_fantome = iter([
+        ("801", "queued", ""),
+        ("801", "queued", ""),
+        ("801", "queued", ""),
+        ("802", "in_progress", ""),
+    ])
+    monkeypatch.setattr(relancer_cycle, "etat_dernier_apres", lambda *_a, **_kw: next(etats_fantome))
+    monkeypatch.setattr(relancer_cycle, "sans_job", lambda *_a, **_kw: True)
+    rc2 = relancer_cycle.verifier_demarrage("Matttgic/cotes-lab", "main", "2026-12-05T18:00:00Z", "800", poll_s=0)
+    assert rc2 == 0
+    assert len(dispatches) == 1

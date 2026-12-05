@@ -1,25 +1,43 @@
 (function () {
   "use strict";
 
-  const DATA = window.LAB_DATA || {
-    bilan: { global: {}, strategies: [] },
-    sante: { sources: [] },
-    opportunites: [],
-    paris: [],
-    grilles_fdj: [],
-    grilles_winamax: [],
-    fiches: {},
-    guide_france: {},
-  };
+  let DATA = {};
+  let FICHES = {};
+  let GUIDE = {};
+  let STRATS = [];
+  let STRAT_MAP = {};
+  let OPPS = [];
+  let PARIS = [];
+  let GRILLES_FDJ = [];
+  let GRILLES_WINA = [];
+  let sante = { sources: [] };
+  let srcs = [];
 
-  const FICHES = DATA.fiches || {};
-  const GUIDE = DATA.guide_france || {};
-  const STRATS = (DATA.bilan && DATA.bilan.strategies) || [];
-  const STRAT_MAP = Object.fromEntries(STRATS.map((s) => [s.id, s]));
-  const OPPS = DATA.opportunites || [];
-  const PARIS = DATA.paris || [];
-  const GRILLES_FDJ = DATA.grilles_fdj || [];
-  const GRILLES_WINA = DATA.grilles_winamax || [];
+  function hydrateData(payload) {
+    DATA = payload || {
+      bilan: { global: {}, strategies: [] },
+      sante: { sources: [] },
+      opportunites: [],
+      paris: [],
+      grilles_fdj: [],
+      grilles_winamax: [],
+      fiches: {},
+      guide_france: {},
+    };
+    window.LAB_DATA = DATA;
+    FICHES = DATA.fiches || {};
+    GUIDE = DATA.guide_france || {};
+    STRATS = (DATA.bilan && DATA.bilan.strategies) || [];
+    STRAT_MAP = Object.fromEntries(STRATS.map((s) => [s.id, s]));
+    OPPS = DATA.opportunites || [];
+    PARIS = DATA.paris || [];
+    GRILLES_FDJ = DATA.grilles_fdj || [];
+    GRILLES_WINA = DATA.grilles_winamax || [];
+    sante = DATA.sante || { sources: [] };
+    srcs = sante.sources || [];
+  }
+
+  hydrateData(window.LAB_DATA);
 
   const GROUP_ORDER = [
     { id: "mutualise", titre: "I · Jeux mutualisés — Zéro limitation de compte", desc: "Tu joues contre les autres parieurs, jamais contre la limite d'un trader bookmaker." },
@@ -95,6 +113,18 @@
     }
   }
 
+  function fmtAgeRelatif(iso) {
+    if (!iso) return "";
+    const ts = Date.parse(iso);
+    if (Number.isNaN(ts)) return "";
+    const diffMin = Math.max(0, Math.floor((Date.now() - ts) / 60000));
+    if (diffMin < 1) return "à l'instant";
+    if (diffMin < 60) return `il y a ${diffMin} min`;
+    const h = Math.floor(diffMin / 60);
+    const m = diffMin % 60;
+    return `il y a ${h}h${String(m).padStart(2, "0")}`;
+  }
+
   function tagStatutHtml(statut) {
     const st = String(statut || "");
     if (st === "Prometteur" || st === "gagne" || st.startsWith("ACTIF (Réf")) {
@@ -131,13 +161,36 @@
   });
 
   // ---------- Masthead Metadata ----------
-  const sante = DATA.sante || {};
-  const srcs = sante.sources || [];
-  const nbOk = srcs.filter((s) => s.ok).length;
-  document.getElementById("cycle-ticker").textContent = sante.dernier_cycle
-    ? `${fmtDateParis(sante.dernier_cycle)} · ${nbOk}/${srcs.length || 0} sources · ${sante.duree_s || 0}s`
-    : "En attente du 1er cycle";
-  document.getElementById("nav-opps-count").textContent = String(OPPS.length);
+  const tickerEl = document.getElementById("cycle-ticker");
+  const navOppsCountEl = document.getElementById("nav-opps-count");
+  const refreshBtn = document.getElementById("refresh-btn");
+  let freshTimer = null;
+
+  function updateTicker(justUpdated = false) {
+    const nbOk = srcs.filter((s) => s.ok).length;
+    if (tickerEl) {
+      if (sante.dernier_cycle) {
+        const ts = Date.parse(sante.dernier_cycle);
+        const ageMin = Number.isNaN(ts) ? 0 : Math.max(0, Math.floor((Date.now() - ts) / 60000));
+        const ageTxt = fmtAgeRelatif(sante.dernier_cycle);
+        tickerEl.textContent = `${fmtDateParis(sante.dernier_cycle)}${ageTxt ? ` (${ageTxt})` : ""} · ${nbOk}/${srcs.length || 0} sources · ${sante.duree_s || 0}s`;
+        tickerEl.classList.toggle("is-stale", ageMin >= 25);
+      } else {
+        tickerEl.textContent = "En attente du 1er cycle";
+        tickerEl.classList.remove("is-stale");
+      }
+      if (justUpdated) {
+        tickerEl.classList.add("is-fresh");
+        if (freshTimer) clearTimeout(freshTimer);
+        freshTimer = setTimeout(() => tickerEl.classList.remove("is-fresh"), 3500);
+      }
+    }
+    if (navOppsCountEl) {
+      navOppsCountEl.textContent = String(OPPS.length);
+    }
+  }
+
+  updateTicker(false);
 
   // ---------- Recherche globale (/) ----------
   const searchForm = document.getElementById("global-search-form");
@@ -1138,7 +1191,7 @@
       </div>
       <div class="paper-box">
         <ol class="lead-steps">
-          <li><strong>Collecte automatique fiable (15 min) :</strong> lorsque la variable <code>COLLECTE_AUTO=oui</code> est définie dans <em>Settings → Secrets and variables → Actions → Variables</em>, le workflow <code>cycle.yml</code> s'auto-relance toutes les 15 minutes (avec veille horaire <code>7 * * * *</code>) et met à jour ce site.</li>
+          <li><strong>Collecte automatique fiable (15 min) &amp; actualisation auto :</strong> lorsque la variable <code>COLLECTE_AUTO=oui</code> est définie dans <em>Settings → Secrets and variables → Actions → Variables</em>, le workflow <code>cycle.yml</code> s'auto-relance toutes les 15 minutes (avec garde-fou <code>surveillance.yml</code> toutes les 30 min et veille horaire <code>7 * * * *</code>). La page interroge <code>version.json</code> / <code>data.json</code> toutes les 60 s sans cache pour s'actualiser en direct.</li>
           <li><strong>Alertes Pushover sélectives :</strong> une fois qu'une stratégie dépasse 30 paris décidés avec succès, renseigner les secrets <code>PUSHOVER_USER</code>, <code>PUSHOVER_TOKEN</code> et la variable <code>PUSHOVER_STRATEGIES</code> (ex. <code>mutualise_fdj,regles_speciales</code>).</li>
           <li><strong>Betfair Exchange Hippique (Actif — Irlande <code>eu-west-1</code>) :</strong> relais dédié <code>cotes-lab-betfair-relais</code> branché via <code>BETFAIR_RELAIS_URL</code> et <code>BETFAIR_RELAIS_SECRET</code> pour croiser les cotes PMU avec le carnet anglais (<code>scan-inbf</code> + <code>bymarket</code>).</li>
         </ol>
@@ -1284,6 +1337,83 @@
     bindDynamicEvents(route);
   }
 
+  function renderPreservingFocus() {
+    const sx = window.scrollX || 0;
+    const sy = window.scrollY || 0;
+    const active = document.activeElement;
+    const focusId = active && active.id ? active.id : null;
+    const selStart = active && typeof active.selectionStart === "number" ? active.selectionStart : null;
+    const selEnd = active && typeof active.selectionEnd === "number" ? active.selectionEnd : null;
+
+    render();
+
+    if (focusId) {
+      const el = document.getElementById(focusId);
+      if (el && typeof el.focus === "function") {
+        el.focus({ preventScroll: true });
+        if (selStart != null && selEnd != null && typeof el.setSelectionRange === "function") {
+          try {
+            el.setSelectionRange(selStart, selEnd);
+          } catch (_) { /* noop */ }
+        }
+      }
+    }
+    window.scrollTo(sx, sy);
+  }
+
+  let isChecking = false;
+
+  async function checkForUpdates(force = false) {
+    if (window.location.protocol !== "http:" && window.location.protocol !== "https:") return;
+    if (isChecking || typeof window.fetch !== "function") return;
+    isChecking = true;
+    if (refreshBtn) {
+      refreshBtn.classList.add("is-loading");
+      refreshBtn.disabled = true;
+    }
+    try {
+      const respVer = await window.fetch(`./version.json?t=${Date.now()}`, { cache: "no-store" });
+      if (!respVer.ok) return;
+      const ver = await respVer.json();
+      const cycleDiffere = Boolean(ver && ver.dernier_cycle && ver.dernier_cycle !== sante.dernier_cycle);
+      if (force || cycleDiffere) {
+        const respData = await window.fetch(`./data.json?t=${Date.now()}`, { cache: "no-store" });
+        if (respData.ok) {
+          const fresh = await respData.json();
+          if (fresh && typeof fresh === "object") {
+            hydrateData(fresh);
+            updateTicker(true);
+            renderPreservingFocus();
+            return;
+          }
+        }
+      }
+      updateTicker(force);
+    } catch (_) {
+      // Silencieux hors ligne ou fichier absent en local
+    } finally {
+      isChecking = false;
+      if (refreshBtn) {
+        refreshBtn.classList.remove("is-loading");
+        refreshBtn.disabled = false;
+      }
+    }
+  }
+
+  if (refreshBtn) {
+    refreshBtn.addEventListener("click", () => checkForUpdates(true));
+  }
+
   window.addEventListener("hashchange", render);
   render();
+
+  checkForUpdates(false);
+  window.setInterval(() => updateTicker(false), 30000);
+  window.setInterval(() => checkForUpdates(false), 60000);
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "visible") {
+      updateTicker(false);
+      checkForUpdates(false);
+    }
+  });
 }());

@@ -4,6 +4,12 @@ on:
   schedule:
     - cron: "7 * * * *"
   workflow_dispatch:
+    inputs:
+      intervalle_s:
+        description: "Intervalle avant la prochaine relance en secondes (défaut 900 = 15 min)"
+        required: false
+        default: "900"
+        type: string
 
 permissions: {}
 
@@ -72,6 +78,7 @@ jobs:
 
       - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9
         with:
+          include-hidden-files: true
           path: site
           name: pages-lab-${{ github.run_attempt }}
 
@@ -83,6 +90,9 @@ jobs:
       contents: read
       pages: write
       id-token: write
+    concurrency:
+      group: pages
+      cancel-in-progress: false
     environment:
       name: github-pages
     steps:
@@ -105,10 +115,11 @@ jobs:
           sparse-checkout-cone-mode: false
       - name: Relancer le cycle dans 15 minutes
         env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ github.token }}
           DEPOT: ${{ github.repository }}
           DEBUT: ${{ needs.cycle.outputs.debut }}
-          INTERVALLE_S: "900"
+          INTERVALLE_S: ${{ inputs.intervalle_s || '900' }}
+          COLLECTE_AUTO: ${{ vars.COLLECTE_AUTO }}
           REF: ${{ github.ref_name }}
           RUN_ID: ${{ github.run_id }}
         run: python3 -u scripts/relancer_cycle.py

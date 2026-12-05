@@ -1,0 +1,60 @@
+name: Surveillance et reprise du cycle
+
+on:
+  schedule:
+    - cron: "17,47 * * * *"
+  workflow_dispatch:
+
+permissions:
+  actions: write
+  contents: read
+
+jobs:
+  verifier:
+    if: github.event_name == 'workflow_dispatch' || vars.COLLECTE_AUTO == 'oui'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    concurrency:
+      group: surveillance-lab
+      cancel-in-progress: false
+    steps:
+      - name: Redémarrer cycle.yml si la chaîne est arrêtée
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DEPOT: ${{ github.repository }}
+          BRANCHE: ${{ github.event.repository.default_branch }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          executions=$(gh run list --repo "$DEPOT" --workflow cycle.yml \
+            --limit 20 --json databaseId,createdAt,status,conclusion)
+          maintenant=$(date -u +%s)
+          actives=0
+
+          while read -r id statut cree; do
+            [ -n "$id" ] || continue
+            age_cree=$((maintenant - $(date -u -d "$cree" +%s)))
+            if [ "$statut" = queued ] && [ "$age_cree" -gt 600 ] \
+               && [ "$(gh api "repos/$DEPOT/actions/runs/$id/jobs" --jq .total_count)" = 0 ]; then
+              echo "Run $id queued sans job depuis > 10 min (${age_cree}s) : fantôme ignoré."
+              continue
+            fi
+            actives=$((actives + 1))
+          done < <(jq -r '.[] | select(.status == "queued" or .status == "in_progress" or .status == "waiting" or .status == "pending" or .status == "requested") | "\(.databaseId) \(.status) \(.createdAt)"' <<<"$executions")
+
+          if [ "$actives" -gt 0 ]; then
+            echo "Cycle déjà en cours ou en file ($actives actif(s)) : aucune relance."
+            exit 0
+          fi
+
+          derniere=$(jq -r '[.[] | select(.conclusion != "startup_failure" and .conclusion != "cancelled") | .createdAt] | max // empty' <<<"$executions")
+          if [ -n "$derniere" ]; then
+            age=$((maintenant - $(date -u -d "$derniere" +%s)))
+            if [ "$age" -lt 1200 ]; then
+              echo "Dernier cycle lancé il y a ${age}s (< 20 min) : délai normal."
+              exit 0
+            fi
+          fi
+
+          echo "Aucun cycle actif et dernier lancement >= 20 min : relance de secours."
+          gh workflow run cycle.yml --repo "$DEPOT" --ref "$BRANCHE"
