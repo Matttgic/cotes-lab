@@ -1122,11 +1122,339 @@ button, input, select {
   flex-wrap: wrap;
 }
 
+/* ---------- Home Live Bilan Cockpit & Settled Feed ---------- */
+.bilan-cockpit {
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-top: 3px solid var(--rule-strong);
+  border-radius: var(--radius);
+  padding: 20px 22px;
+  box-shadow: var(--shadow);
+  margin-bottom: 18px;
+}
+
+.cockpit-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.cockpit-pnl-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 4px;
+}
+
+.cockpit-pnl-big {
+  font-family: var(--font-serif);
+  font-size: 36px;
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.cockpit-meta-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+}
+
+.cockpit-last-move {
+  font-size: 12.5px;
+  padding: 4px 9px;
+  background: var(--bg);
+  border: 1px solid var(--rule);
+  border-radius: 2px;
+}
+
+.momentum-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--rule);
+}
+
+.momentum-strip {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+.momentum-chip {
+  width: 24px;
+  height: 24px;
+  border-radius: 2px;
+  border: 1px solid transparent;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-grid;
+  place-items: center;
+  padding: 0;
+  transition: transform 0.1s ease, border-color 0.12s ease;
+}
+
+.momentum-chip:hover {
+  transform: translateY(-1px);
+  border-color: var(--rule-strong);
+}
+
+.momentum-chip.is-win {
+  background: var(--turf-bg);
+  color: var(--turf);
+}
+
+.momentum-chip.is-loss {
+  background: var(--terracotta-bg);
+  color: var(--terracotta);
+}
+
+.momentum-chip.is-void {
+  background: var(--ochre-bg);
+  color: var(--ochre);
+}
+
+.momentum-chip.is-active {
+  border-color: var(--ink);
+  box-shadow: 0 0 0 1px var(--ink);
+}
+
+.cockpit-controls {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+
+.pill-btn {
+  cursor: pointer;
+  background: var(--bg);
+  color: var(--ink-soft);
+  border: 1px solid var(--rule);
+  border-radius: 2px;
+  padding: 5px 10px;
+  font-size: 12.5px;
+  font-weight: 600;
+  transition: background-color 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+}
+
+.pill-btn:hover {
+  border-color: var(--rule-strong);
+  color: var(--ink);
+}
+
+.pill-btn.active {
+  background: var(--ink);
+  color: var(--surface);
+  border-color: var(--ink);
+}
+
+.cockpit-chart-box {
+  margin-top: 12px;
+  background: var(--bg);
+  border: 1px solid var(--rule);
+  border-radius: 2px;
+  padding: 12px 12px 10px;
+}
+
+.cockpit-chart-area {
+  width: 100%;
+}
+
+.cockpit-svg {
+  width: 100%;
+  height: 265px;
+  display: block;
+}
+
+.chart-hit {
+  cursor: crosshair;
+}
+
+.cockpit-inspector {
+  margin-top: 8px;
+  padding-top: 9px;
+  border-top: 1px dashed var(--rule);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 13px;
+}
+
+.insp-left, .insp-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.insp-pill {
+  padding: 2px 7px;
+  border-radius: 2px;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+}
+
+.insp-cumul {
+  padding-left: 6px;
+  border-left: 1px solid var(--rule);
+}
+
+.cockpit-kpis {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.mini-sparkline {
+  display: block;
+  flex-shrink: 0;
+}
+
+.settled-feed {
+  margin-bottom: 24px;
+}
+
+.settled-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--rule);
+  margin-bottom: 8px;
+}
+
+.settled-tools {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.settled-tools .cockpit-controls {
+  margin-top: 0;
+}
+
+.settled-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.settled-row {
+  display: grid;
+  grid-template-columns: 118px 1fr auto;
+  gap: 14px;
+  align-items: center;
+  padding: 10px 6px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.settled-row:last-child {
+  border-bottom: 0;
+}
+
+.settled-row:hover {
+  background: var(--bg);
+}
+
+.settled-delta-col {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.settled-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3px 8px;
+  border-radius: 2px;
+  font-size: 12.5px;
+  font-weight: 700;
+}
+
+.settled-badge.is-win {
+  background: var(--turf-bg);
+  color: var(--turf);
+}
+
+.settled-badge.is-loss {
+  background: var(--terracotta-bg);
+  color: var(--terracotta);
+}
+
+.settled-badge.is-void {
+  background: var(--ochre-bg);
+  color: var(--ochre);
+}
+
+.delta-meter {
+  width: 100%;
+  height: 4px;
+  background: var(--bg-tint);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.delta-fill {
+  height: 100%;
+  border-radius: 2px;
+}
+
+.delta-fill.is-win { background: var(--turf); }
+.delta-fill.is-loss { background: var(--terracotta); }
+.delta-fill.is-void { background: var(--ochre); }
+
+.settled-main {
+  min-width: 0;
+}
+
+.settled-title {
+  font-size: 14px;
+  line-height: 1.35;
+}
+
+.settled-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 2px;
+}
+
+.settled-strat-link {
+  font-weight: 600;
+  text-decoration: underline;
+  color: var(--ink-soft);
+}
+
+.settled-cumul {
+  text-align: right;
+  white-space: nowrap;
+}
+
 /* ---------- Responsive ---------- */
 @media (max-width: 960px) {
   .editorial-lead { grid-template-columns: 1fr; }
   .pedago-grid { grid-template-columns: 1fr; }
   .two-col { grid-template-columns: 1fr; }
+  .cockpit-kpis { grid-template-columns: repeat(2, 1fr); }
+  .cockpit-meta-right { align-items: flex-start; }
 }
 
 @media (max-width: 640px) {
@@ -1135,4 +1463,9 @@ button, input, select {
   .strat-grid { grid-template-columns: 1fr; }
   .opp-numbers { grid-template-columns: repeat(2, 1fr); }
   .brand-title { font-size: 22px; }
+  .cockpit-pnl-big { font-size: 28px; }
+  .cockpit-svg { height: 220px; }
+  .cockpit-kpis { grid-template-columns: 1fr; }
+  .settled-row { grid-template-columns: 1fr; gap: 6px; }
+  .settled-cumul { text-align: left; }
 }

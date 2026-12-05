@@ -65,3 +65,221 @@ def test_site_echappement_script(tmp_path):
     for cle in ("bilan", "sante", "opportunites", "paris"):
         assert cle in data
     assert data["sante"]["dernier_cycle"] == "2026-12-05T19:00:00+00:00"
+
+
+def test_app_js_rendu_toutes_vues(tmp_path):
+    import json
+    import shutil
+    import subprocess
+
+    if not shutil.which("node"):
+        return
+
+    donnees = tmp_path / "donnees"
+    sortie = tmp_path / "site"
+    donnees.mkdir()
+    paris = [
+        {
+            "id": "t1",
+            "strategie": "mutualise_pmu_turf",
+            "match_nom": "R4C5 PORNICHET - DR. ROGER SIMON",
+            "selection": "#1 MARIA JOANA (Simple Gagnant)",
+            "bookmaker": "PMU Turf",
+            "cote": 5.5,
+            "proba_juste": 0.33,
+            "ev": 0.81,
+            "mise": 7.98,
+            "statut": "gagne",
+            "profit": 35.93,
+            "detecte_le": "2026-12-05T17:56:00+00:00",
+            "regle_le": "2026-12-05T19:47:05+00:00",
+        },
+        {
+            "id": "t2",
+            "strategie": "regles_speciales",
+            "match_nom": "Manchester United - Coventry City",
+            "selection": "Super Sub Buteur · Bryan Mbeumo",
+            "bookmaker": "Winamax (Garantie Remplaçant)",
+            "cote": 2.4,
+            "proba_juste": 0.44,
+            "ev": 0.056,
+            "mise": 5.17,
+            "statut": "perdu",
+            "profit": -5.17,
+            "detecte_le": "2026-12-05T18:00:00+00:00",
+            "regle_le": "2026-12-05T19:47:05+00:00",
+        },
+        {
+            "id": "t3",
+            "strategie": "mutualise_fdj",
+            "match_nom": "Loto Foot 7 #151",
+            "selection": "Combinaison contrarienne #1",
+            "bookmaker": "FDJ",
+            "cote": 12.0,
+            "proba_juste": 0.1,
+            "ev": 0.2,
+            "mise": 1.0,
+            "statut": "en_cours",
+            "profit": None,
+            "detecte_le": "2026-12-05T20:00:00+00:00",
+        },
+    ]
+    opps = [
+        {
+            "id": "o1",
+            "strategie": "regles_speciales",
+            "match_nom": "Lyon - Nantes",
+            "selection": "Lyon +2 buts",
+            "bookmaker": "Winamax",
+            "cote": 2.1,
+            "proba_juste": 0.52,
+            "ev": 0.092,
+            "mise": 6.5,
+            "sport": "football",
+        }
+    ]
+    sante = {
+        "dernier_cycle": "2026-12-05T20:31:35+00:00",
+        "duree_s": 34.26,
+        "sources": [
+            {"source": "Pinnacle", "ok": True, "nb_items": 65000, "details": "OK", "erreurs": [], "duree_s": 3.5},
+            {"source": "PMU Turf", "ok": True, "nb_items": 100, "details": "Betfair=8 courses", "erreurs": [], "duree_s": 4.2},
+        ],
+    }
+    (donnees / "paris_papier.json").write_text(json.dumps(paris), encoding="utf-8")
+    (donnees / "opportunites_actuelles.json").write_text(json.dumps(opps), encoding="utf-8")
+    (donnees / "sante.json").write_text(json.dumps(sante), encoding="utf-8")
+    construire_site(donnees, sortie)
+
+    script_node = r"""
+const fs = require("fs");
+const vm = require("vm");
+const dataJson = JSON.parse(fs.readFileSync(process.argv[1], "utf8"));
+const appCode = fs.readFileSync(process.argv[2], "utf8");
+
+function makeEl(id = "") {
+  const attrs = {};
+  const listeners = {};
+  return {
+    id,
+    value: "",
+    textContent: "",
+    innerHTML: "",
+    checked: false,
+    disabled: false,
+    classList: {
+      toggle() {},
+      add() {},
+      remove() {},
+      contains() { return false; },
+    },
+    setAttribute(k, v) { attrs[k] = String(v); },
+    getAttribute(k) { return attrs[k] ?? null; },
+    addEventListener(ev, fn) { (listeners[ev] ||= []).push(fn); },
+    trigger(ev, e = { preventDefault() {} }) { (listeners[ev] || []).forEach((fn) => fn(e)); },
+    querySelectorAll() { return []; },
+    querySelector() { return null; },
+    focus() {},
+  };
+}
+
+const byId = {
+  "app": makeEl("app"),
+  "theme-toggle": makeEl("theme-toggle"),
+  "theme-label": makeEl("theme-label"),
+  "cycle-ticker": makeEl("cycle-ticker"),
+  "nav-opps-count": makeEl("nav-opps-count"),
+  "refresh-btn": makeEl("refresh-btn"),
+  "global-search-form": makeEl("global-search-form"),
+  "global-search-input": makeEl("global-search-input"),
+};
+
+const navLinks = ["home", "strategie", "opportunites", "guide-france", "journal", "sante"].map((r) => {
+  const e = makeEl();
+  e.setAttribute("data-route", r);
+  return e;
+});
+
+const winListeners = {};
+const docListeners = {};
+const storage = {};
+const htmlEl = makeEl("html");
+
+const sandbox = {
+  console,
+  Date,
+  Math,
+  Number,
+  String,
+  Boolean,
+  Array,
+  Object,
+  JSON,
+  URLSearchParams,
+  encodeURIComponent,
+  decodeURIComponent,
+  setTimeout() { return 1; },
+  clearTimeout() {},
+  setInterval() { return 1; },
+  localStorage: {
+    getItem(k) { return k in storage ? storage[k] : null; },
+    setItem(k, v) { storage[k] = String(v); },
+  },
+  document: {
+    documentElement: htmlEl,
+    activeElement: null,
+    visibilityState: "visible",
+    getElementById(id) { return byId[id] || makeEl(id); },
+    querySelectorAll(sel) {
+      if (sel === "#main-nav .nav-link") return navLinks;
+      return [];
+    },
+    addEventListener(ev, fn) { (docListeners[ev] ||= []).push(fn); },
+  },
+  window: {
+    LAB_DATA: dataJson,
+    location: { hash: "#/", protocol: "file:" },
+    scrollX: 0,
+    scrollY: 0,
+    scrollTo() {},
+    addEventListener(ev, fn) { (winListeners[ev] ||= []).push(fn); },
+    setInterval() { return 1; },
+  },
+};
+sandbox.window.document = sandbox.document;
+vm.runInNewContext(appCode, sandbox, { filename: "web/app.js" });
+
+const routes = [
+  "#/",
+  "#/sante",
+  "#/",
+  "#/strategie/mutualise_fdj",
+  "#/strategie/mutualise_pmu_turf",
+  "#/opportunites",
+  "#/guide-france",
+  "#/journal",
+  "#/",
+];
+for (const h of routes) {
+  sandbox.window.location.hash = h;
+  (winListeners["hashchange"] || []).forEach((fn) => fn());
+  const html = byId.app.innerHTML;
+  if (!html || html.length < 100) {
+    throw new Error(`Contenu vide pour la route ${h}`);
+  }
+  if (h === "#/") {
+    for (const marker of ["bilan-cockpit", "cockpit-inspector", "settled-feed", "2 / 2"]) {
+      if (!html.includes(marker)) {
+        throw new Error(`Marqueur manquant sur #/: ${marker}`);
+      }
+    }
+  }
+}
+"""
+    proc = subprocess.run(
+        ["node", "-e", script_node, str(sortie / "data.json"), str(sortie / "app.js")],
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert proc.returncode == 0, f"Échec rendu JS:\nSTDOUT:\n{proc.stdout}\nSTDERR:\n{proc.stderr}"

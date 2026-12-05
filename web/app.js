@@ -48,6 +48,10 @@
   const PALETTE = ["#146346", "#c8431a", "#1d4b7a", "#8f5804", "#7b2cbf", "#0f766e", "#b45309", "#334155", "#be123c"];
 
   const state = {
+    homeChartMode: "global",
+    homeFeedFilter: "all",
+    homeFeedLimit: 12,
+    homeActivePoint: null,
     fdjOpFilter: "all",
     fdjGridKey: null,
     fdjComboIdx: 0,
@@ -63,6 +67,8 @@
     journalStatus: "",
     journalQ: "",
   };
+
+  let currentCockpitSeries = [];
 
   function esc(v) {
     return String(v == null ? "" : v)
@@ -166,8 +172,12 @@
   const refreshBtn = document.getElementById("refresh-btn");
   let freshTimer = null;
 
+  function countSourcesOk() {
+    return srcs.filter((s) => s.ok).length;
+  }
+
   function updateTicker(justUpdated = false) {
-    const nbOk = srcs.filter((s) => s.ok).length;
+    const nbOk = countSourcesOk();
     if (tickerEl) {
       if (sante.dernier_cycle) {
         const ts = Date.parse(sante.dernier_cycle);
@@ -590,10 +600,355 @@
       </div>`;
   }
 
-  // ---------- Vue 1 : Accueil « Comprendre en 30 secondes » ----------
+  // ---------- Helpers Cockpit Bilan & Derniers paris réglés ----------
+  function getSettledSeries(stratFilter = "") {
+    const filtered = PARIS.filter((p) => {
+      const st = String(p.statut || "");
+      if (st !== "gagne" && st !== "perdu" && st !== "rembourse") return false;
+      if (stratFilter && p.strategie !== stratFilter) return false;
+      return true;
+    });
+    filtered.sort((a, b) => {
+      const ta = String(a.regle_le || a.debut || a.detecte_le || "");
+      const tb = String(b.regle_le || b.debut || b.detecte_le || "");
+      if (ta !== tb) return ta < tb ? -1 : 1;
+      const ia = String(a.id || "");
+      const ib = String(b.id || "");
+      return ia < ib ? -1 : (ia > ib ? 1 : 0);
+    });
+    let cumul = 0;
+    return filtered.map((p, i) => {
+      const delta = p.statut === "rembourse" ? 0 : Number(p.profit || 0);
+      cumul = Math.round((cumul + delta) * 100) / 100;
+      const fiche = FICHES[p.strategie] || {};
+      const stratNom = fiche.titre_court || (STRAT_MAP[p.strategie] && STRAT_MAP[p.strategie].nom) || p.strategie;
+      return {
+        idx: i,
+        pari: p,
+        delta: Math.round(delta * 100) / 100,
+        cumul,
+        stratNom,
+        dateTxt: fmtDateParis(p.regle_le || p.debut || p.detecte_le),
+      };
+    });
+  }
+
+  function renderMiniSparkline(courbe, gainNet) {
+    if (!Array.isArray(courbe) || courbe.length < 2) return "";
+    const W = 96;
+    const H = 26;
+    const PAD = 3;
+    let minB = 1000;
+    let maxB = 1000;
+    courbe.forEach((pt) => {
+      minB = Math.min(minB, Number(pt.bankroll || 1000));
+      maxB = Math.max(maxB, Number(pt.bankroll || 1000));
+    });
+    const span = Math.max(8, maxB - minB);
+    const xOf = (i) => PAD + ((W - 2 * PAD) * i) / Math.max(1, courbe.length - 1);
+    const yOf = (b) => H - PAD - ((H - 2 * PAD) * (b - minB)) / span;
+    const pts = courbe.map((pt, i) => `${xOf(i).toFixed(1)},${yOf(Number(pt.bankroll || 1000)).toFixed(1)}`).join(" ");
+    const yBase = yOf(1000).toFixed(1);
+    const col = Number(gainNet || 0) >= 0 ? "var(--turf)" : "var(--terracotta)";
+    const last = courbe[courbe.length - 1];
+    const lx = xOf(courbe.length - 1).toFixed(1);
+    const ly = yOf(Number(last.bankroll || 1000)).toFixed(1);
+    return `
+      <svg class="mini-sparkline" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" aria-hidden="true">
+        <line x1="${PAD}" y1="${yBase}" x2="${W - PAD}" y2="${yBase}" stroke="currentColor" stroke-opacity="0.25" stroke-dasharray="2 2" stroke-width="1" />
+        <polyline fill="none" stroke="${col}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" points="${pts}" />
+        <circle cx="${lx}" cy="${ly}" r="2.3" fill="${col}" />
+      </svg>`;
+  }
+
+  function renderCockpitInspectorHtml(item, totalCount) {
+    if (!item) {
+      return `<span class="small muted">En attente du premier pari réglé pour inspecter la trajectoire point par point.</span>`;
+    }
+    const p = item.pari;
+    const deltaCls = item.delta > 0 ? "pos" : (item.delta < 0 ? "neg" : "muted");
+    const cumulCls = item.cumul > 0 ? "pos" : (item.cumul < 0 ? "neg" : "muted");
+    const dirIcon = item.delta > 0 ? "▲" : (item.delta < 0 ? "▼" : "●");
+    return `
+      <div class="insp-left">
+        <span class="mono muted">#${item.idx + 1}/${totalCount}</span>
+        <span class="mono muted">${esc(item.dateTxt)}</span>
+        <span class="tag">${esc(item.stratNom)}</span>
+        <strong>${esc(p.match_nom || "—")}</strong>
+        <span class="soft small">${esc(p.selection || "")}</span>
+      </div>
+      <div class="insp-right mono">
+        <span class="muted small">@${fmtCote(p.cote)} · ${fmtEur(p.mise, false)}</span>
+        <span class="insp-pill ${deltaCls}">${dirIcon} ${fmtEur(item.delta)}</span>
+        <span class="insp-cumul">Cumul <strong class="${cumulCls}">${fmtEur(item.cumul)}</strong></span>
+      </div>`;
+  }
+
+  function renderCockpitChart(series, mode) {
+    if (mode === "compare") {
+      return `<div class="cockpit-chart-box"><div class="cockpit-chart-area">${renderCurvesSvg(STRATS)}</div></div>`;
+    }
+    if (!series.length) {
+      return `
+        <div class="cockpit-chart-box">
+          <div class="empty-state small soft">
+            Aucun pari réglé sur ce filtre pour le moment. La courbe de P&amp;L et les barres d'avancée / recul apparaîtront dès le premier verdict officiel.
+          </div>
+        </div>`;
+    }
+
+    const W = 920;
+    const H = 265;
+    const PAD_L = 56;
+    const PAD_R = 18;
+    const PAD_T = 20;
+    const PAD_B = 26;
+    const plotW = W - PAD_L - PAD_R;
+    const plotH = H - PAD_T - PAD_B;
+    const n = series.length;
+
+    let minC = 0;
+    let maxC = 0;
+    let maxAbsDelta = 1;
+    series.forEach((pt) => {
+      minC = Math.min(minC, pt.cumul);
+      maxC = Math.max(maxC, pt.cumul);
+      maxAbsDelta = Math.max(maxAbsDelta, Math.abs(pt.delta));
+    });
+    const span = Math.max(10, maxC - minC);
+    const yMin = minC - span * 0.14;
+    const yMax = maxC + span * 0.14;
+    const xOf = (i) => PAD_L + ((i + 1) / n) * plotW;
+    const yOf = (v) => PAD_T + ((yMax - v) / Math.max(1e-6, yMax - yMin)) * plotH;
+    const y0 = yOf(0);
+    const maxBarPx = Math.max(16, Math.min(34, plotH * 0.24));
+    const barW = Math.max(3, Math.min(11, plotW / Math.max(10, n * 1.65)));
+
+    const activeIdx = state.homeActivePoint != null && state.homeActivePoint >= 0 && state.homeActivePoint < n
+      ? state.homeActivePoint
+      : n - 1;
+
+    const polyPoints = [`${PAD_L.toFixed(1)},${y0.toFixed(1)}`];
+    const barsHtml = [];
+    const dotsHtml = [];
+    const hitsHtml = [];
+
+    series.forEach((pt, i) => {
+      const px = xOf(i);
+      const py = yOf(pt.cumul);
+      polyPoints.push(`${px.toFixed(1)},${py.toFixed(1)}`);
+
+      const barH = pt.delta === 0 ? 2 : Math.max(3, (Math.abs(pt.delta) / maxAbsDelta) * maxBarPx);
+      const barY = pt.delta >= 0 ? y0 - barH : y0;
+      const ptCol = pt.delta > 0 ? "var(--turf)" : (pt.delta < 0 ? "var(--terracotta)" : "var(--ochre)");
+      barsHtml.push(
+        `<rect class="chart-delta-bar" x="${(px - barW / 2).toFixed(1)}" y="${barY.toFixed(1)}" width="${barW.toFixed(1)}" height="${barH.toFixed(1)}" rx="1" fill="${ptCol}" fill-opacity="0.28" />`
+      );
+
+      const dotR = n > 45 ? 2.6 : 3.6;
+      dotsHtml.push(
+        `<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="${dotR}" fill="${ptCol}" stroke="var(--surface)" stroke-width="1.2" />`
+      );
+
+      const leftEdge = i === 0 ? PAD_L : 0.5 * (xOf(i - 1) + px);
+      const rightEdge = i === n - 1 ? W - PAD_R : 0.5 * (px + xOf(i + 1));
+      hitsHtml.push(
+        `<rect class="chart-hit" data-pt-idx="${i}" data-pt-x="${px.toFixed(1)}" data-pt-y="${py.toFixed(1)}" x="${leftEdge.toFixed(1)}" y="${PAD_T}" width="${Math.max(4, rightEdge - leftEdge).toFixed(1)}" height="${plotH}" fill="transparent" />`
+      );
+    });
+
+    const lastPt = series[n - 1];
+    const lastX = xOf(n - 1);
+    const lineCol = lastPt.cumul >= 0 ? "var(--turf)" : "var(--terracotta)";
+    const linePath = `M ${polyPoints.join(" L ")}`;
+    const areaPath = `${linePath} L ${lastX.toFixed(1)},${y0.toFixed(1)} L ${PAD_L.toFixed(1)},${y0.toFixed(1)} Z`;
+
+    const ax = xOf(activeIdx).toFixed(1);
+    const ay = yOf(series[activeIdx].cumul).toFixed(1);
+    const showZeroLbl = Math.abs(y0 - PAD_T) > 16 && Math.abs(H - PAD_B - y0) > 16;
+
+    return `
+      <div class="cockpit-chart-box">
+        <div class="cockpit-chart-area">
+          <svg class="cockpit-svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="Courbe interactive de P&amp;L papier cumulé et impacts par pari">
+            <defs>
+              <linearGradient id="cg-pos" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="var(--turf)" stop-opacity="0.28" />
+                <stop offset="100%" stop-color="var(--turf)" stop-opacity="0.03" />
+              </linearGradient>
+              <linearGradient id="cg-neg" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="var(--terracotta)" stop-opacity="0.04" />
+                <stop offset="100%" stop-color="var(--terracotta)" stop-opacity="0.28" />
+              </linearGradient>
+              <clipPath id="clip-above">
+                <rect x="${PAD_L}" y="0" width="${plotW + 4}" height="${Math.max(0, y0).toFixed(1)}" />
+              </clipPath>
+              <clipPath id="clip-below">
+                <rect x="${PAD_L}" y="${y0.toFixed(1)}" width="${plotW + 4}" height="${Math.max(0, H - y0).toFixed(1)}" />
+              </clipPath>
+            </defs>
+
+            <line x1="${PAD_L}" y1="${PAD_T}" x2="${W - PAD_R}" y2="${PAD_T}" stroke="currentColor" stroke-opacity="0.08" stroke-width="1" />
+            <line x1="${PAD_L}" y1="${H - PAD_B}" x2="${W - PAD_R}" y2="${H - PAD_B}" stroke="currentColor" stroke-opacity="0.08" stroke-width="1" />
+            <line x1="${PAD_L}" y1="${y0.toFixed(1)}" x2="${W - PAD_R}" y2="${y0.toFixed(1)}" stroke="currentColor" stroke-opacity="0.34" stroke-dasharray="4 4" stroke-width="1.2" />
+
+            <text x="6" y="${PAD_T + 8}" fill="currentColor" fill-opacity="0.65" font-size="11" font-family="JetBrains Mono, monospace">${fmtEur(yMax)}</text>
+            ${showZeroLbl ? `<text x="6" y="${(y0 + 4).toFixed(1)}" fill="currentColor" fill-opacity="0.72" font-size="11" font-family="JetBrains Mono, monospace">0 €</text>` : ""}
+            <text x="6" y="${H - PAD_B}" fill="currentColor" fill-opacity="0.65" font-size="11" font-family="JetBrains Mono, monospace">${fmtEur(yMin)}</text>
+
+            <text x="${PAD_L}" y="${H - 6}" fill="currentColor" fill-opacity="0.55" font-size="10.5" font-family="JetBrains Mono, monospace">Départ 0 €</text>
+            <text x="${W - PAD_R}" y="${H - 6}" text-anchor="end" fill="currentColor" fill-opacity="0.65" font-size="10.5" font-family="JetBrains Mono, monospace">${n} pari${n > 1 ? "s" : ""} réglé${n > 1 ? "s" : ""} · ${esc(lastPt.dateTxt)}</text>
+
+            <path d="${areaPath}" fill="url(#cg-pos)" clip-path="url(#clip-above)" />
+            <path d="${areaPath}" fill="url(#cg-neg)" clip-path="url(#clip-below)" />
+
+            ${barsHtml.join("")}
+            <path d="${linePath}" fill="none" stroke="${lineCol}" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" />
+            ${dotsHtml.join("")}
+
+            <line id="cockpit-crosshair" x1="${ax}" y1="${PAD_T}" x2="${ax}" y2="${H - PAD_B}" stroke="var(--ink)" stroke-opacity="0.38" stroke-dasharray="3 3" stroke-width="1.2" />
+            <circle id="cockpit-active-ring" cx="${ax}" cy="${ay}" r="6.2" fill="var(--surface)" stroke="${lineCol}" stroke-width="2.4" />
+            ${hitsHtml.join("")}
+          </svg>
+        </div>
+        <div class="cockpit-inspector" id="cockpit-inspector">${renderCockpitInspectorHtml(series[activeIdx], n)}</div>
+      </div>`;
+  }
+
+  function renderMomentumRibbon(series, activeIdx) {
+    if (!series.length) return "";
+    const debut = Math.max(0, series.length - 24);
+    const slice = series.slice(debut);
+    const chips = slice.map((it) => {
+      const st = it.pari.statut;
+      const cls = st === "gagne" ? "is-win" : (st === "perdu" ? "is-loss" : "is-void");
+      const lettre = st === "gagne" ? "G" : (st === "perdu" ? "P" : "R");
+      const active = it.idx === activeIdx ? " is-active" : "";
+      const tip = `#${it.idx + 1} · ${it.pari.match_nom || ""} · ${fmtEur(it.delta)} (cumul ${fmtEur(it.cumul)})`;
+      return `<button type="button" class="momentum-chip ${cls}${active}" data-ribbon-idx="${it.idx}" title="${esc(tip)}">${lettre}</button>`;
+    }).join("");
+    return `
+      <div class="momentum-bar">
+        <span class="small muted mono">${slice.length} dernier${slice.length > 1 ? "s" : ""} verdict${slice.length > 1 ? "s" : ""} :</span>
+        <div class="momentum-strip">${chips}</div>
+      </div>`;
+  }
+
+  function renderSettledFeed(allSeries) {
+    const nbAll = allSeries.length;
+    const nbG = allSeries.filter((x) => x.pari.statut === "gagne").length;
+    const nbP = allSeries.filter((x) => x.pari.statut === "perdu").length;
+
+    const filtered = allSeries.filter((x) => {
+      if (state.homeFeedFilter === "gagne") return x.pari.statut === "gagne";
+      if (state.homeFeedFilter === "perdu") return x.pari.statut === "perdu";
+      return true;
+    });
+    const rev = [...filtered].reverse();
+    const visible = rev.slice(0, state.homeFeedLimit);
+    const maxAbsDelta = Math.max(5, ...allSeries.map((pt) => Math.abs(pt.delta)));
+
+    const rowsHtml = visible.length
+      ? visible.map((it) => {
+          const p = it.pari;
+          const st = p.statut;
+          const badgeCls = st === "gagne" ? "is-win" : (st === "perdu" ? "is-loss" : "is-void");
+          const dirIcon = it.delta > 0 ? "▲" : (it.delta < 0 ? "▼" : "●");
+          const barPct = Math.min(100, Math.max(8, Math.round((Math.abs(it.delta) / maxAbsDelta) * 100)));
+          const cumCls = it.cumul > 0 ? "pos" : (it.cumul < 0 ? "neg" : "muted");
+          return `
+            <div class="settled-row">
+              <div class="settled-delta-col">
+                <span class="settled-badge ${badgeCls} mono">${dirIcon} ${fmtEur(it.delta)}</span>
+                <div class="delta-meter"><div class="delta-fill ${badgeCls}" style="width:${barPct}%"></div></div>
+              </div>
+              <div class="settled-main">
+                <div class="settled-title">
+                  <strong>${esc(p.match_nom || "—")}</strong>
+                  <span class="soft">· ${esc(p.selection || "")}</span>
+                </div>
+                <div class="settled-meta small muted">
+                  <a href="#/strategie/${esc(p.strategie)}" class="settled-strat-link">${esc(it.stratNom)}</a>
+                  <span>· ${esc(p.bookmaker || "—")}</span>
+                  <span class="mono">· @${fmtCote(p.cote)} · mise ${fmtEur(p.mise, false)}</span>
+                  <span class="mono">· réglé ${esc(it.dateTxt)}</span>
+                </div>
+              </div>
+              <div class="settled-cumul">
+                <div class="mini-stat-label">Cumul</div>
+                <div class="mono ${cumCls}"><strong>${fmtEur(it.cumul)}</strong></div>
+              </div>
+            </div>`;
+        }).join("")
+      : `<div class="empty-state small soft">Aucun pari réglé pour ce filtre pour l'instant.</div>`;
+
+    return `
+      <section class="settled-feed paper-box">
+        <div class="settled-head">
+          <div>
+            <div class="section-kicker">Chronologie des résultats officiels</div>
+            <h2 style="margin:2px 0 0;font-family:var(--font-serif);font-size:21px">Derniers paris réglés · Ce qui fait bouger le bilan</h2>
+          </div>
+          <div class="settled-tools">
+            <div class="cockpit-controls">
+              <button type="button" class="pill-btn ${state.homeFeedFilter === "all" ? "active" : ""}" data-home-feed="all">Tous (${nbAll})</button>
+              <button type="button" class="pill-btn ${state.homeFeedFilter === "gagne" ? "active" : ""}" data-home-feed="gagne">Gagnés (${nbG})</button>
+              <button type="button" class="pill-btn ${state.homeFeedFilter === "perdu" ? "active" : ""}" data-home-feed="perdu">Perdus (${nbP})</button>
+            </div>
+            <a class="small" style="font-weight:700;color:var(--terracotta)" href="#/journal">Journal complet →</a>
+          </div>
+        </div>
+        <div class="settled-list">${rowsHtml}</div>
+        ${rev.length > visible.length
+          ? `<div style="margin-top:12px;text-align:center"><button type="button" id="home-feed-more" class="btn-outline">Afficher +15 paris précédents (${rev.length - visible.length} restants)</button></div>`
+          : ""}
+      </section>`;
+  }
+
+  // ---------- Vue 1 : Cockpit Bilan en direct & Vue d'ensemble ----------
   function renderHome() {
     const gl = (DATA.bilan && DATA.bilan.global) || {};
+    const nbOk = countSourcesOk();
     const topOpps = [...OPPS].sort((a, b) => Number(b.ev || 0) - Number(a.ev || 0)).slice(0, 6);
+
+    const allSeries = getSettledSeries("");
+    const activeStratFilter = state.homeChartMode === "global" || state.homeChartMode === "compare" ? "" : state.homeChartMode;
+    const chartSeries = activeStratFilter ? getSettledSeries(activeStratFilter) : allSeries;
+    currentCockpitSeries = state.homeChartMode === "compare" ? [] : chartSeries;
+
+    const activeIdx = chartSeries.length
+      ? (state.homeActivePoint != null && state.homeActivePoint >= 0 && state.homeActivePoint < chartSeries.length
+        ? state.homeActivePoint
+        : chartSeries.length - 1)
+      : 0;
+
+    const stratObj = activeStratFilter ? STRAT_MAP[activeStratFilter] : null;
+    const displayedGain = stratObj ? Number(stratObj.gain_net || 0) : Number(gl.gain_net || 0);
+    const displayedMises = stratObj ? Number(stratObj.mises_totales || 0) : Number(gl.mises_totales || 0);
+    const displayedRoi = stratObj ? Number(stratObj.roi || 0) : Number(gl.roi || 0);
+    const displayedDec = stratObj ? Number(stratObj.nb_decides || 0) : chartSeries.length;
+    const displayedWins = chartSeries.filter((x) => x.pari.statut === "gagne").length;
+    const pnlCls = displayedGain > 0 ? "pos" : (displayedGain < 0 ? "neg" : "muted");
+
+    const lastMove = allSeries.length ? allSeries[allSeries.length - 1] : null;
+    const lastMoveHtml = lastMove
+      ? `<span class="cockpit-last-move mono ${lastMove.delta >= 0 ? "pos" : "neg"}">Dernier réglé : ${lastMove.delta >= 0 ? "▲" : "▼"} ${fmtEur(lastMove.delta)} · ${esc((lastMove.pari.selection || lastMove.pari.match_nom || "").slice(0, 34))}</span>`
+      : `<span class="cockpit-last-move muted mono">En attente du 1er règlement</span>`;
+
+    const stratsAvecVerdicts = STRATS.filter((s) => (s.nb_decides || 0) > 0);
+    const bestStrat = stratsAvecVerdicts.length
+      ? [...stratsAvecVerdicts].sort((a, b) => Number(b.gain_net || 0) - Number(a.gain_net || 0))[0]
+      : null;
+
+    const modeButtons = [
+      `<button type="button" class="pill-btn ${state.homeChartMode === "global" ? "active" : ""}" data-home-chart="global">Global (${fmtEur(gl.gain_net || 0)})</button>`,
+      ...stratsAvecVerdicts.map((s) => {
+        const fiche = FICHES[s.id] || {};
+        const nomCourt = fiche.titre_court || s.nom;
+        return `<button type="button" class="pill-btn ${state.homeChartMode === s.id ? "active" : ""}" data-home-chart="${esc(s.id)}">${esc(nomCourt)} (${fmtEur(s.gain_net)})</button>`;
+      }),
+      `<button type="button" class="pill-btn ${state.homeChartMode === "compare" ? "active" : ""}" data-home-chart="compare">Comparer les stratégies</button>`,
+    ].join("");
 
     const shelvesHtml = GROUP_ORDER.map((grp) => {
       const cards = STRATS.filter((s) => {
@@ -604,6 +959,7 @@
         const nbOpps = oppsCountFor(s.id);
         const gainCls = s.gain_net > 0 ? "pos" : (s.gain_net < 0 ? "neg" : "muted");
         const limClass = (f.risque_limitation_niveau || 2) === 1 ? "tag-turf" : ((f.risque_limitation_niveau || 2) === 2 ? "tag-plan" : "tag-ochre");
+        const spark = renderMiniSparkline(s.courbe, s.gain_net);
         return `
           <a class="strat-card" href="#/strategie/${esc(s.id)}">
             <div>
@@ -624,7 +980,7 @@
             </div>
             <div class="strat-card-foot">
               <span class="small muted">Bankroll : <strong class="mono">${fmtEur(s.bankroll_actuelle, false)}</strong></span>
-              <span class="strat-open-link">Comprendre &amp; voir les coups →</span>
+              ${spark || `<span class="strat-open-link">Comprendre &amp; voir les coups →</span>`}
             </div>
           </a>`;
       }).join("");
@@ -658,47 +1014,55 @@
         </tr>`;
     }).join("");
 
+    const ribbonSeries = state.homeChartMode === "compare" ? allSeries : chartSeries;
+    const ribbonActiveIdx = state.homeChartMode === "compare" ? (allSeries.length - 1) : activeIdx;
+
     return `
-      <section class="editorial-lead">
-        <div>
-          <div class="section-kicker">Mode d'emploi en 30 secondes · Zéro argent réel engagé</div>
-          <h2>Tester 9 idées légales en France avant de miser 1 € réel.</h2>
-          <p>
-            Contrairement à <code>cotes-value</code> (value bets pré-match classiques), ce laboratoire explore
-            <strong>9 stratégies différentes compatibles ANJ</strong> — grilles FDJ &amp; Winamax, turf PMU, modèles mathématiques,
-            règles cachées (+2 buts, Super Sub) et pauses live — en <strong>comparant 5 bookmakers français en direct</strong>
-            (PMU, Winamax, Betclic, OlyBet, Vbet) pour ne garder que la meilleure cote.
-          </p>
-          <ol class="lead-steps">
-            <li><strong>Simulation automatique :</strong> toutes les 15 minutes, 11 collecteurs scannent les cotes et les grilles, comparent les 5 books FR face à Pinnacle/US et posent un seul pari papier optimal sur la meilleure cote.</li>
-            <li><strong>Verdict objectif :</strong> dès qu'une méthode atteint <strong>30 paris réglés</strong> avec un Z-score positif, on sait si l'avantage est réel ou purement dû au hasard.</li>
-            <li><strong>Nouveautés France (Déc. 2026) :</strong> cliquez sur <a href="#/guide-france" style="text-decoration:underline;font-weight:600">Guide France ANJ</a> pour comprendre la fusion FDJ/Unibet, les grilles Winamax et le +2 buts Winamax.</li>
-          </ol>
+      <section class="bilan-cockpit">
+        <div class="cockpit-head">
+          <div>
+            <div class="section-kicker">Tableau de bord en direct · Trajectoire P&amp;L papier</div>
+            <div class="cockpit-pnl-row">
+              <div class="cockpit-pnl-big ${pnlCls}">${fmtEur(displayedGain)}</div>
+              <span class="tag ${displayedGain >= 0 ? "tag-turf" : "tag-terra"}">ROI ${displayedMises > 0 ? fmtPct(displayedRoi) : "—"}</span>
+              <span class="tag">${displayedWins} gagné${displayedWins > 1 ? "s" : ""} / ${displayedDec} réglé${displayedDec > 1 ? "s" : ""}</span>
+            </div>
+          </div>
+          <div class="cockpit-meta-right">
+            ${lastMoveHtml}
+            ${sante.dernier_cycle ? `<span class="small muted mono">MàJ ${esc(fmtDateParis(sante.dernier_cycle))} (${esc(fmtAgeRelatif(sante.dernier_cycle) || "en direct")})</span>` : ""}
+          </div>
         </div>
 
-        <div class="kpi-ledger">
+        ${renderMomentumRibbon(ribbonSeries, ribbonActiveIdx)}
+        <div class="cockpit-controls">${modeButtons}</div>
+        ${renderCockpitChart(chartSeries, state.homeChartMode)}
+
+        <div class="cockpit-kpis">
           <div class="kpi-cell">
-            <div class="kpi-cell-label">Paris simulés</div>
-            <div class="kpi-cell-value">${gl.nb_paris || 0}</div>
-            <div class="kpi-cell-sub">${gl.nb_regles || 0} réglés · ${gl.nb_en_cours || 0} en cours</div>
+            <div class="kpi-cell-label">Paris réglés</div>
+            <div class="kpi-cell-value">${gl.nb_regles || 0} <span class="muted small">/ ${gl.nb_paris || 0}</span></div>
+            <div class="kpi-cell-sub">${gl.nb_en_cours || 0} en cours de jeu</div>
           </div>
           <div class="kpi-cell">
-            <div class="kpi-cell-label">P&amp;L papier global</div>
-            <div class="kpi-cell-value ${(gl.gain_net || 0) >= 0 ? "pos" : "neg"}">${fmtEur(gl.gain_net || 0)}</div>
-            <div class="kpi-cell-sub">Mises décidées : ${fmtEur(gl.mises_totales || 0, false)}</div>
+            <div class="kpi-cell-label">Mises décidées &amp; ROI</div>
+            <div class="kpi-cell-value">${fmtEur(gl.mises_totales || 0, false)}</div>
+            <div class="kpi-cell-sub">ROI global : <strong class="${(gl.roi || 0) >= 0 ? "pos" : "neg"}">${(gl.mises_totales || 0) > 0 ? fmtPct(gl.roi || 0) : "—"}</strong></div>
           </div>
           <div class="kpi-cell">
-            <div class="kpi-cell-label">Signaux en direct</div>
-            <div class="kpi-cell-value"><a href="#/opportunites" style="text-decoration:underline">${OPPS.length}</a></div>
-            <div class="kpi-cell-sub">Sur le dernier scan</div>
+            <div class="kpi-cell-label">Meilleure stratégie</div>
+            <div class="kpi-cell-value" style="font-size:20px">${bestStrat ? `<a href="#/strategie/${esc(bestStrat.id)}" style="text-decoration:underline">${esc((FICHES[bestStrat.id] && FICHES[bestStrat.id].titre_court) || bestStrat.nom)}</a>` : "—"}</div>
+            <div class="kpi-cell-sub">${bestStrat ? `<strong class="${bestStrat.gain_net >= 0 ? "pos" : "neg"}">${fmtEur(bestStrat.gain_net)}</strong> · ${bestStrat.nb_decides} réglés` : "Aucun verdict encore"}</div>
           </div>
           <div class="kpi-cell">
-            <div class="kpi-cell-label">Collecteurs actifs</div>
-            <div class="kpi-cell-value">${nbOk} / ${srcs.length}</div>
-            <div class="kpi-cell-sub"><a href="#/sante" style="text-decoration:underline">Inclut Winamax Direct</a></div>
+            <div class="kpi-cell-label">Signaux &amp; Collecteurs</div>
+            <div class="kpi-cell-value"><a href="#/opportunites" style="text-decoration:underline">${OPPS.length}</a> <span class="muted small">en direct</span></div>
+            <div class="kpi-cell-sub"><a href="#/sante" style="text-decoration:underline">${nbOk} / ${srcs.length} sources OK</a></div>
           </div>
         </div>
       </section>
+
+      ${renderSettledFeed(allSeries)}
 
       <div class="section-header">
         <h2>Atlas des 9 stratégies · Choisis une fiche pour comprendre comment ça marche</h2>
@@ -714,16 +1078,8 @@
         ? `<div class="opps-list">${topOpps.map((o) => renderOppCard(o, true)).join("")}</div>`
         : `<div class="empty-state small soft">Aucune opportunité détectée lors du tout dernier cycle. Consultez <a href="#/sante" style="text-decoration:underline">l'état des collecteurs</a>.</div>`}
 
-      <div class="section-header">
-        <h2>Courbes de bankroll &amp; tableau statistique détaillé</h2>
-        <span class="section-kicker">Base 1 000 € / stratégie</span>
-      </div>
-      <div class="paper-box" style="margin-bottom:14px">
-        ${renderCurvesSvg(STRATS)}
-      </div>
-
-      <details class="paper-box">
-        <summary style="cursor:pointer;font-weight:700">Afficher le tableau statistique complet des 9 stratégies (Z-score, Brier, CLV)</summary>
+      <details class="paper-box" style="margin-top:24px">
+        <summary style="cursor:pointer;font-weight:700">Tableau statistique complet des 9 stratégies (Z-score, Brier, CLV)</summary>
         <div class="table-scroll" style="margin-top:12px">
           <table class="data-table">
             <thead>
@@ -735,6 +1091,23 @@
             </thead>
             <tbody>${scoreboardRows}</tbody>
           </table>
+        </div>
+      </details>
+
+      <details class="paper-box" style="margin-top:12px">
+        <summary style="cursor:pointer;font-weight:700">Mode d'emploi COTES·LAB en 30 secondes (zéro argent réel engagé)</summary>
+        <div style="margin-top:12px">
+          <p class="soft" style="margin-top:0">
+            Contrairement à <code>cotes-value</code> (value bets pré-match classiques), ce laboratoire explore
+            <strong>9 stratégies compatibles ANJ</strong> — grilles FDJ &amp; Winamax, turf PMU, modèles mathématiques,
+            règles cachées (+2 buts, Super Sub) et pauses live — en comparant 5 bookmakers français en direct
+            (PMU, Winamax, Betclic, OlyBet, Vbet) pour ne retenir que la meilleure cote.
+          </p>
+          <ol class="lead-steps">
+            <li><strong>Simulation automatique :</strong> toutes les 15 minutes, 11 collecteurs scannent les cotes et les grilles, comparent les 5 books FR face à Pinnacle/US et posent un seul pari papier optimal sur la meilleure cote.</li>
+            <li><strong>Verdict objectif :</strong> dès qu'une méthode atteint <strong>30 paris réglés</strong> avec un Z-score positif, on sait si l'avantage est réel ou dû au hasard.</li>
+            <li><strong>Nouveautés France (Déc. 2026) :</strong> cliquez sur <a href="#/guide-france" style="text-decoration:underline;font-weight:600">Guide France ANJ</a> pour comprendre la fusion FDJ/Unibet, les grilles Winamax et le +2 buts Winamax.</li>
+          </ol>
         </div>
       </details>`;
   }
@@ -1223,6 +1596,84 @@
   }
 
   function bindDynamicEvents(route) {
+    if (route.page === "home") {
+      appEl.querySelectorAll("[data-home-chart]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.homeChartMode = btn.getAttribute("data-home-chart") || "global";
+          state.homeActivePoint = null;
+          renderPreservingFocus();
+        });
+      });
+
+      appEl.querySelectorAll("[data-home-feed]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.homeFeedFilter = btn.getAttribute("data-home-feed") || "all";
+          state.homeFeedLimit = 12;
+          renderPreservingFocus();
+        });
+      });
+
+      const moreBtn = document.getElementById("home-feed-more");
+      if (moreBtn) {
+        moreBtn.addEventListener("click", () => {
+          state.homeFeedLimit += 15;
+          renderPreservingFocus();
+        });
+      }
+
+      const selectCockpitPoint = (idx) => {
+        if (!currentCockpitSeries.length || idx < 0 || idx >= currentCockpitSeries.length) return;
+        state.homeActivePoint = idx;
+        const item = currentCockpitSeries[idx];
+        const insp = document.getElementById("cockpit-inspector");
+        if (insp) insp.innerHTML = renderCockpitInspectorHtml(item, currentCockpitSeries.length);
+
+        const hit = appEl.querySelector(`.chart-hit[data-pt-idx="${idx}"]`);
+        if (hit) {
+          const px = hit.getAttribute("data-pt-x");
+          const py = hit.getAttribute("data-pt-y");
+          const crosshair = document.getElementById("cockpit-crosshair");
+          const ring = document.getElementById("cockpit-active-ring");
+          if (crosshair && px) {
+            crosshair.setAttribute("x1", px);
+            crosshair.setAttribute("x2", px);
+          }
+          if (ring && px && py) {
+            ring.setAttribute("cx", px);
+            ring.setAttribute("cy", py);
+            const ptCol = item.delta > 0 ? "var(--turf)" : (item.delta < 0 ? "var(--terracotta)" : "var(--ochre)");
+            ring.setAttribute("stroke", ptCol);
+          }
+        }
+
+        appEl.querySelectorAll("[data-ribbon-idx]").forEach((chip) => {
+          chip.classList.toggle("is-active", Number(chip.getAttribute("data-ribbon-idx")) === idx);
+        });
+      };
+
+      appEl.querySelectorAll(".chart-hit").forEach((el) => {
+        const idx = Number(el.getAttribute("data-pt-idx"));
+        el.addEventListener("mouseenter", () => selectCockpitPoint(idx));
+        el.addEventListener("click", () => selectCockpitPoint(idx));
+      });
+
+      appEl.querySelectorAll("[data-ribbon-idx]").forEach((chip) => {
+        const idx = Number(chip.getAttribute("data-ribbon-idx"));
+        chip.addEventListener("mouseenter", () => {
+          if (state.homeChartMode !== "compare") selectCockpitPoint(idx);
+        });
+        chip.addEventListener("click", () => {
+          if (state.homeChartMode === "compare") {
+            state.homeChartMode = "global";
+            state.homeActivePoint = idx;
+            renderPreservingFocus();
+          } else {
+            selectCockpitPoint(idx);
+          }
+        });
+      });
+    }
+
     if (route.page === "strategie" && (route.param === "mutualise_fdj" || (!route.param && STRATS[0]?.id === "mutualise_fdj"))) {
       appEl.querySelectorAll("[data-fdj-op]").forEach((btn) => {
         btn.addEventListener("click", () => {
