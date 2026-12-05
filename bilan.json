@@ -1,11 +1,11 @@
 {
  "global": {
-  "nb_paris": 198,
-  "nb_regles": 52,
-  "nb_en_cours": 146,
-  "mises_totales": 224.7,
-  "gain_net": -13.78,
-  "roi": -0.0613
+  "nb_paris": 201,
+  "nb_regles": 60,
+  "nb_en_cours": 141,
+  "mises_totales": 253.88,
+  "gain_net": -33.8,
+  "roi": -0.1331
  },
  "strategies": [
   {
@@ -14,15 +14,15 @@
    "categorie": "Mutualisé",
    "description": "Grilles FDJ Loto Foot et Winamax (7/9/12) : probabilités Pinnacle vs foule publique + reports/overlays.",
    "limitation_anj": "Nulle (jeu mutualisé)",
-   "nb_paris": 89,
+   "nb_paris": 91,
    "nb_regles": 0,
    "nb_decides": 0,
-   "nb_en_cours": 89,
+   "nb_en_cours": 91,
    "mises_totales": 0,
    "gain_net": 0,
    "bankroll_actuelle": 1000.0,
    "roi": 0.0,
-   "ev_moyenne": 0.782,
+   "ev_moyenne": 0.8069,
    "gagnes_reels": 0,
    "gagnes_attendus": 0,
    "brier_score": null,
@@ -204,19 +204,19 @@
    "description": "Meilleure cote FR sur Early Payout +2 (Winamax, Betclic, OlyBet, Vbet), Garantie Buteur (Winamax/PMU) et Abandon Tennis.",
    "limitation_anj": "Faible",
    "nb_paris": 94,
-   "nb_regles": 39,
-   "nb_decides": 39,
-   "nb_en_cours": 55,
-   "mises_totales": 117.97,
-   "gain_net": -52.35,
-   "bankroll_actuelle": 947.65,
-   "roi": -0.4438,
+   "nb_regles": 47,
+   "nb_decides": 47,
+   "nb_en_cours": 47,
+   "mises_totales": 147.15,
+   "gain_net": -72.37,
+   "bankroll_actuelle": 927.63,
+   "roi": -0.4918,
    "ev_moyenne": 0.0469,
-   "gagnes_reels": 9,
-   "gagnes_attendus": 18.36,
-   "brier_score": 0.234,
-   "z_score": -2.28,
-   "p_value": 0.0224,
+   "gagnes_reels": 10,
+   "gagnes_attendus": 22.38,
+   "brier_score": 0.2363,
+   "z_score": -2.81,
+   "p_value": 0.0049,
    "clv_moyenne": null,
    "nb_clv": 0,
    "statut": "Sous-performant",
@@ -420,6 +420,46 @@
      "t": "2026-12-05T21:15",
      "bankroll": 947.65,
      "profit_cumule": -52.35
+    },
+    {
+     "t": "2026-12-05T21:45",
+     "bankroll": 944.24,
+     "profit_cumule": -55.76
+    },
+    {
+     "t": "2026-12-05T21:45",
+     "bankroll": 942.19,
+     "profit_cumule": -57.81
+    },
+    {
+     "t": "2026-12-05T21:45",
+     "bankroll": 946.77,
+     "profit_cumule": -53.23
+    },
+    {
+     "t": "2026-12-05T21:45",
+     "bankroll": 943.98,
+     "profit_cumule": -56.02
+    },
+    {
+     "t": "2026-12-05T21:45",
+     "bankroll": 940.91,
+     "profit_cumule": -59.09
+    },
+    {
+     "t": "2026-12-05T21:45",
+     "bankroll": 933.28,
+     "profit_cumule": -66.72
+    },
+    {
+     "t": "2026-12-05T21:45",
+     "bankroll": 929.75,
+     "profit_cumule": -70.25
+    },
+    {
+     "t": "2026-12-05T21:45",
+     "bankroll": 927.63,
+     "profit_cumule": -72.37
     }
    ]
   },
@@ -522,15 +562,15 @@
    "categorie": "Ingénierie",
    "description": "Combo Booster optimisé par bookmaker (5 books FR), conversion Freebets sur la meilleure cote Exacte et Outrights Polymarket.",
    "limitation_anj": "Très faible (combinés) / Moyenne",
-   "nb_paris": 2,
+   "nb_paris": 3,
    "nb_regles": 0,
    "nb_decides": 0,
-   "nb_en_cours": 2,
+   "nb_en_cours": 3,
    "mises_totales": 0,
    "gain_net": 0,
    "bankroll_actuelle": 1000.0,
    "roi": 0.0,
-   "ev_moyenne": 0.4066,
+   "ev_moyenne": 0.3414,
    "gagnes_reels": 0,
    "gagnes_attendus": 0,
    "brier_score": null,
