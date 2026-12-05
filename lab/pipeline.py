@@ -1,0 +1,207 @@
+"""Orchestration complète d'un cycle du laboratoire :
+1. Collecte parallèle de toutes les sources réelles
+2. Mise à jour des cotes de clôture Pinnacle pour les paris imminents (< 20 min)
+3. Exécution des 9 stratégies de simulation papier
+4. Fusion & dédoublonnage dans ``paris_papier.json``
+5. Règlement automatique sur les résultats officiels (FDJ, PMU Turf, ESPN)
+6. Calcul des bilans statistiques et santé des sources
+7. Envoi Pushover sélectif (désactivé par défaut)
+"""
+from __future__ import annotations
+
+import logging
+import time
+from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Any
+
+from .alertes import envoyer_alertes
+from .config import BANKROLL_INITIALE, HORIZON_HEURES
+from .correspondance import instant_utc, memes_matchs
+from .http import HttpClient
+from .sources import (
+    fanduel_dk,
+    fdj_grilles,
+    kambi_pmu,
+    news_sources,
+    pinnacle,
+    pmu_turf,
+    polymarket,
+    resultats,
+)
+from .stats import calculer_bilans
+from .stockage import ecrire_json, fusionner_paris, lire_json
+from .strategies import STRATEGIES
+from .strategies._index import construire_cache_pmu_pin
+
+logger = logging.getLogger(__name__)
+
+
+def _maj_clotures(paris: list[dict], pinnacle_prematch: list[dict]) -> int:
+    """Capture la cote juste Pinnacle comme cote de clôture pour les paris à < 25 min du départ."""
+    maintenant = datetime.now(timezone.utc)
+    maj = 0
+    pin_by_sport: dict[str, list[dict]] = {}
+    for l in pinnacle_prematch:
+        if l.get("cote_juste"):
+            pin_by_sport.setdefault(str(l.get("sport")), []).append(l)
+
+    for p in paris:
+        if p.get("statut") != "en_cours" or p.get("cote_cloture") is not None:
+            continue
+        if p.get("type_pari") not in ("simple",):
+            continue
+        deb = instant_utc(p.get("debut"))
+        if not deb:
+            continue
+        reste_min = (deb - maintenant).total_seconds() / 60.0
+        if not (-10.0 <= reste_min <= 25.0):
+            continue
+        sport = str(p.get("sport") or "")
+        for lp in pin_by_sport.get(sport, []):
+            if lp.get("marche") != p.get("marche") or lp.get("periode") != p.get("periode"):
+                continue
+            ok, inv = memes_matchs(
+                str(p.get("domicile") or ""), str(p.get("exterieur") or ""), p.get("debut"),
+                str(lp.get("domicile") or ""), str(lp.get("exterieur") or ""), lp.get("debut"),
+            )
+            if not ok:
+                continue
+            iss_p = p.get("issue")
+            if inv and iss_p in ("DOM", "EXT"):
+                iss_p = "EXT" if iss_p == "DOM" else "DOM"
+            if lp.get("issue") == iss_p and lp.get("ligne") == p.get("ligne"):
+                p["cote_cloture"] = lp["cote_juste"]
+                maj += 1
+                break
+    return maj
+
+
+def executer_cycle(dossier_donnees: Path, *, envoyer_pushover: bool = True) -> dict[str, Any]:
+    t0 = time.monotonic()
+    dossier_donnees.mkdir(parents=True, exist_ok=True)
+    maintenant_iso = datetime.now(timezone.utc).isoformat(timespec="seconds")
+
+    # 1. Collecte parallèle de toutes les sources (chacune avec son propre client HTTP thread-safe)
+    taches = {
+        "pinnacle": lambda: pinnacle.collecter(HttpClient(timeout=25.0), horizon_heures=HORIZON_HEURES, inclure_live=True),
+        "kambi_pmu": lambda: kambi_pmu.collecter(HttpClient(timeout=12.0), horizon_heures=HORIZON_HEURES),
+        "fdj": lambda: fdj_grilles.collecter(HttpClient(timeout=12.0)),
+        "pmu_turf": lambda: pmu_turf.collecter(HttpClient(timeout=10.0)),
+        "fanduel_dk": lambda: fanduel_dk.collecter(HttpClient(timeout=10.0)),
+        "polymarket": lambda: polymarket.collecter(HttpClient(timeout=12.0)),
+        "news": lambda: news_sources.collecter(HttpClient(timeout=10.0)),
+    }
+
+    contexte: dict[str, Any] = {"donnees_dir": str(dossier_donnees)}
+    sante_sources: list[dict] = []
+
+    with ThreadPoolExecutor(max_workers=7) as pool:
+        futs = {nom: pool.submit(fn) for nom, fn in taches.items()}
+        for nom, fut in futs.items():
+            try:
+                res = fut.result()
+                contexte[nom] = res
+                if isinstance(res, dict) and isinstance(res.get("sante"), dict):
+                    sante_sources.append(res["sante"])
+            except Exception as exc:
+                logger.exception("Échec collecteur %s", nom)
+                contexte[nom] = {}
+                sante_sources.append({
+                    "source": nom,
+                    "ok": False,
+                    "nb_items": 0,
+                    "details": "Exception collecteur",
+                    "erreurs": [f"{type(exc).__name__}: {str(exc)[:100]}"],
+                    "duree_s": 0.0,
+                })
+
+    # 2. Lit les paris existants & calcule les bankrolls courantes par stratégie
+    chemin_paris = dossier_donnees / "paris_papier.json"
+    existants: list[dict] = lire_json(chemin_paris, [])
+    bilan_avant = calculer_bilans(existants)
+    bankroll_par_strat = {
+        s["id"]: max(200.0, float(s.get("bankroll_actuelle") or BANKROLL_INITIALE))
+        for s in bilan_avant["strategies"]
+    }
+
+    # Capture de cotes de clôture proches du coup d'envoi
+    _maj_clotures(existants, (contexte.get("pinnacle") or {}).get("prematch") or [])
+
+    # 3. Pré-construit l'index partagé PMU <-> Pinnacle & exécute les 9 stratégies
+    construire_cache_pmu_pin(contexte)
+    opportunites_cycle: list[dict] = []
+    for mod in STRATEGIES:
+        try:
+            br = bankroll_par_strat.get(mod.ID, BANKROLL_INITIALE)
+            detections = mod.detecter(contexte, bankroll=br)
+            opportunites_cycle.extend(detections)
+        except Exception as exc:
+            logger.exception("Erreur stratégie %s", getattr(mod, "ID", mod))
+            sante_sources.append({
+                "source": f"Stratégie {getattr(mod, 'ID', '')}",
+                "ok": False,
+                "nb_items": 0,
+                "details": "Erreur exécution",
+                "erreurs": [f"{type(exc).__name__}: {str(exc)[:100]}"],
+                "duree_s": 0.0,
+            })
+
+    # 4. Fusion & dédoublonnage
+    ids_avant = {str(p.get("id") or "") for p in existants}
+    tous_paris, nb_nouveaux = fusionner_paris(existants, opportunites_cycle)
+    nouveaux_paris = [p for p in tous_paris if str(p.get("id") or "") not in ids_avant]
+
+    # 5. Règlement automatique
+    tous_paris, nb_regles = resultats.regler_paris(
+        tous_paris,
+        fdj_terminees=(contexte.get("fdj") or {}).get("terminees") or [],
+        http=HttpClient(timeout=10.0),
+    )
+
+    # 6. Bilans statistiques & persistance
+    bilan = calculer_bilans(tous_paris)
+    duree_tot = round(time.monotonic() - t0, 2)
+
+    alertes_stats = (
+        envoyer_alertes(nouveaux_paris, dossier_donnees)
+        if envoyer_pushover else {"envoyes": 0, "ignores": 0, "erreurs": 0}
+    )
+
+    sante = {
+        "dernier_cycle": maintenant_iso,
+        "duree_s": duree_tot,
+        "nb_opportunites_cycle": len(opportunites_cycle),
+        "nb_nouveaux_paris": nb_nouveaux,
+        "nb_paris_regles": nb_regles,
+        "alertes": alertes_stats,
+        "sources": sante_sources,
+    }
+
+    ecrire_json(chemin_paris, tous_paris)
+    ecrire_json(dossier_donnees / "opportunites_actuelles.json", opportunites_cycle)
+    ecrire_json(dossier_donnees / "bilan.json", bilan)
+    ecrire_json(dossier_donnees / "sante.json", sante)
+
+    return {
+        "sante": sante,
+        "bilan": bilan,
+        "opportunites": opportunites_cycle,
+        "paris": tous_paris,
+    }
+
+
+def executer_reglement_seul(dossier_donnees: Path) -> dict[str, Any]:
+    chemin_paris = dossier_donnees / "paris_papier.json"
+    existants: list[dict] = lire_json(chemin_paris, [])
+    fdj = fdj_grilles.collecter(HttpClient(timeout=12.0))
+    tous_paris, nb_regles = resultats.regler_paris(
+        existants,
+        fdj_terminees=fdj.get("terminees") or [],
+        http=HttpClient(timeout=10.0),
+    )
+    bilan = calculer_bilans(tous_paris)
+    ecrire_json(chemin_paris, tous_paris)
+    ecrire_json(dossier_donnees / "bilan.json", bilan)
+    return {"nb_regles": nb_regles, "bilan": bilan}

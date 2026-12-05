@@ -1,0 +1,9 @@
+[project]
+name = "cotes-lab"
+version = "0.1.0"
+description = "Laboratoire de simulation papier de stratégies de paris sportifs et mutualisés (France ANJ)"
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
