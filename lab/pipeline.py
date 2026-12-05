@@ -29,6 +29,7 @@ from .sources import (
     pmu_turf,
     polymarket,
     resultats,
+    winamax,
 )
 from .stats import calculer_bilans
 from .stockage import ecrire_json, fusionner_paris, lire_json
@@ -87,6 +88,7 @@ def executer_cycle(dossier_donnees: Path, *, envoyer_pushover: bool = True) -> d
     taches = {
         "pinnacle": lambda: pinnacle.collecter(HttpClient(timeout=25.0), horizon_heures=HORIZON_HEURES, inclure_live=True),
         "kambi_pmu": lambda: kambi_pmu.collecter(HttpClient(timeout=12.0), horizon_heures=HORIZON_HEURES),
+        "winamax": lambda: winamax.collecter(horizon_heures=HORIZON_HEURES),
         "fdj": lambda: fdj_grilles.collecter(HttpClient(timeout=12.0)),
         "pmu_turf": lambda: pmu_turf.collecter(HttpClient(timeout=10.0)),
         "fanduel_dk": lambda: fanduel_dk.collecter(HttpClient(timeout=10.0)),
@@ -97,7 +99,7 @@ def executer_cycle(dossier_donnees: Path, *, envoyer_pushover: bool = True) -> d
     contexte: dict[str, Any] = {"donnees_dir": str(dossier_donnees)}
     sante_sources: list[dict] = []
 
-    with ThreadPoolExecutor(max_workers=7) as pool:
+    with ThreadPoolExecutor(max_workers=8) as pool:
         futs = {nom: pool.submit(fn) for nom, fn in taches.items()}
         for nom, fut in futs.items():
             try:
@@ -181,6 +183,7 @@ def executer_cycle(dossier_donnees: Path, *, envoyer_pushover: bool = True) -> d
 
     ecrire_json(chemin_paris, tous_paris)
     ecrire_json(dossier_donnees / "opportunites_actuelles.json", opportunites_cycle)
+    ecrire_json(dossier_donnees / "grilles_fdj.json", (contexte.get("fdj") or {}).get("ouvertes") or [])
     ecrire_json(dossier_donnees / "bilan.json", bilan)
     ecrire_json(dossier_donnees / "sante.json", sante)
 

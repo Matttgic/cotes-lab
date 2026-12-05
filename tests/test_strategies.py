@@ -49,7 +49,19 @@ def _ctx_base() -> dict:
         {"match_id": "pmu|1", "sport": "football", "ligue": "Ligue 1", "domicile": "Paris SG", "exterieur": "Olympique Lyonnais", "debut": deb,
          "marche": "SGP_RESULT_BTTS", "issue": "DOM", "cote": round(1.18 / der["dom_and_btts_yes"], 2), "critere": "PSG gagne et BTTS"},
     ]
-    return {"pinnacle": {"prematch": pin_fb, "live": [], "props": []}, "kambi_pmu": {"prematch": pmu_fb, "props": [], "sgps": sgps, "live_pauses": [], "outrights": []}}
+    wina_fb = [
+        {"match_id": "wina|1", "sport": "football", "ligue": "Ligue 1", "domicile": "Paris SG", "exterieur": "Olympique Lyonnais", "debut": deb,
+         "bookmaker": "Winamax", "marche": "RESULTAT_1N2", "periode": "MATCH", "ligne": None, "issue": "DOM", "cote": round(1.03 / der["dom"], 2), "ep_inclus": True},
+        {"match_id": "wina|1", "sport": "football", "ligue": "Ligue 1", "domicile": "Paris SG", "exterieur": "Olympique Lyonnais", "debut": deb,
+         "bookmaker": "Winamax", "marche": "RESULTAT_1N2", "periode": "MATCH", "ligne": None, "issue": "NUL", "cote": round(0.95 / der["nul"], 2), "ep_inclus": True},
+        {"match_id": "wina|1", "sport": "football", "ligue": "Ligue 1", "domicile": "Paris SG", "exterieur": "Olympique Lyonnais", "debut": deb,
+         "bookmaker": "Winamax", "marche": "RESULTAT_1N2", "periode": "MATCH", "ligne": None, "issue": "EXT", "cote": round(1.03 / der["ext"], 2), "ep_inclus": True},
+    ]
+    return {
+        "pinnacle": {"prematch": pin_fb, "live": [], "props": []},
+        "kambi_pmu": {"prematch": pmu_fb, "props": [], "sgps": sgps, "live_pauses": [], "outrights": []},
+        "winamax": {"matchs": [], "lignes": wina_fb},
+    }
 
 
 def test_derives_regles_sgp_freebets():

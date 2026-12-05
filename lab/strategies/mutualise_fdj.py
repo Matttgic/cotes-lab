@@ -39,7 +39,6 @@ def _meilleures_combinaisons(
     beam_width: int = 1200,
 ) -> list[tuple[list[str], float, float]]:
     """Beam search rapide des ``top_k`` grilles simples maximisant p_combo / q_public^(0.8)."""
-    # État : (score_log, p_combo, q_combo, choix)
     beam: list[tuple[float, float, float, list[str]]] = [(0.0, 1.0, 1.0, [])]
     for p_map, q_map in zip(match_probs, match_public):
         suivants: list[tuple[float, float, float, list[str]]] = []
@@ -49,16 +48,13 @@ def _meilleures_combinaisons(
                 q = max(0.015, float(q_map.get(issue, 0.33)))
                 npc = pc * p
                 nqc = qc * q
-                # Compromis entre avantage relatif (p/q) et probabilité réaliste de toucher le rang
                 score = math.log(npc) + 1.35 * (math.log(p) - math.log(q))
                 suivants.append((score, npc, nqc, choix + [issue]))
         suivants.sort(key=lambda x: x[0], reverse=True)
         beam = suivants[:beam_width]
 
-    # Trie final par ratio p/q tout en gardant une proba non négligeable
     candidates = [(ch, pc, qc) for _sc, pc, qc, ch in beam if pc > qc * 1.15]
     candidates.sort(key=lambda x: x[1] / max(1e-12, x[2]), reverse=True)
-    # Diversifie les combinaisons (pas toutes quasi identiques si possible)
     choisies: list[tuple[list[str], float, float]] = []
     for cand in candidates:
         if len(choisies) >= top_k:
@@ -90,11 +86,13 @@ def detecter(contexte: dict, bankroll: float = 1000.0) -> list[dict]:
 
         match_probs: list[dict[str, float]] = []
         match_public: list[dict[str, float]] = []
+        events_info: list[dict] = []
         nb_pin = 0
 
-        for ev in events:
+        for idx_ev, ev in enumerate(events, start=1):
             q_pub = ev.get("repartition_public") or {"1": 0.34, "N": 0.33, "2": 0.33}
             p_trouve = None
+            pin_ok = False
             if not ev.get("handicap"):
                 for pm in pin_matchs:
                     if pm["sport"] != grille.get("sport"):
@@ -108,18 +106,27 @@ def detecter(contexte: dict, bankroll: float = 1000.0) -> list[dict]:
                         pr = pm["probs"]
                         p_trouve = {"1": pr["2"], "N": pr["N"], "2": pr["1"]} if inv else dict(pr)
                         nb_pin += 1
+                        pin_ok = True
                         break
             if p_trouve is None:
-                # Sans cote Pinnacle (ou handicap exotique), on neutralise sur la répartition publique
                 p_trouve = dict(q_pub)
             match_probs.append(p_trouve)
             match_public.append(q_pub)
+            events_info.append({
+                "num": idx_ev,
+                "domicile": ev.get("domicile") or "",
+                "exterieur": ev.get("exterieur") or "",
+                "debut": ev.get("debut"),
+                "handicap": ev.get("handicap"),
+                "pin_trouve": pin_ok,
+                "p_pin": {k: round(float(v), 4) for k, v in p_trouve.items()} if pin_ok else None,
+                "q_pub": {k: round(float(v), 4) for k, v in q_pub.items()},
+            })
 
         couverture = nb_pin / n_ev
         if couverture < 0.45:
             continue
 
-        # Estimation réaliste du volume de grilles jouées selon le produit et le pactole
         pactole = float(grille.get("pactole_eur") or 0.0)
         masse_defaut = 80000.0 if n_ev <= 8 else (200000.0 if n_ev <= 12 else 600000.0)
         nb_grilles_est = max(masse_defaut, pactole * 1.6)
@@ -130,13 +137,23 @@ def detecter(contexte: dict, bankroll: float = 1000.0) -> list[dict]:
 
         for idx, (pronos, p_c, q_c) in enumerate(combos, start=1):
             esp_brut = esperance_combinaison_fdj(p_c, q_c, pactole, nb_grilles_est)
-            ev = esp_brut - 1.0
+            ev_val = esp_brut - 1.0
             ratio_pq = p_c / max(1e-12, q_c)
-            # Filtre EV positive ou fort overlay pactole + ratio p/q > 1.8
-            if ev < 0.05 and not (pactole >= 100000 and ratio_pq >= 2.0):
+            if ev_val < 0.05 and not (pactole >= 100000 and ratio_pq >= 2.0):
                 continue
             cote_eq = round(min(25000.0, esp_brut / max(1e-9, p_c)), 2)
             pid = f"{ID}|{produit}|{gnum}|{''.join(pronos)}"
+
+            detail_matchs = []
+            for info, ch in zip(events_info, pronos):
+                p_ch = (info["p_pin"] or info["q_pub"]).get(ch, 0.33)
+                q_ch = info["q_pub"].get(ch, 0.33)
+                detail_matchs.append({
+                    **info,
+                    "choix": ch,
+                    "ratio_choix": round(float(p_ch) / max(0.015, float(q_ch)), 2),
+                })
+
             paris.append({
                 "id": pid,
                 "strategie": ID,
@@ -156,10 +173,16 @@ def detecter(contexte: dict, bankroll: float = 1000.0) -> list[dict]:
                 "produit": produit,
                 "grid_number": gnum,
                 "pronos": pronos,
+                "nb_matchs": n_ev,
+                "nb_pin": nb_pin,
+                "pactole_eur": pactole,
+                "ratio_pq": round(ratio_pq, 2),
+                "heures_restantes": heures_restantes,
+                "events_detail": detail_matchs,
                 "cote": cote_eq,
                 "proba_juste": round(p_c, 8),
                 "cote_juste": round(1.0 / max(1e-9, p_c), 2),
-                "ev": round(ev, 4),
+                "ev": round(ev_val, 4),
                 "mise": 1.0,
                 "statut": "en_cours",
                 "profit": None,

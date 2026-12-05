@@ -5,6 +5,7 @@ import json
 import shutil
 from pathlib import Path
 
+from .pedagogie import FICHES_STRATEGIES, GUIDE_FRANCE_ANJ, enrichir_pari
 from .stats import calculer_bilans
 from .stockage import lire_json
 
@@ -18,19 +19,26 @@ def construire_site(dossier_donnees: Path, dossier_sortie: Path) -> Path:
     racine = Path(__file__).resolve().parent.parent
     dossier_web = racine / "web"
 
-    paris: list[dict] = lire_json(dossier_donnees / "paris_papier.json", [])
-    bilan = lire_json(dossier_donnees / "bilan.json", None) or calculer_bilans(paris)
-    opportunites = lire_json(dossier_donnees / "opportunites_actuelles.json", [])
+    paris_raw: list[dict] = lire_json(dossier_donnees / "paris_papier.json", [])
+    bilan = lire_json(dossier_donnees / "bilan.json", None) or calculer_bilans(paris_raw)
+    opportunites_raw: list[dict] = lire_json(dossier_donnees / "opportunites_actuelles.json", [])
+    grilles_fdj: list[dict] = lire_json(dossier_donnees / "grilles_fdj.json", [])
     sante = lire_json(
         dossier_donnees / "sante.json",
         {"dernier_cycle": None, "duree_s": 0, "sources": []},
     )
 
+    opportunites = [enrichir_pari(o) for o in opportunites_raw[:400]]
+    paris = [enrichir_pari(p) for p in paris_raw[:1500]]
+
     payload = {
         "bilan": bilan,
         "sante": sante,
-        "opportunites": opportunites[:400],
-        "paris": paris[:1500],
+        "opportunites": opportunites,
+        "paris": paris,
+        "grilles_fdj": grilles_fdj,
+        "fiches": FICHES_STRATEGIES,
+        "guide_france": GUIDE_FRANCE_ANJ,
     }
 
     template = (dossier_web / "template.html").read_text(encoding="utf-8")

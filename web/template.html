@@ -1,164 +1,61 @@
 <!DOCTYPE html>
-<html lang="fr" data-theme="dark">
+<html lang="fr" data-theme="paper">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>cotes-lab · Laboratoire de stratégies ANJ</title>
+  <title>COTES·LAB · Cahier de recherche &amp; stratégies ANJ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <header class="topbar">
-    <div class="topbar-inner">
-      <div class="brand">
-        <span class="dot"></span>
+  <header class="masthead">
+    <div class="shell masthead-top">
+      <a class="brand" href="#/">
+        <span class="brand-mark" aria-hidden="true">CL</span>
         <div>
-          <h1>cotes-lab</h1>
-          <p class="subtitle">Simulation papier &amp; calibration statistique · 9 stratégies compatibles France (ANJ)</p>
+          <div class="brand-kicker">Laboratoire expérimental · Marché français ANJ</div>
+          <h1 class="brand-title">COTES·LAB</h1>
         </div>
-      </div>
-      <div class="topbar-actions">
-        <span id="last-cycle-badge" class="pill muted">Chargement…</span>
-        <button id="theme-toggle" class="btn-ghost" type="button" title="Basculer thème">☀ / ☾</button>
+      </a>
+
+      <div class="masthead-tools">
+        <form id="global-search-form" class="search-box" role="search">
+          <span class="search-icon" aria-hidden="true">⌕</span>
+          <input id="global-search-input" type="search" placeholder="Chercher match, joueur, Winamax, FDJ… ( / )" aria-label="Recherche globale" />
+        </form>
+        <div class="status-ticker" id="cycle-ticker">Chargement…</div>
+        <button id="theme-toggle" class="btn-outline" type="button" title="Basculer entre Papier clair et Encre de nuit">
+          <span id="theme-label">Mode Encre</span>
+        </button>
       </div>
     </div>
+
+    <nav class="nav-strip" aria-label="Navigation principale">
+      <div class="shell nav-inner" id="main-nav">
+        <a class="nav-link" data-route="home" href="#/">Vue d'ensemble</a>
+        <a class="nav-link" data-route="strategie" href="#/strategie/mutualise_fdj">Les 9 stratégies</a>
+        <a class="nav-link" data-route="opportunites" href="#/opportunites">Radar en direct <span class="nav-badge" id="nav-opps-count">0</span></a>
+        <a class="nav-link" data-route="guide-france" href="#/guide-france">Guide France ANJ <span class="nav-pill-note">Déc. 2026</span></a>
+        <a class="nav-link" data-route="journal" href="#/journal">Journal &amp; Preuves</a>
+        <a class="nav-link" data-route="sante" href="#/sante">Collecteurs</a>
+      </div>
+    </nav>
   </header>
 
-  <main class="container">
-    <section id="kpis" class="kpi-grid"></section>
+  <main id="app" class="shell main-content" aria-live="polite"></main>
 
-    <nav class="tabs" role="tablist">
-      <button class="tab active" data-tab="overview" type="button">Vue d'ensemble (9 stratégies)</button>
-      <button class="tab" data-tab="opps" type="button">Opportunités du cycle</button>
-      <button class="tab" data-tab="journal" type="button">Journal des paris papier</button>
-      <button class="tab" data-tab="sante" type="button">Santé &amp; Configuration</button>
-    </nav>
-
-    <section id="tab-overview" class="tab-panel active">
-      <div class="card">
-        <div class="card-header">
-          <h2>Comparatif statistique des stratégies</h2>
-          <span class="muted small">Bankroll virtuelle : 1 000 € / stratégie · Seuil de jugement : N ≥ 30 décidés</span>
-        </div>
-        <div class="table-wrap">
-          <table id="strategies-table">
-            <thead>
-              <tr>
-                <th>Stratégie</th>
-                <th>Catégorie</th>
-                <th>Risque ANJ</th>
-                <th class="num">Décidés (En cours)</th>
-                <th class="num">Mises</th>
-                <th class="num">P&amp;L net</th>
-                <th class="num">ROI</th>
-                <th class="num">EV moy.</th>
-                <th class="num">Calibration (G / Att.)</th>
-                <th class="num">Z-score (p)</th>
-                <th class="num">CLV moy.</th>
-                <th>Statut</th>
-              </tr>
-            </thead>
-            <tbody></tbody>
-          </table>
-        </div>
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <div>
+        <strong>COTES·LAB</strong> — Simulation papier automatique sans engagement financier. Zéro conseil en investissement.
       </div>
-
-      <div class="card">
-        <div class="card-header">
-          <h2>Évolution des bankrolls simulées (base 1 000 €)</h2>
-          <span class="muted small">Seules les stratégies ayant des paris réglés apparaissent en courbe</span>
-        </div>
-        <div id="chart-container" class="chart-box"></div>
-        <div id="chart-legend" class="legend"></div>
+      <div class="footer-note">
+        1 000 € virtuels par stratégie · Validation statistique exigée (N ≥ 30 décidés) · Réservé aux majeurs (18+), jouer comporte des risques.
       </div>
-    </section>
-
-    <section id="tab-opps" class="tab-panel">
-      <div class="card">
-        <div class="card-header wrap">
-          <h2>Opportunités détectées au dernier cycle</h2>
-          <div class="filters">
-            <select id="opps-strat-filter"></select>
-            <input id="opps-search" type="search" placeholder="Filtrer match, sélection…" />
-          </div>
-        </div>
-        <div class="table-wrap">
-          <table id="opps-table">
-            <thead>
-              <tr>
-                <th>Stratégie</th>
-                <th>Match / Grille</th>
-                <th>Sélection</th>
-                <th>Book</th>
-                <th class="num">Cote</th>
-                <th class="num">Juste</th>
-                <th class="num">EV</th>
-                <th class="num">Mise</th>
-                <th>Détail / Signal</th>
-              </tr>
-            </thead>
-            <tbody></tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <section id="tab-journal" class="tab-panel">
-      <div class="card">
-        <div class="card-header wrap">
-          <h2>Journal des paris papier</h2>
-          <div class="filters">
-            <select id="journal-strat-filter"></select>
-            <select id="journal-status-filter">
-              <option value="">Tous statuts</option>
-              <option value="en_cours">En cours</option>
-              <option value="gagne">Gagné</option>
-              <option value="perdu">Perdu</option>
-              <option value="rembourse">Remboursé</option>
-            </select>
-            <input id="journal-search" type="search" placeholder="Rechercher…" />
-          </div>
-        </div>
-        <div class="table-wrap">
-          <table id="journal-table">
-            <thead>
-              <tr>
-                <th>Détecté</th>
-                <th>Stratégie</th>
-                <th>Match / Événement</th>
-                <th>Sélection</th>
-                <th class="num">Cote</th>
-                <th class="num">EV</th>
-                <th class="num">Mise</th>
-                <th>Statut</th>
-                <th class="num">Profit</th>
-                <th>Note</th>
-              </tr>
-            </thead>
-            <tbody></tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <section id="tab-sante" class="tab-panel">
-      <div class="card">
-        <div class="card-header">
-          <h2>Santé des collecteurs en direct</h2>
-          <span id="cycle-duration" class="muted small"></span>
-        </div>
-        <div id="sources-grid" class="sources-grid"></div>
-      </div>
-
-      <div class="card">
-        <h2>Mise en route automatisée (GitHub Actions + Pushover)</h2>
-        <ol class="setup-list">
-          <li><strong>Activer les cycles automatiques toutes les 15 minutes :</strong> dans <em>Settings → Secrets and variables → Actions → Variables</em> du dépôt <code>Matttgic/cotes-lab</code>, créer la variable <code>COLLECTE_AUTO</code> avec la valeur <code>oui</code>.</li>
-          <li><strong>Activer Pushover uniquement pour les stratégies validées :</strong> ajouter les secrets <code>PUSHOVER_USER</code>, <code>PUSHOVER_TOKEN</code> et la variable <code>PUSHOVER_STRATEGIES</code> (ex. <code>mutualise_fdj,derives_modeles</code>). Vide par défaut = mode papier silencieux.</li>
-          <li><strong>Optionnel — Betfair Exchange Hippique :</strong> renseigner les secrets <code>BETFAIR_RELAIS_URL</code> et <code>BETFAIR_RELAIS_SECRET</code> (le même relais Irlande déjà utilisé sur <code>cotes-value</code>).</li>
-        </ol>
-      </div>
-    </section>
-  </main>
+    </div>
+  </footer>
 
   <script>window.LAB_DATA = __LAB_DATA_JSON__;</script>
   <script src="app.js"></script>
