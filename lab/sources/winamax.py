@@ -1,17 +1,14 @@
-"""Collecteur direct Winamax (Socket.IO) : cotes 1N2 avec Early Payout + Grilles mutualisées.
+"""Collecteur direct Winamax (Socket.IO) : pré-match multi-sports, dérivés/SGP, buteurs Super Sub et Grilles.
 
-1. Cotes 1N2 Football & Rugby :
-   Winamax est le seul opérateur ANJ (déc. 2026) incluant par défaut la garantie
-   « 2 buts d'avance » sur le 1N2 Football standard (``eligibleGuarantee == 'TWO_GOALS_AHEAD_GUARANTEE'``)
-   et « 15 points d'avance » sur le 1N2 Rugby (``eligibleGuarantee == 'FIFTEEN_POINTS_AHEAD_GUARANTEE'``).
-
-2. Grilles Winamax (Grille 7, Grille 9 Ligue 1, Grille 12) :
-   Récupère sur le même WebSocket ``gridsServer`` les grilles ouvertes, les grilles
-   collectives publiques (tendance empirique des joueurs), les reports (``addedAmount``)
-   et les grilles terminées avec rapports officiels exacts pour le règlement automatique.
-
-La lecture WebSocket utilise systématiquement ``recv_fragment`` + ``select.select`` afin
-de ne jamais bloquer au-delà du budget imparti.
+1. Marchés standards & Early Payout :
+   - Football 1N2 (``TWO_GOALS_AHEAD_GUARANTEE``), Rugby 1N2 (``FIFTEEN_POINTS_AHEAD_GUARANTEE``)
+   - Football Totaux (``filterId=6``) & Scores Exacts (``filterId=4``)
+   - Tennis Vainqueur (``sport:5``), Basket Vainqueur (``sport:2``), Hockey 1N2 / Vainqueur / Totaux (``sport:4``)
+2. Marchés détaillés sur les prochains grands matchs de Football (``match:<id>``) :
+   - BTTS (``mkt=29``), Résultat+BTTS / Win to Nil (``mkt=35``), Résultat+Over 2.5 (``mkt=37``),
+     Double Chance+BTTS (``mkt=546``), Double Chance+Over 2.5 (``mkt=547``), Buteurs Super Sub (``mkt=40``).
+3. Grilles Winamax (Grille 7, Grille 9 Ligue 1, Grille 12) :
+   - ``getInitialState``, ``getPublicGrids`` (grilles collectives publiques), reports ``addedAmount`` et règlement ``getPool``.
 """
 from __future__ import annotations
 
@@ -22,19 +19,25 @@ import time
 from datetime import datetime, timedelta, timezone
 from typing import Any
 
+from ..correspondance import cle_joueur
 from ..marge import proba_justes
 
 URL_WS = "wss://sports-eu-west-3.winamax.fr/uof-sports-server/socket.io/?EIO=4&transport=websocket"
 ORIGIN = "https://www.winamax.fr"
 
-SPORTS_WINAMAX: tuple[tuple[int, str, str], ...] = (
+SPORTS_WINAMAX: tuple[tuple[int, str, str | None], ...] = (
     (1, "football", "TWO_GOALS_AHEAD_GUARANTEE"),
     (12, "rugby", "FIFTEEN_POINTS_AHEAD_GUARANTEE"),
+    (5, "tennis", None),
+    (2, "basket", None),
+    (4, "hockey", None),
 )
 
 _CODE_ISSUE = {"1": "DOM", "x": "NUL", "X": "NUL", "2": "EXT"}
 _BITS_SIGNE = ("1", "N", "2")
 _RE_NUM_GRILLE = re.compile(r"n°\s*(\d+)", re.I)
+_RE_SPEC_TOTAL = re.compile(r"(?:^|\|)total=([0-9]+(?:\.[0-9]+)?)(?:$|\|)")
+_RE_SCORE = re.compile(r"^\s*(\d+)\s*[-:]\s*(\d+)\s*$")
 
 
 def recevoir_borne(ws: Any, fin_mono: float) -> str:
@@ -87,6 +90,20 @@ def _float_sain(val: Any) -> float | None:
     return v if v > 1.0 else None
 
 
+def _issue_2way(oc: dict[str, Any], dom: str, ext: str) -> str | None:
+    code = str(oc.get("code") or "")
+    if code in ("1", "1714"):
+        return "DOM"
+    if code in ("2", "1715"):
+        return "EXT"
+    lbl = str(oc.get("label") or "").strip().casefold()
+    if dom and lbl.startswith(dom.casefold()):
+        return "DOM"
+    if ext and lbl.startswith(ext.casefold()):
+        return "EXT"
+    return None
+
+
 def parser_reponses_winamax(
     doc: dict[str, Any],
     sport: str,
@@ -108,13 +125,15 @@ def parser_reponses_winamax(
     if not isinstance(matches_raw, dict) or not isinstance(bets_raw, dict):
         return [], []
 
+    # Market IDs principaux : 1 (1N2), 186/219/406 (Vainqueur 2-way)
+    mids_principaux = {1, 186, 219, 406, 443}
     bets_par_match: dict[str, list[dict]] = {}
     for b in bets_raw.values():
         if not isinstance(b, dict):
             continue
         if b.get("available") is False or b.get("betTypeIsLive"):
             continue
-        if int(b.get("marketId") or 0) != 1:
+        if int(b.get("marketId") or 0) not in mids_principaux:
             continue
         mid = str(b.get("matchId") or "")
         if mid:
@@ -124,9 +143,7 @@ def parser_reponses_winamax(
     lignes: list[dict] = []
 
     for mid_cle, m in matches_raw.items():
-        if not isinstance(m, dict):
-            continue
-        if m.get("status") != "PREMATCH":
+        if not isinstance(m, dict) or m.get("status") != "PREMATCH":
             continue
         dom = str(m.get("competitor1Name") or "").strip()
         ext = str(m.get("competitor2Name") or "").strip()
@@ -142,28 +159,40 @@ def parser_reponses_winamax(
             continue
         main_bid = str(m.get("mainBetId") or "")
         choisi = next((b for b in cands if str(b.get("betId") or "") == main_bid), cands[0])
+        mkt_id = int(choisi.get("marketId") or 0)
+        est_3way = mkt_id in (1, 443) or len(choisi.get("outcomes") or []) == 3
 
         guar = str(choisi.get("eligibleGuarantee") or "")
-        ep_inclus = (guar == garantie_attendue) if garantie_attendue else bool(guar)
+        ep_inclus = (guar == garantie_attendue) if garantie_attendue else False
 
         issues_cotes: dict[str, float] = {}
         for oid in choisi.get("outcomes") or []:
             oc = outcomes_raw.get(str(oid))
             if not isinstance(oc, dict) or oc.get("available") is False:
                 continue
-            issue = _CODE_ISSUE.get(str(oc.get("code") or ""))
             cote = _float_sain(odds_raw.get(str(oid)))
-            if issue and cote:
+            if not cote:
+                continue
+            if est_3way:
+                issue = _CODE_ISSUE.get(str(oc.get("code") or ""))
+            else:
+                issue = _issue_2way(oc, dom, ext)
+            if issue:
                 issues_cotes[issue] = cote
 
-        if set(issues_cotes) != {"DOM", "NUL", "EXT"}:
+        attendu_issues = {"DOM", "NUL", "EXT"} if est_3way else {"DOM", "EXT"}
+        if set(issues_cotes) != attendu_issues:
             continue
 
         debut_iso = deb_dt.isoformat()
         match_id_norm = f"wina:{mid}"
         ligue = str(m.get("tournamentName") or m.get("categoryName") or "").strip()
+        marche_nom = "RESULTAT_1N2" if est_3way else "VAINQUEUR"
+        periode = "TEMPS_REG" if (sport == "hockey" and est_3way) else "MATCH"
 
         matchs.append({
+            "raw_match_id": mid,
+            "matchStart": float(m.get("matchStart") or 0.0),
             "sport": sport,
             "match_id": match_id_norm,
             "domicile": dom,
@@ -183,8 +212,8 @@ def parser_reponses_winamax(
                 "ligue": ligue,
                 "debut": debut_iso,
                 "bookmaker": "Winamax",
-                "marche": "RESULTAT_1N2",
-                "periode": "MATCH",
+                "marche": marche_nom,
+                "periode": periode,
                 "ligne": None,
                 "issue": iss,
                 "cote": cote,
@@ -193,6 +222,226 @@ def parser_reponses_winamax(
             })
 
     return matchs, lignes
+
+
+def parser_filtre_winamax(
+    doc: dict[str, Any],
+    sport: str,
+    matchs_meta: dict[str, dict],
+) -> list[dict]:
+    """Extrait Totaux (``TOTAL``) et Scores Exacts (``CORRECT_SCORE``) d'une réponse ``filterId``."""
+    if not isinstance(doc, dict):
+        return []
+    bets_raw = doc.get("bets") or {}
+    outcomes_raw = doc.get("outcomes") or {}
+    odds_raw = doc.get("odds") or {}
+    lignes: list[dict] = []
+
+    for b in bets_raw.values():
+        if not isinstance(b, dict) or b.get("available") is False or b.get("betTypeIsLive"):
+            continue
+        meta = matchs_meta.get(str(b.get("matchId") or ""))
+        if not meta:
+            continue
+        mkt_id = int(b.get("marketId") or 0)
+
+        # Total buts / points match entier
+        if mkt_id in (18, 9144, 412, 446):
+            m_tot = _RE_SPEC_TOTAL.search(str(b.get("specialBetValue") or ""))
+            if not m_tot:
+                continue
+            lg = float(m_tot.group(1))
+            for oid in b.get("outcomes") or []:
+                oc = outcomes_raw.get(str(oid))
+                if not isinstance(oc, dict) or oc.get("available") is False:
+                    continue
+                cote = _float_sain(odds_raw.get(str(oid)))
+                cd = str(oc.get("code") or "").lower()
+                iss = "PLUS" if cd == "over" else ("MOINS" if cd == "under" else None)
+                if cote and iss:
+                    lignes.append({
+                        "sport": sport,
+                        "match_id": meta["match_id"],
+                        "domicile": meta["domicile"],
+                        "exterieur": meta["exterieur"],
+                        "ligue": meta["ligue"],
+                        "debut": meta["debut"],
+                        "bookmaker": "Winamax",
+                        "marche": "TOTAL",
+                        "periode": "MATCH",
+                        "ligne": lg,
+                        "issue": iss,
+                        "cote": cote,
+                    })
+
+        # Score exact football
+        elif mkt_id in (41, 199) and sport == "football":
+            for oid in b.get("outcomes") or []:
+                oc = outcomes_raw.get(str(oid))
+                if not isinstance(oc, dict) or oc.get("available") is False:
+                    continue
+                cote = _float_sain(odds_raw.get(str(oid)))
+                if not cote:
+                    continue
+                raw_sc = str(oc.get("code") or oc.get("label") or "")
+                m_sc = _RE_SCORE.match(raw_sc)
+                if not m_sc:
+                    raw_sc = str(oc.get("label") or "")
+                    m_sc = _RE_SCORE.match(raw_sc)
+                if not m_sc:
+                    continue
+                sc_str = f"{m_sc.group(1)}-{m_sc.group(2)}"
+                lignes.append({
+                    "sport": "football",
+                    "match_id": meta["match_id"],
+                    "domicile": meta["domicile"],
+                    "exterieur": meta["exterieur"],
+                    "ligue": meta["ligue"],
+                    "debut": meta["debut"],
+                    "bookmaker": "Winamax",
+                    "marche": "CORRECT_SCORE",
+                    "periode": "MATCH",
+                    "ligne": None,
+                    "issue": sc_str,
+                    "cote": cote,
+                })
+
+    return lignes
+
+
+def parser_detail_match_winamax(
+    doc: dict[str, Any],
+    match_meta: dict[str, Any],
+) -> tuple[list[dict], list[dict], list[dict]]:
+    """Extrait BTTS, dérivés Dixon-Coles, SGP et Buteurs Super Sub depuis ``match:<id>``."""
+    if not isinstance(doc, dict) or not match_meta:
+        return [], [], []
+    bets_raw = doc.get("bets") or {}
+    outcomes_raw = doc.get("outcomes") or {}
+    odds_raw = doc.get("odds") or {}
+
+    lignes: list[dict] = []
+    sgps: list[dict] = []
+    props: list[dict] = []
+
+    base = {
+        "sport": "football",
+        "match_id": match_meta["match_id"],
+        "domicile": match_meta["domicile"],
+        "exterieur": match_meta["exterieur"],
+        "ligue": match_meta.get("ligue") or "",
+        "debut": match_meta.get("debut"),
+        "bookmaker": "Winamax",
+    }
+
+    for b in bets_raw.values():
+        if not isinstance(b, dict) or b.get("available") is False or b.get("betTypeIsLive"):
+            continue
+        mkt_id = int(b.get("marketId") or 0)
+        spec = str(b.get("specialBetValue") or "")
+        guar = str(b.get("eligibleGuarantee") or "")
+
+        # BTTS (les 2 marquent)
+        if mkt_id == 29:
+            for oid in b.get("outcomes") or []:
+                oc = outcomes_raw.get(str(oid)) or {}
+                cote = _float_sain(odds_raw.get(str(oid)))
+                iss = {"74": "YES", "76": "NO"}.get(str(oc.get("code") or ""))
+                if cote and iss and oc.get("available") is not False:
+                    lignes.append({**base, "marche": "BOTH_TEAMS_TO_SCORE", "periode": "MATCH", "ligne": None, "issue": iss, "cote": cote})
+
+        # Résultat + BTTS (78=Dom+Oui, 86=Ext+Oui) & Win to Nil (80=Dom+Non, 88=Ext+Non)
+        elif mkt_id == 35:
+            map35 = {
+                "78": ("RESULTAT_BTTS", "DOM_YES", ("SGP_RESULT_BTTS", "DOM")),
+                "86": ("RESULTAT_BTTS", "EXT_YES", ("SGP_RESULT_BTTS", "EXT")),
+                "80": ("WIN_TO_NIL", "DOM", None),
+                "88": ("WIN_TO_NIL", "EXT", None),
+            }
+            for oid in b.get("outcomes") or []:
+                oc = outcomes_raw.get(str(oid)) or {}
+                cote = _float_sain(odds_raw.get(str(oid)))
+                entry = map35.get(str(oc.get("code") or ""))
+                if cote and entry and oc.get("available") is not False:
+                    m_nom, iss_nom, sgp_info = entry
+                    lbl = str(oc.get("label") or "")
+                    lignes.append({**base, "marche": m_nom, "periode": "MATCH", "ligne": None, "issue": iss_nom, "cote": cote, "critere": lbl})
+                    if sgp_info:
+                        sgps.append({**base, "marche": sgp_info[0], "issue": sgp_info[1], "cote": cote, "critere": lbl})
+
+        # Résultat + Plus de 2,5 buts (796=Dom+O2.5, 804=Ext+O2.5)
+        elif mkt_id == 37 and "total=2.5" in spec:
+            map37 = {"796": ("DOM_OVER25", "DOM"), "804": ("EXT_OVER25", "EXT")}
+            for oid in b.get("outcomes") or []:
+                oc = outcomes_raw.get(str(oid)) or {}
+                cote = _float_sain(odds_raw.get(str(oid)))
+                pair = map37.get(str(oc.get("code") or ""))
+                if cote and pair and oc.get("available") is not False:
+                    lbl = str(oc.get("label") or "")
+                    lignes.append({**base, "marche": "RESULTAT_OVER25", "periode": "MATCH", "ligne": None, "issue": pair[0], "cote": cote, "critere": lbl})
+                    sgps.append({**base, "marche": "SGP_RESULT_OVER25", "issue": pair[1], "cote": cote, "critere": lbl})
+
+        # Double Chance + BTTS
+        elif mkt_id == 546:
+            map546 = {"1718": "DC_1X_YES", "1722": "DC_X2_YES"}
+            for oid in b.get("outcomes") or []:
+                oc = outcomes_raw.get(str(oid)) or {}
+                cote = _float_sain(odds_raw.get(str(oid)))
+                iss_nom = map546.get(str(oc.get("code") or ""))
+                if cote and iss_nom and oc.get("available") is not False:
+                    lignes.append({**base, "marche": "DC_BTTS", "periode": "MATCH", "ligne": None, "issue": iss_nom, "cote": cote, "critere": str(oc.get("label") or "")})
+
+        # Double Chance + Plus de 2,5 buts
+        elif mkt_id == 547 and "total=2.5" in spec:
+            map547 = {"1727": "DC_1X_OVER25", "1729": "DC_X2_OVER25"}
+            for oid in b.get("outcomes") or []:
+                oc = outcomes_raw.get(str(oid)) or {}
+                cote = _float_sain(odds_raw.get(str(oid)))
+                iss_nom = map547.get(str(oc.get("code") or ""))
+                if cote and iss_nom and oc.get("available") is not False:
+                    lignes.append({**base, "marche": "DC_OVER25", "periode": "MATCH", "ligne": None, "issue": iss_nom, "cote": cote, "critere": str(oc.get("label") or "")})
+
+        # Score exact football
+        elif mkt_id in (41, 199):
+            for oid in b.get("outcomes") or []:
+                oc = outcomes_raw.get(str(oid)) or {}
+                cote = _float_sain(odds_raw.get(str(oid)))
+                if not cote or oc.get("available") is False:
+                    continue
+                raw_sc = str(oc.get("code") or oc.get("label") or "")
+                m_sc = _RE_SCORE.match(raw_sc) or _RE_SCORE.match(str(oc.get("label") or ""))
+                if m_sc:
+                    lignes.append({
+                        **base,
+                        "marche": "CORRECT_SCORE",
+                        "periode": "MATCH",
+                        "ligne": None,
+                        "issue": f"{m_sc.group(1)}-{m_sc.group(2)}",
+                        "cote": cote,
+                    })
+
+        # Buteurs avec Garantie Remplaçant Winamax
+        elif mkt_id == 40 and guar in ("BIG_GOALSCORER_GUARANTEE", "GOALSCORER_GUARANTEE"):
+            for oid in b.get("outcomes") or []:
+                oc = outcomes_raw.get(str(oid)) or {}
+                cote = _float_sain(odds_raw.get(str(oid)))
+                joueur = str(oc.get("label") or "").strip()
+                cj = cle_joueur(joueur)
+                if cote and joueur and cj and oc.get("available") is not False:
+                    props.append({
+                        **base,
+                        "marche": "JOUEUR:But",
+                        "periode": "MATCH",
+                        "ligne": 0.5,
+                        "issue": "YES",
+                        "joueur": joueur,
+                        "cle_joueur": cj,
+                        "cote": cote,
+                        "regle_super_sub": True,
+                        "critere": "Buteur Winamax (Garantie Remplaçant)",
+                    })
+
+    return lignes, sgps, props
 
 
 def decoder_bitmask_grille(str_bits: str | None, nb_matchs: int) -> list[list[str]]:
@@ -375,8 +624,11 @@ def normaliser_grille_winamax(
     }
 
 
-def _envoyer_ws_route(ws: Any, route: str, rid: str, fin_req: float) -> dict | None:
-    ws.send_str("42" + json.dumps(["m", {"route": route, "requestId": rid}], separators=(",", ":")))
+def _envoyer_ws_route(ws: Any, route: str, rid: str, fin_req: float, filtre: int | None = None) -> dict | None:
+    corps: dict[str, Any] = {"route": route, "requestId": rid}
+    if filtre is not None:
+        corps["filterId"] = int(filtre)
+    ws.send_str("42" + json.dumps(["m", corps], separators=(",", ":")))
     for _ in range(12):
         trame = recevoir_borne(ws, fin_req)
         if trame == "2":
@@ -464,38 +716,69 @@ def lire_grilles_terminees(pool_ids: list[int], timeout_s: float = 12.0) -> list
 
 def collecter(
     horizon_heures: float = 48.0,
-    timeout_s: float = 22.0,
+    timeout_s: float = 28.0,
     pool_ids_reglement: list[int] | None = None,
 ) -> dict[str, Any]:
-    """Collecte cotes 1N2 Winamax (EP inclus) + Grilles Winamax ouvertes et terminées."""
+    """Collecte Winamax : multi-sports, dérivés/SGP, buteurs Super Sub & Grilles 7/9/12."""
     t0 = time.monotonic()
-    fin = t0 + max(6.0, timeout_s)
+    fin = t0 + max(8.0, timeout_s)
     matchs: list[dict] = []
     lignes: list[dict] = []
+    sgps: list[dict] = []
+    props: list[dict] = []
     grilles_ouvertes: list[dict] = []
     grilles_terminees: list[dict] = []
     erreurs: list[str] = []
+
+    foot_meta: dict[str, dict] = {}
+    hockey_meta: dict[str, dict] = {}
 
     ws = None
     try:
         _sess, ws = _ouvrir_ws_winamax(timeout_connect=min(8.0, timeout_s), fin=fin)
 
-        # 1. Cotes 1N2 Football & Rugby (Early Payout +2 / +15)
+        # 1. Cotes principales (Foot 1N2 EP+2, Rugby EP+15, Tennis, Basket, Hockey)
         for sid, sport, guar in SPORTS_WINAMAX:
-            if time.monotonic() >= fin - 3.0:
+            if time.monotonic() >= fin - 8.0:
                 erreurs.append(f"{sport}: budget dépassé")
                 break
-            rep = _envoyer_ws_route(ws, f"sport:{sid}", f"lab_{sid}", min(fin, time.monotonic() + 7.5))
+            try:
+                rep = _envoyer_ws_route(ws, f"sport:{sid}", f"lab_{sid}", min(fin, time.monotonic() + 6.5))
+            except TimeoutError:
+                erreurs.append(f"{sport}: timeout")
+                continue
             if not rep:
                 erreurs.append(f"{sport}: réponse absente")
                 continue
             m_sp, l_sp = parser_reponses_winamax(rep, sport=sport, garantie_attendue=guar, horizon_heures=horizon_heures)
             matchs.extend(m_sp)
             lignes.extend(l_sp)
+            if sport == "football":
+                foot_meta = {m["raw_match_id"]: m for m in m_sp}
+            elif sport == "hockey":
+                hockey_meta = {m["raw_match_id"]: m for m in m_sp}
 
-        # 2. Grilles mutualisées Winamax (7 / 9 / 12) + grilles collectives publiques
-        if time.monotonic() < fin - 2.5:
-            init_rep = _envoyer_grids(ws, {"command": "getInitialState"}, min(fin, time.monotonic() + 5.0), "pools")
+        # 2. Filtres bulk rapides (Foot Totaux filterId=6, Score exact filterId=4, Hockey Totaux filterId=247)
+        for route, fid, sport_f, meta_map in (
+            ("sport:1", 6, "football", foot_meta),
+            ("sport:1", 4, "football", foot_meta),
+            ("sport:4", 247, "hockey", hockey_meta),
+        ):
+            if not meta_map or time.monotonic() >= fin - 7.5:
+                continue
+            try:
+                rep_f = _envoyer_ws_route(ws, route, f"lf_{fid}", min(fin, time.monotonic() + 3.5), filtre=fid)
+                if rep_f:
+                    lignes.extend(parser_filtre_winamax(rep_f, sport_f, meta_map))
+            except TimeoutError:
+                pass
+
+        # 3. Grilles mutualisées Winamax (prioritaires avant détail match par match)
+        if time.monotonic() < fin - 4.0:
+            try:
+                init_rep = _envoyer_grids(ws, {"command": "getInitialState"}, min(fin, time.monotonic() + 4.5), "pools")
+            except TimeoutError:
+                init_rep = None
             if init_rep:
                 pools_map = init_rep.get("pools") or {}
                 matches_map = init_rep.get("matches") or {}
@@ -504,7 +787,7 @@ def collecter(
                     if isinstance(p, dict) and str(p.get("poolStatus") or "").upper() == "OPEN"
                 ]
                 for pool in open_pools[:10]:
-                    if time.monotonic() >= fin - 1.5:
+                    if time.monotonic() >= fin - 3.5:
                         break
                     pid = int(pool["poolId"])
                     pub_grids: dict[str, dict] = {}
@@ -513,7 +796,7 @@ def collecter(
                             pg_rep = _envoyer_grids(
                                 ws,
                                 {"command": "getPublicGrids", "poolId": pid},
-                                min(fin, time.monotonic() + 2.5),
+                                min(fin, time.monotonic() + 2.0),
                                 "grids",
                             )
                             if pg_rep and isinstance(pg_rep.get("grids"), dict):
@@ -523,24 +806,37 @@ def collecter(
                     norm = normaliser_grille_winamax(pool, matches_map, public_grids=pub_grids)
                     if norm:
                         grilles_ouvertes.append(norm)
-            else:
-                erreurs.append("grilles: getInitialState absent")
 
-        # 3. Grilles Winamax terminées à régler
+        # 4. Grilles Winamax terminées à régler
         for pid in list(dict.fromkeys(int(x) for x in (pool_ids_reglement or []) if x))[:10]:
-            if time.monotonic() >= fin - 1.0:
+            if time.monotonic() >= fin - 2.5:
                 break
             try:
-                gp_rep = _envoyer_grids(ws, {"command": "getPool", "poolId": pid}, min(fin, time.monotonic() + 2.5), "pools")
+                gp_rep = _envoyer_grids(ws, {"command": "getPool", "poolId": pid}, min(fin, time.monotonic() + 2.0), "pools")
+                if gp_rep:
+                    pool = (gp_rep.get("pools") or {}).get(str(pid))
+                    if isinstance(pool, dict) and str(pool.get("poolStatus") or "").upper() == "CLOSED":
+                        norm = normaliser_grille_winamax(pool, gp_rep.get("matches") or {}, public_grids=None)
+                        if norm:
+                            grilles_terminees.append(norm)
             except TimeoutError:
                 continue
-            if not gp_rep:
+
+        # 5. Détails Football (BTTS, Win to Nil, Résultat+BTTS/O2.5, DC+BTTS/O2.5, SGP, Buteurs Super Sub)
+        foot_cibles = sorted(foot_meta.values(), key=lambda x: float(x.get("matchStart") or 0.0))[:22]
+        for meta in foot_cibles:
+            if time.monotonic() >= fin - 0.8:
+                break
+            mid = meta["raw_match_id"]
+            try:
+                rep_m = _envoyer_ws_route(ws, f"match:{mid}", f"lm_{mid}", min(fin, time.monotonic() + 1.8))
+                if rep_m:
+                    l_det, s_det, p_det = parser_detail_match_winamax(rep_m, meta)
+                    lignes.extend(l_det)
+                    sgps.extend(s_det)
+                    props.extend(p_det)
+            except TimeoutError:
                 continue
-            pool = (gp_rep.get("pools") or {}).get(str(pid))
-            if isinstance(pool, dict) and str(pool.get("poolStatus") or "").upper() == "CLOSED":
-                norm = normaliser_grille_winamax(pool, gp_rep.get("matches") or {}, public_grids=None)
-                if norm:
-                    grilles_terminees.append(norm)
 
     except Exception as exc:  # noqa: BLE001
         erreurs.append(f"{type(exc).__name__}: {str(exc)[:110]}")
@@ -555,13 +851,18 @@ def collecter(
     return {
         "matchs": matchs,
         "lignes": lignes,
+        "sgps": sgps,
+        "props": props,
         "grilles_ouvertes": grilles_ouvertes,
         "grilles_terminees": grilles_terminees,
         "sante": {
             "source": "Winamax Direct",
             "ok": len(matchs) > 0 or len(grilles_ouvertes) > 0,
-            "nb_items": len(lignes) + len(grilles_ouvertes),
-            "details": f"{len(matchs)} matchs 1N2 ({nb_ep} EP) · {len(grilles_ouvertes)} grilles ouvertes",
+            "nb_items": len(lignes) + len(sgps) + len(props) + len(grilles_ouvertes),
+            "details": (
+                f"{len(matchs)} matchs ({nb_ep} EP), {len(lignes)} lignes, "
+                f"{len(sgps)} SGP, {len(props)} buteurs, {len(grilles_ouvertes)} grilles"
+            ),
             "erreurs": erreurs,
             "duree_s": round(time.monotonic() - t0, 2),
         },

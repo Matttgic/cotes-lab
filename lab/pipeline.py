@@ -21,6 +21,8 @@ from .config import BANKROLL_INITIALE, HORIZON_HEURES
 from .correspondance import instant_utc, memes_matchs
 from .http import HttpClient
 from .sources import (
+    betclic,
+    betconstruct,
     fanduel_dk,
     fdj_grilles,
     kambi_pmu,
@@ -34,7 +36,7 @@ from .sources import (
 from .stats import calculer_bilans
 from .stockage import ecrire_json, fusionner_paris, lire_json
 from .strategies import STRATEGIES
-from .strategies._index import construire_cache_pmu_pin
+from .strategies._index import construire_cache_multi_books, construire_cache_pmu_pin
 
 logger = logging.getLogger(__name__)
 
@@ -98,6 +100,9 @@ def executer_cycle(dossier_donnees: Path, *, envoyer_pushover: bool = True) -> d
         "pinnacle": lambda: pinnacle.collecter(HttpClient(timeout=25.0), horizon_heures=HORIZON_HEURES, inclure_live=True),
         "kambi_pmu": lambda: kambi_pmu.collecter(HttpClient(timeout=12.0), horizon_heures=HORIZON_HEURES),
         "winamax": lambda: winamax.collecter(horizon_heures=HORIZON_HEURES, pool_ids_reglement=pool_ids_wina),
+        "betclic": lambda: betclic.collecter(horizon_heures=HORIZON_HEURES, timeout_s=18.0),
+        "olybet": lambda: betconstruct.collecter_site("olybet", horizon_heures=HORIZON_HEURES, timeout_s=12.0),
+        "vbet": lambda: betconstruct.collecter_site("vbet", horizon_heures=HORIZON_HEURES, timeout_s=12.0),
         "fdj": lambda: fdj_grilles.collecter(HttpClient(timeout=12.0)),
         "pmu_turf": lambda: pmu_turf.collecter(HttpClient(timeout=10.0)),
         "fanduel_dk": lambda: fanduel_dk.collecter(HttpClient(timeout=10.0)),
@@ -108,7 +113,7 @@ def executer_cycle(dossier_donnees: Path, *, envoyer_pushover: bool = True) -> d
     contexte: dict[str, Any] = {"donnees_dir": str(dossier_donnees)}
     sante_sources: list[dict] = []
 
-    with ThreadPoolExecutor(max_workers=8) as pool:
+    with ThreadPoolExecutor(max_workers=11) as pool:
         futs = {nom: pool.submit(fn) for nom, fn in taches.items()}
         for nom, fut in futs.items():
             try:
@@ -138,7 +143,8 @@ def executer_cycle(dossier_donnees: Path, *, envoyer_pushover: bool = True) -> d
     # Capture de cotes de clôture proches du coup d'envoi
     _maj_clotures(existants, (contexte.get("pinnacle") or {}).get("prematch") or [])
 
-    # 3. Pré-construit l'index partagé PMU <-> Pinnacle & exécute les 9 stratégies
+    # 3. Pré-construit l'index partagé multi-bookmakers FR <-> Pinnacle & exécute les 9 stratégies
+    construire_cache_multi_books(contexte)
     construire_cache_pmu_pin(contexte)
     opportunites_cycle: list[dict] = []
     for mod in STRATEGIES:

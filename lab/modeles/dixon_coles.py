@@ -17,12 +17,13 @@ from typing import Callable
 
 
 MAX_BUTS = 10
+_LGAMMA = tuple(math.lgamma(k + 1) for k in range(MAX_BUTS + 1))
 
 
 def _poisson_pmf(k: int, lam: float) -> float:
     if lam <= 0.0:
         return 1.0 if k == 0 else 0.0
-    return math.exp(-lam + k * math.log(lam) - math.lgamma(k + 1))
+    return math.exp(-lam + k * math.log(lam) - _LGAMMA[k])
 
 
 def _tau(i: int, j: int, lam_h: float, lam_a: float, rho: float) -> float:
@@ -85,7 +86,7 @@ def _nelder_mead(
     fn: Callable[[list[float]], float],
     x0: list[float],
     steps: list[float],
-    max_iter: int = 180,
+    max_iter: int = 110,
 ) -> tuple[list[float], float]:
     n = len(x0)
     simplex = [list(x0)]
@@ -99,7 +100,7 @@ def _nelder_mead(
         order = sorted(range(n + 1), key=lambda k: vals[k])
         simplex = [simplex[k] for k in order]
         vals = [vals[k] for k in order]
-        if max(abs(vals[k] - vals[0]) for k in range(1, n + 1)) < 1e-11:
+        if vals[0] < 1e-7 or max(abs(vals[k] - vals[0]) for k in range(1, n + 1)) < 1e-8:
             break
         centroid = [sum(simplex[k][d] for k in range(n)) / n for d in range(n)]
         xr = [centroid[d] + 1.0 * (centroid[d] - simplex[n][d]) for d in range(n)]

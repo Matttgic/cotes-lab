@@ -131,7 +131,12 @@ def ressemblance_equipe(a: str | None, b: str | None) -> float:
 
 def cle_joueur(nom: str | None) -> str:
     """Clé normalisée « nom|initiale_prenom » pour rapprocher les joueurs US/FR."""
-    s = normaliser_nom(nom)
+    brut = str(nom or "").strip()
+    if "," in brut:
+        gauche, droite = [p.strip() for p in brut.split(",", 1)]
+        if droite and gauche:
+            brut = f"{droite} {gauche}"
+    s = normaliser_nom(brut)
     mots = [m for m in s.split() if m not in {"jr", "sr", "ii", "iii", "iv"}]
     if not mots:
         return ""

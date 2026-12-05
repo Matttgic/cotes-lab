@@ -247,6 +247,17 @@
         </div>`;
     }
 
+    const compList = Array.isArray(o.comparaison_books) ? o.comparaison_books : [];
+    const compHtml = compList.length >= 2 ? `
+      <div class="book-compare" title="Comparaison en direct entre opérateurs ANJ (la meilleure cote est retenue)">
+        <span class="book-compare-label">Comparateur FR :</span>
+        ${compList.slice(0, 5).map((c, idx) => {
+          const evSign = Number(c.ev || 0) >= 0 ? "+" : "";
+          const evCote = `${fmtCote(c.cote)} (${evSign}${(Number(c.ev || 0) * 100).toFixed(1)}%)`;
+          return `<span class="book-pill ${idx === 0 ? "best" : ""}">${idx === 0 ? "★ " : ""}${esc(c.bookmaker)} ${evCote}</span>`;
+        }).join("")}
+      </div>` : "";
+
     return `
       <article class="opp-card">
         <div class="opp-head">
@@ -267,10 +278,12 @@
 
         <div class="opp-numbers">
           <div><div class="mini-stat-label">Pari</div><div class="small"><strong>${esc(o.selection)}</strong></div></div>
-          <div><div class="mini-stat-label">Cote FR</div><div class="mini-stat-val">${fmtCote(o.cote)}</div></div>
+          <div><div class="mini-stat-label">Meilleure cote (${esc(o.bookmaker)})</div><div class="mini-stat-val">${fmtCote(o.cote)}</div></div>
           <div><div class="mini-stat-label">Cote juste</div><div class="mini-stat-val muted">${fmtCote(o.cote_juste)}</div></div>
           <div><div class="mini-stat-label">Mise papier</div><div class="mini-stat-val">${fmtEur(o.mise, false)}</div></div>
         </div>
+
+        ${compHtml}
 
         ${visualExtra}
 
@@ -599,11 +612,12 @@
           <h2>Tester 9 idées légales en France avant de miser 1 € réel.</h2>
           <p>
             Contrairement à <code>cotes-value</code> (value bets pré-match classiques), ce laboratoire explore
-            <strong>9 stratégies différentes compatibles ANJ</strong> — grilles Loto Foot, turf PMU, modèles mathématiques,
-            règles cachées Winamax (+2 buts) et pauses live.
+            <strong>9 stratégies différentes compatibles ANJ</strong> — grilles FDJ &amp; Winamax, turf PMU, modèles mathématiques,
+            règles cachées (+2 buts, Super Sub) et pauses live — en <strong>comparant 5 bookmakers français en direct</strong>
+            (PMU, Winamax, Betclic, OlyBet, Vbet) pour ne garder que la meilleure cote.
           </p>
           <ol class="lead-steps">
-            <li><strong>Simulation automatique :</strong> toutes les 15 minutes, 8 collecteurs scannent les cotes et posent des paris virtuels sur 1 000 € de capital fictif par stratégie.</li>
+            <li><strong>Simulation automatique :</strong> toutes les 15 minutes, 11 collecteurs scannent les cotes et les grilles, comparent les 5 books FR face à Pinnacle/US et posent un seul pari papier optimal sur la meilleure cote.</li>
             <li><strong>Verdict objectif :</strong> dès qu'une méthode atteint <strong>30 paris réglés</strong> avec un Z-score positif, on sait si l'avantage est réel ou purement dû au hasard.</li>
             <li><strong>Nouveautés France (Déc. 2026) :</strong> cliquez sur <a href="#/guide-france" style="text-decoration:underline;font-weight:600">Guide France ANJ</a> pour comprendre la fusion FDJ/Unibet, les grilles Winamax et le +2 buts Winamax.</li>
           </ol>

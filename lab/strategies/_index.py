@@ -1,9 +1,27 @@
-"""Indexation et cache partagé PMU <-> Pinnacle (appariement + calibrations DC/Markov)."""
+"""Indexation et cache partagé Multi-Bookmakers FR <-> Pinnacle (appariement + calibrations DC/Markov)."""
 from __future__ import annotations
+
+from typing import Any
 
 from ..correspondance import instant_utc, memes_matchs
 from ..modeles.dixon_coles import calibrer_dixon_coles, probas_derivees
 from ..modeles.markov_tennis import calibrer_markov_tennis
+
+SOURCES_PREMATCH_FR: tuple[tuple[str, str, str], ...] = (
+    ("kambi_pmu", "prematch", "PMU"),
+    ("winamax", "lignes", "Winamax"),
+    ("betclic", "lignes", "Betclic"),
+    ("olybet", "lignes", "OlyBet"),
+    ("vbet", "lignes", "Vbet"),
+)
+
+_SGP_LABELS = {
+    "PMU": "PMU BetBuilder",
+    "Winamax": "Winamax MyMatch",
+    "Betclic": "Betclic MyCombi",
+    "OlyBet": "OlyBet",
+    "Vbet": "Vbet",
+}
 
 
 def grouper_par_match(lignes: list[dict], exiger_proba: bool = False) -> dict[str, dict]:
@@ -24,6 +42,7 @@ def grouper_par_match(lignes: list[dict], exiger_proba: bool = False) -> dict[st
                 "exterieur": l.get("exterieur"),
                 "debut": l.get("debut"),
                 "debut_dt": instant_utc(l.get("debut")),
+                "bookmaker": l.get("bookmaker"),
                 "lignes": [],
             }
             par_match[mid] = m
@@ -74,6 +93,22 @@ def fit_tennis_pinnacle(pin_match: dict) -> dict | None:
     return calibrer_markov_tennis(p_a, meilleur_tot[0], meilleur_tot[1], best_of=3)
 
 
+def _match_pin_pour_fr(fr_m: dict, pin_par_sport: dict[str, list[dict]]) -> tuple[dict, bool] | None:
+    sport = str(fr_m.get("sport") or "")
+    da = fr_m.get("debut_dt")
+    for cand in pin_par_sport.get(sport, ()):
+        db = cand.get("debut_dt")
+        if da is not None and db is not None and abs((da - db).total_seconds()) > 14400.0:
+            continue
+        ok, inv = memes_matchs(
+            fr_m["domicile"], fr_m["exterieur"], da or fr_m.get("debut"),
+            cand["domicile"], cand["exterieur"], db or cand.get("debut"),
+        )
+        if ok:
+            return cand, inv
+    return None
+
+
 def construire_cache_pmu_pin(contexte: dict) -> dict:
     """Construit une seule fois par cycle le mapping PMU <-> Pinnacle + fits DC/Markov."""
     cache = contexte.get("cache_pmu_pin")
@@ -83,7 +118,6 @@ def construire_cache_pmu_pin(contexte: dict) -> dict:
     pin_matchs = grouper_par_match((contexte.get("pinnacle") or {}).get("prematch") or [], exiger_proba=True)
     pmu_matchs = grouper_par_match((contexte.get("kambi_pmu") or {}).get("prematch") or [], exiger_proba=False)
 
-    # Indexe les matchs Pinnacle par sport pour filtrage rapide par fenêtre horaire
     pin_par_sport: dict[str, list[dict]] = {}
     for pm in pin_matchs.values():
         pin_par_sport.setdefault(str(pm.get("sport") or ""), []).append(pm)
@@ -93,24 +127,17 @@ def construire_cache_pmu_pin(contexte: dict) -> dict:
     fits_tennis: dict[str, dict | None] = {}
 
     for pmu_mid, pmu_m in pmu_matchs.items():
+        m_pin = _match_pin_pour_fr(pmu_m, pin_par_sport)
+        if not m_pin:
+            continue
+        cand, inv = m_pin
+        paires[pmu_mid] = (pmu_m, cand, inv)
+        pin_mid = cand["match_id"]
         sport = str(pmu_m.get("sport") or "")
-        da = pmu_m.get("debut_dt")
-        for cand in pin_par_sport.get(sport, ()):
-            db = cand.get("debut_dt")
-            if da is not None and db is not None and abs((da - db).total_seconds()) > 14400.0:
-                continue
-            ok, inv = memes_matchs(
-                pmu_m["domicile"], pmu_m["exterieur"], da or pmu_m.get("debut"),
-                cand["domicile"], cand["exterieur"], db or cand.get("debut"),
-            )
-            if ok:
-                paires[pmu_mid] = (pmu_m, cand, inv)
-                pin_mid = cand["match_id"]
-                if sport == "football" and pin_mid not in fits_foot:
-                    fits_foot[pin_mid] = fit_foot_pinnacle(cand)
-                elif sport == "tennis" and pin_mid not in fits_tennis:
-                    fits_tennis[pin_mid] = fit_tennis_pinnacle(cand)
-                break
+        if sport == "football" and pin_mid not in fits_foot:
+            fits_foot[pin_mid] = fit_foot_pinnacle(cand)
+        elif sport == "tennis" and pin_mid not in fits_tennis:
+            fits_tennis[pin_mid] = fit_tennis_pinnacle(cand)
 
     res = {
         "pin_matchs": pin_matchs,
@@ -121,3 +148,134 @@ def construire_cache_pmu_pin(contexte: dict) -> dict:
     }
     contexte["cache_pmu_pin"] = res
     return res
+
+
+def construire_cache_multi_books(contexte: dict) -> dict:
+    """Indexe tous les bookmakers FR (PMU, Winamax, Betclic, OlyBet, Vbet) face à Pinnacle."""
+    cache = contexte.get("cache_multi_books")
+    if isinstance(cache, dict):
+        return cache
+
+    pin_matchs = grouper_par_match((contexte.get("pinnacle") or {}).get("prematch") or [], exiger_proba=True)
+    pin_par_sport: dict[str, list[dict]] = {}
+    for pm in pin_matchs.values():
+        pin_par_sport.setdefault(str(pm.get("sport") or ""), []).append(pm)
+
+    fr_matchs: dict[tuple[str, str], dict] = {}
+    for src_key, list_key, default_bk in SOURCES_PREMATCH_FR:
+        lignes_src = (contexte.get(src_key) or {}).get(list_key) or []
+        for l in lignes_src:
+            mid = str(l.get("match_id") or "")
+            if not mid:
+                continue
+            cle = (default_bk, mid)
+            m = fr_matchs.get(cle)
+            if m is None:
+                m = {
+                    "match_id": mid,
+                    "sport": l.get("sport"),
+                    "ligue": l.get("ligue"),
+                    "domicile": l.get("domicile"),
+                    "exterieur": l.get("exterieur"),
+                    "debut": l.get("debut"),
+                    "debut_dt": instant_utc(l.get("debut")),
+                    "bookmaker": default_bk,
+                    "lignes": [],
+                }
+                fr_matchs[cle] = m
+            ligne_tag = l if l.get("bookmaker") else {**l, "bookmaker": default_bk}
+            if ligne_tag.get("_bk_root") != default_bk:
+                ligne_tag = {**ligne_tag, "_bk_root": default_bk}
+            m["lignes"].append(ligne_tag)
+
+    # Réutilise les fits déjà calculés dans cache_pmu_pin si présents
+    ancien = contexte.get("cache_pmu_pin") or {}
+    fits_foot: dict[str, dict | None] = dict(ancien.get("fits_foot") or {})
+    fits_tennis: dict[str, dict | None] = dict(ancien.get("fits_tennis") or {})
+
+    paires: dict[tuple[str, str], tuple[dict, dict, bool]] = {}
+    par_pin: dict[str, list[tuple[dict, dict, bool]]] = {}
+
+    for cle, fr_m in fr_matchs.items():
+        m_pin = _match_pin_pour_fr(fr_m, pin_par_sport)
+        if not m_pin:
+            continue
+        cand, inv = m_pin
+        paire = (fr_m, cand, inv)
+        paires[cle] = paire
+        pin_mid = cand["match_id"]
+        par_pin.setdefault(pin_mid, []).append(paire)
+        sport = str(fr_m.get("sport") or "")
+        if sport == "football" and pin_mid not in fits_foot:
+            fits_foot[pin_mid] = fit_foot_pinnacle(cand)
+        elif sport == "tennis" and pin_mid not in fits_tennis:
+            fits_tennis[pin_mid] = fit_tennis_pinnacle(cand)
+
+    # Pool SGP (PMU BetBuilder, Winamax MyMatch, Betclic MyCombi, OlyBet, Vbet)
+    sgps_all: list[dict] = []
+    for src_key, _, default_bk in SOURCES_PREMATCH_FR:
+        for s in (contexte.get(src_key) or {}).get("sgps") or []:
+            row = dict(s)
+            row.setdefault("bookmaker", _SGP_LABELS.get(default_bk, default_bk))
+            if default_bk == "Betclic" and row.get("bookmaker") == "Betclic":
+                row["bookmaker"] = "Betclic MyCombi"
+            elif default_bk == "Winamax" and row.get("bookmaker") == "Winamax":
+                row["bookmaker"] = "Winamax MyMatch"
+            elif default_bk == "PMU" and row.get("bookmaker") == "PMU":
+                row["bookmaker"] = "PMU BetBuilder"
+            row["_bk_root"] = default_bk
+            sgps_all.append(row)
+
+    # Pool Props (PMU Kambi + Winamax Super Sub)
+    props_all: list[dict] = []
+    for src_key, default_bk in (("kambi_pmu", "PMU"), ("winamax", "Winamax")):
+        for p in (contexte.get(src_key) or {}).get("props") or []:
+            row = dict(p)
+            row.setdefault("bookmaker", default_bk)
+            row["_bk_root"] = default_bk
+            props_all.append(row)
+
+    # Pool Live aux Pauses (PMU + OlyBet + Vbet)
+    live_pauses_all: list[dict] = []
+    for src_key, default_bk in (("kambi_pmu", "PMU Live"), ("olybet", "OlyBet Live"), ("vbet", "Vbet Live")):
+        for lp in (contexte.get(src_key) or {}).get("live_pauses") or []:
+            row = dict(lp)
+            row.setdefault("bookmaker", default_bk)
+            row["_bk_root"] = default_bk
+            live_pauses_all.append(row)
+
+    res = {
+        "pin_matchs": pin_matchs,
+        "fr_matchs": fr_matchs,
+        "paires": paires,
+        "par_pin": par_pin,
+        "fits_foot": fits_foot,
+        "fits_tennis": fits_tennis,
+        "sgps": sgps_all,
+        "props": props_all,
+        "live_pauses": live_pauses_all,
+    }
+    contexte["cache_multi_books"] = res
+    return res
+
+
+def construire_comparaison(offres: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Dédoublonne par bookmaker (meilleure cote) et trie du meilleur au moins bon."""
+    par_bk: dict[str, dict[str, Any]] = {}
+    for o in offres:
+        bk = str(o.get("bookmaker") or "FR")
+        cote = float(o.get("cote") or 0.0)
+        ev = float(o.get("ev") or 0.0)
+        cur = par_bk.get(bk)
+        if cur is None or (cote, ev) > (cur["cote"], cur["ev"]):
+            par_bk[bk] = {"bookmaker": bk, "cote": round(cote, 3), "ev": round(ev, 4)}
+    return sorted(par_bk.values(), key=lambda x: (-x["cote"], -x["ev"], x["bookmaker"]))
+
+
+def choisir_meilleur_book(offres: list[dict[str, Any]]) -> tuple[dict[str, Any] | None, list[dict[str, Any]]]:
+    """Retourne ``(meilleure_offre, comparaison_books)`` depuis une liste de candidates."""
+    if not offres:
+        return None, []
+    meilleur = max(offres, key=lambda x: (float(x.get("cote") or 0.0), float(x.get("ev") or 0.0)))
+    comp = construire_comparaison(offres)
+    return meilleur, comp

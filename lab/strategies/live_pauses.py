@@ -1,4 +1,4 @@
-"""Stratégie 7 : Live « Zero-Latency » ciblé strictement pendant les pauses de jeu."""
+"""Stratégie 7 : Live « Zero-Latency » ciblé strictement pendant les pauses de jeu (PMU, OlyBet, Vbet)."""
 from __future__ import annotations
 
 from datetime import datetime, timezone
@@ -6,6 +6,7 @@ from datetime import datetime, timezone
 from ..config import ECART_MIN_LIVE_PAUSE
 from ..correspondance import memes_matchs
 from ..marge import esperance, mise_kelly
+from ._index import choisir_meilleur_book, construire_cache_multi_books
 
 ID = "live_pauses"
 
@@ -19,9 +20,10 @@ def _inverser_issue(marche: str, issue: str, ligne):
 
 
 def detecter(contexte: dict, bankroll: float = 1000.0) -> list[dict]:
-    pmu_live = (contexte.get("kambi_pmu") or {}).get("live_pauses") or []
+    cache = construire_cache_multi_books(contexte)
+    fr_live = cache.get("live_pauses") or []
     pin_live = (contexte.get("pinnacle") or {}).get("live") or []
-    if not pmu_live or not pin_live:
+    if not fr_live or not pin_live:
         return []
 
     maintenant_iso = datetime.now(timezone.utc).isoformat(timespec="seconds")
@@ -32,7 +34,10 @@ def detecter(contexte: dict, bankroll: float = 1000.0) -> list[dict]:
         if not l.get("proba_juste"):
             continue
         mid = str(l.get("match_id") or "")
+        if not mid:
+            continue
         m = pin_par_match.setdefault(mid, {
+            "match_id": mid,
             "sport": l.get("sport"),
             "domicile": l.get("domicile"),
             "exterieur": l.get("exterieur"),
@@ -41,8 +46,8 @@ def detecter(contexte: dict, bankroll: float = 1000.0) -> list[dict]:
         })
         m["lignes"].append(l)
 
-    paris: list[dict] = []
-    for l_fr in pmu_live:
+    groupes: dict[tuple, list[dict]] = {}
+    for l_fr in fr_live:
         cote = float(l_fr.get("cote") or 0.0)
         if not (1.15 <= cote <= 8.0):
             continue
@@ -68,6 +73,7 @@ def detecter(contexte: dict, bankroll: float = 1000.0) -> list[dict]:
         if not pin_m:
             continue
 
+        periode = str(l_fr.get("periode") or "MATCH")
         iss_cible, lg_cible = (
             _inverser_issue(marche, l_fr["issue"], l_fr.get("ligne"))
             if est_inv else (l_fr["issue"], l_fr.get("ligne"))
@@ -75,7 +81,7 @@ def detecter(contexte: dict, bankroll: float = 1000.0) -> list[dict]:
 
         p_juste = None
         for lp in pin_m["lignes"]:
-            if lp.get("marche") != marche or lp.get("periode") != l_fr.get("periode"):
+            if lp.get("marche") != marche or lp.get("periode") != periode:
                 continue
             if lp.get("issue") != iss_cible:
                 continue
@@ -89,27 +95,49 @@ def detecter(contexte: dict, bankroll: float = 1000.0) -> list[dict]:
             continue
 
         ev = esperance(cote, p_juste)
+        pause_tag = str(l_fr.get("pause_statut") or "Pause")
+        pin_mid = pin_m["match_id"]
+        cle = (pin_mid, pause_tag, marche, periode, lg_cible, iss_cible)
+        groupes.setdefault(cle, []).append({
+            "bookmaker": str(l_fr.get("bookmaker") or "PMU Live"),
+            "cote": cote,
+            "ev": ev,
+            "p_juste": p_juste,
+            "l_fr": l_fr,
+            "pin_m": pin_m,
+            "pause_tag": pause_tag,
+        })
+
+    paris: list[dict] = []
+    for (pin_mid, pause_tag, marche, periode, lg_cible, iss_cible), cands in groupes.items():
+        best, comp = choisir_meilleur_book(cands)
+        if not best:
+            continue
+        ev = float(best["ev"])
         if not (ECART_MIN_LIVE_PAUSE <= ev <= 0.30):
             continue
+        cote = float(best["cote"])
+        p_juste = float(best["p_juste"])
         mise = mise_kelly(cote, p_juste, bankroll=bankroll)
         if mise <= 0:
             continue
 
-        pause_tag = str(l_fr.get("pause_statut") or "Pause")
-        pid = f"{ID}|{l_fr['match_id']}|{pause_tag}|{marche}|{l_fr.get('ligne')}|{l_fr['issue']}"
-        paris.append({
+        l_fr = best["l_fr"]
+        pin_m = best["pin_m"]
+        pid = f"{ID}|{pin_mid}|{pause_tag}|{marche}|{lg_cible}|{iss_cible}"
+        pari = {
             "id": pid,
             "strategie": ID,
             "type_pari": "simple",
-            "sport": sport,
+            "sport": str(l_fr.get("sport") or ""),
             "ligue": l_fr.get("ligue") or "",
             "match_nom": f"{l_fr['domicile']} - {l_fr['exterieur']}",
             "domicile": l_fr["domicile"],
             "exterieur": l_fr["exterieur"],
             "debut": l_fr.get("debut") or pin_m.get("debut"),
-            "bookmaker": "PMU Live",
+            "bookmaker": best["bookmaker"],
             "marche": marche,
-            "periode": l_fr.get("periode", "MATCH"),
+            "periode": periode,
             "ligne": l_fr.get("ligne"),
             "issue": l_fr["issue"],
             "selection": f"[PAUSE: {pause_tag}] {marche} {l_fr['issue']} ({l_fr.get('ligne') or ''})".strip(),
@@ -122,5 +150,9 @@ def detecter(contexte: dict, bankroll: float = 1000.0) -> list[dict]:
             "profit": None,
             "detecte_le": maintenant_iso,
             "note": f"Pause={pause_tag} | Score={l_fr.get('score_live', '?')} | vs Pinnacle Live",
-        })
+        }
+        if len(comp) >= 2:
+            pari["comparaison_books"] = comp
+        paris.append(pari)
+
     return paris

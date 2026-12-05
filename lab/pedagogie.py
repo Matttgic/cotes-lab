@@ -106,40 +106,41 @@ FICHES_STRATEGIES: dict[str, dict[str, Any]] = {
         "titre_court": "Modèles Dérivés",
         "groupe": "modeles",
         "groupe_label": "Modèles & Marchés Dérivés",
-        "tagline": "Recalculer le vrai prix des marchés annexes (Win to Nil, BTTS, Sets) depuis Pinnacle.",
+        "tagline": "Comparer les prix des marchés annexes (Win to Nil, BTTS, DC+O2.5) entre 5 books FR face à Pinnacle.",
         "risque_limitation_label": "Faible à moyenne",
         "risque_limitation_niveau": 2,
         "principe_simple": (
-            "Pinnacle ne cote souvent que le 1N2 et les totaux de buts/jeux. Les bookmakers français proposent en plus "
-            "des dizaines de marchés dérivés (Gagne sans encaisser, Résultat + Les 2 marquent, Score exact en sets au tennis) "
-            "dont les cotes sont parfois mal ajustées par rapport aux moyennes de buts attendues."
+            "Pinnacle ne cote souvent que le 1N2 et les totaux de buts/jeux. Les 5 principaux opérateurs français "
+            "collectés en direct (PMU, Winamax, Betclic, OlyBet, Vbet) proposent chacun leurs propres cotes sur les "
+            "marchés dérivés (« Gagne sans encaisser », « Résultat + Les 2 marquent », « Double Chance + Plus 2,5 »). "
+            "Le simulateur compare les 5 et retient automatiquement la meilleure cote disponible."
         ),
         "comment_ca_marche": [
             "Pour le Football, on calibre le modèle bivarié de Dixon-Coles (λ domicile, λ extérieur, correction ρ sur les petits scores) sur le 1N2 et les Over/Under Pinnacle sans marge.",
-            "À partir de la matrice complète des scores exacts (0-0 à 8-8), on somme la probabilité exacte de chaque marché dérivé (Win to Nil, Double Chance + BTTS, Victoire + Over 2.5).",
-            "Pour le Tennis, une chaîne de Markov propagée point par point / jeu par jeu est calibrée sur le Vainqueur et le Total de jeux Pinnacle pour pricer Tie-break et Score exact en sets.",
-            "On compare chaque probabilité exacte aux cotes PMU/Kambi : si l'EV est ≥ +4 % (après contrôle de cohérence), le coup est simulé.",
+            "Pour le Tennis, une chaîne de Markov propagée point par point / jeu par jeu est calibrée sur le Vainqueur et le Total de jeux Pinnacle.",
+            "On scanne en parallèle PMU Kambi, Winamax, Betclic, OlyBet et Vbet sur chaque marché dérivé disponible.",
+            "Seul le bookmaker proposant la meilleure cote est retenu (avec le détail comparatif des autres books) si son EV atteint ≥ +4 %.",
         ],
         "exemple_concret": {
-            "titre": "Comment Dixon-Coles débusque un mauvais prix sur « Gagne sans encaisser »",
+            "titre": "Comment la comparaison multi-bookmakers révèle les écarts",
             "lignes": [
-                "Pinnacle cote PSG à 1,45 et Moins de 2,5 buts plutôt bas → le modèle en déduit λ_PSG = 1,85 et λ_adv = 0,65.",
-                "La matrice de scores donne P(PSG gagne & adversaire = 0) = 42,8 % (cote juste 2,34).",
-                "Si le bookmaker FR affiche 2,55 en oubliant la corrélation défensive, on a +9,1 % d'espérance mathématique.",
+                "Dixon-Coles calcule la vraie cote juste d'un « Domicile & Les 2 marquent » à 3,10 (32,3 %).",
+                "PMU affiche 2,95 (-4,8 %), Betclic 3,15 (+1,6 %), tandis qu'OlyBet ou Winamax laisse 3,35 (+8,1 %).",
+                "Au lieu de te limiter à PMU, l'algo garde directement le 3,35 et t'affiche les autres cotes FR à côté pour preuve.",
             ],
-            "conclusion": "Tu ne devines pas le match : tu obliges simplement les sous-marchés français à rester cohérents avec Pinnacle.",
+            "conclusion": "Tu joues toujours au meilleur prix français sans jamais dupliquer le pari sur plusieurs comptes.",
         },
         "ou_jouer_france": [
-            {"bookmaker": "PMU / Betclic / Winamax / Unibet", "statut": "Tous actifs", "detail": "Comparé en direct sur PMU (flux Kambi), et vérifiable en 5 secondes sur Winamax/Betclic pour prendre la meilleure cote FR."},
+            {"bookmaker": "PMU / Winamax / Betclic / OlyBet / Vbet", "statut": "Comparés en direct", "detail": "Les 5 flux sont collectés en temps réel à chaque cycle ; la carte opportunité indique toujours quel opérateur détient le meilleur multiplicateur."},
         ],
         "pieges": [
             "Un modèle reste une approximation : vérifier qu'il n'y a pas d'absent majeur non encore reflété ou un changement tactique extrême.",
-            "Limitation progressive possible sur les tout petits championnats si tu prends uniquement des erreurs isolées.",
+            "Penser à vérifier l'historique de limites sur son compte avant de poser un marché secondaire isolé.",
         ],
-        "quand_ca_sonne": "En pré-match (horizon 48 h) dès qu'un marché annexe football ou tennis s'écarte d'au moins +4 % du prix théorique Dixon-Coles / Markov.",
+        "quand_ca_sonne": "En pré-match (horizon 48 h) dès qu'au moins un des 5 bookmakers FR s'écarte de +4 % ou plus du prix théorique Dixon-Coles / Markov.",
         "lecture_metriques": [
             {"terme": "λ (lambda)", "sens": "Nombre moyen de buts attendus par chaque équipe selon Pinnacle."},
-            {"terme": "Cote juste", "sens": "1 / probabilité théorique du modèle. Si Cote FR > Cote juste d'au moins 4 %, il y a valeur."},
+            {"terme": "Comparateur FR", "sens": "Liste les cotes réelles relevées au même instant chez les autres opérateurs français."},
         ],
     },
     "props_us": {
@@ -148,19 +149,19 @@ FICHES_STRATEGIES: dict[str, dict[str, Any]] = {
         "titre_court": "Props Joueurs US",
         "groupe": "modeles",
         "groupe_label": "Modèles & Marchés Dérivés",
-        "tagline": "Utiliser les cotes NBA/NHL américaines ultra-liquides pour battre les cotes joueurs en France.",
+        "tagline": "Utiliser les cotes NBA/NHL américaines ultra-liquides pour battre la meilleure cote joueurs en France.",
         "risque_limitation_label": "Faible à moyenne",
         "risque_limitation_niveau": 2,
         "principe_simple": (
             "En NBA et NHL, les bookmakers américains (FanDuel, DraftKings, Pinnacle Props) ajustent les lignes joueurs "
-            "à la minute près. Les opérateurs français ont souvent du retard sur les lignes décalées (ex. +24,5 pts vs +25,5 pts) "
-            "ou laissent une surcote sur un joueur de rotation."
+            "à la minute près. Les opérateurs français (PMU, Unibet, Winamax, Betclic via cotes-value) ont souvent "
+            "du retard sur les lignes décalées (ex. +24,5 pts vs +25,5 pts)."
         ),
         "comment_ca_marche": [
-            "On collecte les cotes joueurs en direct de Pinnacle, FanDuel et DraftKings (+ le miroir des autres books FR via cotes-value).",
+            "On collecte les cotes joueurs en direct de Pinnacle, FanDuel et DraftKings (+ les lignes joueurs FR PMU et cotes-value).",
             "Pour chaque joueur et statistique (Points, Rebonds, Passes, 3-points, Tirs cadrés NHL), on calcule le consensus américain sans marge.",
             "Si la ligne américaine et française diffèrent d'1 ou 2 unités (ex. 25,5 US vs 26,5 FR), une loi Binomiale Négative / Poisson interpole la probabilité exacte sur le seuil français.",
-            "Dès qu'un écart ≥ +4 % apparaît face au consensus US, un pari papier est enregistré.",
+            "En cas d'offres multiples sur plusieurs books FR pour le même joueur et palier, on retient uniquement la meilleure cote FR ≥ +4 % EV.",
         ],
         "exemple_concret": {
             "titre": "Exemple d'interpolation sur seuil décalé NBA",
@@ -172,7 +173,7 @@ FICHES_STRATEGIES: dict[str, dict[str, Any]] = {
             "conclusion": "Méthode redoutable en NBA/NHL dès l'ouverture des props joueurs en fin d'après-midi.",
         },
         "ou_jouer_france": [
-            {"bookmaker": "Winamax / Betclic / Unibet / PMU", "statut": "Tous actifs", "detail": "En NBA, Unibet et Winamax ont le plus de paliers alternatifs ; PMU via Kambi est scanné en continu."},
+            {"bookmaker": "Winamax / Betclic / Unibet / PMU", "statut": "Tous actifs", "detail": "En NBA, Unibet et Winamax ont le plus de paliers alternatifs ; le simulateur conserve le meilleur prix FR."},
         ],
         "pieges": [
             "L'API DraftKings est parfois capricieuse : l'alerte mentionne toujours quelles sources US ont confirmé (FanDuel, DraftKings, Pinnacle).",
@@ -186,43 +187,44 @@ FICHES_STRATEGIES: dict[str, dict[str, Any]] = {
     },
     "regles_speciales": {
         "id": "regles_speciales",
-        "nom": "Règles Spéciales (Winamax EP +2 / Super Sub)",
+        "nom": "Règles Spéciales (EP +2 multi-books / Super Sub)",
         "titre_court": "Règles Spéciales",
         "groupe": "regles_info",
         "groupe_label": "Règles FR, Live & Information",
-        "tagline": "Encaisser la valeur cachée de l'Early Payout +2 Winamax et de la Garantie Remplaçant.",
-        "risque_limitation_label": "Faible (paris 1N2 standards)",
+        "tagline": "Comparer Early Payout +2 (Winamax, Betclic, Vbet, OlyBet), Abandon Tennis et Garantie Buteur en direct.",
+        "risque_limitation_label": "Faible (paris standards)",
         "risque_limitation_niveau": 2,
         "principe_simple": (
-            "Certaines règles promotionnelles gratuites augmentent directement ta probabilité réelle de gagner : "
-            "sur Winamax, TOUS les paris 1N2 Football standard gagnent instantanément si ton équipe mène de 2 buts d'avance "
-            "(même si elle est rejointe ensuite !). Le simulateur utilise désormais les vraies cotes Winamax en direct."
+            "Certaines règles promotionnelles augmentent directement la probabilité réelle de gagner : Winamax inclut "
+            "le « +2 buts d'avance » gratuitement sur son 1N2 standard, tandis que Betclic (« EarlyWin +2 »), Vbet et "
+            "OlyBet (« MatchResultEP ») cotent des marchés explicites +2 buts d'avance. L'algo compare toutes ces cotes EP+2 "
+            "en direct et ne retient que la meilleure cote réelle."
         ),
         "comment_ca_marche": [
-            "Le collecteur direct Winamax vérifie match par match le drapeau officiel ``TWO_GOALS_AHEAD_GUARANTEE`` sur le 1N2 Football.",
-            "À partir des buts attendus Pinnacle (λ_dom, λ_ext), notre modèle stochastique minute par minute calcule le bonus exact P(mène de +2 puis nul/défaite).",
-            "Ce bonus vaut typiquement +1,8 à +3,2 points de probabilité gratuits ! Si la cote Winamax reste proche de la cote juste sans garantie, le pari devient EV+.",
-            "La même logique vérifie au Tennis l'option d'abandon remboursé et au Foot la Garantie Buteur Remplaçant (« Super Sub ») sur matchs offensifs.",
+            "Football EP+2 : croise les 1N2 Winamax porteurs du drapeau officiel ``TWO_GOALS_AHEAD_GUARANTEE`` ET les marchés explicites ``EarlyWin +2`` de Betclic et ``EP +2`` de Vbet/OlyBet.",
+            "À partir des buts attendus Pinnacle (λ_dom, λ_ext), notre modèle stochastique minute par minute calcule le bonus exact P(mène de +2 puis nul/défaite) — souvent +1,8 à +3,2 pts.",
+            "Tennis Abandon : compare les cotes Vainqueur PMU et Winamax (qui remboursent tous deux tout abandon pré-match simple, contrairement aux books ne remboursant qu'avant la fin du 1er set).",
+            "Super Sub Football : détecte sur les matchs offensifs (λ ≥ 2,75) les cotes buteurs Winamax (« Garantie Remplaçant ») et PMU/Kambi bénéficiant du transfert sur le remplaçant.",
         ],
         "exemple_concret": {
-            "titre": "Pourquoi Winamax change tout face aux autres books ANJ",
+            "titre": "Comparer Winamax 1N2 vs Betclic EarlyWin & Vbet EP+2",
             "lignes": [
-                "Sur PMU, Betclic ou Unibet, le marché « 2 buts d'avance » est un marché À PART dont la cote est volontairement baissée.",
-                "Sur Winamax, le 1N2 classique inclut le +2 buts d'avance par défaut ! Si Nice est à 3,50 sur Winamax (soit 28,6 % implicite) mais que P(victoire ou +2 buts d'avance) = 30,8 %, on bat le marché.",
-                "De plus, tu ressembles à un joueur 1N2 tout à fait normal aux yeux du bookmaker.",
+                "Winamax cote Nice (1N2 + EP2 inclus par défaut) à 3,45 ; Betclic EarlyWin cote Nice à 3,30 et Vbet EP+2 à 3,55.",
+                "Notre modèle calcule P(Nice gagne OU mène de +2) = 30,8 % (cote juste 3,25).",
+                "Le simulateur ignore automatiquement les 1N2 classiques sans garantie (PMU standard) et compare uniquement les vrais marchés EP+2.",
             ],
-            "conclusion": "Attention : l'Early Payout +2 Winamax ne s'applique qu'aux paris simples/combinés Winamax marqués du logo « 2 buts d'avance ».",
+            "conclusion": "Zéro confusion possible entre 1N2 normal et marché Early Payout : chaque livre ne participe qu'avec sa vraie offre garantie.",
         },
         "ou_jouer_france": [
-            {"bookmaker": "Winamax", "statut": "Seul inclus par défaut (1N2 Foot)", "detail": "Sur le 1N2 Football classique (et 15 pts d'avance en Rugby) : bonus gratuit sans réduction de cote."},
-            {"bookmaker": "Bet365.fr / Winamax / Unibet / Betclic", "statut": "Super Sub Buteur", "detail": "Bet365.fr (« Remplaçant+ ») et Winamax (« Garantie remplaçant ») transfèrent ton buteur sur son remplaçant."},
-            {"bookmaker": "PMU / Betclic / Unibet", "statut": "Marché dédié (attention)", "detail": "Chez ces opérateurs, l'Early Payout est un marché séparé avec cote rabotée : ne pas jouer l'alerte sur leur 1N2 normal."},
+            {"bookmaker": "Winamax", "statut": "Inclus par défaut (1N2)", "detail": "Sur le 1N2 Football classique (drapeau 2 buts d'avance) + Garantie Buteur Remplaçant + Abandon Tennis."},
+            {"bookmaker": "Betclic EarlyWin / Vbet & OlyBet EP+2", "statut": "Comparés en direct", "detail": "Marchés dédiés Early Payout +2 scannés et mis en concurrence directe face au 1N2 Winamax."},
+            {"bookmaker": "PMU", "statut": "Abandon Tennis", "detail": "Rembourse tout abandon match entier au tennis (y compris après le 1er set)."},
         ],
         "pieges": [
-            "Ne jamais jouer une alerte « Early Payout +2 Winamax » sur le 1N2 standard d'un autre site qui n'offre pas la règle par défaut.",
-            "Sur les coupes ou matchs amicaux, certains rares matchs Winamax n'ont pas la pastille : notre collecteur les exclut automatiquement.",
+            "Ne jamais jouer une alerte « Early Payout +2 » sur le 1N2 classique d'un autre site : utiliser exactement le bookmaker et le libellé affichés (ex. « EarlyWin +2 » sur Betclic).",
+            "Au Tennis, vérifier que le book utilisé pour l'option abandon est bien PMU ou Winamax (seuls inclus dans cette règle).",
         ],
-        "quand_ca_sonne": "Dès qu'une cote 1N2 Winamax éligible « 2 buts d'avance » offre une EV ≥ +2,5 % une fois le bonus EP+2 ajouté.",
+        "quand_ca_sonne": "Dès qu'une cote EP+2 (Winamax, Betclic, Vbet, OlyBet), Super Sub ou Abandon Tennis (PMU/Winamax) offre une EV ≥ +2,5–3 %.",
         "lecture_metriques": [
             {"terme": "P(victoire) → P(EP+2)", "sens": "Probabilité de gagner à la fin vs avec la sécurité « +2 buts à tout moment »."},
             {"terme": "Bonus EP+2", "sens": "Points de probabilité offerts par la règle (ex. +2,6 pts sur un match ouvert)."},
@@ -230,77 +232,79 @@ FICHES_STRATEGIES: dict[str, dict[str, Any]] = {
     },
     "sgp_correlation": {
         "id": "sgp_correlation",
-        "nom": "SGP / Bet Builder (Corrélation)",
+        "nom": "SGP / Bet Builder (5 Books FR)",
         "titre_court": "Bet Builder / SGP",
         "groupe": "modeles",
         "groupe_label": "Modèles & Marchés Dérivés",
-        "tagline": "Détecter quand le générateur MyMatch / BetBuilder sous-estime la corrélation.",
+        "tagline": "Comparer PMU BetBuilder, Winamax MyMatch, Betclic MyCombi, OlyBet et Vbet face à Dixon-Coles.",
         "risque_limitation_label": "Très faible (profil récréatif)",
         "risque_limitation_niveau": 1,
         "principe_simple": (
-            "Quand tu combines dans un même match « Victoire d'une équipe + Plus de 2,5 buts » ou « Victoire + Les 2 marquent », "
-            "les deux événements sont corrélés positivement. Les algorithmes MyMatch / BetBuilder appliquent une pénalité "
-            "forfaitaire qui est parfois excessive ou mal calibrée face au vrai calcul Dixon-Coles."
+            "Quand tu combines dans un même match « Victoire + Plus de 2,5 buts » ou « Victoire + Les 2 marquent », "
+            "les deux événements sont corrélés positivement. Chaque bookmaker français (MyMatch sur Winamax, MyCombi sur Betclic, "
+            "BetBuilder sur PMU, combinés pré-calculés sur OlyBet/Vbet) applique sa propre formule — le simulateur les compare tous."
         ),
         "comment_ca_marche": [
-            "Le collecteur lit les offres pré-packagées et combinaisons BetBuilder du flux PMU/Kambi.",
-            "Dixon-Coles calcule la vraie probabilité jointe des deux conditions simultanées sur la matrice de scores exacts.",
-            "Dès que le rapport Cote_SGP × Proba_jointe dépasse 1,05 (+5 % EV), le SGP passe en simulation papier.",
+            "Les collecteurs extraient les combinés pré-packagés sur PMU, Winamax, Betclic, OlyBet et Vbet pour un même match.",
+            "Dixon-Coles calcule la vraie probabilité jointe des deux conditions simultanées sur la matrice de scores exacts Pinnacle.",
+            "On classe tous les opérateurs proposant le même SGP et on ne simule que la meilleure cote FR si son EV dépasse +5 %.",
         ],
         "exemple_concret": {
-            "titre": "Profil récréatif apprécié des algorithmes FR",
+            "titre": "Profil récréatif apprécié + écarts massifs entre builders FR",
             "lignes": [
-                "Jouer un Bet Builder « Équipe B gagne ET Plus de 2,5 buts » est classé comme comportement de parieur loisir.",
-                "Si la proba réelle jointe est de 24,0 % (cote juste 4,17) mais que le Builder sort 4,60, l'avantage est de +10,4 %.",
+                "Sur un combiné « Lyon gagne ET + de 2,5 buts » (proba réelle 24,0 %, cote juste 4,17) :",
+                "PMU sort 4,05 (-2,8 %), Winamax MyMatch 4,35 (+4,4 %), mais Betclic MyCombi ou Vbet affiche 4,60 (+10,4 %).",
+                "Tu vois immédiatement quel générateur SGP paie le plus sans avoir à ouvrir 5 onglets manuellement.",
             ],
-            "conclusion": "Excellente couverture anti-limitation pour garder un compte sain tout en restant EV+.",
+            "conclusion": "Excellente couverture anti-limitation pour garder un compte sain tout en prenant le meilleur multiplicateur du marché ANJ.",
         },
         "ou_jouer_france": [
-            {"bookmaker": "PMU BetBuilder / Winamax MyMatch / Betclic MyCombi / Unibet MyBet", "statut": "Tous actifs", "detail": "Comparer toujours le SGP proposé face au calculateur MyMatch/MyCombi pour choisir le meilleur multiplicateur."},
+            {"bookmaker": "PMU BetBuilder / Winamax MyMatch / Betclic MyCombi / OlyBet / Vbet", "statut": "Tous comparés", "detail": "Chaque ticket affiche la cote retenue et la comparaison face aux autres opérateurs français."},
         ],
         "pieges": [
-            "Les Bet Builders ont par défaut une grosse marge cachée : il ne faut jouer que ceux dont la valeur mathématique dépasse +5 %.",
+            "Les Bet Builders ont par défaut une grosse marge cachée : il ne faut jouer que l'opérateur qui sort ≥ +5 % EV au comparateur.",
         ],
-        "quand_ca_sonne": "Sur les grands championnats de football quand un combiné même-match PMU/Kambi sort au moins +5 % au-dessus du modèle Dixon-Coles.",
+        "quand_ca_sonne": "Dès qu'au moins un des 5 opérateurs FR propose un SGP « Résultat + BTTS » ou « Résultat + Plus 2,5 » à ≥ +5 % du modèle Dixon-Coles.",
         "lecture_metriques": [
             {"terme": "P_jointe (DC)", "sens": "Probabilité que les deux jambes se réalisent ensemble selon la matrice de scores."},
+            {"terme": "Comparateur FR", "sens": "Écart exact entre le meilleur builder et ses concurrents sur le même combiné."},
         ],
     },
     "live_pauses": {
         "id": "live_pauses",
-        "nom": "Live aux Pauses (Zéro Latence)",
+        "nom": "Live aux Pauses (PMU, OlyBet, Vbet)",
         "titre_court": "Live aux Pauses",
         "groupe": "regles_info",
         "groupe_label": "Règles FR, Live & Information",
-        "tagline": "Capturer les cotes live bloquées uniquement à la mi-temps ou entre les tiers-temps.",
+        "tagline": "Capturer les cotes live bloquées uniquement aux pauses (mi-temps, inter-tiers, sets) sur PMU, OlyBet et Vbet.",
         "risque_limitation_label": "Moyenne",
         "risque_limitation_niveau": 3,
         "principe_simple": (
             "En direct pendant l'action, un robot en ligne perd contre les bots au stade à cause du délai d'acceptation. "
             "À la mi-temps (Foot/Basket), entre les tiers-temps (Hockey) ou entre les sets (Tennis), le chrono est arrêté : "
-            "aucun piège de latence, et Pinnacle Live reprice souvent plus vite que les books français."
+            "aucun piège de latence, et Pinnacle Live reprice souvent plus vite que PMU, OlyBet et Vbet."
         ),
         "comment_ca_marche": [
-            "Le filtre est strict : un match PMU Live est IGNORÉ tant qu'il n'est pas officiellement en statut pause (« Mi-temps », « Pause », « Fin de set »).",
-            "Pendant la pause, on compare la ligne PMU Live exactement au même marché / même ligne Pinnacle Live sans marge.",
-            "Si l'écart atteint +4 % ou plus, une alerte et un ticket papier sont créés instantanément.",
+            "Le filtre est strict : un match Live sur PMU, OlyBet ou Vbet est IGNORÉ tant qu'il n'est pas en pause officielle (« Mi-temps », « Pause », « Fin de set »).",
+            "Pendant la pause, on compare les lignes Live de PMU, OlyBet et Vbet face au même marché / même ligne Pinnacle Live sans marge.",
+            "Si le meilleur des opérateurs FR affiche un écart ≥ +4 %, le pari optimal est enregistré avec le comparateur.",
         ],
         "exemple_concret": {
             "titre": "Mi-temps à 0-0 où le marché asiatique voit des buts",
             "lignes": [
                 "Pause mi-temps (horloge figée 15 min) : Pinnacle bascule déjà le Plus de 1,5 buts à 1,85 (54 % juste).",
-                "Le bookmaker FR tarde encore 2 minutes à 2,05 → tu poses tranquillement ton pari sans risque de but refusant le ticket.",
+                "OlyBet ou PMU tarde encore 2 minutes à 2,05 → tu poses tranquillement ton pari sans risque de but refusant le ticket.",
             ],
             "conclusion": "Fonctionne uniquement pendant la fenêtre précise des pauses (idéal avec alertes Pushover activées sur mobile).",
         },
         "ou_jouer_france": [
-            {"bookmaker": "PMU Live / Winamax Live / Unibet Live", "statut": "Actifs en pause", "detail": "Sur PMU/Winamax, les délais d'acceptation de 5–8 s ne gênent pas puisque le jeu est arrêté."},
+            {"bookmaker": "PMU Live / OlyBet Live / Vbet Live", "statut": "Comparés en pause", "detail": "Sur ces flux, les délais d'acceptation de 5–8 s ne gênent pas puisque le jeu est arrêté."},
         ],
         "pieges": [
             "Un cycle toutes les 15 minutes rate parfois certaines mi-temps : sur serveur continu (ou en week-end intense), la fréquence est bien meilleure.",
             "Ne jamais valider une fois la seconde mi-temps reprise si la cote a déjà bougé.",
         ],
-        "quand_ca_sonne": "Uniquement lorsqu'un match suivi sur Pinnacle ET PMU est exactement en pause au moment du scan (EV ≥ +4 %).",
+        "quand_ca_sonne": "Uniquement lorsqu'un match suivi sur Pinnacle ET un book FR (PMU / OlyBet / Vbet) est exactement en pause au moment du scan (EV ≥ +4 %).",
         "lecture_metriques": [
             {"terme": "Pause", "sens": "État exact détecté (Mi-temps, Pause QT, Fin de set) garantissant le chrono arrêté."},
         ],
@@ -311,34 +315,34 @@ FICHES_STRATEGIES: dict[str, dict[str, Any]] = {
         "titre_court": "News Shocks",
         "groupe": "regles_info",
         "groupe_label": "Règles FR, Live & Information",
-        "tagline": "Réagir avant les books FR aux forfaits NBA tardifs et aux gardiens NHL confirmés.",
+        "tagline": "Réagir avant les 5 books FR aux forfaits NBA tardifs et aux gardiens NHL confirmés.",
         "risque_limitation_label": "Moyenne à élevée",
         "risque_limitation_niveau": 3,
         "principe_simple": (
             "En NBA, quand une superstar passe « OUT » 1 heure avant le match, ses coéquipiers prennent immédiatement "
             "plus de tirs et de rebonds (+15 à +25 % d'usage). En NHL, la confirmation d'un gardien remplaçant fait "
-            "grimper les buts attendus. On capte ces infos avant la mise à jour complète des cotes françaises."
+            "grimper les buts attendus. On capte ces infos en croisant les 5 bookmakers FR pour prendre le plus lent à ajuster."
         ),
         "comment_ca_marche": [
             "Le collecteur interroge les bulletins blessures officiels NBA (ESPN Injuries) et les gardiens titulaires NHL (DailyFaceoff).",
-            "Quand un joueur clé passe OUT depuis peu, les lignes props de ses coéquipiers sur les books FR sont croisées avec un bonus d'usage contre le marché US.",
-            "En NHL, si une équipe aligne son gardien #2 à fort taux de buts encaissés, on cherche un décalage sur le Total Plus de buts PMU vs Pinnacle.",
+            "Quand un joueur clé passe OUT depuis peu, les lignes props de ses coéquipiers sur les books FR sont croisées contre le marché US en retenant la meilleure cote.",
+            "En NHL, si une équipe aligne son gardien #2 faible (< 0.895 SV%), on compare les Total Plus de buts sur PMU, Winamax, Betclic, OlyBet et Vbet vs Pinnacle.",
         ],
         "exemple_concret": {
             "titre": "Meneur star annoncé OUT à 23h40 pour un match à 01h00",
             "lignes": [
                 "Les books US coupent ou montent instantanément la ligne Passes du meneur remplaçant.",
-                "Un opérateur FR qui met 5–10 minutes à réagir laisse une cote avec +6 % à +12 % d'avantage mathématique.",
+                "Un des opérateurs FR qui met 5–10 minutes de plus à réagir laisse une cote avec +6 % à +12 % d'avantage mathématique.",
             ],
-            "conclusion": "Plus efficace avec alertes temps réel qu'en pari différé le lendemain.",
+            "conclusion": "Comparer tous les books FR maximise la probabilité d'en attraper au moins un encore en retard.",
         },
         "ou_jouer_france": [
-            {"bookmaker": "Winamax / Unibet / Betclic / PMU", "statut": "Actifs", "detail": "Vérifier impérativement la compo officielle dans les 30 minutes précédant le coup d'envoi."},
+            {"bookmaker": "Winamax / Betclic / OlyBet / Vbet / PMU", "statut": "Comparés en direct", "detail": "Vérifier impérativement la compo officielle dans les 30 minutes précédant le coup d'envoi."},
         ],
         "pieges": [
             "Prendre trop souvent la traîne tardive après annonce officielle est repéré rapidement si les mises sont grosses sur des props isolés.",
         ],
-        "quand_ca_sonne": "Avant les matchs NBA (forfait majeur récent avec décalage FR) ou NHL (gardien remplaçant confirmé créant un Over).",
+        "quand_ca_sonne": "Avant les matchs NBA (forfait majeur récent avec décalage FR) ou NHL (gardien remplaçant confirmé créant un Over sur un des 5 books FR).",
         "lecture_metriques": [
             {"terme": "Tag frais", "sens": "Indique si le forfait vient d'être détecté récemment ou était déjà connu."},
         ],
@@ -349,37 +353,36 @@ FICHES_STRATEGIES: dict[str, dict[str, Any]] = {
         "titre_court": "Boosters & Outrights",
         "groupe": "regles_info",
         "groupe_label": "Règles FR, Live & Information",
-        "tagline": "Combiner des cotes quasi-justes avec bonus cash +10–25 %, convertir les freebets et surveiller Polymarket.",
+        "tagline": "Optimiser Combo Booster sur les 5 books FR, convertir les Freebets au meilleur Score Exact et croiser Polymarket.",
         "risque_limitation_label": "Très faible (combinés) / Moyenne (outrights)",
         "risque_limitation_niveau": 2,
         "principe_simple": (
-            "Trois leviers d'ingénierie réunis : (1) le Combo Booster rajoute 10 % à 25 % de gain CASH gratuit sur "
-            "les combinés de 4+ sélections proches de Pinnacle ; (2) un Freebet rapporte sa cote − 1, donc il faut "
-            "viser des cotes ≥ 5 avec ≥ 70 % de rendement net ; (3) Polymarket donne la proba temps réel des vainqueurs "
-            "de tournois (Outrights) face au PMU."
+            "Trois leviers d'ingénierie réunis : (1) le Combo Booster est calculé séparément sur chacun des 5 books FR "
+            "(pour n'assembler que des sélections d'un même compte !) et seul le meilleur book est simulé ; (2) les Freebets "
+            "comparent tous les Scores Exacts ≥ 5 sur PMU, Winamax, Betclic, OlyBet et Vbet ; (3) Polymarket challenge PMU sur les Outrights."
         ),
         "comment_ca_marche": [
-            "Combo Booster : sélectionne 4 à 6 matchs de ligues différentes presque sans perte face à Pinnacle pour que le bonus cash (+10 à +20 %) rende le combiné positif.",
-            "Conversion Freebet : évalue le rendement réel `(Cote_FR - 1) × P_juste` sur les scores exacts Dixon-Coles à cote ≥ 5.",
-            "Outrights : rapproche les titres de compétitions (ex. vainqueur Ligue des Champions, NBA) entre Polymarket (carnet crypto liquide) et PMU.",
+            "Combo Booster : sélectionne 4 à 5 matchs indépendants à faible perte sur un même bookmaker FR afin que le bonus cash (+10 à +15 %) rende le ticket EV+, puis compare entre les books.",
+            "Conversion Freebet : calcule `(Cote_FR - 1) × P_juste` sur les scores exacts Dixon-Coles de tous les opérateurs FR collectés et retient le meilleur multiplicateur (rendement ≥ 82 %).",
+            "Outrights : rapproche les titres de compétitions (vainqueur Ligue des Champions, NBA) entre Polymarket et PMU.",
         ],
         "exemple_concret": {
-            "titre": "Pourquoi ne jamais jouer un Freebet à cote 1,50",
+            "titre": "Pourquoi comparer les Scores Exacts et Combinés par bookmaker",
             "lignes": [
-                "Un Freebet de 10 € sur une cote juste à 1,50 (66,7 %) ne rapporte en moyenne que 10 × 0,50 × 0,667 = 3,33 € (33 % de conversion).",
-                "Le même Freebet de 10 € sur une cote 9,00 bien placée (ex. 8,5 % de chance réelle) rapporte 8 × 0,085 × 10 = 6,80 € (68 % de conversion) !",
+                "Sur un score exact 2-1 à 8,5 % de chance réelle : PMU affiche 9,50 (72 % de conversion), Betclic 10,00 (76 %), Winamax ou OlyBet 11,50 (89 % de conversion Freebet) !",
+                "Côté Combo Booster, toutes les sélections restent chez le même opérateur afin que le combiné soit réellement jouable tel quel.",
             ],
-            "conclusion": "Toujours vérifier si le bookmaker exclut certains championnats ou fixe une cote mini par jambe (souvent 1,10 à 1,50) pour le Combo Booster.",
+            "conclusion": "Toujours vérifier la cote mini par jambe (souvent 1,10 à 1,50 selon le book) pour activer le palier Combo Booster.",
         },
         "ou_jouer_france": [
-            {"bookmaker": "Winamax Combo Booster / Betclic Multi+ / Unibet MultiMax / PMU CombiMax", "statut": "Tous actifs", "detail": "Paliers cash variables selon le nb de sélections (généralement dès 3–4 matchs foot/tennis)."},
-            {"bookmaker": "PMU / Betclic / Winamax", "statut": "Outrights & Freebets", "detail": "Les marchés long terme (« Vainqueur final ») réagissent lentement aux blessures/tirages face à Polymarket."},
+            {"bookmaker": "Winamax / Betclic / OlyBet / Vbet / PMU", "statut": "Comparés en direct", "detail": "Combinés par bookmaker et Scores Exacts comparés en parallèle sur les 5 opérateurs."},
+            {"bookmaker": "Polymarket vs PMU", "statut": "Outrights", "detail": "Les marchés long terme (« Vainqueur final ») réagissent lentement face au carnet Polymarket."},
         ],
         "pieges": [
             "Sur les Combo Boosters, certaines sélections en dessous de la cote plancher (souvent 1,10 ou 1,50 selon le book) ne comptent pas dans le palier.",
             "Sur les Outrights, le capital est bloqué plusieurs semaines ou mois : à dimensionner petit.",
         ],
-        "quand_ca_sonne": "Dès qu'un panier de 4+ matchs solides rend le Combo Booster EV+, qu'un score exact offre ≥ 70 % de rendement Freebet, ou qu'un Outright Polymarket devance PMU de ≥ 6 %.",
+        "quand_ca_sonne": "Dès qu'un des 5 books forme un Combo Booster +EV, qu'un score exact offre ≥ 82 % de rendement Freebet, ou qu'un Outright Polymarket devance PMU de ≥ 6 %.",
         "lecture_metriques": [
             {"terme": "Conversion Freebet", "sens": "Pourcentage de la valeur faciale d'un pari gratuit réellement récupéré en espérance mathématique."},
             {"terme": "Liq Polymarket", "sens": "Montant en $ échangé sur le contrat Polymarket : plus c'est élevé, plus le prix est crédible."},
@@ -494,7 +497,7 @@ GUIDE_FRANCE_ANJ: dict[str, Any] = {
             "grilles_txt": "Non (arrêt 2019)",
             "ep_2buts": True,
             "ep_mode": "Marché dédié « EarlyWin » (cote réduite)",
-            "ep_note": "Marché séparé Foot +2 buts (et Tennis 1er set 6-0/6-1/6-2). Ne pas confondre avec le 1N2 standard.",
+            "ep_note": "Flux gRPC collecté et comparé en direct (incl. EarlyWin +2, MyCombi et marchés dérivés). Ne pas confondre EarlyWin avec le 1N2 standard.",
             "super_sub": True,
             "super_sub_txt": "Garantie buteur",
             "combo": "Multi+",
@@ -507,7 +510,7 @@ GUIDE_FRANCE_ANJ: dict[str, Any] = {
             "grilles_txt": "Non (Turf = mutualisé chevaux)",
             "ep_2buts": True,
             "ep_mode": "Marché dédié « PMU Play » (cote réduite)",
-            "ep_note": "Le 1N2 standard Kambi/PMU n'inclut PAS EP+2 ; seul le marché spécifique PMU Play l'applique. Zéro limitation sur PMU Turf.",
+            "ep_note": "Flux Kambi collecté et comparé en direct. Le 1N2 standard Kambi/PMU n'inclut PAS EP+2 ; zéro limitation sur PMU Turf.",
             "super_sub": False,
             "super_sub_txt": "Non automatique",
             "combo": "CombiMax",
@@ -545,8 +548,8 @@ GUIDE_FRANCE_ANJ: dict[str, Any] = {
             "grilles": False,
             "grilles_txt": "Non (arrêt avril 2026)",
             "ep_2buts": True,
-            "ep_mode": "Marché dédié (cote réduite)",
-            "ep_note": "Grilles fermées en avril 2026. Early Payout sur marché dédié.",
+            "ep_mode": "Marché dédié EP +2 (MatchResultEP)",
+            "ep_note": "Flux BetConstruct Swarm collecté et comparé en direct (totaux, BTTS, Win to Nil, SGP, EP+2 et pauses Live). Grilles fermées avril 2026.",
             "super_sub": False,
             "super_sub_txt": "Non",
             "combo": "Multi-Boost",
@@ -554,12 +557,12 @@ GUIDE_FRANCE_ANJ: dict[str, Any] = {
             "limitation": "Moyenne",
         },
         {
-            "bookmaker": "Vbet / PokerStars / Betsson",
+            "bookmaker": "Vbet",
             "grilles": False,
             "grilles_txt": "Non",
             "ep_2buts": True,
-            "ep_mode": "Marché dédié selon compétitions",
-            "ep_note": "Opérateurs Kambi / alternatifs : cotes souvent proches de PMU/Betsson, utiles pour multiplier les comptes.",
+            "ep_mode": "Marché dédié EP +2 (MatchResultEP)",
+            "ep_note": "Flux BetConstruct Swarm collecté et comparé en direct (dérivés, SGP, EP+2 et pauses Live) face à PMU, Winamax, Betclic et OlyBet.",
             "super_sub": False,
             "super_sub_txt": "Variable",
             "combo": "Combi Boost",
@@ -628,7 +631,7 @@ def enrichir_pari(pari: dict) -> dict:
             pe = p.get("p_ep2") or p.get("proba_juste")
             if isinstance(pw, (int, float)) and isinstance(pe, (int, float)):
                 p["explication_simple"] = (
-                    f"La règle « +2 buts d'avance » Winamax fait passer la proba de gain de {pw*100:.1f} % à {pe*100:.1f} %, "
+                    f"La règle « +2 buts d'avance » ({bk}) fait passer la proba de gain de {pw*100:.1f} % à {pe*100:.1f} %, "
                     f"rendant la cote {cote:.2f} rentable ({ev_txt} d'EV)."
                 )
             else:
@@ -640,9 +643,14 @@ def enrichir_pari(pari: dict) -> dict:
                     f"Sur Winamax, jouer le 1N2 classique sur {p.get('selection')} à ≥ {cote:.2f} "
                     "(vérifier la pastille « 2 buts d'avance » incluse)."
                 )
+            elif any(x in bk for x in ("Betclic", "Vbet", "OlyBet")):
+                p["comment_jouer"] = (
+                    f"Sur {bk}, sélectionner le marché dédié « +2 buts d'avance » sur {p.get('selection')} à ≥ {cote:.2f} "
+                    "(attention : ce n'est pas le 1N2 classique sans garantie)."
+                )
             else:
                 p["comment_jouer"] = (
-                    "Pari historique v1 (avant branchement direct Winamax) : à ne jouer en réel que sur un 1N2 incluant Early Payout +2 (Winamax)."
+                    f"Jouer sur {bk} le marché éligible Early Payout +2 à cote ≥ {cote:.2f}."
                 )
         elif marche == "RETIREMENT_OPTION":
             p["explication_simple"] = (
@@ -654,24 +662,23 @@ def enrichir_pari(pari: dict) -> dict:
                 f"Match offensif où le transfert sur le remplaçant (« Super Sub ») augmente de ~18 % la probabilité que le pari buteur gagne ({ev_txt} d'EV)."
             )
             p["comment_jouer"] = (
-                f"Comparer les cotes de {p.get('joueur') or 'ce buteur'} sur Winamax (« Garantie remplaçant »), "
-                f"Bet365.fr (« Remplaçant+ ») ou Unibet et ne prendre qu'à ≥ {cote:.2f}."
+                f"Jouer {p.get('joueur') or 'ce buteur'} sur {bk} (Winamax « Garantie remplaçant » / Bet365.fr / Unibet) à ≥ {cote:.2f}."
             )
     elif strat == "derives_modeles":
         p["explication_simple"] = (
-            f"Le modèle calibré sur Pinnacle estime la cote juste à {p.get('cote_juste') or '—'}, contre {cote:.2f} proposé en France ({ev_txt} d'EV)."
+            f"Le modèle calibré sur Pinnacle estime la cote juste à {p.get('cote_juste') or '—'}, contre {cote:.2f} sur {bk} ({ev_txt} d'EV)."
         )
-        p["comment_jouer"] = f"Sur {bk} (ou Winamax/Betclic à cote ≥ {cote:.2f}), sélectionner {p.get('selection')}."
+        p["comment_jouer"] = f"Jouer en priorité sur {bk} à ≥ {cote:.2f} ({p.get('selection')})."
     elif strat == "props_us":
         p["explication_simple"] = (
             f"Écart détecté face au consensus américain FanDuel + DraftKings + Pinnacle (EV {ev_txt})."
         )
-        p["comment_jouer"] = f"Vérifier la ligne {p.get('selection')} sur {bk} / Winamax / Unibet avant l'ajustement."
+        p["comment_jouer"] = f"Vérifier la ligne {p.get('selection')} sur {bk} avant l'ajustement."
     elif strat == "sgp_correlation":
         p["explication_simple"] = (
             f"Combiné même-match dont la corrélation réelle (Dixon-Coles) vaut plus que le multiplicateur affiché à {cote:.2f} ({ev_txt} d'EV)."
         )
-        p["comment_jouer"] = f"Construire ou sélectionner {p.get('selection')} sur {bk} / Winamax MyMatch / Betclic MyCombi."
+        p["comment_jouer"] = f"Construire ou sélectionner {p.get('selection')} sur {bk} à cote ≥ {cote:.2f}."
     elif strat == "live_pauses":
         p["explication_simple"] = (
             f"Cote capturée pendant une pause de match (chrono bloqué) en retard sur Pinnacle Live ({ev_txt} d'EV)."
@@ -687,5 +694,10 @@ def enrichir_pari(pari: dict) -> dict:
             f"Opportunité d'ingénierie (Combo Booster / Freebet haute cote / Outright Polymarket) estimée à {ev_txt} d'EV."
         )
         p["comment_jouer"] = f"Reproduire l'assemblage {p.get('selection')} sur {bk} en vérifiant les paliers de bonus."
+
+    comp = p.get("comparaison_books") or []
+    if isinstance(comp, list) and len(comp) >= 2 and p.get("comment_jouer"):
+        res_comp = " vs ".join(f"{c.get('bookmaker')} @ {float(c.get('cote') or 0):.2f}" for c in comp[:4])
+        p["comment_jouer"] = f"{p['comment_jouer']} · Comparé sur {len(comp)} books : {res_comp}."
 
     return p

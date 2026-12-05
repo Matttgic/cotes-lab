@@ -7,6 +7,7 @@ from ..config import ECART_MIN_PROPS
 from ..correspondance import cle_joueur, memes_matchs
 from ..marge import esperance, mise_kelly
 from ..modeles.props_dist import interpoler_prop
+from ._index import choisir_meilleur_book
 
 ID = "props_us"
 
@@ -25,7 +26,7 @@ def detecter(contexte: dict, bankroll: float = 1000.0) -> list[dict]:
 
     maintenant_iso = datetime.now(timezone.utc).isoformat(timespec="seconds")
 
-    # Regroupe les cotes de référence US/Pinnacle par (sport, cle_joueur, stat, ligne, issue)
+    # Regroupe les cotes de référence US/Pinnacle par (sport, cle_joueur, stat)
     refs_par_cle: dict[tuple[str, str, str], list[dict]] = {}
     for r in us_refs:
         if not r.get("proba_juste") or r.get("ligne") is None:
@@ -37,7 +38,7 @@ def detecter(contexte: dict, bankroll: float = 1000.0) -> list[dict]:
         stat = marche.split(":", 1)[1]
         refs_par_cle.setdefault((str(r.get("sport")), cj, stat), []).append(r)
 
-    paris: list[dict] = []
+    groupes: dict[tuple[str, str, str, float, str], list[dict]] = {}
     for fr in fr_props:
         marche = str(fr.get("marche") or "")
         if not marche.startswith("JOUEUR:"):
@@ -61,7 +62,6 @@ def detecter(contexte: dict, bankroll: float = 1000.0) -> list[dict]:
         interp_probs: list[float] = []
         interp_notes: list[str] = []
 
-        # Regroupe les références du même match
         for r in cands:
             ok, _inv = memes_matchs(
                 fr.get("domicile", ""), fr.get("exterieur", ""), fr.get("debut"),
@@ -93,15 +93,34 @@ def detecter(contexte: dict, bankroll: float = 1000.0) -> list[dict]:
         if not (0.08 <= p_juste <= 0.90):
             continue
         ev = esperance(cote_fr, p_juste)
+        bk = str(fr.get("bookmaker") or "FR")
+        groupes.setdefault((sport, cj, stat, ligne_fr, issue_fr), []).append({
+            "bookmaker": bk,
+            "cote": cote_fr,
+            "ev": ev,
+            "p_juste": p_juste,
+            "methode": methode,
+            "fr": fr,
+        })
+
+    paris: list[dict] = []
+    for (sport, cj, stat, ligne_fr, issue_fr), cands in groupes.items():
+        best, comp = choisir_meilleur_book(cands)
+        if not best:
+            continue
+        ev = float(best["ev"])
         if not (ECART_MIN_PROPS <= ev <= 0.30):
             continue
+        cote_fr = float(best["cote"])
+        p_juste = float(best["p_juste"])
         mise = mise_kelly(cote_fr, p_juste, bankroll=bankroll)
         if mise <= 0:
             continue
 
-        bk = str(fr.get("bookmaker") or "FR")
-        pid = f"{ID}|{bk}|{fr.get('match_id')}|{cj}|{stat}|{ligne_fr}|{issue_fr}"
-        paris.append({
+        fr = best["fr"]
+        bk = best["bookmaker"]
+        pid = f"{ID}|{sport}|{cj}|{stat}|{ligne_fr}|{issue_fr}"
+        pari = {
             "id": pid,
             "strategie": ID,
             "type_pari": "simple",
@@ -112,7 +131,7 @@ def detecter(contexte: dict, bankroll: float = 1000.0) -> list[dict]:
             "exterieur": fr.get("exterieur"),
             "debut": fr.get("debut"),
             "bookmaker": bk,
-            "marche": marche,
+            "marche": str(fr.get("marche")),
             "periode": "MATCH",
             "ligne": ligne_fr,
             "issue": issue_fr,
@@ -126,6 +145,10 @@ def detecter(contexte: dict, bankroll: float = 1000.0) -> list[dict]:
             "statut": "en_cours",
             "profit": None,
             "detecte_le": maintenant_iso,
-            "note": methode,
-        })
+            "note": best["methode"],
+        }
+        if len(comp) >= 2:
+            pari["comparaison_books"] = comp
+        paris.append(pari)
+
     return paris

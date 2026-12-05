@@ -8,7 +8,7 @@ from ..config import COTE_MAX_FREEBET, COTE_MIN_FREEBET, ECART_MIN_OUTRIGHT
 from ..correspondance import normaliser_nom, ressemblance_equipe
 from ..marge import esperance, mise_kelly
 from ..modeles.dixon_coles import matrice_scores
-from ._index import construire_cache_pmu_pin
+from ._index import choisir_meilleur_book, construire_cache_multi_books
 
 ID = "combo_freebets_outrights"
 
@@ -66,24 +66,26 @@ def detecter(contexte: dict, bankroll: float = 1000.0) -> list[dict]:
     jour_str = maintenant_dt.strftime("%Y-%m-%d")
     paris: list[dict] = []
 
-    cache = construire_cache_pmu_pin(contexte)
+    cache = construire_cache_multi_books(contexte)
     paires = cache["paires"]
 
     # ------------------------------------------------------------------
-    # A. Combo Booster +EV (4 à 5 matchs indépendants à faible marge + bonus)
+    # A. Combo Booster +EV : meilleur combiné PAR bookmaker puis sélection du meilleur book FR
     # ------------------------------------------------------------------
-    jambes_candidates: list[dict] = []
+    jambes_par_book: dict[str, dict[str, dict]] = {}
     foot_fits: list[tuple[dict, dict, bool, dict]] = []
 
-    for pmu_m, pin_m, est_inv in paires.values():
-        sport = pmu_m["sport"]
+    for fr_m, pin_m, est_inv in paires.values():
+        sport = fr_m["sport"]
+        pin_mid = pin_m["match_id"]
+        bk_root = str(fr_m.get("bookmaker") or "PMU")
         if sport == "football":
-            fit = cache["fits_foot"].get(pin_m["match_id"])
+            fit = cache["fits_foot"].get(pin_mid)
             if fit:
-                foot_fits.append((pmu_m, pin_m, est_inv, fit))
+                foot_fits.append((fr_m, pin_m, est_inv, fit))
 
         meilleure_jambe = None
-        for l_fr in pmu_m["lignes"]:
+        for l_fr in fr_m["lignes"]:
             m_nom = str(l_fr.get("marche") or "")
             if m_nom not in ("RESULTAT_1N2", "VAINQUEUR", "TOTAL", "HANDICAP"):
                 continue
@@ -106,15 +108,15 @@ def detecter(contexte: dict, bankroll: float = 1000.0) -> list[dict]:
             if not p_pin:
                 continue
             ev_s = esperance(cote, p_pin)
-            # Garde-fou : rejette toute jambe isolée > +12% EV (probable erreur de ligne/sous-match)
             if -0.025 <= ev_s <= 0.12 and (meilleure_jambe is None or ev_s > meilleure_jambe["ev_simple"]):
                 meilleure_jambe = {
                     "sport": sport,
-                    "ligue": pmu_m.get("ligue") or "",
+                    "ligue": fr_m.get("ligue") or "",
                     "match_id": l_fr["match_id"],
-                    "domicile": pmu_m["domicile"],
-                    "exterieur": pmu_m["exterieur"],
-                    "debut": pmu_m.get("debut") or pin_m.get("debut"),
+                    "pin_match_id": pin_mid,
+                    "domicile": fr_m["domicile"],
+                    "exterieur": fr_m["exterieur"],
+                    "debut": fr_m.get("debut") or pin_m.get("debut"),
                     "marche": m_nom,
                     "periode": l_fr.get("periode", "MATCH"),
                     "ligne": l_fr.get("ligne"),
@@ -124,14 +126,20 @@ def detecter(contexte: dict, bankroll: float = 1000.0) -> list[dict]:
                     "ev_simple": ev_s,
                 }
         if meilleure_jambe:
-            jambes_candidates.append(meilleure_jambe)
+            slot = jambes_par_book.setdefault(bk_root, {})
+            prev = slot.get(pin_mid)
+            if prev is None or meilleure_jambe["ev_simple"] > prev["ev_simple"]:
+                slot[pin_mid] = meilleure_jambe
 
-    jambes_candidates.sort(key=lambda x: x["ev_simple"], reverse=True)
-    if len(jambes_candidates) >= 4:
+    combos_cands: list[dict] = []
+    for bk_root, par_pin_legs in jambes_par_book.items():
+        cands = sorted(par_pin_legs.values(), key=lambda x: x["ev_simple"], reverse=True)
+        if len(cands) < 4:
+            continue
         for k_legs in (5, 4):
-            if len(jambes_candidates) < k_legs:
+            if len(cands) < k_legs:
                 continue
-            sel = jambes_candidates[:k_legs]
+            sel = cands[:k_legs]
             cote_brute = 1.0
             p_combo = 1.0
             for j in sel:
@@ -143,45 +151,75 @@ def detecter(contexte: dict, bankroll: float = 1000.0) -> list[dict]:
             if 0.04 <= ev_combo <= 0.45:
                 mise = mise_kelly(cote_boostee, p_combo, bankroll=bankroll, fraction=0.10, plafond_pct=0.015)
                 if mise > 0:
-                    sig = "|".join(sorted(f"{j['match_id']}:{j['marche']}:{j['issue']}" for j in sel))
-                    h_sig = hashlib.sha1(sig.encode()).hexdigest()[:10]
-                    pid = f"{ID}|COMBO{k_legs}|{jour_str}|{h_sig}"
-                    paris.append({
-                        "id": pid,
-                        "strategie": ID,
-                        "type_pari": "combo",
-                        "sport": "multi",
-                        "ligue": f"Combo Booster {k_legs} matchs",
-                        "match_nom": f"Combo {k_legs} sélections (+{int(bonus*100)}%)",
-                        "domicile": sel[0]["domicile"],
-                        "exterieur": f"+{k_legs-1} matchs",
-                        "debut": max(str(j.get("debut") or "") for j in sel),
-                        "bookmaker": "PMU / Combo Booster",
-                        "marche": "COMBO_BOOSTER",
-                        "periode": "MATCH",
-                        "ligne": float(k_legs),
-                        "issue": f"{k_legs}LEGS",
-                        "legs": sel,
-                        "bonus_pct": bonus,
-                        "selection": " + ".join(f"{j['domicile']}({j['issue']}@{j['cote']})" for j in sel),
+                    combos_cands.append({
+                        "bookmaker": f"{bk_root} (Combo Booster)",
+                        "bk_root": bk_root,
+                        "k_legs": k_legs,
+                        "sel": sel,
+                        "bonus": bonus,
+                        "cote_brute": cote_brute,
                         "cote": round(cote_boostee, 2),
-                        "proba_juste": round(p_combo, 5),
-                        "cote_juste": round(1.0 / p_combo, 2),
+                        "p_combo": p_combo,
                         "ev": round(ev_combo, 4),
                         "mise": mise,
-                        "statut": "en_cours",
-                        "profit": None,
-                        "detecte_le": maintenant_iso,
-                        "note": f"Cote brute {cote_brute:.2f} -> {cote_boostee:.2f} (+{int(bonus*100)}% cash)",
                     })
                     break
 
+    if combos_cands:
+        combos_cands.sort(key=lambda x: (-x["ev"], -x["cote"], x["bookmaker"]))
+        best_cb = combos_cands[0]
+        comp_cb = [
+            {"bookmaker": c["bookmaker"], "cote": c["cote"], "ev": c["ev"]}
+            for c in combos_cands
+        ]
+        k_legs = best_cb["k_legs"]
+        sel = best_cb["sel"]
+        bonus = best_cb["bonus"]
+        p_combo = best_cb["p_combo"]
+        sig = "|".join(sorted(f"{j['pin_match_id']}:{j['marche']}:{j['issue']}" for j in sel))
+        h_sig = hashlib.sha1(sig.encode()).hexdigest()[:10]
+        pid = f"{ID}|COMBO{k_legs}|{jour_str}|{h_sig}"
+        pari_cb = {
+            "id": pid,
+            "strategie": ID,
+            "type_pari": "combo",
+            "sport": "multi",
+            "ligue": f"Combo Booster {k_legs} matchs",
+            "match_nom": f"Combo {k_legs} sélections (+{int(bonus*100)}%)",
+            "domicile": sel[0]["domicile"],
+            "exterieur": f"+{k_legs-1} matchs",
+            "debut": max(str(j.get("debut") or "") for j in sel),
+            "bookmaker": best_cb["bookmaker"],
+            "marche": "COMBO_BOOSTER",
+            "periode": "MATCH",
+            "ligne": float(k_legs),
+            "issue": f"{k_legs}LEGS",
+            "legs": sel,
+            "bonus_pct": bonus,
+            "selection": " + ".join(f"{j['domicile']}({j['issue']}@{j['cote']})" for j in sel),
+            "cote": best_cb["cote"],
+            "proba_juste": round(p_combo, 5),
+            "cote_juste": round(1.0 / p_combo, 2),
+            "ev": best_cb["ev"],
+            "mise": best_cb["mise"],
+            "statut": "en_cours",
+            "profit": None,
+            "detecte_le": maintenant_iso,
+            "note": f"Cote brute {best_cb['cote_brute']:.2f} -> {best_cb['cote']:.2f} (+{int(bonus*100)}% cash)",
+        }
+        if len(comp_cb) >= 2:
+            pari_cb["comparaison_books"] = comp_cb
+        paris.append(pari_cb)
+
     # ------------------------------------------------------------------
-    # B. Conversion optimale de Freebets (grosses cotes 5.0-25.0 en value)
+    # B. Conversion optimale de Freebets (grosses cotes 5.0-25.0 sur tous les books FR)
     # ------------------------------------------------------------------
-    for pmu_m, pin_m, est_inv, fit in foot_fits:
+    fb_groupes: dict[tuple[str, int, int], list[dict]] = {}
+    for fr_m, pin_m, est_inv, fit in foot_fits:
+        pin_mid = pin_m["match_id"]
+        root_bk = str(fr_m.get("bookmaker") or "PMU")
         mat = matrice_scores(fit["lam_h"], fit["lam_a"], fit["rho"])
-        for l_fr in pmu_m["lignes"]:
+        for l_fr in fr_m["lignes"]:
             if l_fr.get("marche") != "CORRECT_SCORE":
                 continue
             cote = float(l_fr.get("cote") or 0.0)
@@ -197,35 +235,60 @@ def detecter(contexte: dict, bankroll: float = 1000.0) -> list[dict]:
                 continue
             p_juste = mat[i_p][j_p]
             rendement_fb = (cote - 1.0) * p_juste
-            if rendement_fb < 0.82 or esperance(cote, p_juste) < 0.03:
-                continue
-            pid = f"{ID}|FREEBET|{l_fr['match_id']}|CS|{sc_str}"
-            paris.append({
-                "id": pid,
-                "strategie": ID,
-                "type_pari": "simple",
-                "sport": "football",
-                "ligue": pmu_m.get("ligue") or "",
-                "match_nom": f"{pmu_m['domicile']} - {pmu_m['exterieur']}",
-                "domicile": pmu_m["domicile"],
-                "exterieur": pmu_m["exterieur"],
-                "debut": pmu_m.get("debut") or pin_m.get("debut"),
-                "bookmaker": "PMU (Freebet)",
-                "marche": "CORRECT_SCORE",
-                "periode": "MATCH",
-                "ligne": None,
-                "issue": sc_str,
-                "selection": f"[Freebet {rendement_fb*100:.0f}%] Score exact {sc_str}",
+            ev = esperance(cote, p_juste)
+            fb_groupes.setdefault((pin_mid, i_p, j_p), []).append({
+                "bookmaker": f"{root_bk} (Freebet)",
                 "cote": cote,
-                "proba_juste": round(p_juste, 5),
-                "cote_juste": round(1.0 / max(1e-6, p_juste), 2),
-                "ev": round(esperance(cote, p_juste), 4),
-                "mise": 10.0,
-                "statut": "en_cours",
-                "profit": None,
-                "detecte_le": maintenant_iso,
-                "note": f"Conversion Freebet = {rendement_fb*100:.1f}% (DC)",
+                "ev": ev,
+                "rendement_fb": rendement_fb,
+                "p_juste": p_juste,
+                "sc_str": sc_str,
+                "fr_m": fr_m,
+                "pin_m": pin_m,
             })
+
+    for (pin_mid, i_p, j_p), cands in fb_groupes.items():
+        best, comp = choisir_meilleur_book(cands)
+        if not best:
+            continue
+        if float(best["rendement_fb"]) < 0.82 or float(best["ev"]) < 0.03:
+            continue
+        fr_m = best["fr_m"]
+        pin_m = best["pin_m"]
+        sc_str = best["sc_str"]
+        p_juste = float(best["p_juste"])
+        cote = float(best["cote"])
+        rendement_fb = float(best["rendement_fb"])
+        pid = f"{ID}|FREEBET|{pin_mid}|CS|{i_p}-{j_p}"
+        pari_fb = {
+            "id": pid,
+            "strategie": ID,
+            "type_pari": "simple",
+            "sport": "football",
+            "ligue": fr_m.get("ligue") or pin_m.get("ligue") or "",
+            "match_nom": f"{fr_m['domicile']} - {fr_m['exterieur']}",
+            "domicile": fr_m["domicile"],
+            "exterieur": fr_m["exterieur"],
+            "debut": fr_m.get("debut") or pin_m.get("debut"),
+            "bookmaker": best["bookmaker"],
+            "marche": "CORRECT_SCORE",
+            "periode": "MATCH",
+            "ligne": None,
+            "issue": sc_str,
+            "selection": f"[Freebet {rendement_fb*100:.0f}%] Score exact {sc_str}",
+            "cote": cote,
+            "proba_juste": round(p_juste, 5),
+            "cote_juste": round(1.0 / max(1e-6, p_juste), 2),
+            "ev": round(float(best["ev"]), 4),
+            "mise": 10.0,
+            "statut": "en_cours",
+            "profit": None,
+            "detecte_le": maintenant_iso,
+            "note": f"Conversion Freebet = {rendement_fb*100:.1f}% (DC)",
+        }
+        if len(comp) >= 2:
+            pari_fb["comparaison_books"] = comp
+        paris.append(pari_fb)
 
     # ------------------------------------------------------------------
     # C. Outrights Polymarket vs PMU Kambi (appariement strict par clé canonique)

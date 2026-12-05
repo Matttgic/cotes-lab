@@ -6,7 +6,8 @@ from datetime import datetime, timezone
 from ..config import COTE_MAX_STANDARD, COTE_MIN, ECART_MIN_DERIVES
 from ..marge import esperance, mise_kelly
 from ._index import (
-    construire_cache_pmu_pin,
+    choisir_meilleur_book,
+    construire_cache_multi_books,
     fit_foot_pinnacle as _fit_foot_pinnacle,
     fit_tennis_pinnacle as _fit_tennis_pinnacle,
     grouper_par_match,
@@ -41,16 +42,16 @@ def _inverser_issue_derivee(marche: str, issue: str) -> str:
 
 
 def detecter(contexte: dict, bankroll: float = 1000.0) -> list[dict]:
-    cache = construire_cache_pmu_pin(contexte)
+    cache = construire_cache_multi_books(contexte)
     paires = cache["paires"]
     if not paires:
         return []
 
     maintenant_iso = datetime.now(timezone.utc).isoformat(timespec="seconds")
-    paris: list[dict] = []
+    groupes: dict[tuple, list[dict]] = {}
 
-    for pmu_m, pin_m, est_inv in paires.values():
-        sport = pmu_m["sport"]
+    for fr_m, pin_m, est_inv in paires.values():
+        sport = fr_m["sport"]
         pin_mid = pin_m["match_id"]
         if sport == "football":
             fit = cache["fits_foot"].get(pin_mid)
@@ -88,19 +89,21 @@ def detecter(contexte: dict, bankroll: float = 1000.0) -> list[dict]:
         else:
             continue
 
-        for l in pmu_m["lignes"]:
+        for l in fr_m["lignes"]:
             marche = str(l.get("marche") or "")
             issue_fr = str(l.get("issue") or "")
             cote = float(l.get("cote") or 0.0)
             if not (COTE_MIN <= cote <= COTE_MAX_STANDARD):
                 continue
 
+            periode = str(l.get("periode") or "MATCH")
+            ligne_fr = l.get("ligne")
             issue_pin = _inverser_issue_derivee(marche, issue_fr) if est_inv else issue_fr
             p_juste = None
-            if sport == "tennis" and marche == "JEUX_TOTAL" and l.get("periode") == "SET1":
-                if l.get("ligne") == 9.5:
+            if sport == "tennis" and marche == "JEUX_TOTAL" and periode == "SET1":
+                if ligne_fr == 9.5:
                     p_juste = fit["p_set1_over_95"] if issue_fr == "PLUS" else 1.0 - fit["p_set1_over_95"]
-                elif l.get("ligne") == 10.5:
+                elif ligne_fr == 10.5:
                     p_juste = fit["p_set1_over_105"] if issue_fr == "PLUS" else 1.0 - fit["p_set1_over_105"]
             else:
                 p_juste = map_probas.get((marche, issue_pin))
@@ -108,37 +111,65 @@ def detecter(contexte: dict, bankroll: float = 1000.0) -> list[dict]:
             if p_juste is None or not (0.04 <= p_juste <= 0.94):
                 continue
             ev = esperance(cote, p_juste)
-            if not (ECART_MIN_DERIVES <= ev <= 0.35):
-                continue
-            mise = mise_kelly(cote, p_juste, bankroll=bankroll)
-            if mise <= 0:
-                continue
-
-            pid = f"{ID}|{l['match_id']}|{marche}|{l.get('periode')}|{l.get('ligne')}|{issue_fr}"
-            paris.append({
-                "id": pid,
-                "strategie": ID,
-                "type_pari": "simple",
-                "sport": sport,
-                "ligue": pmu_m.get("ligue") or pin_m.get("ligue") or "",
-                "match_nom": f"{pmu_m['domicile']} - {pmu_m['exterieur']}",
-                "domicile": pmu_m["domicile"],
-                "exterieur": pmu_m["exterieur"],
-                "debut": pmu_m.get("debut") or pin_m.get("debut"),
-                "bookmaker": "PMU",
-                "marche": marche,
-                "periode": l.get("periode", "MATCH"),
-                "ligne": l.get("ligne"),
-                "issue": issue_fr,
-                "selection": l.get("critere") or f"{marche} · {issue_fr}",
+            bk = str(l.get("bookmaker") or fr_m.get("bookmaker") or "FR")
+            cle = (pin_mid, marche, periode, ligne_fr, issue_pin)
+            groupes.setdefault(cle, []).append({
+                "bookmaker": bk,
                 "cote": cote,
-                "proba_juste": round(p_juste, 5),
-                "cote_juste": round(1.0 / p_juste, 3),
-                "ev": round(ev, 4),
-                "mise": mise,
-                "statut": "en_cours",
-                "profit": None,
-                "detecte_le": maintenant_iso,
-                "note": modele_note,
+                "ev": ev,
+                "p_juste": p_juste,
+                "modele_note": modele_note,
+                "fr_m": fr_m,
+                "pin_m": pin_m,
+                "l": l,
             })
+
+    paris: list[dict] = []
+    for (pin_mid, marche, periode, ligne_pin, issue_pin), cands in groupes.items():
+        best, comp = choisir_meilleur_book(cands)
+        if not best:
+            continue
+        ev = float(best["ev"])
+        if not (ECART_MIN_DERIVES <= ev <= 0.35):
+            continue
+        cote = float(best["cote"])
+        p_juste = float(best["p_juste"])
+        mise = mise_kelly(cote, p_juste, bankroll=bankroll)
+        if mise <= 0:
+            continue
+
+        fr_m = best["fr_m"]
+        pin_m = best["pin_m"]
+        l = best["l"]
+        pid = f"{ID}|{pin_mid}|{marche}|{periode}|{ligne_pin}|{issue_pin}"
+        pari = {
+            "id": pid,
+            "strategie": ID,
+            "type_pari": "simple",
+            "sport": fr_m["sport"],
+            "ligue": fr_m.get("ligue") or pin_m.get("ligue") or "",
+            "match_nom": f"{fr_m['domicile']} - {fr_m['exterieur']}",
+            "domicile": fr_m["domicile"],
+            "exterieur": fr_m["exterieur"],
+            "debut": fr_m.get("debut") or pin_m.get("debut"),
+            "bookmaker": best["bookmaker"],
+            "marche": marche,
+            "periode": periode,
+            "ligne": ligne_pin,
+            "issue": str(l.get("issue") or ""),
+            "selection": l.get("critere") or f"{marche} · {l.get('issue')}",
+            "cote": cote,
+            "proba_juste": round(p_juste, 5),
+            "cote_juste": round(1.0 / p_juste, 3),
+            "ev": round(ev, 4),
+            "mise": mise,
+            "statut": "en_cours",
+            "profit": None,
+            "detecte_le": maintenant_iso,
+            "note": best["modele_note"],
+        }
+        if len(comp) >= 2:
+            pari["comparaison_books"] = comp
+        paris.append(pari)
+
     return paris
