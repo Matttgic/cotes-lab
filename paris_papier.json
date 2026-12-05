@@ -1,5 +1,300 @@
 [
  {
+  "id": "combo_freebets_outrights|COMBO4|2026-12-05|a24e4af743",
+  "strategie": "combo_freebets_outrights",
+  "type_pari": "combo",
+  "sport": "multi",
+  "ligue": "Combo Booster 4 matchs",
+  "match_nom": "Combo 4 sélections (+10%)",
+  "domicile": "Pistoia Basket 2000",
+  "exterieur": "+3 matchs",
+  "debut": "2026-12-06T17:00:00+00:00",
+  "bookmaker": "OlyBet (Combo Booster)",
+  "marche": "COMBO_BOOSTER",
+  "periode": "MATCH",
+  "ligne": 4.0,
+  "issue": "4LEGS",
+  "legs": [
+   {
+    "sport": "basket",
+    "ligue": "Serie A2",
+    "match_id": "olybet|31760164",
+    "pin_match_id": "pinnacle|1641502203",
+    "domicile": "Pistoia Basket 2000",
+    "exterieur": "Rinascita Basket Rimini",
+    "debut": "2026-12-06T17:00:00+00:00",
+    "marche": "HANDICAP",
+    "periode": "MATCH",
+    "ligne": 2.5,
+    "issue": "DOM",
+    "cote": 1.9,
+    "proba_juste": 0.579265,
+    "ev_simple": 0.10060350000000007
+   },
+   {
+    "sport": "basket",
+    "ligue": "Serie A2",
+    "match_id": "olybet|31760165",
+    "pin_match_id": "pinnacle|1641502080",
+    "domicile": "Victoria Libertas Pesaro",
+    "exterieur": "New Basket Brindisi",
+    "debut": "2026-12-06T17:00:00+00:00",
+    "marche": "HANDICAP",
+    "periode": "MATCH",
+    "ligne": -2.0,
+    "issue": "EXT",
+    "cote": 1.72,
+    "proba_juste": 0.591602,
+    "ev_simple": 0.017555439999999978
+   },
+   {
+    "sport": "basket",
+    "ligue": "Primera FEB",
+    "match_id": "olybet|31747951",
+    "pin_match_id": "pinnacle|1641689071",
+    "domicile": "Gipuzkoa Basket",
+    "exterieur": "Caja 87 Baloncesto",
+    "debut": "2026-12-06T17:00:00+00:00",
+    "marche": "HANDICAP",
+    "periode": "MATCH",
+    "ligne": 2.0,
+    "issue": "DOM",
+    "cote": 1.72,
+    "proba_juste": 0.588133,
+    "ev_simple": 0.011588759999999976
+   },
+   {
+    "sport": "basket",
+    "ligue": "Primera FEB",
+    "match_id": "olybet|31744957",
+    "pin_match_id": "pinnacle|1641392632",
+    "domicile": "Lucentum Alicante",
+    "exterieur": "Maristas Palencia",
+    "debut": "2026-12-06T11:15:00+00:00",
+    "marche": "HANDICAP",
+    "periode": "MATCH",
+    "ligne": 2.0,
+    "issue": "DOM",
+    "cote": 1.72,
+    "proba_juste": 0.583747,
+    "ev_simple": 0.0040448399999999385
+   }
+  ],
+  "bonus_pct": 0.1,
+  "selection": "Pistoia Basket 2000(DOM@1.9) + Victoria Libertas Pesaro(EXT@1.72) + Gipuzkoa Basket(DOM@1.72) + Lucentum Alicante(DOM@1.72)",
+  "cote": 10.53,
+  "proba_juste": 0.11765,
+  "cote_juste": 8.5,
+  "ev": 0.2395,
+  "mise": 2.51,
+  "statut": "en_cours",
+  "profit": null,
+  "detecte_le": "2026-12-05T22:58:17+00:00",
+  "note": "Cote brute 9.67 -> 10.53 (+10% cash)",
+  "comparaison_books": [
+   {
+    "bookmaker": "OlyBet (Combo Booster)",
+    "cote": 10.53,
+    "ev": 0.2395
+   },
+   {
+    "bookmaker": "Vbet (Combo Booster)",
+    "cote": 12.19,
+    "ev": 0.2246
+   }
+  ]
+ },
+ {
+  "id": "mutualise_fdj|wina|7004289|2121NNN",
+  "strategie": "mutualise_fdj",
+  "type_pari": "grille_winamax",
+  "operateur": "Winamax",
+  "sport": "football",
+  "ligue": "Winamax Grille 7",
+  "match_nom": "Winamax Grille 7 n°4289 (7 matchs)",
+  "domicile": "Winamax Grille 7",
+  "exterieur": "n°4289",
+  "debut": "2026-12-06T05:00:00+00:00",
+  "bookmaker": "Winamax Grilles",
+  "marche": "GRILLE_1N2",
+  "periode": "GRILLE",
+  "ligne": 7.0,
+  "issue": "2121NNN",
+  "selection": "Grille #6 : 2-1-2-1-N-N-N",
+  "produit": "Grille 7",
+  "grid_number": 4289,
+  "pool_id": 7004289,
+  "pronos": [
+   "2",
+   "1",
+   "2",
+   "1",
+   "N",
+   "N",
+   "N"
+  ],
+  "nb_matchs": 7,
+  "nb_pin": 7,
+  "pactole_eur": 1000.0,
+  "mises_nettes_eur": 348.0,
+  "report_eur": 0.0,
+  "nb_grilles_pub": 6,
+  "source_tendance": "6 grilles collectives Winamax",
+  "ratio_pq": 5.29,
+  "heures_restantes": 6.0,
+  "events_detail": [
+   {
+    "num": 1,
+    "domicile": "Sanfrecce Hiroshima",
+    "exterieur": "Vissel Kobe",
+    "debut": "2026-12-06T05:00:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.5041,
+     "2": 0.2618,
+     "N": 0.2341
+    },
+    "q_pub": {
+     "1": 0.5145,
+     "N": 0.2324,
+     "2": 0.2532
+    },
+    "choix": "2",
+    "ratio_choix": 1.03
+   },
+   {
+    "num": 2,
+    "domicile": "Daejeon Citizen",
+    "exterieur": "Ulsan HD FC",
+    "debut": "2026-12-06T05:00:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.4463,
+     "2": 0.2897,
+     "N": 0.264
+    },
+    "q_pub": {
+     "1": 0.3941,
+     "N": 0.3664,
+     "2": 0.2396
+    },
+    "choix": "1",
+    "ratio_choix": 1.13
+   },
+   {
+    "num": 3,
+    "domicile": "Gangwon FC",
+    "exterieur": "FC Séoul",
+    "debut": "2026-12-06T05:00:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.4078,
+     "2": 0.3301,
+     "N": 0.2621
+    },
+    "q_pub": {
+     "1": 0.5548,
+     "N": 0.1721,
+     "2": 0.2731
+    },
+    "choix": "2",
+    "ratio_choix": 1.21
+   },
+   {
+    "num": 4,
+    "domicile": "Jeonbuk Motors",
+    "exterieur": "Incheon United",
+    "debut": "2026-12-06T05:00:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.4324,
+     "2": 0.3084,
+     "N": 0.2593
+    },
+    "q_pub": {
+     "1": 0.3615,
+     "N": 0.3091,
+     "2": 0.3294
+    },
+    "choix": "1",
+    "ratio_choix": 1.2
+   },
+   {
+    "num": 5,
+    "domicile": "Gamba Osaka",
+    "exterieur": "Yokohama F. Marinos",
+    "debut": "2026-12-06T06:00:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.4247,
+     "2": 0.3156,
+     "N": 0.2597
+    },
+    "q_pub": {
+     "1": 0.4593,
+     "N": 0.1836,
+     "2": 0.3571
+    },
+    "choix": "N",
+    "ratio_choix": 1.41
+   },
+   {
+    "num": 6,
+    "domicile": "Kashiwa Reysol",
+    "exterieur": "Avispa Fukuoka",
+    "debut": "2026-12-06T07:00:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.649,
+     "2": 0.1348,
+     "N": 0.2163
+    },
+    "q_pub": {
+     "1": 0.8044,
+     "N": 0.1182,
+     "2": 0.0774
+    },
+    "choix": "N",
+    "ratio_choix": 1.83
+   },
+   {
+    "num": 7,
+    "domicile": "Machida Zelvia",
+    "exterieur": "Fagiano Okayama",
+    "debut": "2026-12-06T07:00:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.5385,
+     "2": 0.1984,
+     "N": 0.263
+    },
+    "q_pub": {
+     "1": 0.6055,
+     "N": 0.2177,
+     "2": 0.1768
+    },
+    "choix": "N",
+    "ratio_choix": 1.21
+   }
+  ],
+  "cote": 6067.99,
+  "proba_juste": 0.00024634,
+  "cote_juste": 4059.45,
+  "ev": 0.4948,
+  "mise": 1.0,
+  "statut": "en_cours",
+  "profit": null,
+  "detecte_le": "2026-12-05T22:58:16+00:00",
+  "note": "P/Q=5.29x | Pin=7/7 | 6 grilles pub. | Garanti=1,000€ | H-6.0h"
+ },
+ {
   "id": "mutualise_fdj|wina|7004289|12N1NNN",
   "strategie": "mutualise_fdj",
   "type_pari": "grille_winamax",
