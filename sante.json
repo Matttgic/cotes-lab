@@ -1,0 +1,72 @@
+{
+ "dernier_cycle": "2026-12-05T12:45:26+00:00",
+ "duree_s": 32.65,
+ "nb_opportunites_cycle": 42,
+ "nb_nouveaux_paris": 42,
+ "nb_paris_regles": 0,
+ "alertes": {
+  "envoyes": 0,
+  "ignores": 0,
+  "erreurs": 0
+ },
+ "sources": [
+  {
+   "source": "Pinnacle",
+   "ok": true,
+   "nb_items": 112510,
+   "details": "111694 pré-match, 0 live, 816 props",
+   "erreurs": [],
+   "duree_s": 10.69
+  },
+  {
+   "source": "PMU Kambi",
+   "ok": true,
+   "nb_items": 2387,
+   "details": "356 matchs, 1746 lignes, 250 props, 391 outrights, 0 matchs en pause",
+   "erreurs": [],
+   "duree_s": 9.56
+  },
+  {
+   "source": "FDJ Grilles",
+   "ok": true,
+   "nb_items": 24,
+   "details": "5 grilles ouvertes, 19 grilles réglées",
+   "erreurs": [],
+   "duree_s": 1.25
+  },
+  {
+   "source": "PMU Turf",
+   "ok": true,
+   "nb_items": 174,
+   "details": "13 courses à venir (174 partants), Betfair=0",
+   "erreurs": [],
+   "duree_s": 7.39
+  },
+  {
+   "source": "Props US (FD/DK)",
+   "ok": true,
+   "nb_items": 438,
+   "details": "FanDuel=380, DraftKings=58, FR(cotes-value)=428",
+   "erreurs": [
+    "DK Rebounds: Timeout: Failed to perform, curl: (28) Resolving timed out after 4001 milliseconds. See https://curl.se/libcurl/c/libcurl-errors."
+   ],
+   "duree_s": 14.13
+  },
+  {
+   "source": "Polymarket",
+   "ok": true,
+   "nb_items": 1007,
+   "details": "1007 sélections outrights liquides",
+   "erreurs": [],
+   "duree_s": 0.76
+  },
+  {
+   "source": "News (ESPN / DailyFaceoff)",
+   "ok": true,
+   "nb_items": 145,
+   "details": "NBA injuries=100, NHL goalies=12, Foot infos=33",
+   "erreurs": [],
+   "duree_s": 0.96
+  }
+ ]
+}

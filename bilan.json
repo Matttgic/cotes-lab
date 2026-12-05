@@ -1,0 +1,291 @@
+{
+ "global": {
+  "nb_paris": 42,
+  "nb_regles": 0,
+  "nb_en_cours": 42,
+  "mises_totales": 0,
+  "gain_net": 0,
+  "roi": 0.0
+ },
+ "strategies": [
+  {
+   "id": "mutualise_fdj",
+   "nom": "Grilles FDJ (Loto Foot / Rugby)",
+   "categorie": "Mutualisé",
+   "description": "Comparaison probabilités Pinnacle vs répartition publique FDJ + estimation partage pactole.",
+   "limitation_anj": "Nulle (jeu mutualisé)",
+   "nb_paris": 24,
+   "nb_regles": 0,
+   "nb_decides": 0,
+   "nb_en_cours": 24,
+   "mises_totales": 0,
+   "gain_net": 0,
+   "bankroll_actuelle": 1000.0,
+   "roi": 0.0,
+   "ev_moyenne": 1.315,
+   "gagnes_reels": 0,
+   "gagnes_attendus": 0,
+   "brier_score": null,
+   "z_score": 0.0,
+   "p_value": 1.0,
+   "clv_moyenne": null,
+   "nb_clv": 0,
+   "statut": "En collecte",
+   "courbe": [
+    {
+     "t": "Départ",
+     "bankroll": 1000.0,
+     "profit_cumule": 0.0
+    }
+   ]
+  },
+  {
+   "id": "mutualise_pmu_turf",
+   "nom": "PMU Hippique (Chutes & Harville / Betfair)",
+   "categorie": "Mutualisé",
+   "description": "Écarts Simple Placé (Harville/Stern) & Simple Gagnant tardifs (+ Betfair Exchange si relais configuré).",
+   "limitation_anj": "Nulle (jeu mutualisé)",
+   "nb_paris": 2,
+   "nb_regles": 0,
+   "nb_decides": 0,
+   "nb_en_cours": 2,
+   "mises_totales": 0,
+   "gain_net": 0,
+   "bankroll_actuelle": 1000.0,
+   "roi": 0.0,
+   "ev_moyenne": 0.1477,
+   "gagnes_reels": 0,
+   "gagnes_attendus": 0,
+   "brier_score": null,
+   "z_score": 0.0,
+   "p_value": 1.0,
+   "clv_moyenne": null,
+   "nb_clv": 0,
+   "statut": "En collecte",
+   "courbe": [
+    {
+     "t": "Départ",
+     "bankroll": 1000.0,
+     "profit_cumule": 0.0
+    }
+   ]
+  },
+  {
+   "id": "derives_modeles",
+   "nom": "Dérivés Dixon-Coles & Markov",
+   "categorie": "Modèles",
+   "description": "Marchés dérivés Foot (Win to Nil, Result+BTTS, Result+O/U) et Tennis (Tie-break, Sets) ancrés sur Pinnacle.",
+   "limitation_anj": "Faible à moyenne",
+   "nb_paris": 0,
+   "nb_regles": 0,
+   "nb_decides": 0,
+   "nb_en_cours": 0,
+   "mises_totales": 0,
+   "gain_net": 0,
+   "bankroll_actuelle": 1000.0,
+   "roi": 0.0,
+   "ev_moyenne": 0.0,
+   "gagnes_reels": 0,
+   "gagnes_attendus": 0,
+   "brier_score": null,
+   "z_score": 0.0,
+   "p_value": 1.0,
+   "clv_moyenne": null,
+   "nb_clv": 0,
+   "statut": "En collecte",
+   "courbe": [
+    {
+     "t": "Départ",
+     "bankroll": 1000.0,
+     "profit_cumule": 0.0
+    }
+   ]
+  },
+  {
+   "id": "props_us",
+   "nom": "Props Joueurs (Consensus US + Interpolation)",
+   "categorie": "Props",
+   "description": "Consensus FanDuel + DraftKings + Pinnacle avec interpolation Binomiale Négative sur lignes décalées.",
+   "limitation_anj": "Faible à moyenne",
+   "nb_paris": 0,
+   "nb_regles": 0,
+   "nb_decides": 0,
+   "nb_en_cours": 0,
+   "mises_totales": 0,
+   "gain_net": 0,
+   "bankroll_actuelle": 1000.0,
+   "roi": 0.0,
+   "ev_moyenne": 0.0,
+   "gagnes_reels": 0,
+   "gagnes_attendus": 0,
+   "brier_score": null,
+   "z_score": 0.0,
+   "p_value": 1.0,
+   "clv_moyenne": null,
+   "nb_clv": 0,
+   "statut": "En collecte",
+   "courbe": [
+    {
+     "t": "Départ",
+     "bankroll": 1000.0,
+     "profit_cumule": 0.0
+    }
+   ]
+  },
+  {
+   "id": "regles_speciales",
+   "nom": "Règles Spéciales (Early Payout / Super Sub)",
+   "categorie": "Règlements",
+   "description": "Gain caché des règles FR (+2 buts Early Payout, Garantie Buteur remplaçant, Abandon Tennis).",
+   "limitation_anj": "Faible",
+   "nb_paris": 16,
+   "nb_regles": 0,
+   "nb_decides": 0,
+   "nb_en_cours": 16,
+   "mises_totales": 0,
+   "gain_net": 0,
+   "bankroll_actuelle": 1000.0,
+   "roi": 0.0,
+   "ev_moyenne": 0.0483,
+   "gagnes_reels": 0,
+   "gagnes_attendus": 0,
+   "brier_score": null,
+   "z_score": 0.0,
+   "p_value": 1.0,
+   "clv_moyenne": null,
+   "nb_clv": 0,
+   "statut": "En collecte",
+   "courbe": [
+    {
+     "t": "Départ",
+     "bankroll": 1000.0,
+     "profit_cumule": 0.0
+    }
+   ]
+  },
+  {
+   "id": "sgp_correlation",
+   "nom": "SGP / Bet Builder (Corrélation)",
+   "categorie": "Corrélations",
+   "description": "Comparaison des combinés pré-construits (Result+BTTS / Result+O2.5) face à la corrélation exacte Dixon-Coles.",
+   "limitation_anj": "Très faible (profil récréatif)",
+   "nb_paris": 0,
+   "nb_regles": 0,
+   "nb_decides": 0,
+   "nb_en_cours": 0,
+   "mises_totales": 0,
+   "gain_net": 0,
+   "bankroll_actuelle": 1000.0,
+   "roi": 0.0,
+   "ev_moyenne": 0.0,
+   "gagnes_reels": 0,
+   "gagnes_attendus": 0,
+   "brier_score": null,
+   "z_score": 0.0,
+   "p_value": 1.0,
+   "clv_moyenne": null,
+   "nb_clv": 0,
+   "statut": "En collecte",
+   "courbe": [
+    {
+     "t": "Départ",
+     "bankroll": 1000.0,
+     "profit_cumule": 0.0
+    }
+   ]
+  },
+  {
+   "id": "live_pauses",
+   "nom": "Live aux Pauses (Zero-Latency)",
+   "categorie": "Live",
+   "description": "Détection strictement pendant les pauses (mi-temps, inter-tiers, fin de set) PMU Live vs Pinnacle Live.",
+   "limitation_anj": "Moyenne",
+   "nb_paris": 0,
+   "nb_regles": 0,
+   "nb_decides": 0,
+   "nb_en_cours": 0,
+   "mises_totales": 0,
+   "gain_net": 0,
+   "bankroll_actuelle": 1000.0,
+   "roi": 0.0,
+   "ev_moyenne": 0.0,
+   "gagnes_reels": 0,
+   "gagnes_attendus": 0,
+   "brier_score": null,
+   "z_score": 0.0,
+   "p_value": 1.0,
+   "clv_moyenne": null,
+   "nb_clv": 0,
+   "statut": "En collecte",
+   "courbe": [
+    {
+     "t": "Départ",
+     "bankroll": 1000.0,
+     "profit_cumule": 0.0
+    }
+   ]
+  },
+  {
+   "id": "news_shocks",
+   "nom": "News Shocks (Blessures NBA, Gardiens NHL, Arbitres)",
+   "categorie": "Information",
+   "description": "Détection amont ESPN NBA Injuries (Usage boost), DailyFaceoff gardiens NHL confirmés et arbitres/compos Foot.",
+   "limitation_anj": "Moyenne à élevée",
+   "nb_paris": 0,
+   "nb_regles": 0,
+   "nb_decides": 0,
+   "nb_en_cours": 0,
+   "mises_totales": 0,
+   "gain_net": 0,
+   "bankroll_actuelle": 1000.0,
+   "roi": 0.0,
+   "ev_moyenne": 0.0,
+   "gagnes_reels": 0,
+   "gagnes_attendus": 0,
+   "brier_score": null,
+   "z_score": 0.0,
+   "p_value": 1.0,
+   "clv_moyenne": null,
+   "nb_clv": 0,
+   "statut": "En collecte",
+   "courbe": [
+    {
+     "t": "Départ",
+     "bankroll": 1000.0,
+     "profit_cumule": 0.0
+    }
+   ]
+  },
+  {
+   "id": "combo_freebets_outrights",
+   "nom": "Combo Booster, Freebets & Outrights",
+   "categorie": "Ingénierie",
+   "description": "Assemblage Combo Booster (+10–25%), conversion Freebets haute cote (≥5) et Outrights Polymarket vs PMU.",
+   "limitation_anj": "Très faible (combinés) / Moyenne",
+   "nb_paris": 0,
+   "nb_regles": 0,
+   "nb_decides": 0,
+   "nb_en_cours": 0,
+   "mises_totales": 0,
+   "gain_net": 0,
+   "bankroll_actuelle": 1000.0,
+   "roi": 0.0,
+   "ev_moyenne": 0.0,
+   "gagnes_reels": 0,
+   "gagnes_attendus": 0,
+   "brier_score": null,
+   "z_score": 0.0,
+   "p_value": 1.0,
+   "clv_moyenne": null,
+   "nb_clv": 0,
+   "statut": "En collecte",
+   "courbe": [
+    {
+     "t": "Départ",
+     "bankroll": 1000.0,
+     "profit_cumule": 0.0
+    }
+   ]
+  }
+ ]
+}
