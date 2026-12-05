@@ -1,9 +1,9 @@
 {
- "dernier_cycle": "2026-12-05T12:45:26+00:00",
- "duree_s": 32.65,
+ "dernier_cycle": "2026-12-05T13:16:45+00:00",
+ "duree_s": 49.46,
  "nb_opportunites_cycle": 42,
- "nb_nouveaux_paris": 42,
- "nb_paris_regles": 0,
+ "nb_nouveaux_paris": 15,
+ "nb_paris_regles": 1,
  "alertes": {
   "envoyes": 0,
   "ignores": 0,
@@ -13,18 +13,26 @@
   {
    "source": "Pinnacle",
    "ok": true,
-   "nb_items": 112510,
-   "details": "111694 pré-match, 0 live, 816 props",
+   "nb_items": 108360,
+   "details": "107544 pré-match, 0 live, 816 props",
    "erreurs": [],
-   "duree_s": 10.69
+   "duree_s": 10.61
   },
   {
    "source": "PMU Kambi",
    "ok": true,
-   "nb_items": 2387,
-   "details": "356 matchs, 1746 lignes, 250 props, 391 outrights, 0 matchs en pause",
+   "nb_items": 2441,
+   "details": "359 matchs, 1703 lignes, 256 props, 391 outrights, 4 matchs en pause",
    "erreurs": [],
-   "duree_s": 9.56
+   "duree_s": 10.26
+  },
+  {
+   "source": "Winamax Direct",
+   "ok": true,
+   "nb_items": 909,
+   "details": "303 matchs 1N2 (303 avec garantie EP incluse)",
+   "erreurs": [],
+   "duree_s": 4.13
   },
   {
    "source": "FDJ Grilles",
@@ -32,15 +40,15 @@
    "nb_items": 24,
    "details": "5 grilles ouvertes, 19 grilles réglées",
    "erreurs": [],
-   "duree_s": 1.25
+   "duree_s": 1.7
   },
   {
    "source": "PMU Turf",
    "ok": true,
-   "nb_items": 174,
-   "details": "13 courses à venir (174 partants), Betfair=0",
+   "nb_items": 185,
+   "details": "13 courses à venir (185 partants), Betfair=0",
    "erreurs": [],
-   "duree_s": 7.39
+   "duree_s": 7.32
   },
   {
    "source": "Props US (FD/DK)",
@@ -48,25 +56,25 @@
    "nb_items": 438,
    "details": "FanDuel=380, DraftKings=58, FR(cotes-value)=428",
    "erreurs": [
-    "DK Rebounds: Timeout: Failed to perform, curl: (28) Resolving timed out after 4001 milliseconds. See https://curl.se/libcurl/c/libcurl-errors."
+    "DK Rebounds: Timeout: Failed to perform, curl: (28) Resolving timed out after 4002 milliseconds. See https://curl.se/libcurl/c/libcurl-errors."
    ],
-   "duree_s": 14.13
+   "duree_s": 13.91
   },
   {
    "source": "Polymarket",
    "ok": true,
-   "nb_items": 1007,
-   "details": "1007 sélections outrights liquides",
+   "nb_items": 961,
+   "details": "961 sélections outrights liquides",
    "erreurs": [],
-   "duree_s": 0.76
+   "duree_s": 1.66
   },
   {
    "source": "News (ESPN / DailyFaceoff)",
    "ok": true,
-   "nb_items": 145,
-   "details": "NBA injuries=100, NHL goalies=12, Foot infos=33",
+   "nb_items": 144,
+   "details": "NBA injuries=100, NHL goalies=12, Foot infos=32",
    "erreurs": [],
-   "duree_s": 0.96
+   "duree_s": 0.7
   }
  ]
 }
