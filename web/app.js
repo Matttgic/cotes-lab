@@ -7,6 +7,7 @@
     opportunites: [],
     paris: [],
     grilles_fdj: [],
+    grilles_winamax: [],
     fiches: {},
     guide_france: {},
   };
@@ -18,6 +19,7 @@
   const OPPS = DATA.opportunites || [];
   const PARIS = DATA.paris || [];
   const GRILLES_FDJ = DATA.grilles_fdj || [];
+  const GRILLES_WINA = DATA.grilles_winamax || [];
 
   const GROUP_ORDER = [
     { id: "mutualise", titre: "I · Jeux mutualisés — Zéro limitation de compte", desc: "Tu joues contre les autres parieurs, jamais contre la limite d'un trader bookmaker." },
@@ -28,6 +30,7 @@
   const PALETTE = ["#146346", "#c8431a", "#1d4b7a", "#8f5804", "#7b2cbf", "#0f766e", "#b45309", "#334155", "#be123c"];
 
   const state = {
+    fdjOpFilter: "all",
     fdjGridKey: null,
     fdjComboIdx: 0,
     oppsQ: "",
@@ -93,19 +96,20 @@
   }
 
   function tagStatutHtml(statut) {
-    if (statut === "Prometteur" || statut === "gagne" || statut === "ACTIF (Référence)") {
+    const st = String(statut || "");
+    if (st === "Prometteur" || st === "gagne" || st.startsWith("ACTIF (Réf")) {
       return `<span class="tag tag-turf">${esc(statut)}</span>`;
     }
-    if (statut === "ACTIF (Seul en ligne)") {
+    if (st.startsWith("ACTIF")) {
       return `<span class="tag tag-plan">${esc(statut)}</span>`;
     }
-    if (statut === "Sous-performant" || statut === "perdu" || String(statut).startsWith("ARRÊTÉ")) {
+    if (st === "Sous-performant" || st === "perdu" || st.startsWith("ARRÊTÉ")) {
       return `<span class="tag tag-terra">${esc(statut)}</span>`;
     }
-    if (statut === "En collecte" || statut === "en_cours") {
-      return `<span class="tag tag-ochre">${esc(statut === "en_cours" ? "En cours" : statut)}</span>`;
+    if (st === "En collecte" || st === "en_cours") {
+      return `<span class="tag tag-ochre">${esc(st === "en_cours" ? "En cours" : st)}</span>`;
     }
-    return `<span class="tag">${esc(statut || "—")}</span>`;
+    return `<span class="tag">${esc(st || "—")}</span>`;
   }
 
   function oppsCountFor(stratId) {
@@ -288,20 +292,28 @@
       </article>`;
   }
 
-  // ---------- Reconstitution bulletin FDJ Loto Foot ----------
+  // ---------- Reconstitution bulletin FDJ Loto Foot & Winamax Grilles ----------
   function buildFdjGridGroups() {
-    const fdjOpps = OPPS.filter((o) => o.strategie === "mutualise_fdj");
+    const gridOpps = OPPS.filter((o) => o.strategie === "mutualise_fdj");
     const byGrid = new Map();
-    fdjOpps.forEach((o) => {
-      const key = `${o.produit || "Loto Foot"}|${o.grid_number || ""}`;
+    gridOpps.forEach((o) => {
+      const isWina = o.type_pari === "grille_winamax" || o.operateur === "Winamax" || String(o.bookmaker || "").includes("Winamax");
+      const operateur = isWina ? "Winamax" : "FDJ";
+      const key = `${operateur}|${o.pool_id || o.grid_number || ""}|${o.produit || ""}`;
       if (!byGrid.has(key)) {
         byGrid.set(key, {
           key,
-          produit: o.produit || "Loto Foot",
+          operateur,
+          pool_id: o.pool_id || null,
+          produit: o.produit || (isWina ? "Grille" : "Loto Foot"),
           grid_number: o.grid_number,
           match_nom: o.match_nom,
           debut: o.debut,
           pactole: o.pactole_eur,
+          report: Number(o.report_eur || 0),
+          mises_nettes: o.mises_nettes_eur != null ? Number(o.mises_nettes_eur) : null,
+          source_tendance: o.source_tendance || "",
+          nb_grilles_pub: o.nb_grilles_pub || 0,
           nb_matchs: o.nb_matchs || (o.pronos ? o.pronos.length : 0),
           combos: [],
         });
@@ -315,8 +327,10 @@
     if (Array.isArray(combo.events_detail) && combo.events_detail.length) {
       return combo.events_detail;
     }
-    const rawGrid = GRILLES_FDJ.find(
-      (g) => String(g.grid_number) === String(gridObj.grid_number) && (!gridObj.produit || g.produit === gridObj.produit)
+    const rawPoolList = gridObj.operateur === "Winamax" ? GRILLES_WINA : GRILLES_FDJ;
+    const rawGrid = rawPoolList.find(
+      (g) => (gridObj.pool_id && g.pool_id === gridObj.pool_id) ||
+        (String(g.grid_number) === String(gridObj.grid_number) && (!gridObj.produit || g.produit === gridObj.produit))
     );
     const pronos = combo.pronos || String(combo.issue || "").split("");
     if (rawGrid && Array.isArray(rawGrid.events) && rawGrid.events.length) {
@@ -351,29 +365,55 @@
   }
 
   function renderFdjTicketExplorer() {
-    const groups = buildFdjGridGroups();
-    if (!groups.length) {
+    const allGroups = buildFdjGridGroups();
+    if (!allGroups.length) {
       return `
         <div class="empty-state">
-          <strong>Aucune grille Loto Foot ouverte avec signal contrarien à cet instant précis.</strong>
-          <p class="small soft" style="margin:6px 0 0">Dès que la FDJ ouvre une grille Loto Foot 7/8/12/15 ou Loto Rugby couverte à ≥ 45 % sur Pinnacle, le bulletin match par match s'affichera ici.</p>
+          <strong>Aucune grille FDJ ou Winamax ouverte avec signal contrarien à cet instant précis.</strong>
+          <p class="small soft" style="margin:6px 0 0">Dès qu'une grille FDJ Loto Foot ou Winamax (7 / 9 / 12) présente un avantage mathématique face à Pinnacle et aux grilles publiques, le bulletin match par match s'affichera ici.</p>
         </div>`;
     }
-    if (!state.fdjGridKey || !groups.some((g) => g.key === state.fdjGridKey)) {
-      state.fdjGridKey = groups[0].key;
+
+    const nbFdj = allGroups.filter((g) => g.operateur === "FDJ").length;
+    const nbWina = allGroups.filter((g) => g.operateur === "Winamax").length;
+    const groups = allGroups.filter((g) => {
+      if (state.fdjOpFilter === "FDJ") return g.operateur === "FDJ";
+      if (state.fdjOpFilter === "Winamax") return g.operateur === "Winamax";
+      return true;
+    });
+    const visibleGroups = groups.length ? groups : allGroups;
+
+    if (!state.fdjGridKey || !visibleGroups.some((g) => g.key === state.fdjGridKey)) {
+      state.fdjGridKey = visibleGroups[0].key;
       state.fdjComboIdx = 0;
     }
-    const curGrid = groups.find((g) => g.key === state.fdjGridKey) || groups[0];
+    const curGrid = visibleGroups.find((g) => g.key === state.fdjGridKey) || visibleGroups[0];
     const combos = curGrid.combos;
     if (state.fdjComboIdx >= combos.length) state.fdjComboIdx = 0;
     const curCombo = combos[state.fdjComboIdx];
     const rows = resolveComboEvents(curCombo, curGrid);
+    const isWina = curGrid.operateur === "Winamax";
 
-    const gridButtons = groups.map((g) => `
-      <button type="button" class="fdj-tab-btn ${g.key === curGrid.key ? "active" : ""}" data-fdj-grid="${esc(g.key)}">
-        <div>${esc(g.produit)} #${esc(g.grid_number)}</div>
-        <div class="small" style="opacity:0.8">${g.combos.length} grilles · fin ${fmtDateParis(g.debut)}</div>
-      </button>`).join("");
+    const opFilters = `
+      <div class="fdj-tabs" style="margin-bottom:4px">
+        <button type="button" class="fdj-combo-btn ${state.fdjOpFilter === "all" ? "active" : ""}" data-fdj-op="all">Toutes (${allGroups.length})</button>
+        <button type="button" class="fdj-combo-btn ${state.fdjOpFilter === "FDJ" ? "active" : ""}" data-fdj-op="FDJ">FDJ Loto Foot (${nbFdj})</button>
+        <button type="button" class="fdj-combo-btn ${state.fdjOpFilter === "Winamax" ? "active" : ""}" data-fdj-op="Winamax">Winamax Grilles (${nbWina})</button>
+      </div>`;
+
+    const gridButtons = visibleGroups.map((g) => {
+      const opTag = g.operateur === "Winamax"
+        ? `<span class="tag tag-terra" style="font-size:10px;padding:1px 5px">WINAMAX</span>`
+        : `<span class="tag tag-plan" style="font-size:10px;padding:1px 5px">FDJ</span>`;
+      const repTag = g.report > 0
+        ? ` <span class="tag tag-turf" style="font-size:10px;padding:1px 5px">Report +${fmtIntEur(g.report)}</span>`
+        : "";
+      return `
+        <button type="button" class="fdj-tab-btn ${g.key === curGrid.key ? "active" : ""}" data-fdj-grid="${esc(g.key)}">
+          <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">${opTag}<span>${esc(g.produit)} #${esc(g.grid_number)}</span>${repTag}</div>
+          <div class="small" style="opacity:0.8;margin-top:3px">${g.combos.length} grilles · fin ${fmtDateParis(g.debut)}</div>
+        </button>`;
+    }).join("");
 
     const comboButtons = combos.map((c, idx) => `
       <button type="button" class="fdj-combo-btn ${idx === state.fdjComboIdx ? "active" : ""}" data-fdj-combo="${idx}">
@@ -400,7 +440,7 @@
               <span style="width:52px;color:var(--plan)">Pinnacle</span>
               <div class="bar-track"><div class="bar-pin" style="width:${Math.min(100, pSel * 100).toFixed(0)}%"></div></div>
               <span style="width:36px;text-align:right">${(pSel * 100).toFixed(0)}%</span>
-            </div>` : `<div class="small muted">Hors Pinnacle (neutre)</div>`}
+            </div>` : `<div class="small muted">${isWina ? "Cote Winamax sans marge" : "Hors Pinnacle (neutre)"}</div>`}
           <div class="bar-line">
             <span style="width:52px">Public</span>
             <div class="bar-track"><div class="bar-pub" style="width:${Math.min(100, qSel * 100).toFixed(0)}%"></div></div>
@@ -428,9 +468,21 @@
         </tr>`;
     }).join("");
 
+    const kickerTxt = isWina
+      ? `Winamax ${curGrid.produit} n°${curGrid.grid_number} · En ligne${curGrid.source_tendance ? ` · ${curGrid.source_tendance}` : ""}`
+      : `${curGrid.produit} #${curGrid.grid_number} · Parions Sport Point de Vente`;
+
+    const winaMetaBar = isWina ? `
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px">
+        <span class="tag">Garanti : ${fmtIntEur(curGrid.pactole)}</span>
+        ${curGrid.mises_nettes != null ? `<span class="tag">Mises actuelles : ${fmtEur(curGrid.mises_nettes, false)}</span>` : ""}
+        ${curGrid.report > 0 ? `<span class="tag tag-turf">Report ajouté : +${fmtIntEur(curGrid.report)}</span>` : ""}
+      </div>` : "";
+
     return `
       <div class="fdj-controls">
-        <div class="small muted"><strong>1. Choisir une grille FDJ ouverte :</strong></div>
+        ${opFilters}
+        <div class="small muted"><strong>1. Choisir une grille ouverte (${isWina ? "Winamax / FDJ" : "FDJ / Winamax"}) :</strong></div>
         <div class="fdj-tabs">${gridButtons}</div>
         <div class="small muted" style="margin-top:4px"><strong>2. Choisir l'une des combinaisons mathématiques recommandées (1 € la grille simple) :</strong></div>
         <div class="fdj-tabs">${comboButtons}</div>
@@ -439,9 +491,10 @@
       <div class="ticket-shell">
         <div class="ticket-banner">
           <div>
-            <div class="section-kicker">${esc(curGrid.produit)} #${esc(curGrid.grid_number)} · Parions Sport Point de Vente</div>
+            <div class="section-kicker">${esc(kickerTxt)}</div>
             <div style="font-family:var(--font-serif);font-size:20px;font-weight:700">${esc(curCombo.selection)}</div>
             <div class="small soft">${esc(curCombo.explication_simple || curCombo.note || "")}</div>
+            ${winaMetaBar}
           </div>
           <div style="text-align:right">
             <div class="mono pos" style="font-size:20px">EV ${fmtPct(curCombo.ev)}</div>
@@ -456,7 +509,7 @@
                 <th>#</th>
                 <th>Rencontre</th>
                 <th>Bulletin (orange = choix contrarien)</th>
-                <th>Probabilité réelle (Pinnacle) vs Public FDJ</th>
+                <th>Probabilité réelle (Pinnacle) vs Public ${isWina ? "Winamax" : "FDJ"}</th>
                 <th>Ratio P/Q du signe</th>
               </tr>
             </thead>
@@ -467,7 +520,7 @@
 
       <div class="how-to-box" style="margin-top:12px">
         <strong>Comment valider en France :</strong> ${esc(curCombo.comment_jouer || "")}
-        <span class="soft"> (Les cases en <strong style="color:var(--terracotta)">terracotta</strong> montrent exactement les résultats où la foule FDJ sous-estime fortement un nul ou un outsider par rapport à Pinnacle.)</span>
+        <span class="soft"> (Les cases en <strong style="color:var(--terracotta)">terracotta</strong> montrent exactement les résultats où la foule sous-estime fortement un nul ou un outsider par rapport à Pinnacle.)</span>
       </div>`;
   }
 
@@ -1104,6 +1157,14 @@
 
   function bindDynamicEvents(route) {
     if (route.page === "strategie" && (route.param === "mutualise_fdj" || (!route.param && STRATS[0]?.id === "mutualise_fdj"))) {
+      appEl.querySelectorAll("[data-fdj-op]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.fdjOpFilter = btn.getAttribute("data-fdj-op") || "all";
+          state.fdjGridKey = null;
+          state.fdjComboIdx = 0;
+          render();
+        });
+      });
       appEl.querySelectorAll("[data-fdj-grid]").forEach((btn) => {
         btn.addEventListener("click", () => {
           state.fdjGridKey = btn.getAttribute("data-fdj-grid");

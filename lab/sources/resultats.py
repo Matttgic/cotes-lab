@@ -405,6 +405,7 @@ def regler_paris(
     paris: list[dict],
     *,
     fdj_terminees: list[dict] | None = None,
+    winamax_terminees: list[dict] | None = None,
     http: HttpClient | None = None,
 ) -> tuple[list[dict], int]:
     """Tente de régler tous les paris ``en_cours`` sans jamais altérer ceux déjà réglés."""
@@ -417,6 +418,11 @@ def regler_paris(
         (str(g.get("produit") or ""), g.get("grid_number")): g
         for g in (fdj_terminees or [])
         if g.get("grid_number") is not None
+    }
+    wina_index = {
+        int(g["pool_id"]): g
+        for g in (winamax_terminees or [])
+        if g.get("pool_id") is not None
     }
 
     maintenant_dt = datetime.now(timezone.utc)
@@ -448,6 +454,34 @@ def regler_paris(
             )
             gain_brut = 0.0
             for wr in g.get("winranks") or []:
+                if wr.get("rang") == bonnes:
+                    gain_brut = float(wr.get("rapport_eur") or 0.0)
+                    break
+            p["bonnes_reponses"] = bonnes
+            p["statut"] = "gagne" if gain_brut > 0.0 else "perdu"
+            p["profit"] = round(gain_brut - float(p["mise"]), 2)
+            p["regle_le"] = maintenant_iso
+            nb_regles += 1
+            out.append(p)
+            continue
+
+        # 1b. Grilles Winamax
+        if tp == "grille_winamax":
+            pid_raw = p.get("pool_id")
+            g = wina_index.get(int(pid_raw)) if pid_raw is not None else None
+            if not g:
+                out.append(p)
+                continue
+            events = g.get("events") or []
+            if len(events) != len(p.get("pronos") or []) or any(not e.get("result") for e in events):
+                out.append(p)
+                continue
+            bonnes = sum(
+                1 for prono, ev in zip(p["pronos"], events)
+                if str(ev["result"]).upper() in str(prono).upper()
+            )
+            gain_brut = 0.0
+            for wr in g.get("payout") or []:
                 if wr.get("rang") == bonnes:
                     gain_brut = float(wr.get("rapport_eur") or 0.0)
                     break

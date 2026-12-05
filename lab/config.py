@@ -40,9 +40,9 @@ class MetaStrategie:
 STRATEGIES_META: dict[str, MetaStrategie] = {
     "mutualise_fdj": MetaStrategie(
         id="mutualise_fdj",
-        nom="Grilles FDJ (Loto Foot / Rugby)",
+        nom="Grilles Mutualisées (FDJ & Winamax)",
         categorie="Mutualisé",
-        description="Comparaison probabilités Pinnacle vs répartition publique FDJ + estimation partage pactole.",
+        description="Grilles FDJ Loto Foot et Winamax (7/9/12) : probabilités Pinnacle vs foule publique + reports/overlays.",
         limitation_anj="Nulle (jeu mutualisé)",
         mise_mode="grille_unitaire",
     ),

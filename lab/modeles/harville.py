@@ -77,3 +77,55 @@ def esperance_combinaison_fdj(
     else:
         part_moyenne = (1.0 - math.exp(-lam)) / lam
     return p_combo * pool * part_moyenne
+
+
+_PARTS_RANGS_WINAMAX: dict[int, tuple[tuple[int, float], ...]] = {
+    7: ((0, 0.50), (1, 0.50)),
+    9: ((0, 0.50), (1, 0.25), (2, 0.25)),
+    12: ((0, 0.40), (1, 0.20), (2, 0.20), (3, 0.20)),
+}
+
+
+def _probas_erreurs_dp(probas_matchs: list[float], max_err: int) -> list[float]:
+    dp = [1.0] + [0.0] * max_err
+    for p in probas_matchs:
+        ndp = [0.0] * (max_err + 1)
+        for k in range(max_err + 1):
+            ndp[k] += dp[k] * p
+            if k + 1 <= max_err:
+                ndp[k + 1] += dp[k] * (1.0 - p)
+        dp = ndp
+    return dp
+
+
+def esperance_combinaison_winamax(
+    match_probs: list[dict[str, float]],
+    match_public: list[dict[str, float]],
+    pronos: list[str],
+    prizepool_est: float,
+    nb_grilles_estime: float,
+) -> float:
+    """Espérance de gain brut (pour 1 € misé) d'une grille simple Winamax sur tous ses rangs payés."""
+    n = len(pronos)
+    if n == 0 or prizepool_est <= 0.0 or nb_grilles_estime <= 0.0:
+        return 0.0
+
+    p_list = [max(0.015, min(0.985, float(mp.get(ch, 0.33)))) for mp, ch in zip(match_probs, pronos)]
+    q_list = [max(0.015, min(0.985, float(mq.get(ch, 0.33)))) for mq, ch in zip(match_public, pronos)]
+
+    parts = _PARTS_RANGS_WINAMAX.get(n, ((0, 0.50), (1, 0.50)))
+    max_err = max(err for err, _w in parts)
+
+    dp_p = _probas_erreurs_dp(p_list, max_err)
+    dp_q = _probas_erreurs_dp(q_list, max_err)
+
+    esp = 0.0
+    for err, part_pool in parts:
+        p_rank = dp_p[err]
+        q_rank = dp_q[err]
+        lam = nb_grilles_estime * q_rank
+        facteur = 1.0 if lam < 1e-6 else (1.0 - math.exp(-lam)) / lam
+        esp += p_rank * (prizepool_est * part_pool) * facteur
+
+    return esp
+

@@ -84,11 +84,20 @@ def executer_cycle(dossier_donnees: Path, *, envoyer_pushover: bool = True) -> d
     dossier_donnees.mkdir(parents=True, exist_ok=True)
     maintenant_iso = datetime.now(timezone.utc).isoformat(timespec="seconds")
 
+    # Lit les paris existants dès le début pour identifier les grilles Winamax à régler
+    chemin_paris = dossier_donnees / "paris_papier.json"
+    existants: list[dict] = lire_json(chemin_paris, [])
+    pool_ids_wina = [
+        int(p["pool_id"])
+        for p in existants
+        if p.get("statut") == "en_cours" and p.get("type_pari") == "grille_winamax" and p.get("pool_id")
+    ]
+
     # 1. Collecte parallèle de toutes les sources (chacune avec son propre client HTTP thread-safe)
     taches = {
         "pinnacle": lambda: pinnacle.collecter(HttpClient(timeout=25.0), horizon_heures=HORIZON_HEURES, inclure_live=True),
         "kambi_pmu": lambda: kambi_pmu.collecter(HttpClient(timeout=12.0), horizon_heures=HORIZON_HEURES),
-        "winamax": lambda: winamax.collecter(horizon_heures=HORIZON_HEURES),
+        "winamax": lambda: winamax.collecter(horizon_heures=HORIZON_HEURES, pool_ids_reglement=pool_ids_wina),
         "fdj": lambda: fdj_grilles.collecter(HttpClient(timeout=12.0)),
         "pmu_turf": lambda: pmu_turf.collecter(HttpClient(timeout=10.0)),
         "fanduel_dk": lambda: fanduel_dk.collecter(HttpClient(timeout=10.0)),
@@ -119,9 +128,7 @@ def executer_cycle(dossier_donnees: Path, *, envoyer_pushover: bool = True) -> d
                     "duree_s": 0.0,
                 })
 
-    # 2. Lit les paris existants & calcule les bankrolls courantes par stratégie
-    chemin_paris = dossier_donnees / "paris_papier.json"
-    existants: list[dict] = lire_json(chemin_paris, [])
+    # 2. Calcule les bankrolls courantes par stratégie
     bilan_avant = calculer_bilans(existants)
     bankroll_par_strat = {
         s["id"]: max(200.0, float(s.get("bankroll_actuelle") or BANKROLL_INITIALE))
@@ -155,10 +162,11 @@ def executer_cycle(dossier_donnees: Path, *, envoyer_pushover: bool = True) -> d
     tous_paris, nb_nouveaux = fusionner_paris(existants, opportunites_cycle)
     nouveaux_paris = [p for p in tous_paris if str(p.get("id") or "") not in ids_avant]
 
-    # 5. Règlement automatique
+    # 5. Règlement automatique (FDJ + Winamax Grilles + PMU Turf + ESPN)
     tous_paris, nb_regles = resultats.regler_paris(
         tous_paris,
         fdj_terminees=(contexte.get("fdj") or {}).get("terminees") or [],
+        winamax_terminees=(contexte.get("winamax") or {}).get("grilles_terminees") or [],
         http=HttpClient(timeout=10.0),
     )
 
@@ -184,6 +192,7 @@ def executer_cycle(dossier_donnees: Path, *, envoyer_pushover: bool = True) -> d
     ecrire_json(chemin_paris, tous_paris)
     ecrire_json(dossier_donnees / "opportunites_actuelles.json", opportunites_cycle)
     ecrire_json(dossier_donnees / "grilles_fdj.json", (contexte.get("fdj") or {}).get("ouvertes") or [])
+    ecrire_json(dossier_donnees / "grilles_winamax.json", (contexte.get("winamax") or {}).get("grilles_ouvertes") or [])
     ecrire_json(dossier_donnees / "bilan.json", bilan)
     ecrire_json(dossier_donnees / "sante.json", sante)
 
@@ -199,9 +208,16 @@ def executer_reglement_seul(dossier_donnees: Path) -> dict[str, Any]:
     chemin_paris = dossier_donnees / "paris_papier.json"
     existants: list[dict] = lire_json(chemin_paris, [])
     fdj = fdj_grilles.collecter(HttpClient(timeout=12.0))
+    pool_ids_wina = [
+        int(p["pool_id"])
+        for p in existants
+        if p.get("statut") == "en_cours" and p.get("type_pari") == "grille_winamax" and p.get("pool_id")
+    ]
+    wina_terminees = winamax.lire_grilles_terminees(pool_ids_wina)
     tous_paris, nb_regles = resultats.regler_paris(
         existants,
         fdj_terminees=fdj.get("terminees") or [],
+        winamax_terminees=wina_terminees,
         http=HttpClient(timeout=10.0),
     )
     bilan = calculer_bilans(tous_paris)

@@ -11,48 +11,48 @@ from typing import Any
 FICHES_STRATEGIES: dict[str, dict[str, Any]] = {
     "mutualise_fdj": {
         "id": "mutualise_fdj",
-        "nom": "Grilles FDJ (Loto Foot / Rugby)",
-        "titre_court": "Grilles Loto Foot",
+        "nom": "Grilles Mutualisées (FDJ & Winamax)",
+        "titre_court": "Grilles FDJ & Winamax",
         "groupe": "mutualise",
         "groupe_label": "Jeux mutualisés · Zéro limitation",
-        "tagline": "Battre la foule en jouant des grilles mathématiques contre les amateurs FDJ.",
-        "risque_limitation_label": "Nulle (jeu anonyme / mutualisé)",
+        "tagline": "Battre la foule sur les grilles FDJ Loto Foot et Winamax (7/9/12) grâce à Pinnacle.",
+        "risque_limitation_label": "Nulle (jeu mutualisé)",
         "risque_limitation_niveau": 1,
         "principe_simple": (
-            "Au Loto Foot, la FDJ prélève ~30 % de marge et redistribue le reste entre les gagnants. "
-            "Comme 90 % des joueurs cochent les mêmes favoris télévisés, une grille légèrement contrarienne "
-            "repérée grâce aux vraies cotes Pinnacle offre parfois une espérance de gain positive — surtout "
-            "les soirs de gros pactole."
+            "Au Loto Foot FDJ comme sur les Grilles Winamax (7, 9 Ligue 1, 12), tu joues contre la masse des "
+            "autres parieurs, pas contre un trader. Comme la foule surjoue les favoris télévisés, les grilles "
+            "légèrement contrariennes identifiées face aux cotes Pinnacle — et plus encore les soirs de gros "
+            "pactole ou de report ajouté (carryover) sur Winamax — obtiennent une espérance de gain positive."
         ),
         "comment_ca_marche": [
-            "On récupère la répartition publique exacte affichée sur Parions Sport Point de Vente (ex. 78 % des joueurs jouent PSG vainqueur).",
-            "On compare match par match avec la probabilité réelle sans marge calculée depuis Pinnacle (le marché mondial le plus précis).",
-            "Un algorithme de recherche (« beam search ») construit les 8 grilles simples maximisant le rapport P(Pinnacle) / Q(Public), c'est-à-dire presque aussi probables que les grilles classiques mais jouées par 2 à 3 fois moins de monde.",
-            "On estime le partage de cagnotte (avec bonus lors des super pactoles 100 k€ – 1,5 M€) pour ne retenir que les grilles à espérance positive.",
+            "FDJ : on lit la répartition publique exacte des % joués sur Parions Sport Point de Vente. Winamax : on récupère en direct les grilles collectives publiques partagées (jusqu'à 80–100+ tickets) pour estimer empiriquement les choix du public.",
+            "On compare match par match avec la probabilité réelle sans marge calculée depuis Pinnacle.",
+            "Un algorithme de recherche (« beam search ») construit les meilleures grilles simples maximisant P(Pinnacle) / Q(Public).",
+            "On calcule l'espérance de gain multi-rangs (y compris reports ajoutés Winamax et pactoles FDJ) et on suit le règlement officiel rang par rang.",
         ],
         "exemple_concret": {
-            "titre": "Exemple réel type : un nul ignoré sur Loto Foot 15",
+            "titre": "Exemple réel type : foule FDJ/Winamax vs Pinnacle + Report",
             "lignes": [
-                "Match A : le public FDJ met 76 % sur Domicile, Pinnacle ne donne que 58 % → le Nul ou Extérieur rapporte beaucoup plus en partage de rang.",
-                "Sur 15 matchs, si 4 ou 5 matchs ont ce biais, une grille a 2,3× plus de chances d'arriver que sa part dans la masse des tickets joués (P/Q = 2,30×).",
-                "En cas de 14 ou 15/15, on partage le pactole avec très peu d'autres gagnants au lieu de toucher quelques euros.",
+                "Sur Winamax Grille 12 n°417 : +3 942 € de report s'ajoutent à la cagnotte, et 87 % des grilles collectives cochent Lyon à l'extérieur alors que Pinnacle le donne nettement plus bas.",
+                "Un nul ou léger contre-pied contrarien fait passer P/Q au-dessus de 2,0× : en cas de rang 11 ou 12/12, très peu d'autres tickets partagent la cagnotte.",
+                "Le simulateur suit et règle aussi bien les grilles FDJ (rapports winranks) que les grilles Winamax (rapports officiels payout).",
             ],
-            "conclusion": "Zéro risque de limitation de compte : les grilles sont anonymes et la FDJ prend sa commission fixe quelle que soit l'issue.",
+            "conclusion": "Zéro risque de limitation : la FDJ et Winamax prennent une commission fixe sur la masse et ne limitent jamais sur les grilles.",
         },
         "ou_jouer_france": [
-            {"bookmaker": "Parions Sport Point de Vente (FDJ)", "statut": "Recommandé · Collecté", "detail": "Seul détenteur du Loto Foot 7/8/12/15. Prépare ta grille en ligne/appli puis scanne le QR code chez un buraliste (même depuis la fusion Parions Sport en Ligne → Unibet)."},
-            {"bookmaker": "Winamax Grilles", "statut": "Complément en ligne", "detail": "Seul bookmaker en ligne encore actif sur les grilles en déc. 2026 (Grille 7, 9, 12 + collectives). Utile pour jouer 100 % en ligne, sans API publique de % joués."},
+            {"bookmaker": "Parions Sport Point de Vente (FDJ)", "statut": "Collecté en direct", "detail": "Loto Foot 7/8/12/15, Loto Rugby 7. Prépare ta grille en ligne puis scanne le QR code chez un buraliste."},
+            {"bookmaker": "Winamax Grilles", "statut": "Collecté en direct", "detail": "Seul opérateur 100 % en ligne en déc. 2026 : Grille 7, Grille 9 Ligue 1, Grille 12 (reports fréquents) et grilles collectives."},
             {"bookmaker": "NetBet / OlyBet / Betclic", "statut": "Arrêté", "detail": "NetBet, OlyBet, Feelingbet et Genybet ont fermé leurs grilles en avril 2026 ; Betclic a arrêté en 2019."},
         ],
         "pieges": [
-            "Variance élevée sur les Loto Foot 12 et 15 : en mise réelle, il faut un grand volume ou des systèmes réduits collectifs, d'où le test papier à 1 € par grille.",
-            "Sur les 15/15, un match sans couverture Pinnacle (coupe exotique ou handicap spécial) réduit la précision : vérifie l'indicateur « Couverture Pin ».",
+            "Sur les grilles Winamax tout juste ouvertes (peu de grilles publiques disponibles), l'algorithme filtre automatiquement pour éviter de faux signaux sans volume.",
+            "Variance élevée sur les 12 et 15 matchs : ne pas juger sur 2 ou 3 grilles, et diversifier ou jouer en groupe collectif si tu mises en réel.",
         ],
-        "quand_ca_sonne": "Dès qu'une grille Loto Foot 7/8/12/15 ou Loto Rugby est ouverte avec au moins 45 % des matchs cotés sur Pinnacle et P/Q ≥ 1,15 (idéalement P/Q ≥ 1,8 sur pactole ≥ 100 k€).",
+        "quand_ca_sonne": "Dès qu'une grille FDJ ou Winamax (7/9/12) ouverte présente une couverture Pinnacle suffisante avec P/Q élevé, un report ajouté ou un gros garanti.",
         "lecture_metriques": [
-            {"terme": "P/Q", "sens": "Rapport entre probabilité réelle (Pinnacle) et popularité publique (FDJ). À partir de 1,8×, tu bats fortement la foule."},
-            {"terme": "Couverture Pin", "sens": "Nombre de matchs de la grille trouvés sur Pinnacle (ex. 14/15). Plus c'est proche de 100 %, plus l'analyse est fiable."},
-            {"terme": "Pactole", "sens": "Cagnotte garantie ou estimée par FDJ au rang 1."},
+            {"terme": "P/Q", "sens": "Rapport entre probabilité réelle (Pinnacle) et popularité publique (FDJ ou Winamax). À partir de 1,8×, tu bats fortement la foule."},
+            {"terme": "Report ajouté", "sens": "Cagnotte reportée d'une grille Winamax précédente sans gagnant au rang 1 (baisse mécaniquement la marge et crée des overlays)."},
+            {"terme": "Garanti / Pactole", "sens": "Cagnotte minimale garantie au partage entre gagnants."},
         ],
     },
     "mutualise_pmu_turf": {
@@ -421,10 +421,10 @@ GUIDE_FRANCE_ANJ: dict[str, Any] = {
         },
         {
             "operateur": "Winamax Grilles",
-            "statut": "ACTIF (Seul en ligne)",
+            "statut": "ACTIF (Seul en ligne · Collecté)",
             "type": "Mutualisé 100 % en ligne",
             "produits": "Grille 7 · Grille 9 Ligue 1 · Grille 12 · Grilles collectives",
-            "detail": "Dernier opérateur en ligne ANJ à maintenir de vraies grilles parimutuel en déc. 2026 (cagnottes jusqu'à 100 000 €+ et jeu d'équipe). Ne publie pas les % joués sans session ouverte.",
+            "detail": "Dernier opérateur en ligne ANJ à maintenir de vraies grilles parimutuel en déc. 2026 (reports/carryovers fréquents et cagnottes garanties). Collecté en direct par cotes-lab via les grilles collectives publiques et réglé sur les rapports officiels.",
         },
         {
             "operateur": "NetBet / OlyBet / Feelingbet / Genybet",
@@ -594,14 +594,27 @@ def enrichir_pari(pari: dict) -> dict:
         rpq = p.get("ratio_pq")
         pact = p.get("pactole_eur")
         rpq_txt = f" ({rpq:.2f}× plus probable que sa popularité)" if rpq else ""
-        pact_txt = f" avec pactole de {int(pact):,} €".replace(",", " ") if pact else ""
-        p["explication_simple"] = (
-            f"Combinaison construite contre les biais du public FDJ{rpq_txt}{pact_txt} → EV estimée {ev_txt}."
-        )
-        p["comment_jouer"] = (
-            f"Ouvrir {p.get('produit') or 'Loto Foot'} #{p.get('grid_number') or ''} sur Parions Sport Point de Vente, "
-            "cocher les signes du bulletin ci-dessous et scanner le QR code en tabac (1 € la grille simple)."
-        )
+        pact_txt = f" avec cagnotte de {int(pact):,} €".replace(",", " ") if pact else ""
+        if p.get("type_pari") == "grille_winamax" or "Winamax" in bk:
+            rep = float(p.get("report_eur") or 0.0)
+            rep_txt = f" et report de +{int(rep):,} €".replace(",", " ") if rep > 0 else ""
+            nb_pub = int(p.get("nb_grilles_pub") or 0)
+            src_txt = f" ({nb_pub} grilles collectives observées)" if nb_pub > 0 else ""
+            p["explication_simple"] = (
+                f"Grille Winamax optimisée contre le public{src_txt}{rpq_txt}{rep_txt}{pact_txt} → EV estimée {ev_txt}."
+            )
+            p["comment_jouer"] = (
+                f"Ouvrir {p.get('produit') or 'Grilles'} n°{p.get('grid_number') or ''} sur Winamax (section Paris sportifs → Grilles), "
+                "cocher les signes du bulletin ci-dessous pour 1 € (ou partager en grille collective)."
+            )
+        else:
+            p["explication_simple"] = (
+                f"Combinaison construite contre les biais du public FDJ{rpq_txt}{pact_txt} → EV estimée {ev_txt}."
+            )
+            p["comment_jouer"] = (
+                f"Ouvrir {p.get('produit') or 'Loto Foot'} #{p.get('grid_number') or ''} sur Parions Sport Point de Vente, "
+                "cocher les signes du bulletin ci-dessous et scanner le QR code en tabac (1 € la grille simple)."
+            )
     elif strat == "mutualise_pmu_turf":
         p["explication_simple"] = (
             f"Chute tardive de cote avant le départ sur un cheval soutenu dans la masse PMU (EV estimée {ev_txt})."

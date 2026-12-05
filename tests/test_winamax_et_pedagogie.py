@@ -7,7 +7,13 @@ from lab.config import STRATEGIES_META
 from lab.modeles.dixon_coles import probas_derivees
 from lab.pedagogie import FICHES_STRATEGIES, GUIDE_FRANCE_ANJ, enrichir_pari
 from lab.site import construire_site
-from lab.sources.winamax import parser_reponses_winamax
+from lab.sources import resultats
+from lab.sources.winamax import (
+    calculer_repartition_winamax,
+    decoder_bitmask_grille,
+    normaliser_grille_winamax,
+    parser_reponses_winamax,
+)
 from lab.strategies import mutualise_fdj, regles_speciales
 
 
@@ -167,8 +173,109 @@ def test_fdj_events_detail_et_pedagogie_et_site(tmp_path):
     (donnees / "paris_papier.json").write_text(json.dumps(res_fdj[:1]), encoding="utf-8")
     (donnees / "opportunites_actuelles.json").write_text(json.dumps(res_fdj[:1]), encoding="utf-8")
     (donnees / "grilles_fdj.json").write_text(json.dumps([{"grid_number": 999, "produit": "Loto Foot 7", "events": events}]), encoding="utf-8")
+    (donnees / "grilles_winamax.json").write_text("[]", encoding="utf-8")
     construire_site(donnees, sortie)
     html = (sortie / "index.html").read_text(encoding="utf-8")
     assert "COTES·LAB" in html
     assert "Winamax" in html
     assert "Unibet" in html
+
+
+def test_decoder_bitmask_winamax_reel():
+    # Véritable strPoolResult relevé sur Grille 7 n°4286 : [1, N, 1, 1, 1, N, N]
+    res = decoder_bitmask_grille("010010100100100010100", 7)
+    assert [r[0] for r in res] == ["1", "N", "1", "1", "1", "N", "N"]
+    assert decoder_bitmask_grille("0", 7) == []
+    multi = decoder_bitmask_grille("111110100", 3)
+    assert multi == [["1"], ["1", "N"], ["1", "N", "2"]]
+
+
+def test_grilles_winamax_collecte_detection_et_reglement():
+    deb_dt = datetime.now(timezone.utc) + timedelta(hours=10)
+    deb_ts = int(deb_dt.timestamp())
+    deb_iso = deb_dt.isoformat()
+
+    clubs = [
+        ("Arsenal", "Chelsea"), ("Lyon", "Brest"), ("Inter", "Roma"), ("Ajax", "PSV"),
+        ("Porto", "Braga"), ("Lille", "Rennes"), ("Milan", "Napoli"), ("Bordeaux", "Metz"),
+        ("Valence", "Betis"), ("Seville", "Getafe"), ("Celtic", "Rangers"), ("Leipzig", "Bochum"),
+    ]
+    mids = [1000 + i for i in range(12)]
+    matches_map = {}
+    pin_lines = []
+    for i, mid in enumerate(mids):
+        dom, ext = clubs[i]
+        matches_map[str(mid)] = {
+            "matchId": mid,
+            "status": "PREMATCH",
+            "matchStart": deb_ts,
+            "competitor1Name": dom,
+            "competitor2Name": ext,
+            "odds1": 1.85,
+            "oddsX": 3.5,
+            "odds2": 3.6,
+        }
+        p1, pn, p2 = (0.35, 0.35, 0.30) if i >= 7 else (0.52, 0.26, 0.22)
+        for iss, pr in (("DOM", p1), ("NUL", pn), ("EXT", p2)):
+            pin_lines.append({
+                "match_id": f"pinw{i}", "sport": "football", "domicile": dom, "exterieur": ext, "debut": deb_iso,
+                "marche": "RESULTAT_1N2", "periode": "MATCH", "issue": iss, "proba_juste": pr,
+            })
+
+    # 20 grilles publiques unanimes sur '1' pour créer un gros biais sur les matchs 8..12
+    sel_tous_1 = "100" * 12
+    pub_grids = {
+        f"G{k}": {"strGridSelection": sel_tous_1, "allBetAmount": 5}
+        for k in range(20)
+    }
+    pool_open = {
+        "poolId": 12000417,
+        "poolStatus": "OPEN",
+        "poolTitle": "Grille 12 n°417",
+        "nbMatches": 12,
+        "poolEnd": deb_ts,
+        "guaranteedAmount": 10000,
+        "netStakes": 4800.0,
+        "addedAmount": 3942.3,
+        "matches": mids,
+        "nbPublicGrids": 20,
+    }
+    norm = normaliser_grille_winamax(pool_open, matches_map, public_grids=pub_grids)
+    assert norm is not None
+    assert norm["operateur"] == "Winamax"
+    assert norm["nb_grilles_pub"] == 20
+    assert norm["report_eur"] == 3942.3
+    assert "20 grilles collectives" in norm["source_tendance"]
+
+    opps = mutualise_fdj.detecter({
+        "pinnacle": {"prematch": pin_lines},
+        "winamax": {"grilles_ouvertes": [norm]},
+    })
+    assert len(opps) >= 1
+    opp = opps[0]
+    assert opp["type_pari"] == "grille_winamax"
+    assert opp["bookmaker"] == "Winamax Grilles"
+    assert opp["pool_id"] == 12000417
+    assert len(opp["events_detail"]) == 12
+
+    enr = enrichir_pari(opp)
+    assert "Winamax" in enr["comment_jouer"]
+
+    # Règlement exact via strPoolResult correspondant exactement à opp["pronos"]
+    bits_gagnants = "".join(
+        {"1": "100", "N": "010", "2": "001"}[ch]
+        for ch in reversed(opp["pronos"])
+    )
+    pool_closed = {
+        **pool_open,
+        "poolStatus": "CLOSED",
+        "strPoolResult": bits_gagnants,
+        "payout": [{"nbCorrectResults": 12, "winningGrids": 1, "winningsPerGrid": 1250.50}],
+    }
+    norm_closed = normaliser_grille_winamax(pool_closed, matches_map)
+    regles, nb = resultats.regler_paris([opp], winamax_terminees=[norm_closed])
+    assert nb == 1
+    assert regles[0]["statut"] == "gagne"
+    assert regles[0]["bonnes_reponses"] == 12
+    assert regles[0]["profit"] == 1249.50
+

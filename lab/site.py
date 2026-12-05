@@ -23,6 +23,7 @@ def construire_site(dossier_donnees: Path, dossier_sortie: Path) -> Path:
     bilan = lire_json(dossier_donnees / "bilan.json", None) or calculer_bilans(paris_raw)
     opportunites_raw: list[dict] = lire_json(dossier_donnees / "opportunites_actuelles.json", [])
     grilles_fdj: list[dict] = lire_json(dossier_donnees / "grilles_fdj.json", [])
+    grilles_winamax: list[dict] = lire_json(dossier_donnees / "grilles_winamax.json", [])
     sante = lire_json(
         dossier_donnees / "sante.json",
         {"dernier_cycle": None, "duree_s": 0, "sources": []},
@@ -37,6 +38,7 @@ def construire_site(dossier_donnees: Path, dossier_sortie: Path) -> Path:
         "opportunites": opportunites,
         "paris": paris,
         "grilles_fdj": grilles_fdj,
+        "grilles_winamax": grilles_winamax,
         "fiches": FICHES_STRATEGIES,
         "guide_france": GUIDE_FRANCE_ANJ,
     }
