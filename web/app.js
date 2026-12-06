@@ -298,12 +298,26 @@
           </div>
         </div>`;
     } else if (isTurf) {
-      const cref = o.cote_ref ? `${fmtCote(o.cote_ref)} → ` : "";
+      const hasBf = o.betfair_cote != null && Number(o.betfair_cote) > 0;
+      const bfBadge = hasBf
+        ? `<span class="turf-bf">Betfair Exchange : ${fmtCote(o.betfair_cote)} vs PMU ${fmtCote(o.cote)}${o.betfair_matched ? ` · liq ${fmtIntEur(o.betfair_matched)}` : ""}</span>`
+        : "";
       const chg = o.ratio_chute ? ` (×${Number(o.ratio_chute).toFixed(2)})` : "";
+      let pmuBadge = "";
+      if (o.cote_ref != null && Number(o.cote) < Number(o.cote_ref)) {
+        pmuBadge = `<span class="turf-drop">Chute PMU : ${fmtCote(o.cote_ref)} → ${fmtCote(o.cote)}${esc(chg)}</span>`;
+      } else if (o.cote_ref != null && Number(o.cote) > Number(o.cote_ref)) {
+        pmuBadge = `<span class="tag">PMU en hausse : ${fmtCote(o.cote_ref)} → ${fmtCote(o.cote)}</span>`;
+      } else if (o.cote_ref != null) {
+        pmuBadge = `<span class="tag">PMU stable : ${fmtCote(o.cote)}</span>`;
+      } else if (!hasBf) {
+        pmuBadge = `<span class="tag">PMU : ${fmtCote(o.cote)}</span>`;
+      }
       const hp = o.p_place_harville ? `Harville Placé : ${(Number(o.p_place_harville) * 100).toFixed(1)} %` : "";
       visualExtra = `
         <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
-          <span class="turf-drop">Chute : ${esc(cref)}${fmtCote(o.cote)}${esc(chg)}</span>
+          ${bfBadge}
+          ${pmuBadge}
           ${o.grosse_prise ? `<span class="tag tag-terra">Grosse Prise PMU</span>` : ""}
           ${hp ? `<span class="tag tag-turf">${esc(hp)}</span>` : ""}
           ${o.minutes_avant_depart != null ? `<span class="tag">Départ ~${Math.round(o.minutes_avant_depart)} min</span>` : ""}

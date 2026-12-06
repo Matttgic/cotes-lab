@@ -136,7 +136,26 @@ def test_app_js_rendu_toutes_vues(tmp_path):
             "ev": 0.092,
             "mise": 6.5,
             "sport": "football",
-        }
+        },
+        {
+            "id": "o2",
+            "strategie": "mutualise_pmu_turf",
+            "match_nom": "R4C3 AUTEUIL - MORGEX",
+            "selection": "#1 MISTRAL MORIVIERE (Simple Gagnant)",
+            "bookmaker": "PMU Turf",
+            "cote": 7.2,
+            "cote_ref": 6.2,
+            "ratio_chute": 0.86,
+            "proba_juste": 0.17241,
+            "cote_juste": 5.8,
+            "ev": 0.2414,
+            "mise": 4.02,
+            "betfair_cote": 5.8,
+            "betfair_matched": 2281.0,
+            "p_place_harville": 0.2895,
+            "minutes_avant_depart": 4.0,
+            "sport": "hippisme",
+        },
     ]
     sante = {
         "dernier_cycle": "2026-12-05T20:31:35+00:00",
@@ -271,6 +290,18 @@ for (const h of routes) {
     for (const marker of ["bilan-cockpit", "cockpit-inspector", "settled-feed", "2 / 2"]) {
       if (!html.includes(marker)) {
         throw new Error(`Marqueur manquant sur #/: ${marker}`);
+      }
+    }
+  }
+  if (h === "#/strategie/mutualise_pmu_turf") {
+    for (const marker of ["Betfair Exchange : 5.80 vs PMU 7.20", "PMU en hausse : 6.20 → 7.20"]) {
+      if (!html.includes(marker)) {
+        throw new Error(`Marqueur turf manquant sur ${h}: ${marker}`);
+      }
+    }
+    for (const interdit of ["Chute PMU : 6.20", "Chute : 6.20"]) {
+      if (html.includes(interdit)) {
+        throw new Error(`Texte erroné trouvé sur ${h}: ${interdit}`);
       }
     }
   }

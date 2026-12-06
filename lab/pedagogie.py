@@ -620,12 +620,43 @@ def enrichir_pari(pari: dict) -> dict:
                 "cocher les signes du bulletin ci-dessous et scanner le QR code en tabac (1 € la grille simple)."
             )
     elif strat == "mutualise_pmu_turf":
-        p["explication_simple"] = (
-            f"Chute tardive de cote avant le départ sur un cheval soutenu dans la masse PMU (EV estimée {ev_txt})."
-        )
-        p["comment_jouer"] = (
-            f"Sur PMU Turf ({p.get('match_nom')}), jouer {p.get('selection')} (ou vérifier le rapport Placé Harville si la course part bientôt)."
-        )
+        cote_ref = p.get("cote_ref")
+        ratio = p.get("ratio_chute")
+        if p.get("betfair_cote") is not None:
+            bf_c = float(p["betfair_cote"])
+            liq = p.get("betfair_matched")
+            liq_txt = f" ({int(round(float(liq))):,} € échangés)".replace(",", " ") if liq else ""
+            evol_txt = ""
+            if isinstance(cote_ref, (int, float)) and not isinstance(cote_ref, bool):
+                cref_val = float(cote_ref)
+                if cote > cref_val:
+                    evol_txt = f" (cote PMU montée de {cref_val:.2f} à {cote:.2f}, ce qui crée la surcote)"
+                elif cote < cref_val:
+                    evol_txt = f" (cote PMU passée de {cref_val:.2f} à {cote:.2f})"
+            p["explication_simple"] = (
+                f"Surcote PMU face à Betfair Exchange : le carnet anglais le cote {bf_c:.2f}{liq_txt} "
+                f"contre {cote:.2f} au PMU{evol_txt} → EV estimée {ev_txt}."
+            )
+            p["comment_jouer"] = (
+                f"Signal Betfair Exchange (pas une chute PMU) : sur PMU Turf ({p.get('match_nom')}), "
+                f"jouer {p.get('selection')} tant que la cote PMU reste nettement au-dessus de {bf_c:.2f}."
+            )
+        else:
+            gp_txt = " avec Grosse Prise PMU" if p.get("grosse_prise") else ""
+            if isinstance(cote_ref, (int, float)) and not isinstance(cote_ref, bool) and cote > 0:
+                cref_val = float(cote_ref)
+                ratio_txt = f" (×{float(ratio):.2f})" if isinstance(ratio, (int, float)) else ""
+                p["explication_simple"] = (
+                    f"Chute tardive de cote avant le départ : {cref_val:.2f} → {cote:.2f}{ratio_txt}{gp_txt} "
+                    f"sur un cheval soutenu dans la masse PMU (EV estimée {ev_txt})."
+                )
+            else:
+                p["explication_simple"] = (
+                    f"Chute tardive de cote avant le départ{gp_txt} sur un cheval soutenu dans la masse PMU (EV estimée {ev_txt})."
+                )
+            p["comment_jouer"] = (
+                f"Sur PMU Turf ({p.get('match_nom')}), jouer {p.get('selection')} (ou vérifier le rapport Placé Harville si la course part bientôt)."
+            )
     elif strat == "regles_speciales":
         if marche == "EARLY_PAYOUT_2BUTS":
             pw = p.get("p_win")

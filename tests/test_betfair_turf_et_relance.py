@@ -341,3 +341,38 @@ def test_verifier_demarrage_fantome_et_startup_failure(monkeypatch):
     rc2 = relancer_cycle.verifier_demarrage("Matttgic/cotes-lab", "main", "2026-12-05T18:00:00Z", "800", poll_s=0)
     assert rc2 == 0
     assert len(dispatches) == 1
+
+
+def test_enrichir_pari_turf_betfair_vs_chute():
+    from lab.pedagogie import enrichir_pari
+
+    bf_hausse = enrichir_pari({
+        "strategie": "mutualise_pmu_turf",
+        "match_nom": "R4C3 AUTEUIL - MORGEX",
+        "selection": "#1 MISTRAL MORIVIERE (Simple Gagnant)",
+        "cote": 7.2,
+        "cote_ref": 6.2,
+        "ratio_chute": 0.86,
+        "ev": 0.2414,
+        "betfair_cote": 5.8,
+        "betfair_matched": 2281.0,
+    })
+    assert "Betfair Exchange" in bf_hausse["explication_simple"]
+    assert "5.80" in bf_hausse["explication_simple"]
+    assert "montée de 6.20 à 7.20" in bf_hausse["explication_simple"]
+    assert "Chute tardive" not in bf_hausse["explication_simple"]
+    assert "pas une chute PMU" in bf_hausse["comment_jouer"]
+
+    chute_pmu = enrichir_pari({
+        "strategie": "mutualise_pmu_turf",
+        "match_nom": "R3C5 MONT DE MARSAN - ESTAMPON",
+        "selection": "#2 BALMORAL (Simple Gagnant)",
+        "cote": 3.9,
+        "cote_ref": 5.3,
+        "ratio_chute": 1.36,
+        "ev": 0.0732,
+        "grosse_prise": True,
+    })
+    assert "Chute tardive" in chute_pmu["explication_simple"]
+    assert "5.30 → 3.90" in chute_pmu["explication_simple"]
+    assert "Grosse Prise PMU" in chute_pmu["explication_simple"]
