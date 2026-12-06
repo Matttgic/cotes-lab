@@ -1,11 +1,11 @@
 {
  "global": {
-  "nb_paris": 484,
-  "nb_regles": 199,
+  "nb_paris": 491,
+  "nb_regles": 206,
   "nb_en_cours": 285,
-  "mises_totales": 886.2,
-  "gain_net": 167.19,
-  "roi": 0.1887
+  "mises_totales": 923.97,
+  "gain_net": 143.03,
+  "roi": 0.1548
  },
  "strategies": [
   {
@@ -296,19 +296,19 @@
    "description": "Écarts Simple Placé (Harville/Stern) & Simple Gagnant tardifs (+ Betfair Exchange si relais configuré).",
    "limitation_anj": "Nulle (jeu mutualisé)",
    "nb_paris": 50,
-   "nb_regles": 47,
-   "nb_decides": 47,
-   "nb_en_cours": 3,
-   "mises_totales": 323.96,
-   "gain_net": 236.9,
-   "bankroll_actuelle": 1236.9,
-   "roi": 0.7313,
+   "nb_regles": 50,
+   "nb_decides": 50,
+   "nb_en_cours": 0,
+   "mises_totales": 337.01,
+   "gain_net": 223.85,
+   "bankroll_actuelle": 1223.85,
+   "roi": 0.6642,
    "ev_moyenne": 0.1675,
    "gagnes_reels": 14,
-   "gagnes_attendus": 14.94,
-   "brier_score": 0.2047,
-   "z_score": 2.79,
-   "p_value": 0.0052,
+   "gagnes_attendus": 15.56,
+   "brier_score": 0.1951,
+   "z_score": 2.59,
+   "p_value": 0.0096,
    "clv_moyenne": -0.0956,
    "nb_clv": 14,
    "statut": "Prometteur",
@@ -552,6 +552,21 @@
      "t": "2026-12-06T15:51",
      "bankroll": 1236.9,
      "profit_cumule": 236.9
+    },
+    {
+     "t": "2026-12-06T16:05",
+     "bankroll": 1231.06,
+     "profit_cumule": 231.06
+    },
+    {
+     "t": "2026-12-06T16:05",
+     "bankroll": 1226.95,
+     "profit_cumule": 226.95
+    },
+    {
+     "t": "2026-12-06T16:05",
+     "bankroll": 1223.85,
+     "profit_cumule": 223.85
     }
    ]
   },
@@ -663,20 +678,20 @@
    "categorie": "Règlements",
    "description": "Meilleure cote FR sur Early Payout +2 (Winamax, Betclic, OlyBet, Vbet), Garantie Buteur (Winamax/PMU) et Abandon Tennis.",
    "limitation_anj": "Faible",
-   "nb_paris": 169,
-   "nb_regles": 93,
-   "nb_decides": 93,
-   "nb_en_cours": 76,
-   "mises_totales": 269.14,
-   "gain_net": -105.87,
-   "bankroll_actuelle": 894.13,
-   "roi": -0.3934,
-   "ev_moyenne": 0.047,
-   "gagnes_reels": 23,
-   "gagnes_attendus": 43.85,
+   "nb_paris": 176,
+   "nb_regles": 96,
+   "nb_decides": 96,
+   "nb_en_cours": 80,
+   "mises_totales": 283.86,
+   "gain_net": -106.98,
+   "bankroll_actuelle": 893.02,
+   "roi": -0.3769,
+   "ev_moyenne": 0.0468,
+   "gagnes_reels": 24,
+   "gagnes_attendus": 45.11,
    "brier_score": 0.2354,
-   "z_score": -3.2,
-   "p_value": 0.0014,
+   "z_score": -3.06,
+   "p_value": 0.0022,
    "clv_moyenne": null,
    "nb_clv": 0,
    "statut": "Sous-performant",
@@ -1150,6 +1165,21 @@
      "t": "2026-12-06T15:51",
      "bankroll": 894.13,
      "profit_cumule": -105.87
+    },
+    {
+     "t": "2026-12-06T16:05",
+     "bankroll": 902.7,
+     "profit_cumule": -97.3
+    },
+    {
+     "t": "2026-12-06T16:05",
+     "bankroll": 899.17,
+     "profit_cumule": -100.83
+    },
+    {
+     "t": "2026-12-06T16:05",
+     "bankroll": 893.02,
+     "profit_cumule": -106.98
     }
    ]
   },
@@ -1253,19 +1283,19 @@
    "description": "Combo Booster optimisé par bookmaker (5 books FR), conversion Freebets sur la meilleure cote Exacte et Outrights Polymarket.",
    "limitation_anj": "Très faible (combinés) / Moyenne",
    "nb_paris": 9,
-   "nb_regles": 1,
-   "nb_decides": 1,
-   "nb_en_cours": 8,
-   "mises_totales": 3.1,
-   "gain_net": -3.1,
-   "bankroll_actuelle": 996.9,
+   "nb_regles": 2,
+   "nb_decides": 2,
+   "nb_en_cours": 7,
+   "mises_totales": 13.1,
+   "gain_net": -13.1,
+   "bankroll_actuelle": 986.9,
    "roi": -1.0,
    "ev_moyenne": 0.241,
    "gagnes_reels": 0,
-   "gagnes_attendus": 0.14,
-   "brier_score": 0.0202,
-   "z_score": -0.36,
-   "p_value": 0.7189,
+   "gagnes_attendus": 0.19,
+   "brier_score": 0.0113,
+   "z_score": -0.28,
+   "p_value": 0.7788,
    "clv_moyenne": null,
    "nb_clv": 0,
    "statut": "En collecte",
@@ -1279,6 +1309,11 @@
      "t": "2026-12-06T15:36",
      "bankroll": 996.9,
      "profit_cumule": -3.1
+    },
+    {
+     "t": "2026-12-06T16:05",
+     "bankroll": 986.9,
+     "profit_cumule": -13.1
     }
    ]
   }
