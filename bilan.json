@@ -1,11 +1,11 @@
 {
  "global": {
-  "nb_paris": 259,
-  "nb_regles": 93,
-  "nb_en_cours": 166,
-  "mises_totales": 297.14,
-  "gain_net": -58.49,
-  "roi": -0.1968
+  "nb_paris": 260,
+  "nb_regles": 95,
+  "nb_en_cours": 165,
+  "mises_totales": 357.14,
+  "gain_net": -29.99,
+  "roi": -0.084
  },
  "strategies": [
   {
@@ -313,19 +313,19 @@
    "description": "Consensus FanDuel + DraftKings + Pinnacle avec interpolation Binomiale Négative sur la meilleure cote FR.",
    "limitation_anj": "Faible à moyenne",
    "nb_paris": 8,
-   "nb_regles": 0,
-   "nb_decides": 0,
-   "nb_en_cours": 8,
-   "mises_totales": 0,
-   "gain_net": 0,
-   "bankroll_actuelle": 1000.0,
-   "roi": 0.0,
+   "nb_regles": 2,
+   "nb_decides": 2,
+   "nb_en_cours": 6,
+   "mises_totales": 60.0,
+   "gain_net": 28.5,
+   "bankroll_actuelle": 1028.5,
+   "roi": 0.475,
    "ev_moyenne": 0.1845,
-   "gagnes_reels": 0,
-   "gagnes_attendus": 0,
-   "brier_score": null,
-   "z_score": 0.0,
-   "p_value": 1.0,
+   "gagnes_reels": 2,
+   "gagnes_attendus": 1.57,
+   "brier_score": 0.046,
+   "z_score": 0.97,
+   "p_value": 0.3297,
    "clv_moyenne": null,
    "nb_clv": 0,
    "statut": "En collecte",
@@ -334,6 +334,16 @@
      "t": "Départ",
      "bankroll": 1000.0,
      "profit_cumule": 0.0
+    },
+    {
+     "t": "2026-12-06T03:24",
+     "bankroll": 1014.4,
+     "profit_cumule": 14.4
+    },
+    {
+     "t": "2026-12-06T03:24",
+     "bankroll": 1028.5,
+     "profit_cumule": 28.5
     }
    ]
   },
@@ -343,15 +353,15 @@
    "categorie": "Règlements",
    "description": "Meilleure cote FR sur Early Payout +2 (Winamax, Betclic, OlyBet, Vbet), Garantie Buteur (Winamax/PMU) et Abandon Tennis.",
    "limitation_anj": "Faible",
-   "nb_paris": 100,
+   "nb_paris": 101,
    "nb_regles": 52,
    "nb_decides": 52,
-   "nb_en_cours": 48,
+   "nb_en_cours": 49,
    "mises_totales": 162.41,
    "gain_net": -69.06,
    "bankroll_actuelle": 930.94,
    "roi": -0.4252,
-   "ev_moyenne": 0.0464,
+   "ev_moyenne": 0.0463,
    "gagnes_reels": 13,
    "gagnes_attendus": 24.54,
    "brier_score": 0.2343,
