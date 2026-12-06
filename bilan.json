@@ -1,11 +1,11 @@
 {
  "global": {
   "nb_paris": 261,
-  "nb_regles": 95,
-  "nb_en_cours": 166,
-  "mises_totales": 357.14,
-  "gain_net": -29.99,
-  "roi": -0.084
+  "nb_regles": 97,
+  "nb_en_cours": 164,
+  "mises_totales": 361.25,
+  "gain_net": -29.08,
+  "roi": -0.0805
  },
  "strategies": [
   {
@@ -354,19 +354,19 @@
    "description": "Meilleure cote FR sur Early Payout +2 (Winamax, Betclic, OlyBet, Vbet), Garantie Buteur (Winamax/PMU) et Abandon Tennis.",
    "limitation_anj": "Faible",
    "nb_paris": 102,
-   "nb_regles": 52,
-   "nb_decides": 52,
-   "nb_en_cours": 50,
-   "mises_totales": 162.41,
-   "gain_net": -69.06,
-   "bankroll_actuelle": 930.94,
-   "roi": -0.4252,
+   "nb_regles": 54,
+   "nb_decides": 54,
+   "nb_en_cours": 48,
+   "mises_totales": 166.52,
+   "gain_net": -68.15,
+   "bankroll_actuelle": 931.85,
+   "roi": -0.4093,
    "ev_moyenne": 0.047,
-   "gagnes_reels": 13,
-   "gagnes_attendus": 24.54,
-   "brier_score": 0.2343,
-   "z_score": -2.55,
-   "p_value": 0.0109,
+   "gagnes_reels": 14,
+   "gagnes_attendus": 25.4,
+   "brier_score": 0.2349,
+   "z_score": -2.49,
+   "p_value": 0.0127,
    "clv_moyenne": null,
    "nb_clv": 0,
    "statut": "Sous-performant",
@@ -635,6 +635,16 @@
      "t": "2026-12-05T22:14",
      "bankroll": 930.94,
      "profit_cumule": -69.06
+    },
+    {
+     "t": "2026-12-06T03:53",
+     "bankroll": 933.87,
+     "profit_cumule": -66.13
+    },
+    {
+     "t": "2026-12-06T03:53",
+     "bankroll": 931.85,
+     "profit_cumule": -68.15
     }
    ]
   },
