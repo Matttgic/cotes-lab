@@ -1,5 +1,89 @@
 [
  {
+  "id": "regles_speciales|pinnacle|1640957628|SUPERSUB|pulisic|c|",
+  "strategie": "regles_speciales",
+  "type_pari": "simple",
+  "sport": "football",
+  "ligue": "Italy - Serie A",
+  "match_nom": "Milan AC - Parme",
+  "domicile": "Milan AC",
+  "exterieur": "Parme",
+  "debut": "2026-12-06T19:45:00+00:00",
+  "bookmaker": "Winamax (Garantie Remplaçant)",
+  "marche": "JOUEUR:But",
+  "periode": "MATCH",
+  "ligne": 0.5,
+  "issue": "YES",
+  "joueur": "Christian Pulisic",
+  "regle_super_sub": true,
+  "selection": "Super Sub Buteur · Christian Pulisic",
+  "cote": 2.0,
+  "proba_juste": 0.5192,
+  "cote_juste": 1.926,
+  "ev": 0.0384,
+  "mise": 2.75,
+  "statut": "en_cours",
+  "profit": null,
+  "detecte_le": "2026-12-06T17:00:27+00:00",
+  "note": "Cote Winamax (Garantie Remplaçant)=2.00 | Match offensif λ=3.06 | Transfert remplaçant (+18% rel.)"
+ },
+ {
+  "id": "regles_speciales|pinnacle|1640957628|SUPERSUB|cisse|a|",
+  "strategie": "regles_speciales",
+  "type_pari": "simple",
+  "sport": "football",
+  "ligue": "Italy - Serie A",
+  "match_nom": "Milan AC - Parme",
+  "domicile": "Milan AC",
+  "exterieur": "Parme",
+  "debut": "2026-12-06T19:45:00+00:00",
+  "bookmaker": "Winamax (Garantie Remplaçant)",
+  "marche": "JOUEUR:But",
+  "periode": "MATCH",
+  "ligne": 0.5,
+  "issue": "YES",
+  "joueur": "Alphadjo Cisse",
+  "regle_super_sub": true,
+  "selection": "Super Sub Buteur · Alphadjo Cisse",
+  "cote": 2.25,
+  "proba_juste": 0.46151,
+  "cote_juste": 2.167,
+  "ev": 0.0384,
+  "mise": 2.2,
+  "statut": "en_cours",
+  "profit": null,
+  "detecte_le": "2026-12-06T17:00:27+00:00",
+  "note": "Cote Winamax (Garantie Remplaçant)=2.25 | Match offensif λ=3.06 | Transfert remplaçant (+18% rel.)"
+ },
+ {
+  "id": "regles_speciales|pinnacle|1640969480|SUPERSUB|gouiri|a|",
+  "strategie": "regles_speciales",
+  "type_pari": "simple",
+  "sport": "football",
+  "ligue": "France - Ligue 1",
+  "match_nom": "Marseille - Nice",
+  "domicile": "Marseille",
+  "exterieur": "Nice",
+  "debut": "2026-12-06T19:45:00+00:00",
+  "bookmaker": "Winamax (Garantie Remplaçant)",
+  "marche": "JOUEUR:But",
+  "periode": "MATCH",
+  "ligne": 0.5,
+  "issue": "YES",
+  "joueur": "Amine Gouiri",
+  "regle_super_sub": true,
+  "selection": "Super Sub Buteur · Amine Gouiri",
+  "cote": 2.1,
+  "proba_juste": 0.49448,
+  "cote_juste": 2.022,
+  "ev": 0.0384,
+  "mise": 2.5,
+  "statut": "en_cours",
+  "profit": null,
+  "detecte_le": "2026-12-06T17:00:27+00:00",
+  "note": "Cote Winamax (Garantie Remplaçant)=2.10 | Match offensif λ=3.00 | Transfert remplaçant (+18% rel.)"
+ },
+ {
   "id": "regles_speciales|pinnacle|1641403932|SUPERSUB|thomas|b|",
   "strategie": "regles_speciales",
   "type_pari": "simple",
@@ -2903,10 +2987,11 @@
   "cote_juste": 2.311,
   "ev": 0.0384,
   "mise": 2.02,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "gagne",
+  "profit": 2.83,
   "detecte_le": "2026-12-06T14:23:16+00:00",
-  "note": "Cote Winamax (Garantie Remplaçant)=2.40 | Match offensif λ=3.43 | Transfert remplaçant (+18% rel.)"
+  "note": "Cote Winamax (Garantie Remplaçant)=2.40 | Match offensif λ=3.43 | Transfert remplaçant (+18% rel.)",
+  "regle_le": "2026-12-06T17:00:28+00:00"
  },
  {
   "id": "mutualise_fdj|wina|7004292|1211NN2",
@@ -3150,8 +3235,8 @@
   "cote_juste": 2.404,
   "ev": 0.0817,
   "mise": 3.8,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -3.8,
   "detecte_le": "2026-12-06T14:08:47+00:00",
   "note": "Cote Winamax (Garantie Remplaçant)=2.60 | Match offensif λ=2.95 | Transfert remplaçant (+18% rel.)",
   "comparaison_books": [
@@ -3165,7 +3250,8 @@
     "cote": 2.4,
     "ev": -0.0015
    }
-  ]
+  ],
+  "regle_le": "2026-12-06T17:00:28+00:00"
  },
  {
   "id": "regles_speciales|pinnacle|1641454388|SUPERSUB|corral|d|",
@@ -3190,10 +3276,11 @@
   "cote_juste": 2.263,
   "ev": 0.0384,
   "mise": 2.12,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -2.12,
   "detecte_le": "2026-12-06T14:08:47+00:00",
-  "note": "Cote Winamax (Garantie Remplaçant)=2.35 | Match offensif λ=3.34 | Transfert remplaçant (+18% rel.)"
+  "note": "Cote Winamax (Garantie Remplaçant)=2.35 | Match offensif λ=3.34 | Transfert remplaçant (+18% rel.)",
+  "regle_le": "2026-12-06T17:00:28+00:00"
  },
  {
   "id": "regles_speciales|pinnacle|1641403869|SUPERSUB|camara|o|",
@@ -3619,8 +3706,8 @@
   "cote_juste": 2.404,
   "ev": 0.0817,
   "mise": 3.8,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -3.8,
   "detecte_le": "2026-12-06T13:54:10+00:00",
   "note": "Cote Winamax (Garantie Remplaçant)=2.60 | Match offensif λ=2.95 | Transfert remplaçant (+18% rel.)",
   "comparaison_books": [
@@ -3634,7 +3721,8 @@
     "cote": 2.4,
     "ev": -0.0015
    }
-  ]
+  ],
+  "regle_le": "2026-12-06T17:00:28+00:00"
  },
  {
   "id": "mutualise_fdj|wina|7004290|112111N",
