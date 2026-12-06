@@ -1,11 +1,11 @@
 {
  "global": {
-  "nb_paris": 555,
-  "nb_regles": 240,
-  "nb_en_cours": 315,
-  "mises_totales": 1084.89,
-  "gain_net": 104.86,
-  "roi": 0.0967
+  "nb_paris": 557,
+  "nb_regles": 241,
+  "nb_en_cours": 316,
+  "mises_totales": 1098.07,
+  "gain_net": 114.09,
+  "roi": 0.1039
  },
  "strategies": [
   {
@@ -295,22 +295,22 @@
    "categorie": "Mutualisé",
    "description": "Écarts Simple Placé (Harville/Stern) & Simple Gagnant tardifs (+ Betfair Exchange si relais configuré).",
    "limitation_anj": "Nulle (jeu mutualisé)",
-   "nb_paris": 66,
-   "nb_regles": 60,
-   "nb_decides": 60,
-   "nb_en_cours": 6,
-   "mises_totales": 421.02,
-   "gain_net": 191.92,
-   "bankroll_actuelle": 1191.92,
-   "roi": 0.4558,
-   "ev_moyenne": 0.1676,
-   "gagnes_reels": 15,
-   "gagnes_attendus": 19.07,
-   "brier_score": 0.1928,
-   "z_score": 2.01,
-   "p_value": 0.0447,
-   "clv_moyenne": -0.0987,
-   "nb_clv": 15,
+   "nb_paris": 68,
+   "nb_regles": 61,
+   "nb_decides": 61,
+   "nb_en_cours": 7,
+   "mises_totales": 434.2,
+   "gain_net": 201.15,
+   "bankroll_actuelle": 1201.15,
+   "roi": 0.4633,
+   "ev_moyenne": 0.1657,
+   "gagnes_reels": 16,
+   "gagnes_attendus": 19.71,
+   "brier_score": 0.1918,
+   "z_score": 2.09,
+   "p_value": 0.0366,
+   "clv_moyenne": -0.0926,
+   "nb_clv": 16,
    "statut": "Prometteur",
    "courbe": [
     {
@@ -617,6 +617,11 @@
      "t": "2026-12-06T18:28",
      "bankroll": 1191.92,
      "profit_cumule": 191.92
+    },
+    {
+     "t": "2026-12-06T18:43",
+     "bankroll": 1201.15,
+     "profit_cumule": 201.15
     }
    ]
   },
