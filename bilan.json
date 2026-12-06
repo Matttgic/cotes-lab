@@ -1,11 +1,11 @@
 {
  "global": {
-  "nb_paris": 504,
-  "nb_regles": 208,
-  "nb_en_cours": 296,
-  "mises_totales": 929.4,
-  "gain_net": 143.6,
-  "roi": 0.1545
+  "nb_paris": 508,
+  "nb_regles": 211,
+  "nb_en_cours": 297,
+  "mises_totales": 957.59,
+  "gain_net": 167.49,
+  "roi": 0.1749
  },
  "strategies": [
   {
@@ -295,22 +295,22 @@
    "categorie": "Mutualisé",
    "description": "Écarts Simple Placé (Harville/Stern) & Simple Gagnant tardifs (+ Betfair Exchange si relais configuré).",
    "limitation_anj": "Nulle (jeu mutualisé)",
-   "nb_paris": 53,
-   "nb_regles": 50,
-   "nb_decides": 50,
-   "nb_en_cours": 3,
-   "mises_totales": 337.01,
-   "gain_net": 223.85,
-   "bankroll_actuelle": 1223.85,
-   "roi": 0.6642,
-   "ev_moyenne": 0.1688,
-   "gagnes_reels": 14,
-   "gagnes_attendus": 15.56,
-   "brier_score": 0.1951,
-   "z_score": 2.59,
-   "p_value": 0.0096,
-   "clv_moyenne": -0.0956,
-   "nb_clv": 14,
+   "nb_paris": 55,
+   "nb_regles": 53,
+   "nb_decides": 53,
+   "nb_en_cours": 2,
+   "mises_totales": 365.2,
+   "gain_net": 247.74,
+   "bankroll_actuelle": 1247.74,
+   "roi": 0.6784,
+   "ev_moyenne": 0.1684,
+   "gagnes_reels": 15,
+   "gagnes_attendus": 16.57,
+   "brier_score": 0.2,
+   "z_score": 2.75,
+   "p_value": 0.006,
+   "clv_moyenne": -0.0987,
+   "nb_clv": 15,
    "statut": "Prometteur",
    "courbe": [
     {
@@ -567,6 +567,21 @@
      "t": "2026-12-06T16:05",
      "bankroll": 1223.85,
      "profit_cumule": 223.85
+    },
+    {
+     "t": "2026-12-06T16:49",
+     "bankroll": 1219.61,
+     "profit_cumule": 219.61
+    },
+    {
+     "t": "2026-12-06T16:49",
+     "bankroll": 1262.39,
+     "profit_cumule": 262.39
+    },
+    {
+     "t": "2026-12-06T16:49",
+     "bankroll": 1247.74,
+     "profit_cumule": 247.74
     }
    ]
   },
@@ -678,15 +693,15 @@
    "categorie": "Règlements",
    "description": "Meilleure cote FR sur Early Payout +2 (Winamax, Betclic, OlyBet, Vbet), Garantie Buteur (Winamax/PMU) et Abandon Tennis.",
    "limitation_anj": "Faible",
-   "nb_paris": 180,
+   "nb_paris": 182,
    "nb_regles": 98,
    "nb_decides": 98,
-   "nb_en_cours": 82,
+   "nb_en_cours": 84,
    "mises_totales": 289.29,
    "gain_net": -106.41,
    "bankroll_actuelle": 893.59,
    "roi": -0.3678,
-   "ev_moyenne": 0.0468,
+   "ev_moyenne": 0.0467,
    "gagnes_reels": 25,
    "gagnes_attendus": 46.12,
    "brier_score": 0.2348,
