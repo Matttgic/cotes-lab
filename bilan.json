@@ -1,11 +1,11 @@
 {
  "global": {
-  "nb_paris": 381,
-  "nb_regles": 137,
-  "nb_en_cours": 244,
-  "mises_totales": 594.38,
-  "gain_net": -6.23,
-  "roi": -0.0105
+  "nb_paris": 385,
+  "nb_regles": 140,
+  "nb_en_cours": 245,
+  "mises_totales": 607.44,
+  "gain_net": -5.55,
+  "roi": -0.0091
  },
  "strategies": [
   {
@@ -14,15 +14,15 @@
    "categorie": "Mutualisé",
    "description": "Grilles FDJ Loto Foot et Winamax (7/9/12) : probabilités Pinnacle vs foule publique + reports/overlays.",
    "limitation_anj": "Nulle (jeu mutualisé)",
-   "nb_paris": 221,
+   "nb_paris": 223,
    "nb_regles": 50,
    "nb_decides": 50,
-   "nb_en_cours": 171,
+   "nb_en_cours": 173,
    "mises_totales": 50.0,
    "gain_net": -2.14,
    "bankroll_actuelle": 997.86,
    "roi": -0.0428,
-   "ev_moyenne": 6.6567,
+   "ev_moyenne": 6.619,
    "gagnes_reels": 1,
    "gagnes_attendus": 0.01,
    "brier_score": 0.02,
@@ -296,21 +296,21 @@
    "description": "Écarts Simple Placé (Harville/Stern) & Simple Gagnant tardifs (+ Betfair Exchange si relais configuré).",
    "limitation_anj": "Nulle (jeu mutualisé)",
    "nb_paris": 22,
-   "nb_regles": 16,
-   "nb_decides": 16,
-   "nb_en_cours": 6,
-   "mises_totales": 116.46,
-   "gain_net": 28.84,
-   "bankroll_actuelle": 1028.84,
-   "roi": 0.2476,
+   "nb_regles": 19,
+   "nb_decides": 19,
+   "nb_en_cours": 3,
+   "mises_totales": 129.52,
+   "gain_net": 29.52,
+   "bankroll_actuelle": 1029.52,
+   "roi": 0.2279,
    "ev_moyenne": 0.1776,
-   "gagnes_reels": 5,
-   "gagnes_attendus": 5.32,
-   "brier_score": 0.2237,
-   "z_score": 0.52,
-   "p_value": 0.6044,
-   "clv_moyenne": 0.139,
-   "nb_clv": 5,
+   "gagnes_reels": 6,
+   "gagnes_attendus": 6.13,
+   "brier_score": 0.2342,
+   "z_score": 0.51,
+   "p_value": 0.6072,
+   "clv_moyenne": 0.1275,
+   "nb_clv": 6,
    "statut": "En collecte",
    "courbe": [
     {
@@ -397,6 +397,21 @@
      "t": "2026-12-06T11:57",
      "bankroll": 1028.84,
      "profit_cumule": 28.84
+    },
+    {
+     "t": "2026-12-06T12:11",
+     "bankroll": 1020.8,
+     "profit_cumule": 20.8
+    },
+    {
+     "t": "2026-12-06T12:11",
+     "bankroll": 1032.13,
+     "profit_cumule": 32.13
+    },
+    {
+     "t": "2026-12-06T12:11",
+     "bankroll": 1029.52,
+     "profit_cumule": 29.52
     }
    ]
   },
@@ -508,15 +523,15 @@
    "categorie": "Règlements",
    "description": "Meilleure cote FR sur Early Payout +2 (Winamax, Betclic, OlyBet, Vbet), Garantie Buteur (Winamax/PMU) et Abandon Tennis.",
    "limitation_anj": "Faible",
-   "nb_paris": 122,
+   "nb_paris": 124,
    "nb_regles": 63,
    "nb_decides": 63,
-   "nb_en_cours": 59,
+   "nb_en_cours": 61,
    "mises_totales": 187.92,
    "gain_net": -74.33,
    "bankroll_actuelle": 925.67,
    "roi": -0.3955,
-   "ev_moyenne": 0.0466,
+   "ev_moyenne": 0.0464,
    "gagnes_reels": 16,
    "gagnes_attendus": 29.4,
    "brier_score": 0.2315,
