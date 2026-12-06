@@ -1,5 +1,96 @@
 [
  {
+  "id": "mutualise_pmu_turf|06122026|R4C9|1|SG",
+  "strategie": "mutualise_pmu_turf",
+  "type_pari": "pmu_turf",
+  "sport": "hippisme",
+  "ligue": "AUTEUIL (FRA)",
+  "match_nom": "R4C9 AUTEUIL - JEAN LAUMAIN",
+  "domicile": "AUTEUIL",
+  "exterieur": "JEAN LAUMAIN",
+  "debut": "2026-12-06T15:11:00+00:00",
+  "bookmaker": "PMU Turf",
+  "marche": "SIMPLE_GAGNANT",
+  "periode": "COURSE",
+  "ligne": null,
+  "issue": "1",
+  "selection": "#1 FILE AU POTEAU (Simple Gagnant)",
+  "date_pmu": "06122026",
+  "reunion": 4,
+  "course": 9,
+  "cheval_num": 1,
+  "cote": 3.4,
+  "cote_ref": 4.6,
+  "ratio_chute": 1.35,
+  "grosse_prise": false,
+  "minutes_avant_depart": 19.0,
+  "p_place_harville": 0.6064,
+  "proba_juste": 0.31664,
+  "cote_juste": 3.16,
+  "ev": 0.0766,
+  "mise": 3.93,
+  "statut": "en_cours",
+  "profit": null,
+  "detecte_le": "2026-12-06T14:52:32+00:00",
+  "note": "Chute 4.6->3.4 (x1.35) | GrossePrise=False | T-19m | Harville Placé=60.6%"
+ },
+ {
+  "id": "regles_speciales|pinnacle|1641404053|SUPERSUB|larsen|h|",
+  "strategie": "regles_speciales",
+  "type_pari": "simple",
+  "sport": "football",
+  "ligue": "Norway - Eliteserien",
+  "match_nom": "Tromso - Start",
+  "domicile": "Tromso",
+  "exterieur": "Start",
+  "debut": "2026-12-06T16:00:00+00:00",
+  "bookmaker": "Winamax (Garantie Remplaçant)",
+  "marche": "JOUEUR:But",
+  "periode": "MATCH",
+  "ligne": 0.5,
+  "issue": "YES",
+  "joueur": "Heine Asen Larsen",
+  "regle_super_sub": true,
+  "selection": "Super Sub Buteur · Heine Asen Larsen",
+  "cote": 1.96,
+  "proba_juste": 0.5298,
+  "cote_juste": 1.888,
+  "ev": 0.0384,
+  "mise": 2.95,
+  "statut": "en_cours",
+  "profit": null,
+  "detecte_le": "2026-12-06T14:52:32+00:00",
+  "note": "Cote Winamax (Garantie Remplaçant)=1.96 | Match offensif λ=3.36 | Transfert remplaçant (+18% rel.)"
+ },
+ {
+  "id": "regles_speciales|pinnacle|1641404053|SUPERSUB|hristov|n|",
+  "strategie": "regles_speciales",
+  "type_pari": "simple",
+  "sport": "football",
+  "ligue": "Norway - Eliteserien",
+  "match_nom": "Tromso - Start",
+  "domicile": "Tromso",
+  "exterieur": "Start",
+  "debut": "2026-12-06T16:00:00+00:00",
+  "bookmaker": "Winamax (Garantie Remplaçant)",
+  "marche": "JOUEUR:But",
+  "periode": "MATCH",
+  "ligne": 0.5,
+  "issue": "YES",
+  "joueur": "Nikolai Jakobsen Hristov",
+  "regle_super_sub": true,
+  "selection": "Super Sub Buteur · Nikolai Jakobsen Hristov",
+  "cote": 2.25,
+  "proba_juste": 0.46151,
+  "cote_juste": 2.167,
+  "ev": 0.0384,
+  "mise": 2.26,
+  "statut": "en_cours",
+  "profit": null,
+  "detecte_le": "2026-12-06T14:52:32+00:00",
+  "note": "Cote Winamax (Garantie Remplaçant)=2.25 | Match offensif λ=3.36 | Transfert remplaçant (+18% rel.)"
+ },
+ {
   "id": "regles_speciales|pinnacle|1641403914|SUPERSUB|alvheim|l|",
   "strategie": "regles_speciales",
   "type_pari": "simple",
@@ -344,10 +435,11 @@
   "cote_juste": 3.25,
   "ev": 0.1701,
   "mise": 7.33,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -7.33,
   "detecte_le": "2026-12-06T14:23:16+00:00",
-  "note": "Chute 10.0->3.8 (x2.63) | GrossePrise=False | T-8m | Harville Placé=55.6%"
+  "note": "Chute 10.0->3.8 (x2.63) | GrossePrise=False | T-8m | Harville Placé=55.6%",
+  "regle_le": "2026-12-06T14:52:33+00:00"
  },
  {
   "id": "mutualise_pmu_turf|06122026|R9C5|12|SG",
@@ -379,10 +471,11 @@
   "cote_juste": 5.8,
   "ev": 0.1216,
   "mise": 2.67,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -2.67,
   "detecte_le": "2026-12-06T14:23:16+00:00",
-  "note": "Chute 20.0->6.5 (x3.08) | GrossePrise=False | T-8m | Harville Placé=38.5%"
+  "note": "Chute 20.0->6.5 (x3.08) | GrossePrise=False | T-8m | Harville Placé=38.5%",
+  "regle_le": "2026-12-06T14:52:33+00:00"
  },
  {
   "id": "mutualise_pmu_turf|06122026|R4C8|6|SG",
@@ -414,12 +507,13 @@
   "cote_juste": 8.5,
   "ev": 0.5294,
   "mise": 5.33,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -5.33,
   "detecte_le": "2026-12-06T14:23:16+00:00",
   "note": "Betfair Exchange 8.50 (liq 334 €) vs PMU 13.0 | Harville Placé=24.4%",
   "betfair_cote": 8.5,
-  "betfair_matched": 335.0
+  "betfair_matched": 335.0,
+  "regle_le": "2026-12-06T14:52:33+00:00"
  },
  {
   "id": "mutualise_pmu_turf|06122026|R4C9|2|SG",
@@ -696,10 +790,12 @@
   "cote_juste": 3.04,
   "ev": 0.1185,
   "mise": 5.96,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "gagne",
+  "profit": 92.98,
   "detecte_le": "2026-12-06T14:08:47+00:00",
-  "note": "Chute 20.0->3.4 (x5.88) | GrossePrise=True | T-23m | Harville Placé=71.7%"
+  "note": "Chute 20.0->3.4 (x5.88) | GrossePrise=True | T-23m | Harville Placé=71.7%",
+  "cote_cloture": 16.6,
+  "regle_le": "2026-12-06T14:52:33+00:00"
  },
  {
   "id": "regles_speciales|pinnacle|1641379483|SUPERSUB|mortensen|p|",
@@ -1127,10 +1223,11 @@
   "cote_juste": 1.54,
   "ev": 0.17,
   "mise": 22.06,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -22.06,
   "detecte_le": "2026-12-06T13:54:10+00:00",
-  "note": "Chute 3.4->1.8 (x1.89) | GrossePrise=False | T-37m | Harville Placé=87.8%"
+  "note": "Chute 3.4->1.8 (x1.89) | GrossePrise=False | T-37m | Harville Placé=87.8%",
+  "regle_le": "2026-12-06T14:52:33+00:00"
  },
  {
   "id": "mutualise_pmu_turf|06122026|R4C8|2|SG",
@@ -1162,10 +1259,12 @@
   "cote_juste": 3.02,
   "ev": 0.0911,
   "mise": 4.11,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "gagne",
+  "profit": 8.63,
   "detecte_le": "2026-12-06T13:54:10+00:00",
-  "note": "Chute 4.8->3.3 (x1.45) | GrossePrise=False | T-38m | Harville Placé=68.2%"
+  "note": "Chute 4.8->3.3 (x1.45) | GrossePrise=False | T-38m | Harville Placé=68.2%",
+  "cote_cloture": 3.1,
+  "regle_le": "2026-12-06T14:52:33+00:00"
  },
  {
   "id": "regles_speciales|pinnacle|1641379483|SUPERSUB|fenger|o|",
@@ -5283,8 +5382,8 @@
   "cote_juste": 2.348,
   "ev": 0.0646,
   "mise": 3.19,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -3.19,
   "detecte_le": "2026-12-06T12:41:03+00:00",
   "note": "Cote Winamax (Garantie Remplaçant)=2.50 | Match offensif λ=3.63 | Transfert remplaçant (+18% rel.)",
   "comparaison_books": [
@@ -5298,7 +5397,8 @@
     "cote": 2.38,
     "ev": 0.0135
    }
-  ]
+  ],
+  "regle_le": "2026-12-06T14:52:33+00:00"
  },
  {
   "id": "regles_speciales|pinnacle|1640951592|SUPERSUB|isaksen|g|",
@@ -11044,10 +11144,11 @@
   "cote_juste": 1.926,
   "ev": 0.0384,
   "mise": 2.84,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -2.84,
   "detecte_le": "2026-12-06T10:14:46+00:00",
-  "note": "Cote Winamax (Garantie Remplaçant)=2.00 | Match offensif λ=3.64 | Transfert remplaçant (+18% rel.)"
+  "note": "Cote Winamax (Garantie Remplaçant)=2.00 | Match offensif λ=3.64 | Transfert remplaçant (+18% rel.)",
+  "regle_le": "2026-12-06T14:52:33+00:00"
  },
  {
   "id": "mutualise_fdj|wina|7004290|N111212",
@@ -21910,10 +22011,11 @@
   "cote_juste": 1.993,
   "ev": 0.0384,
   "mise": 2.68,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "gagne",
+  "profit": 2.87,
   "detecte_le": "2026-12-06T06:19:43+00:00",
-  "note": "Cote PMU (réf. Super Sub)=2.07 | Match offensif λ=3.59 | Transfert remplaçant (+18% rel.)"
+  "note": "Cote PMU (réf. Super Sub)=2.07 | Match offensif λ=3.59 | Transfert remplaçant (+18% rel.)",
+  "regle_le": "2026-12-06T14:52:33+00:00"
  },
  {
   "id": "mutualise_fdj|Loto Foot 8|170|1NN2N112",

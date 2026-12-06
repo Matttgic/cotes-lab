@@ -1,11 +1,11 @@
 {
  "global": {
-  "nb_paris": 461,
-  "nb_regles": 165,
-  "nb_en_cours": 296,
-  "mises_totales": 727.09,
-  "gain_net": 192.65,
-  "roi": 0.265
+  "nb_paris": 464,
+  "nb_regles": 174,
+  "nb_en_cours": 290,
+  "mises_totales": 783.26,
+  "gain_net": 253.71,
+  "roi": 0.3239
  },
  "strategies": [
   {
@@ -295,22 +295,22 @@
    "categorie": "Mutualisé",
    "description": "Écarts Simple Placé (Harville/Stern) & Simple Gagnant tardifs (+ Betfair Exchange si relais configuré).",
    "limitation_anj": "Nulle (jeu mutualisé)",
-   "nb_paris": 42,
-   "nb_regles": 32,
-   "nb_decides": 32,
-   "nb_en_cours": 10,
-   "mises_totales": 216.39,
-   "gain_net": 232.79,
-   "bankroll_actuelle": 1232.79,
-   "roi": 1.0758,
-   "ev_moyenne": 0.1691,
-   "gagnes_reels": 12,
-   "gagnes_attendus": 10.5,
-   "brier_score": 0.2282,
-   "z_score": 3.34,
-   "p_value": 0.0008,
-   "clv_moyenne": -0.0506,
-   "nb_clv": 12,
+   "nb_paris": 43,
+   "nb_regles": 38,
+   "nb_decides": 38,
+   "nb_en_cours": 5,
+   "mises_totales": 263.85,
+   "gain_net": 297.01,
+   "bankroll_actuelle": 1297.01,
+   "roi": 1.1257,
+   "ev_moyenne": 0.1669,
+   "gagnes_reels": 14,
+   "gagnes_attendus": 12.41,
+   "brier_score": 0.2306,
+   "z_score": 3.86,
+   "p_value": 0.0001,
+   "clv_moyenne": -0.0956,
+   "nb_clv": 14,
    "statut": "Prometteur",
    "courbe": [
     {
@@ -477,6 +477,36 @@
      "t": "2026-12-06T14:37",
      "bankroll": 1232.79,
      "profit_cumule": 232.79
+    },
+    {
+     "t": "2026-12-06T14:52",
+     "bankroll": 1225.46,
+     "profit_cumule": 225.46
+    },
+    {
+     "t": "2026-12-06T14:52",
+     "bankroll": 1222.79,
+     "profit_cumule": 222.79
+    },
+    {
+     "t": "2026-12-06T14:52",
+     "bankroll": 1217.46,
+     "profit_cumule": 217.46
+    },
+    {
+     "t": "2026-12-06T14:52",
+     "bankroll": 1310.44,
+     "profit_cumule": 310.44
+    },
+    {
+     "t": "2026-12-06T14:52",
+     "bankroll": 1288.38,
+     "profit_cumule": 288.38
+    },
+    {
+     "t": "2026-12-06T14:52",
+     "bankroll": 1297.01,
+     "profit_cumule": 297.01
     }
    ]
   },
@@ -588,20 +618,20 @@
    "categorie": "Règlements",
    "description": "Meilleure cote FR sur Early Payout +2 (Winamax, Betclic, OlyBet, Vbet), Garantie Buteur (Winamax/PMU) et Abandon Tennis.",
    "limitation_anj": "Faible",
-   "nb_paris": 154,
-   "nb_regles": 75,
-   "nb_decides": 75,
-   "nb_en_cours": 79,
-   "mises_totales": 220.7,
-   "gain_net": -79.4,
-   "bankroll_actuelle": 920.6,
-   "roi": -0.3598,
-   "ev_moyenne": 0.047,
-   "gagnes_reels": 19,
-   "gagnes_attendus": 34.95,
+   "nb_paris": 156,
+   "nb_regles": 78,
+   "nb_decides": 78,
+   "nb_en_cours": 78,
+   "mises_totales": 229.41,
+   "gain_net": -82.56,
+   "bankroll_actuelle": 917.44,
+   "roi": -0.3599,
+   "ev_moyenne": 0.0469,
+   "gagnes_reels": 20,
+   "gagnes_attendus": 36.39,
    "brier_score": 0.2323,
-   "z_score": -2.58,
-   "p_value": 0.0099,
+   "z_score": -2.64,
+   "p_value": 0.0083,
    "clv_moyenne": null,
    "nb_clv": 0,
    "statut": "Sous-performant",
@@ -985,6 +1015,21 @@
      "t": "2026-12-06T14:37",
      "bankroll": 920.6,
      "profit_cumule": -79.4
+    },
+    {
+     "t": "2026-12-06T14:52",
+     "bankroll": 917.41,
+     "profit_cumule": -82.59
+    },
+    {
+     "t": "2026-12-06T14:52",
+     "bankroll": 914.57,
+     "profit_cumule": -85.43
+    },
+    {
+     "t": "2026-12-06T14:52",
+     "bankroll": 917.44,
+     "profit_cumule": -82.56
     }
    ]
   },
