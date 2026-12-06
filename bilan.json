@@ -1,11 +1,11 @@
 {
  "global": {
-  "nb_paris": 297,
-  "nb_regles": 105,
-  "nb_en_cours": 192,
-  "mises_totales": 546.62,
-  "gain_net": -15.69,
-  "roi": -0.0287
+  "nb_paris": 300,
+  "nb_regles": 107,
+  "nb_en_cours": 193,
+  "mises_totales": 550.8,
+  "gain_net": -19.87,
+  "roi": -0.0361
  },
  "strategies": [
   {
@@ -14,15 +14,15 @@
    "categorie": "Mutualisé",
    "description": "Grilles FDJ Loto Foot et Winamax (7/9/12) : probabilités Pinnacle vs foule publique + reports/overlays.",
    "limitation_anj": "Nulle (jeu mutualisé)",
-   "nb_paris": 156,
+   "nb_paris": 159,
    "nb_regles": 28,
    "nb_decides": 28,
-   "nb_en_cours": 128,
+   "nb_en_cours": 131,
    "mises_totales": 28.0,
    "gain_net": -28.0,
    "bankroll_actuelle": 972.0,
    "roi": -1.0,
-   "ev_moyenne": 8.4272,
+   "ev_moyenne": 8.2739,
    "gagnes_reels": 0,
    "gagnes_attendus": 0.01,
    "brier_score": 0.0,
@@ -384,19 +384,19 @@
    "description": "Meilleure cote FR sur Early Payout +2 (Winamax, Betclic, OlyBet, Vbet), Garantie Buteur (Winamax/PMU) et Abandon Tennis.",
    "limitation_anj": "Faible",
    "nb_paris": 113,
-   "nb_regles": 56,
-   "nb_decides": 56,
-   "nb_en_cours": 57,
-   "mises_totales": 171.89,
-   "gain_net": -67.66,
-   "bankroll_actuelle": 932.34,
-   "roi": -0.3936,
+   "nb_regles": 58,
+   "nb_decides": 58,
+   "nb_en_cours": 55,
+   "mises_totales": 176.07,
+   "gain_net": -71.84,
+   "bankroll_actuelle": 928.16,
+   "roi": -0.408,
    "ev_moyenne": 0.0466,
    "gagnes_reels": 15,
-   "gagnes_attendus": 26.39,
-   "brier_score": 0.2346,
-   "z_score": -2.45,
-   "p_value": 0.0143,
+   "gagnes_attendus": 27.26,
+   "brier_score": 0.233,
+   "z_score": -2.58,
+   "p_value": 0.0099,
    "clv_moyenne": null,
    "nb_clv": 0,
    "statut": "Sous-performant",
@@ -685,6 +685,16 @@
      "t": "2026-12-06T05:06",
      "bankroll": 932.34,
      "profit_cumule": -67.66
+    },
+    {
+     "t": "2026-12-06T07:03",
+     "bankroll": 930.33,
+     "profit_cumule": -69.67
+    },
+    {
+     "t": "2026-12-06T07:03",
+     "bankroll": 928.16,
+     "profit_cumule": -71.84
     }
    ]
   },
