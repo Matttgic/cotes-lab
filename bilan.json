@@ -1,11 +1,11 @@
 {
  "global": {
-  "nb_paris": 330,
-  "nb_regles": 110,
-  "nb_en_cours": 220,
-  "mises_totales": 558.55,
-  "gain_net": -18.26,
-  "roi": -0.0327
+  "nb_paris": 335,
+  "nb_regles": 134,
+  "nb_en_cours": 201,
+  "mises_totales": 584.65,
+  "gain_net": 3.5,
+  "roi": 0.006
  },
  "strategies": [
   {
@@ -14,23 +14,23 @@
    "categorie": "Mutualisé",
    "description": "Grilles FDJ Loto Foot et Winamax (7/9/12) : probabilités Pinnacle vs foule publique + reports/overlays.",
    "limitation_anj": "Nulle (jeu mutualisé)",
-   "nb_paris": 187,
-   "nb_regles": 28,
-   "nb_decides": 28,
-   "nb_en_cours": 159,
-   "mises_totales": 28.0,
-   "gain_net": -28.0,
-   "bankroll_actuelle": 972.0,
-   "roi": -1.0,
-   "ev_moyenne": 7.5731,
-   "gagnes_reels": 0,
+   "nb_paris": 192,
+   "nb_regles": 50,
+   "nb_decides": 50,
+   "nb_en_cours": 142,
+   "mises_totales": 50.0,
+   "gain_net": -2.14,
+   "bankroll_actuelle": 997.86,
+   "roi": -0.0428,
+   "ev_moyenne": 7.4489,
+   "gagnes_reels": 1,
    "gagnes_attendus": 0.01,
-   "brier_score": 0.0,
-   "z_score": -0.08,
-   "p_value": 0.9372,
+   "brier_score": 0.02,
+   "z_score": -0.0,
+   "p_value": 0.9968,
    "clv_moyenne": null,
    "nb_clv": 0,
-   "statut": "En collecte",
+   "statut": "Neutre",
    "courbe": [
     {
      "t": "Départ",
@@ -176,6 +176,116 @@
      "t": "2026-12-05T23:42",
      "bankroll": 972.0,
      "profit_cumule": -28.0
+    },
+    {
+     "t": "2026-12-06T09:01",
+     "bankroll": 971.0,
+     "profit_cumule": -29.0
+    },
+    {
+     "t": "2026-12-06T09:01",
+     "bankroll": 970.0,
+     "profit_cumule": -30.0
+    },
+    {
+     "t": "2026-12-06T09:01",
+     "bankroll": 969.0,
+     "profit_cumule": -31.0
+    },
+    {
+     "t": "2026-12-06T09:01",
+     "bankroll": 968.0,
+     "profit_cumule": -32.0
+    },
+    {
+     "t": "2026-12-06T09:01",
+     "bankroll": 967.0,
+     "profit_cumule": -33.0
+    },
+    {
+     "t": "2026-12-06T09:01",
+     "bankroll": 966.0,
+     "profit_cumule": -34.0
+    },
+    {
+     "t": "2026-12-06T09:01",
+     "bankroll": 965.0,
+     "profit_cumule": -35.0
+    },
+    {
+     "t": "2026-12-06T09:01",
+     "bankroll": 964.0,
+     "profit_cumule": -36.0
+    },
+    {
+     "t": "2026-12-06T09:01",
+     "bankroll": 963.0,
+     "profit_cumule": -37.0
+    },
+    {
+     "t": "2026-12-06T09:01",
+     "bankroll": 962.0,
+     "profit_cumule": -38.0
+    },
+    {
+     "t": "2026-12-06T09:01",
+     "bankroll": 961.0,
+     "profit_cumule": -39.0
+    },
+    {
+     "t": "2026-12-06T09:01",
+     "bankroll": 960.0,
+     "profit_cumule": -40.0
+    },
+    {
+     "t": "2026-12-06T09:01",
+     "bankroll": 959.0,
+     "profit_cumule": -41.0
+    },
+    {
+     "t": "2026-12-06T09:01",
+     "bankroll": 958.0,
+     "profit_cumule": -42.0
+    },
+    {
+     "t": "2026-12-06T09:01",
+     "bankroll": 957.0,
+     "profit_cumule": -43.0
+    },
+    {
+     "t": "2026-12-06T09:01",
+     "bankroll": 956.0,
+     "profit_cumule": -44.0
+    },
+    {
+     "t": "2026-12-06T09:01",
+     "bankroll": 955.0,
+     "profit_cumule": -45.0
+    },
+    {
+     "t": "2026-12-06T09:01",
+     "bankroll": 1001.86,
+     "profit_cumule": 1.86
+    },
+    {
+     "t": "2026-12-06T09:01",
+     "bankroll": 1000.86,
+     "profit_cumule": 0.86
+    },
+    {
+     "t": "2026-12-06T09:01",
+     "bankroll": 999.86,
+     "profit_cumule": -0.14
+    },
+    {
+     "t": "2026-12-06T09:01",
+     "bankroll": 998.86,
+     "profit_cumule": -1.14
+    },
+    {
+     "t": "2026-12-06T09:01",
+     "bankroll": 997.86,
+     "profit_cumule": -2.14
     }
    ]
   },
@@ -384,19 +494,19 @@
    "description": "Meilleure cote FR sur Early Payout +2 (Winamax, Betclic, OlyBet, Vbet), Garantie Buteur (Winamax/PMU) et Abandon Tennis.",
    "limitation_anj": "Faible",
    "nb_paris": 115,
-   "nb_regles": 61,
-   "nb_decides": 61,
-   "nb_en_cours": 54,
-   "mises_totales": 183.82,
-   "gain_net": -70.23,
-   "bankroll_actuelle": 929.77,
-   "roi": -0.3821,
+   "nb_regles": 63,
+   "nb_decides": 63,
+   "nb_en_cours": 52,
+   "mises_totales": 187.92,
+   "gain_net": -74.33,
+   "bankroll_actuelle": 925.67,
+   "roi": -0.3955,
    "ev_moyenne": 0.0471,
    "gagnes_reels": 16,
-   "gagnes_attendus": 28.53,
-   "brier_score": 0.233,
-   "z_score": -2.47,
-   "p_value": 0.0135,
+   "gagnes_attendus": 29.4,
+   "brier_score": 0.2315,
+   "z_score": -2.6,
+   "p_value": 0.0094,
    "clv_moyenne": null,
    "nb_clv": 0,
    "statut": "Sous-performant",
@@ -710,6 +820,16 @@
      "t": "2026-12-06T08:17",
      "bankroll": 929.77,
      "profit_cumule": -70.23
+    },
+    {
+     "t": "2026-12-06T09:01",
+     "bankroll": 927.72,
+     "profit_cumule": -72.28
+    },
+    {
+     "t": "2026-12-06T09:01",
+     "bankroll": 925.67,
+     "profit_cumule": -74.33
     }
    ]
   },
