@@ -1,5 +1,652 @@
 [
  {
+  "id": "regles_speciales|pinnacle|1641725701|EP2|DOM",
+  "strategie": "regles_speciales",
+  "type_pari": "simple",
+  "sport": "football",
+  "ligue": "Greece - Super League U19",
+  "match_nom": "OFI Crète - Iraklis Salonique",
+  "domicile": "OFI Crète",
+  "exterieur": "Iraklis Salonique",
+  "debut": "2026-12-06T16:00:00+00:00",
+  "bookmaker": "Winamax (1N2 · EP +2 inclus)",
+  "marche": "EARLY_PAYOUT_2BUTS",
+  "periode": "MATCH",
+  "ligne": 2.0,
+  "issue": "DOM",
+  "selection": "Early Payout +2 · OFI Crète",
+  "cote": 1.8,
+  "p_win": 0.59565,
+  "p_ep2": 0.61347,
+  "bonus_ep": 0.01782,
+  "proba_juste": 0.61347,
+  "cote_juste": 1.63,
+  "ev": 0.1043,
+  "mise": 12.1,
+  "statut": "en_cours",
+  "profit": null,
+  "detecte_le": "2026-12-06T08:17:51+00:00",
+  "note": "Cote Winamax (1N2 · EP +2 inclus)=1.80 | P(victoire)=59.6% -> P(EP+2)=61.3% (+1.78 pts gratuits)"
+ },
+ {
+  "id": "mutualise_fdj|Loto Foot 8|170|1211N111",
+  "strategie": "mutualise_fdj",
+  "type_pari": "grille_fdj",
+  "operateur": "FDJ",
+  "sport": "football",
+  "ligue": "Loto Foot 8",
+  "match_nom": "Loto Foot 8 #170 (8 matchs)",
+  "domicile": "Loto Foot 8",
+  "exterieur": "Grille #170",
+  "debut": "2026-12-07T17:25:00+00:00",
+  "bookmaker": "FDJ Point de Vente",
+  "marche": "GRILLE_1N2",
+  "periode": "GRILLE",
+  "ligne": 8.0,
+  "issue": "1211N111",
+  "selection": "Grille #4 : 1-2-1-1-N-1-1-1",
+  "produit": "Loto Foot 8",
+  "grid_number": 170,
+  "pronos": [
+   "1",
+   "2",
+   "1",
+   "1",
+   "N",
+   "1",
+   "1",
+   "1"
+  ],
+  "nb_matchs": 8,
+  "nb_pin": 8,
+  "pactole_eur": 0.0,
+  "ratio_pq": 39.34,
+  "heures_restantes": 33.1,
+  "events_detail": [
+   {
+    "num": 1,
+    "domicile": "Rodez",
+    "exterieur": "Reims",
+    "debut": "2026-12-07T19:45:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.3333,
+     "2": 0.3906,
+     "N": 0.2761
+    },
+    "q_pub": {
+     "1": 0.16,
+     "N": 0.15,
+     "2": 0.69
+    },
+    "choix": "1",
+    "ratio_choix": 2.08
+   },
+   {
+    "num": 2,
+    "domicile": "FC Séville",
+    "exterieur": "Malaga",
+    "debut": "2026-12-07T20:00:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.6699,
+     "2": 0.1267,
+     "N": 0.2034
+    },
+    "q_pub": {
+     "1": 0.86,
+     "N": 0.11,
+     "2": 0.03
+    },
+    "choix": "2",
+    "ratio_choix": 4.22
+   },
+   {
+    "num": 3,
+    "domicile": "Cordoba",
+    "exterieur": "Las Palmas",
+    "debut": "2026-12-07T17:30:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.5599,
+     "2": 0.2176,
+     "N": 0.2225
+    },
+    "q_pub": {
+     "1": 0.67,
+     "N": 0.12,
+     "2": 0.21
+    },
+    "choix": "1",
+    "ratio_choix": 0.84
+   },
+   {
+    "num": 4,
+    "domicile": "Alverca FC",
+    "exterieur": "Moreirense",
+    "debut": "2026-12-07T20:15:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.5141,
+     "2": 0.2158,
+     "N": 0.2701
+    },
+    "q_pub": {
+     "1": 0.45,
+     "N": 0.26,
+     "2": 0.29
+    },
+    "choix": "1",
+    "ratio_choix": 1.14
+   },
+   {
+    "num": 5,
+    "domicile": "Hibernian",
+    "exterieur": "Rangers",
+    "debut": "2026-12-07T20:00:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.1799,
+     "2": 0.6017,
+     "N": 0.2184
+    },
+    "q_pub": {
+     "1": 0.08,
+     "N": 0.04,
+     "2": 0.88
+    },
+    "choix": "N",
+    "ratio_choix": 5.46
+   },
+   {
+    "num": 6,
+    "domicile": "Viborg FF",
+    "exterieur": "Sønderjyske",
+    "debut": "2026-12-07T18:00:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.6712,
+     "2": 0.1468,
+     "N": 0.182
+    },
+    "q_pub": {
+     "1": 0.71,
+     "N": 0.18,
+     "2": 0.11
+    },
+    "choix": "1",
+    "ratio_choix": 0.95
+   },
+   {
+    "num": 7,
+    "domicile": "Venezia FC",
+    "exterieur": "Sassuolo",
+    "debut": "2026-12-07T17:30:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.4403,
+     "2": 0.2823,
+     "N": 0.2773
+    },
+    "q_pub": {
+     "1": 0.39,
+     "N": 0.31,
+     "2": 0.3
+    },
+    "choix": "1",
+    "ratio_choix": 1.13
+   },
+   {
+    "num": 8,
+    "domicile": "Fiorentina",
+    "exterieur": "Cagliari",
+    "debut": "2026-12-07T19:45:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.5706,
+     "2": 0.1938,
+     "N": 0.2356
+    },
+    "q_pub": {
+     "1": 0.71,
+     "N": 0.16,
+     "2": 0.13
+    },
+    "choix": "1",
+    "ratio_choix": 0.8
+   }
+  ],
+  "cote": 18380.29,
+  "proba_juste": 0.00044767,
+  "cote_juste": 2233.81,
+  "ev": 7.2282,
+  "mise": 1.0,
+  "statut": "en_cours",
+  "profit": null,
+  "detecte_le": "2026-12-06T08:17:50+00:00",
+  "note": "P/Q=39.34x | Couverture Pin=8/8 | Pactole=0€ | H-33.1h"
+ },
+ {
+  "id": "mutualise_fdj|Loto Foot 8|170|N211N111",
+  "strategie": "mutualise_fdj",
+  "type_pari": "grille_fdj",
+  "operateur": "FDJ",
+  "sport": "football",
+  "ligue": "Loto Foot 8",
+  "match_nom": "Loto Foot 8 #170 (8 matchs)",
+  "domicile": "Loto Foot 8",
+  "exterieur": "Grille #170",
+  "debut": "2026-12-07T17:25:00+00:00",
+  "bookmaker": "FDJ Point de Vente",
+  "marche": "GRILLE_1N2",
+  "periode": "GRILLE",
+  "ligne": 8.0,
+  "issue": "N211N111",
+  "selection": "Grille #5 : N-2-1-1-N-1-1-1",
+  "produit": "Loto Foot 8",
+  "grid_number": 170,
+  "pronos": [
+   "N",
+   "2",
+   "1",
+   "1",
+   "N",
+   "1",
+   "1",
+   "1"
+  ],
+  "nb_matchs": 8,
+  "nb_pin": 8,
+  "pactole_eur": 0.0,
+  "ratio_pq": 34.76,
+  "heures_restantes": 33.1,
+  "events_detail": [
+   {
+    "num": 1,
+    "domicile": "Rodez",
+    "exterieur": "Reims",
+    "debut": "2026-12-07T19:45:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.3333,
+     "2": 0.3906,
+     "N": 0.2761
+    },
+    "q_pub": {
+     "1": 0.16,
+     "N": 0.15,
+     "2": 0.69
+    },
+    "choix": "N",
+    "ratio_choix": 1.84
+   },
+   {
+    "num": 2,
+    "domicile": "FC Séville",
+    "exterieur": "Malaga",
+    "debut": "2026-12-07T20:00:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.6699,
+     "2": 0.1267,
+     "N": 0.2034
+    },
+    "q_pub": {
+     "1": 0.86,
+     "N": 0.11,
+     "2": 0.03
+    },
+    "choix": "2",
+    "ratio_choix": 4.22
+   },
+   {
+    "num": 3,
+    "domicile": "Cordoba",
+    "exterieur": "Las Palmas",
+    "debut": "2026-12-07T17:30:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.5599,
+     "2": 0.2176,
+     "N": 0.2225
+    },
+    "q_pub": {
+     "1": 0.67,
+     "N": 0.12,
+     "2": 0.21
+    },
+    "choix": "1",
+    "ratio_choix": 0.84
+   },
+   {
+    "num": 4,
+    "domicile": "Alverca FC",
+    "exterieur": "Moreirense",
+    "debut": "2026-12-07T20:15:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.5141,
+     "2": 0.2158,
+     "N": 0.2701
+    },
+    "q_pub": {
+     "1": 0.45,
+     "N": 0.26,
+     "2": 0.29
+    },
+    "choix": "1",
+    "ratio_choix": 1.14
+   },
+   {
+    "num": 5,
+    "domicile": "Hibernian",
+    "exterieur": "Rangers",
+    "debut": "2026-12-07T20:00:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.1799,
+     "2": 0.6017,
+     "N": 0.2184
+    },
+    "q_pub": {
+     "1": 0.08,
+     "N": 0.04,
+     "2": 0.88
+    },
+    "choix": "N",
+    "ratio_choix": 5.46
+   },
+   {
+    "num": 6,
+    "domicile": "Viborg FF",
+    "exterieur": "Sønderjyske",
+    "debut": "2026-12-07T18:00:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.6712,
+     "2": 0.1468,
+     "N": 0.182
+    },
+    "q_pub": {
+     "1": 0.71,
+     "N": 0.18,
+     "2": 0.11
+    },
+    "choix": "1",
+    "ratio_choix": 0.95
+   },
+   {
+    "num": 7,
+    "domicile": "Venezia FC",
+    "exterieur": "Sassuolo",
+    "debut": "2026-12-07T17:30:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.4403,
+     "2": 0.2823,
+     "N": 0.2773
+    },
+    "q_pub": {
+     "1": 0.39,
+     "N": 0.31,
+     "2": 0.3
+    },
+    "choix": "1",
+    "ratio_choix": 1.13
+   },
+   {
+    "num": 8,
+    "domicile": "Fiorentina",
+    "exterieur": "Cagliari",
+    "debut": "2026-12-07T19:45:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.5706,
+     "2": 0.1938,
+     "N": 0.2356
+    },
+    "q_pub": {
+     "1": 0.71,
+     "N": 0.16,
+     "2": 0.13
+    },
+    "choix": "1",
+    "ratio_choix": 0.8
+   }
+  ],
+  "cote": 18832.83,
+  "proba_juste": 0.00037087,
+  "cote_juste": 2696.38,
+  "ev": 5.9845,
+  "mise": 1.0,
+  "statut": "en_cours",
+  "profit": null,
+  "detecte_le": "2026-12-06T08:17:50+00:00",
+  "note": "P/Q=34.76x | Couverture Pin=8/8 | Pactole=0€ | H-33.1h"
+ },
+ {
+  "id": "mutualise_fdj|Loto Foot 8|170|1N11N112",
+  "strategie": "mutualise_fdj",
+  "type_pari": "grille_fdj",
+  "operateur": "FDJ",
+  "sport": "football",
+  "ligue": "Loto Foot 8",
+  "match_nom": "Loto Foot 8 #170 (8 matchs)",
+  "domicile": "Loto Foot 8",
+  "exterieur": "Grille #170",
+  "debut": "2026-12-07T17:25:00+00:00",
+  "bookmaker": "FDJ Point de Vente",
+  "marche": "GRILLE_1N2",
+  "periode": "GRILLE",
+  "ligne": 8.0,
+  "issue": "1N11N112",
+  "selection": "Grille #6 : 1-N-1-1-N-1-1-2",
+  "produit": "Loto Foot 8",
+  "grid_number": 170,
+  "pronos": [
+   "1",
+   "N",
+   "1",
+   "1",
+   "N",
+   "1",
+   "1",
+   "2"
+  ],
+  "nb_matchs": 8,
+  "nb_pin": 8,
+  "pactole_eur": 0.0,
+  "ratio_pq": 31.94,
+  "heures_restantes": 33.1,
+  "events_detail": [
+   {
+    "num": 1,
+    "domicile": "Rodez",
+    "exterieur": "Reims",
+    "debut": "2026-12-07T19:45:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.3333,
+     "2": 0.3906,
+     "N": 0.2761
+    },
+    "q_pub": {
+     "1": 0.16,
+     "N": 0.15,
+     "2": 0.69
+    },
+    "choix": "1",
+    "ratio_choix": 2.08
+   },
+   {
+    "num": 2,
+    "domicile": "FC Séville",
+    "exterieur": "Malaga",
+    "debut": "2026-12-07T20:00:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.6699,
+     "2": 0.1267,
+     "N": 0.2034
+    },
+    "q_pub": {
+     "1": 0.86,
+     "N": 0.11,
+     "2": 0.03
+    },
+    "choix": "N",
+    "ratio_choix": 1.85
+   },
+   {
+    "num": 3,
+    "domicile": "Cordoba",
+    "exterieur": "Las Palmas",
+    "debut": "2026-12-07T17:30:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.5599,
+     "2": 0.2176,
+     "N": 0.2225
+    },
+    "q_pub": {
+     "1": 0.67,
+     "N": 0.12,
+     "2": 0.21
+    },
+    "choix": "1",
+    "ratio_choix": 0.84
+   },
+   {
+    "num": 4,
+    "domicile": "Alverca FC",
+    "exterieur": "Moreirense",
+    "debut": "2026-12-07T20:15:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.5141,
+     "2": 0.2158,
+     "N": 0.2701
+    },
+    "q_pub": {
+     "1": 0.45,
+     "N": 0.26,
+     "2": 0.29
+    },
+    "choix": "1",
+    "ratio_choix": 1.14
+   },
+   {
+    "num": 5,
+    "domicile": "Hibernian",
+    "exterieur": "Rangers",
+    "debut": "2026-12-07T20:00:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.1799,
+     "2": 0.6017,
+     "N": 0.2184
+    },
+    "q_pub": {
+     "1": 0.08,
+     "N": 0.04,
+     "2": 0.88
+    },
+    "choix": "N",
+    "ratio_choix": 5.46
+   },
+   {
+    "num": 6,
+    "domicile": "Viborg FF",
+    "exterieur": "Sønderjyske",
+    "debut": "2026-12-07T18:00:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.6712,
+     "2": 0.1468,
+     "N": 0.182
+    },
+    "q_pub": {
+     "1": 0.71,
+     "N": 0.18,
+     "2": 0.11
+    },
+    "choix": "1",
+    "ratio_choix": 0.95
+   },
+   {
+    "num": 7,
+    "domicile": "Venezia FC",
+    "exterieur": "Sassuolo",
+    "debut": "2026-12-07T17:30:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.4403,
+     "2": 0.2823,
+     "N": 0.2773
+    },
+    "q_pub": {
+     "1": 0.39,
+     "N": 0.31,
+     "2": 0.3
+    },
+    "choix": "1",
+    "ratio_choix": 1.13
+   },
+   {
+    "num": 8,
+    "domicile": "Fiorentina",
+    "exterieur": "Cagliari",
+    "debut": "2026-12-07T19:45:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.5706,
+     "2": 0.1938,
+     "N": 0.2356
+    },
+    "q_pub": {
+     "1": 0.71,
+     "N": 0.16,
+     "2": 0.13
+    },
+    "choix": "2",
+    "ratio_choix": 1.49
+   }
+  ],
+  "cote": 20949.21,
+  "proba_juste": 0.00024404,
+  "cote_juste": 4097.66,
+  "ev": 4.1125,
+  "mise": 1.0,
+  "statut": "en_cours",
+  "profit": null,
+  "detecte_le": "2026-12-06T08:17:50+00:00",
+  "note": "P/Q=31.94x | Couverture Pin=8/8 | Pactole=0€ | H-33.1h"
+ },
+ {
   "id": "mutualise_fdj|Loto Foot 8|170|1211N11N",
   "strategie": "mutualise_fdj",
   "type_pari": "grille_fdj",
@@ -19708,10 +20355,11 @@
   "cote_juste": 2.359,
   "ev": 0.0384,
   "mise": 2.01,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -2.01,
   "detecte_le": "2026-12-05T21:30:33+00:00",
-  "note": "Cote Winamax (Garantie Remplaçant)=2.45 | Match offensif λ=3.06 | Transfert remplaçant (+18% rel.)"
+  "note": "Cote Winamax (Garantie Remplaçant)=2.45 | Match offensif λ=3.06 | Transfert remplaçant (+18% rel.)",
+  "regle_le": "2026-12-06T08:17:52+00:00"
  },
  {
   "id": "regles_speciales|pinnacle|1640978318|SUPERSUB|vente|d|",
@@ -21167,8 +21815,8 @@
   "cote_juste": 2.371,
   "ev": 0.0755,
   "mise": 3.67,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "gagne",
+  "profit": 5.69,
   "detecte_le": "2026-12-05T20:02:51+00:00",
   "note": "Cote Winamax (Garantie Remplaçant)=2.55 | Match offensif λ=2.83 | Transfert remplaçant (+18% rel.)",
   "comparaison_books": [
@@ -21182,7 +21830,8 @@
     "cote": 2.38,
     "ev": 0.0038
    }
-  ]
+  ],
+  "regle_le": "2026-12-06T08:17:52+00:00"
  },
  {
   "id": "regles_speciales|pinnacle|1641385407|SUPERSUB|orobo|t|",
@@ -21263,10 +21912,11 @@
   "cote_juste": 2.311,
   "ev": 0.0384,
   "mise": 2.07,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -2.07,
   "detecte_le": "2026-12-05T20:02:51+00:00",
-  "note": "Cote Winamax (Garantie Remplaçant)=2.40 | Match offensif λ=3.06 | Transfert remplaçant (+18% rel.)"
+  "note": "Cote Winamax (Garantie Remplaçant)=2.40 | Match offensif λ=3.06 | Transfert remplaçant (+18% rel.)",
+  "regle_le": "2026-12-06T08:17:52+00:00"
  },
  {
   "id": "mutualise_fdj|wina|7004288|N1NN21N",
