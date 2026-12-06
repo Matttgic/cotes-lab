@@ -1,11 +1,11 @@
 {
  "global": {
-  "nb_paris": 511,
-  "nb_regles": 215,
+  "nb_paris": 515,
+  "nb_regles": 219,
   "nb_en_cours": 296,
-  "mises_totales": 969.33,
-  "gain_net": 160.6,
-  "roi": 0.1657
+  "mises_totales": 984.89,
+  "gain_net": 149.94,
+  "roi": 0.1522
  },
  "strategies": [
   {
@@ -295,20 +295,20 @@
    "categorie": "Mutualisé",
    "description": "Écarts Simple Placé (Harville/Stern) & Simple Gagnant tardifs (+ Betfair Exchange si relais configuré).",
    "limitation_anj": "Nulle (jeu mutualisé)",
-   "nb_paris": 55,
-   "nb_regles": 53,
-   "nb_decides": 53,
+   "nb_paris": 56,
+   "nb_regles": 54,
+   "nb_decides": 54,
    "nb_en_cours": 2,
-   "mises_totales": 365.2,
-   "gain_net": 247.74,
-   "bankroll_actuelle": 1247.74,
-   "roi": 0.6784,
-   "ev_moyenne": 0.1684,
+   "mises_totales": 372.68,
+   "gain_net": 240.26,
+   "bankroll_actuelle": 1240.26,
+   "roi": 0.6447,
+   "ev_moyenne": 0.1666,
    "gagnes_reels": 15,
-   "gagnes_attendus": 16.57,
-   "brier_score": 0.2,
-   "z_score": 2.75,
-   "p_value": 0.006,
+   "gagnes_attendus": 16.89,
+   "brier_score": 0.1982,
+   "z_score": 2.64,
+   "p_value": 0.0083,
    "clv_moyenne": -0.0987,
    "nb_clv": 15,
    "statut": "Prometteur",
@@ -582,6 +582,11 @@
      "t": "2026-12-06T16:49",
      "bankroll": 1247.74,
      "profit_cumule": 247.74
+    },
+    {
+     "t": "2026-12-06T17:15",
+     "bankroll": 1240.26,
+     "profit_cumule": 240.26
     }
    ]
   },
@@ -693,20 +698,20 @@
    "categorie": "Règlements",
    "description": "Meilleure cote FR sur Early Payout +2 (Winamax, Betclic, OlyBet, Vbet), Garantie Buteur (Winamax/PMU) et Abandon Tennis.",
    "limitation_anj": "Faible",
-   "nb_paris": 185,
-   "nb_regles": 102,
-   "nb_decides": 102,
+   "nb_paris": 188,
+   "nb_regles": 105,
+   "nb_decides": 105,
    "nb_en_cours": 83,
-   "mises_totales": 301.03,
-   "gain_net": -113.3,
-   "bankroll_actuelle": 886.7,
-   "roi": -0.3764,
-   "ev_moyenne": 0.0466,
-   "gagnes_reels": 26,
-   "gagnes_attendus": 47.82,
-   "brier_score": 0.2341,
-   "z_score": -3.15,
-   "p_value": 0.0016,
+   "mises_totales": 309.11,
+   "gain_net": -116.48,
+   "bankroll_actuelle": 883.52,
+   "roi": -0.3768,
+   "ev_moyenne": 0.0467,
+   "gagnes_reels": 27,
+   "gagnes_attendus": 49.32,
+   "brier_score": 0.2359,
+   "z_score": -3.21,
+   "p_value": 0.0013,
    "clv_moyenne": null,
    "nb_clv": 0,
    "statut": "Sous-performant",
@@ -1225,6 +1230,21 @@
      "t": "2026-12-06T17:00",
      "bankroll": 886.7,
      "profit_cumule": -113.3
+    },
+    {
+     "t": "2026-12-06T17:15",
+     "bankroll": 889.56,
+     "profit_cumule": -110.44
+    },
+    {
+     "t": "2026-12-06T17:15",
+     "bankroll": 886.38,
+     "profit_cumule": -113.62
+    },
+    {
+     "t": "2026-12-06T17:15",
+     "bankroll": 883.52,
+     "profit_cumule": -116.48
     }
    ]
   },
