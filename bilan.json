@@ -1,11 +1,11 @@
 {
  "global": {
-  "nb_paris": 616,
-  "nb_regles": 253,
-  "nb_en_cours": 363,
-  "mises_totales": 1162.83,
-  "gain_net": 128.55,
-  "roi": 0.1105
+  "nb_paris": 618,
+  "nb_regles": 257,
+  "nb_en_cours": 361,
+  "mises_totales": 1173.66,
+  "gain_net": 117.72,
+  "roi": 0.1003
  },
  "strategies": [
   {
@@ -697,15 +697,15 @@
    "categorie": "Props",
    "description": "Consensus FanDuel + DraftKings + Pinnacle avec interpolation Binomiale Négative sur la meilleure cote FR.",
    "limitation_anj": "Faible à moyenne",
-   "nb_paris": 29,
+   "nb_paris": 31,
    "nb_regles": 8,
    "nb_decides": 8,
-   "nb_en_cours": 21,
+   "nb_en_cours": 23,
    "mises_totales": 240.0,
    "gain_net": 41.4,
    "bankroll_actuelle": 1041.4,
    "roi": 0.1725,
-   "ev_moyenne": 0.1847,
+   "ev_moyenne": 0.1906,
    "gagnes_reels": 6,
    "gagnes_attendus": 6.13,
    "brier_score": 0.1961,
@@ -769,19 +769,19 @@
    "description": "Meilleure cote FR sur Early Payout +2 (Winamax, Betclic, OlyBet, Vbet), Garantie Buteur (Winamax/PMU) et Abandon Tennis.",
    "limitation_anj": "Faible",
    "nb_paris": 213,
-   "nb_regles": 125,
-   "nb_decides": 125,
-   "nb_en_cours": 88,
-   "mises_totales": 377.07,
-   "gain_net": -116.39,
-   "bankroll_actuelle": 883.61,
-   "roi": -0.3087,
+   "nb_regles": 129,
+   "nb_decides": 129,
+   "nb_en_cours": 84,
+   "mises_totales": 387.9,
+   "gain_net": -127.22,
+   "bankroll_actuelle": 872.78,
+   "roi": -0.328,
    "ev_moyenne": 0.0459,
    "gagnes_reels": 36,
-   "gagnes_attendus": 59.23,
-   "brier_score": 0.2355,
-   "z_score": -2.88,
-   "p_value": 0.004,
+   "gagnes_attendus": 61.13,
+   "brier_score": 0.2352,
+   "z_score": -3.11,
+   "p_value": 0.0019,
    "clv_moyenne": null,
    "nb_clv": 0,
    "statut": "Sous-performant",
@@ -1415,6 +1415,26 @@
      "t": "2026-12-06T19:56",
      "bankroll": 883.61,
      "profit_cumule": -116.39
+    },
+    {
+     "t": "2026-12-06T21:53",
+     "bankroll": 880.23,
+     "profit_cumule": -119.77
+    },
+    {
+     "t": "2026-12-06T21:53",
+     "bankroll": 877.48,
+     "profit_cumule": -122.52
+    },
+    {
+     "t": "2026-12-06T21:53",
+     "bankroll": 875.28,
+     "profit_cumule": -124.72
+    },
+    {
+     "t": "2026-12-06T21:53",
+     "bankroll": 872.78,
+     "profit_cumule": -127.22
     }
    ]
   },
