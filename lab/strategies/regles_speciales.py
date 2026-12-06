@@ -70,7 +70,7 @@ def detecter(contexte: dict, bankroll: float = 1000.0) -> list[dict]:
             continue
         ev = float(best["ev"])
         bonus_ep = float(best["bonus_ep"])
-        if ev < 0.025 or bonus_ep < 0.015:
+        if ev < 0.02 or bonus_ep < 0.012:
             continue
         cote = float(best["cote"])
         p_ep2 = float(best["p_ep2"])
@@ -213,116 +213,7 @@ def detecter(contexte: dict, bankroll: float = 1000.0) -> list[dict]:
             pari["comparaison_books"] = comp
         paris.append(pari)
 
-    # ------------------------------------------------------------------
-    # 3. Football : Super Sub / Garantie Buteur (Winamax Garantie Remplaçant + PMU Kambi)
-    # ------------------------------------------------------------------
-    paire_par_mid: dict[str, tuple[dict, dict, bool]] = {
-        mid: paire for (_bk, mid), paire in paires.items()
-    }
-    ss_groupes: dict[tuple[str, str], list[dict]] = {}
-
-    for prop in cache.get("props") or []:
-        if prop.get("marche") != "JOUEUR:But" or not prop.get("regle_super_sub"):
-            continue
-        mid = str(prop.get("match_id") or "")
-        bk_root = str(prop.get("_bk_root") or "PMU")
-        paire = paires.get((bk_root, mid)) or paire_par_mid.get(mid)
-        if not paire:
-            continue
-        fr_m, pin_m, _inv = paire
-        if fr_m.get("sport") != "football":
-            continue
-        pin_mid = pin_m["match_id"]
-        fit = fits_foot.get(pin_mid)
-        if not fit or (fit["lam_h"] + fit["lam_a"]) < 2.75:
-            continue
-        cote = float(prop.get("cote") or 0.0)
-        if not (1.85 <= cote <= 4.20):
-            continue
-        joueur = str(prop.get("joueur") or "").strip()
-        cj = str(prop.get("cle_joueur") or cle_joueur(joueur))
-        if not joueur or not cj:
-            continue
-
-        bk_label = (
-            "Winamax (Garantie Remplaçant)"
-            if bk_root == "Winamax"
-            else "PMU (réf. Super Sub)"
-        )
-        ss_groupes.setdefault((pin_mid, cj), []).append({
-            "bookmaker": bk_label,
-            "cote": cote,
-            "ev": 0.0,
-            "p_super_sub": 0.0,
-            "fr_m": fr_m,
-            "pin_m": pin_m,
-            "fit": fit,
-            "joueur": joueur,
-            "pin_mid": pin_mid,
-            "cj": cj,
-        })
-
-    # Regroupe par match Pinnacle et retient les 2 meilleurs favoris buteurs EV+
-    par_match_ss: dict[str, list[tuple[dict, list[dict]]]] = {}
-    for (_pin_mid, _cj), cands in ss_groupes.items():
-        avg_imp = sum(1.0 / float(c["cote"]) for c in cands) / len(cands)
-        p_super_sub = min(0.75, avg_imp * 0.88 * 1.18)
-        for c in cands:
-            c["p_super_sub"] = p_super_sub
-            c["ev"] = esperance(float(c["cote"]), p_super_sub)
-        best, comp = choisir_meilleur_book(cands)
-        if not best or float(best["ev"]) < 0.03:
-            continue
-        par_match_ss.setdefault(best["pin_mid"], []).append((best, comp))
-
-    for pin_mid, entries in par_match_ss.items():
-        entries.sort(key=lambda item: float(item[0]["cote"]))
-        for best, comp in entries[:2]:
-            cote = float(best["cote"])
-            p_super_sub = float(best["p_super_sub"])
-            ev = float(best["ev"])
-            mise = mise_kelly(cote, p_super_sub, bankroll=bankroll, fraction=0.08, plafond_pct=0.015)
-            if mise <= 0:
-                continue
-            fr_m = best["fr_m"]
-            pin_m = best["pin_m"]
-            fit = best["fit"]
-            joueur = best["joueur"]
-            cj = best["cj"]
-            pid = f"{ID}|{pin_mid}|SUPERSUB|{cj}"
-            pari = {
-                "id": pid,
-                "strategie": ID,
-                "type_pari": "simple",
-                "sport": "football",
-                "ligue": fr_m.get("ligue") or pin_m.get("ligue") or "",
-                "match_nom": f"{fr_m['domicile']} - {fr_m['exterieur']}",
-                "domicile": fr_m["domicile"],
-                "exterieur": fr_m["exterieur"],
-                "debut": fr_m.get("debut") or pin_m.get("debut"),
-                "bookmaker": best["bookmaker"],
-                "marche": "JOUEUR:But",
-                "periode": "MATCH",
-                "ligne": 0.5,
-                "issue": "YES",
-                "joueur": joueur,
-                "regle_super_sub": True,
-                "selection": f"Super Sub Buteur · {joueur}",
-                "cote": cote,
-                "proba_juste": round(p_super_sub, 5),
-                "cote_juste": round(1.0 / p_super_sub, 3),
-                "ev": round(ev, 4),
-                "mise": mise,
-                "statut": "en_cours",
-                "profit": None,
-                "detecte_le": maintenant_iso,
-                "note": (
-                    f"Cote {best['bookmaker']}={cote:.2f} | Match offensif λ={fit['lam_h']+fit['lam_a']:.2f} | "
-                    f"Transfert remplaçant (+18% rel.)"
-                ),
-            }
-            if len(comp) >= 2:
-                pari["comparaison_books"] = comp
-            paris.append(pari)
+    # Note : le volet Super Sub Buteur sans référence Pinnacle/Betfair a été coupé le 06/12/2026
+    # après 131 paris réglés négatifs (Z=-3.03, ROI -31,5 % dû à la marge buteur ANJ de 20-30 %).
 
     return paris

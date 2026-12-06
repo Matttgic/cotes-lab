@@ -396,8 +396,33 @@ def collecter(
         elif err_p:
             erreurs.append(f"{sport} straight: {err_p}")
 
-        # Marchés live
+        # Marchés live (récupère aussi /matchups/live car les matchs en cours ne sont pas tous dans /matchups pré-match)
         if inclure_live and sid in SPORTS_LIVE:
+            _cml, matchups_live, _hml, _errml = client.get_json(
+                f"{base}/sports/{sid}/matchups/live",
+                headers=entetes,
+                timeout=12.0,
+            )
+            if isinstance(matchups_live, list):
+                for ml in matchups_live:
+                    if not isinstance(ml, dict) or ml.get("id") is None:
+                        continue
+                    ml_copy = dict(ml)
+                    ml_copy["isLive"] = True
+                    par_id[ml["id"]] = ml_copy
+                    if ml_copy.get("type") == "matchup" and not ml_copy.get("parentId"):
+                        dom_l, ext_l = _equipes(ml_copy)
+                        deb_l = instant_utc(ml_copy.get("startTime"))
+                        if dom_l and ext_l and f"pinnacle|{ml['id']}" not in matchs:
+                            matchs[f"pinnacle|{ml['id']}"] = {
+                                "sport": sport,
+                                "ligue": (ml_copy.get("league") or {}).get("name"),
+                                "domicile": dom_l,
+                                "exterieur": ext_l,
+                                "debut": deb_l.isoformat() if deb_l else None,
+                                "is_live": True,
+                            }
+
             marches_live = None
             err_l = None
             for ortho_l in ("", "?primaryOnly=false", "?withSpecials=false"):
@@ -418,7 +443,7 @@ def collecter(
                     if mk.get("status") not in (None, "open"):
                         continue
                     mu = par_id.get(mk.get("matchupId"))
-                    if not isinstance(mu, dict) or not mu.get("isLive"):
+                    if not isinstance(mu, dict) or (not mu.get("isLive") and mu.get("status") != "started"):
                         continue
                     if mu.get("type") == "matchup":
                         live.extend(_parser_match_market(mu, mk, par_id, sport, maintenant, True))

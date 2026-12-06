@@ -16,7 +16,7 @@ SEUIL_Z_PROMETTEUR = 1.5
 SEUIL_Z_SOUS_PERF = -1.5
 
 # Paramètres généraux des stratégies
-ECART_MIN_DERIVES = 0.04      # +4 % EV min sur marchés dérivés Dixon-Coles / Markov
+ECART_MIN_DERIVES = 0.03      # +3 % EV min sur marchés dérivés Dixon-Coles / Markov
 ECART_MIN_PROPS = 0.04        # +4 % EV min sur props US vs FR
 ECART_MIN_LIVE_PAUSE = 0.04   # +4 % EV min sur live pendant pause confirmée
 ECART_MIN_OUTRIGHT = 0.06     # +6 % EV min sur outrights Polymarket vs FR
@@ -42,15 +42,23 @@ STRATEGIES_META: dict[str, MetaStrategie] = {
         id="mutualise_fdj",
         nom="Grilles Mutualisées (FDJ & Winamax)",
         categorie="Mutualisé",
-        description="Grilles FDJ Loto Foot et Winamax (7/9/12) : probabilités Pinnacle vs foule publique + reports/overlays.",
+        description="Grilles FDJ Loto Foot et Winamax (7/9/12) ciblées sur pactoles, reports et ratios contrariens Pinnacle vs public.",
         limitation_anj="Nulle (jeu mutualisé)",
         mise_mode="grille_unitaire",
     ),
     "mutualise_pmu_turf": MetaStrategie(
         id="mutualise_pmu_turf",
-        nom="PMU Hippique (Chutes & Harville / Betfair)",
+        nom="PMU Hippique — Simple Gagnant",
         categorie="Mutualisé",
-        description="Écarts Simple Placé (Harville/Stern) & Simple Gagnant tardifs (+ Betfair Exchange si relais configuré).",
+        description="Surcotes Betfair Exchange WIN (toutes réunions, ≥ 250 €) et chutes tardives R1–R5 (≤ 15 min avant départ).",
+        limitation_anj="Nulle (jeu mutualisé)",
+        mise_mode="kelly_1_8",
+    ),
+    "mutualise_pmu_place": MetaStrategie(
+        id="mutualise_pmu_place",
+        nom="PMU Hippique — Simple Placé",
+        categorie="Mutualisé",
+        description="Croisement Betfair Exchange PLACE + modèle Harville sur le Simple Placé PMU (zéro limitation, variance réduite).",
         limitation_anj="Nulle (jeu mutualisé)",
         mise_mode="kelly_1_8",
     ),
@@ -64,41 +72,33 @@ STRATEGIES_META: dict[str, MetaStrategie] = {
     ),
     "props_us": MetaStrategie(
         id="props_us",
-        nom="Props Joueurs (Consensus US + Interpolation)",
+        nom="Props Joueurs (US + Chocs NBA)",
         categorie="Props",
-        description="Consensus FanDuel + DraftKings + Pinnacle avec interpolation Binomiale Négative sur la meilleure cote FR.",
+        description="Consensus FanDuel + DraftKings + Pinnacle, 1 seul pari/joueur, interpolation NegBin recalibrée ±2 et détection forfaits NBA.",
         limitation_anj="Faible à moyenne",
         mise_mode="kelly_1_8",
     ),
     "regles_speciales": MetaStrategie(
         id="regles_speciales",
-        nom="Règles Spéciales (Early Payout / Super Sub)",
+        nom="Règles Spéciales (Early Payout +2 / Abandon)",
         categorie="Règlements",
-        description="Meilleure cote FR sur Early Payout +2 (Winamax, Betclic, OlyBet, Vbet), Garantie Buteur (Winamax/PMU) et Abandon Tennis.",
+        description="Meilleure cote FR sur Early Payout +2 buts (Winamax, Betclic, OlyBet, Vbet) et Abandon Tennis (Super Sub non référencé coupé).",
         limitation_anj="Faible",
-        mise_mode="kelly_1_8",
-    ),
-    "sgp_correlation": MetaStrategie(
-        id="sgp_correlation",
-        nom="SGP / Bet Builder (Corrélation)",
-        categorie="Corrélations",
-        description="Comparaison des SGP FR (PMU BetBuilder, Winamax MyMatch, Betclic MyCombi, OlyBet, Vbet) face à Dixon-Coles.",
-        limitation_anj="Très faible (profil récréatif)",
         mise_mode="kelly_1_8",
     ),
     "live_pauses": MetaStrategie(
         id="live_pauses",
         nom="Live aux Pauses (Zero-Latency)",
         categorie="Live",
-        description="Détection strictement pendant les pauses (mi-temps, inter-tiers, sets) sur PMU, OlyBet et Vbet vs Pinnacle Live.",
+        description="Détection strictement pendant les pauses de jeu (mi-temps, inter-tiers, sets) sur PMU, OlyBet et Vbet vs Pinnacle Live.",
         limitation_anj="Moyenne",
         mise_mode="kelly_1_8",
     ),
-    "news_shocks": MetaStrategie(
-        id="news_shocks",
-        nom="News Shocks (Blessures NBA, Gardiens NHL, Arbitres)",
+    "steam_tardif": MetaStrategie(
+        id="steam_tardif",
+        nom="Steam Tardif (Chutes Pinnacle H-60)",
         categorie="Information",
-        description="Détection amont ESPN NBA Injuries (Usage boost) et DailyFaceoff gardiens NHL face aux 5 bookmakers FR.",
+        description="Détection des chutes nettes de cotes Pinnacle (-7 %+) dans les 6 h avant coup d'envoi avant réalignement des 5 bookmakers FR.",
         limitation_anj="Moyenne à élevée",
         mise_mode="kelly_1_8",
     ),
@@ -106,7 +106,7 @@ STRATEGIES_META: dict[str, MetaStrategie] = {
         id="combo_freebets_outrights",
         nom="Combo Booster, Freebets & Outrights",
         categorie="Ingénierie",
-        description="Combo Booster optimisé par bookmaker (5 books FR), conversion Freebets sur la meilleure cote Exacte et Outrights Polymarket.",
+        description="Combo Booster dédoublonné par match actif (5 books FR), conversion Freebets Exact Score et Outrights Polymarket.",
         limitation_anj="Très faible (combinés) / Moyenne",
         mise_mode="kelly_1_8",
     ),

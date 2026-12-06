@@ -76,6 +76,21 @@ def parser_bymarket_betfair_turf(
                 if etat.get("status") != "OPEN" or etat.get("inplay"):
                     continue
 
+                market_name = str(desc.get("marketName") or "").strip()
+                mtype_raw = str(desc.get("marketType") or "").upper()
+                if mtype_raw in ("WIN", "PLACE"):
+                    market_type = mtype_raw
+                elif "place" in market_name.lower() or "tbp" in market_name.lower():
+                    market_type = "PLACE"
+                else:
+                    market_type = "WIN"
+
+                raw_nw = etat.get("numberOfWinners")
+                if isinstance(raw_nw, (int, float)) and not isinstance(raw_nw, bool) and int(raw_nw) >= 1:
+                    nb_winners = int(raw_nw)
+                else:
+                    nb_winners = 3 if market_type == "PLACE" else 1
+
                 start_dt = instant_utc(desc.get("marketTime") or open_date)
                 total_matched = _nombre(etat.get("totalMatched")) or 0.0
 
@@ -117,7 +132,7 @@ def parser_bymarket_betfair_turf(
                     continue
 
                 somme_inv = sum(x["inv_raw"] for x in bruts)
-                normaliser = len(bruts) >= 2 and 0.85 <= somme_inv <= 1.35
+                normaliser = len(bruts) >= 2 and (0.85 * nb_winners) <= somme_inv <= (1.35 * nb_winners)
                 runners_norm = [
                     {
                         "selection_id": x["selection_id"],
@@ -125,7 +140,8 @@ def parser_bymarket_betfair_turf(
                         "back": x["back"],
                         "lay": x["lay"],
                         "mid": x["mid"],
-                        "proba_juste": round(x["inv_raw"] / somme_inv, 5) if normaliser else round(x["inv_raw"], 5),
+                        "proba_juste": round(min(0.98, x["inv_raw"] * nb_winners / somme_inv), 5)
+                        if normaliser else round(min(0.98, x["inv_raw"]), 5),
                     }
                     for x in bruts
                 ]
@@ -134,7 +150,9 @@ def parser_bymarket_betfair_turf(
                     "event_id": event_id,
                     "venue": venue,
                     "country": country,
-                    "market_name": str(desc.get("marketName") or "").strip(),
+                    "market_name": market_name,
+                    "market_type": market_type,
+                    "number_of_winners": nb_winners,
                     "start_time": start_dt.isoformat() if start_dt else None,
                     "total_matched": round(total_matched, 2),
                     "runners": runners_norm,
@@ -247,7 +265,7 @@ def _collecter_betfair_turf(
         "filter": {
             "marketBettingTypes": ["ODDS"],
             "productTypes": ["EXCHANGE"],
-            "marketTypeCodes": ["WIN"],
+            "marketTypeCodes": ["WIN", "PLACE"],
             "selectBy": "FIRST_TO_START",
             "contentGroup": {"language": "en", "regionCode": "UK"},
             "turnInPlayEnabled": True,
@@ -259,7 +277,7 @@ def _collecter_betfair_turf(
                 "type": "EVENT",
                 "skipValues": 0,
                 "maxValues": 60,
-                "next": {"type": "MARKET", "skipValues": 0, "maxValues": 12},
+                "next": {"type": "MARKET", "skipValues": 0, "maxValues": 20},
             }
         ],
         "currencyCode": "EUR",
@@ -312,7 +330,7 @@ def _collecter_betfair_turf(
             mid = str(m.get("marketId") or mid_key or "")
             if not mid or m.get("inplay"):
                 continue
-            if str(m.get("marketType") or "WIN") != "WIN":
+            if str(m.get("marketType") or "WIN") not in ("WIN", "PLACE"):
                 continue
             if str(m.get("marketStatus") or "OPEN") not in ("OPEN", ""):
                 continue
@@ -326,10 +344,10 @@ def _collecter_betfair_turf(
                 sans_heure.append((-matched, mid))
 
         cibles.sort(key=lambda x: (x[0], x[1]))
-        market_ids = [x[2] for x in cibles[:40]]
+        market_ids = [x[2] for x in cibles[:60]]
         if not market_ids and sans_heure:
             sans_heure.sort()
-            market_ids = [x[1] for x in sans_heure[:30]]
+            market_ids = [x[1] for x in sans_heure[:40]]
         if not market_ids:
             return []
 
@@ -462,7 +480,9 @@ def collecter(
 
     betfair_turf = _collecter_betfair_turf(client, erreurs=erreurs)
     nb_bf_runners = sum(len(m.get("runners") or []) for m in betfair_turf)
-    bf_txt = f"{len(betfair_turf)} courses ({nb_bf_runners} partants)" if betfair_turf else "0"
+    nb_win = sum(1 for m in betfair_turf if (m.get("market_type") or "WIN") == "WIN")
+    nb_place = sum(1 for m in betfair_turf if (m.get("market_type") or "WIN") == "PLACE")
+    bf_txt = f"{nb_win} WIN / {nb_place} PLACE ({nb_bf_runners} partants)" if betfair_turf else "0"
 
     return {
         "courses": courses_detail,

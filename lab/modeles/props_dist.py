@@ -6,10 +6,10 @@ import math
 
 # Facteurs de sur-dispersion empiriques (Variance / Moyenne) par statistique
 DISPERSION_PAR_STAT: dict[str, float] = {
-    "Points": 1.45,
-    "Rebounds": 1.15,
-    "Assists": 1.15,
-    "ThreePoints": 1.08,
+    "Points": 1.75,
+    "Rebounds": 1.40,
+    "Assists": 1.35,
+    "ThreePoints": 1.20,
     "ShotsOnGoal": 1.08,
     "HockeyPoints": 1.05,
     "HockeyAssists": 1.05,

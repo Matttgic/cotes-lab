@@ -146,6 +146,7 @@ def executer_cycle(dossier_donnees: Path, *, envoyer_pushover: bool = True) -> d
     # 3. Pré-construit l'index partagé multi-bookmakers FR <-> Pinnacle & exécute les 9 stratégies
     construire_cache_multi_books(contexte)
     construire_cache_pmu_pin(contexte)
+    contexte["paris_existants"] = existants
     opportunites_cycle: list[dict] = []
     for mod in STRATEGIES:
         try:

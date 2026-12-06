@@ -163,7 +163,7 @@ def detecter(contexte: dict, bankroll: float = 1000.0) -> list[dict]:
         pactole = float(grille.get("pactole_eur") or 0.0)
         masse_defaut = 80000.0 if n_ev <= 8 else (200000.0 if n_ev <= 12 else 600000.0)
         nb_grilles_est = max(masse_defaut, pactole * 1.6)
-        combos = _meilleures_combinaisons(match_probs, match_public, top_k=8)
+        combos = _meilleures_combinaisons(match_probs, match_public, top_k=4)
 
         gnum = grille.get("grid_number")
         produit = str(grille.get("produit") or "Loto Foot")
@@ -172,7 +172,7 @@ def detecter(contexte: dict, bankroll: float = 1000.0) -> list[dict]:
             esp_brut = esperance_combinaison_fdj(p_c, q_c, pactole, nb_grilles_est)
             ev_val = esp_brut - 1.0
             ratio_pq = p_c / max(1e-12, q_c)
-            if ev_val < 0.05 and not (pactole >= 100000 and ratio_pq >= 2.0):
+            if ev_val < 0.08 and not (pactole >= 100000 and ratio_pq >= 2.2):
                 continue
             cote_eq = round(min(25000.0, esp_brut / max(1e-9, p_c)), 2)
             pid = f"{ID}|{produit}|{gnum}|{''.join(pronos)}"
@@ -251,11 +251,13 @@ def detecter(contexte: dict, bankroll: float = 1000.0) -> list[dict]:
         prizepool_est = max(garanti, mises_finales * taux_base + report)
         overlay_est = prizepool_est / max(1.0, mises_finales)
 
-        # Évite les faux signaux quand la grille vient juste d'ouvrir sans volume public
+        # Évite les faux signaux sans volume public ou sur petites grilles sans report/overlay
         if nb_pub < 5 and not (heures_restantes <= 4.0 and overlay_est > 0.90):
             continue
+        if not (garanti >= 2000.0 or report >= 500.0 or overlay_est >= 0.90):
+            continue
 
-        combos = _meilleures_combinaisons(match_probs, match_public, top_k=6)
+        combos = _meilleures_combinaisons(match_probs, match_public, top_k=4)
         pool_id = int(grille["pool_id"])
         gnum = grille.get("grid_number")
         produit = str(grille.get("produit") or f"Grille {n_ev}")
@@ -267,7 +269,7 @@ def detecter(contexte: dict, bankroll: float = 1000.0) -> list[dict]:
             )
             ev_val = esp_brut - 1.0
             ratio_pq = p_c / max(1e-12, q_c)
-            if ev_val < 0.05 and not (report >= 2000.0 and ratio_pq >= 1.8):
+            if ev_val < 0.08 and not (report >= 2000.0 and ratio_pq >= 2.0):
                 continue
             cote_eq = round(min(25000.0, esp_brut / max(1e-9, p_c)), 2)
             pid = f"{ID}|wina|{pool_id}|{''.join(pronos)}"

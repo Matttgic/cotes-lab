@@ -66,6 +66,19 @@ def detecter(contexte: dict, bankroll: float = 1000.0) -> list[dict]:
     jour_str = maintenant_dt.strftime("%Y-%m-%d")
     paris: list[dict] = []
 
+    existants = contexte.get("paris_existants") or []
+    matchs_combo_actifs: set[str] = set()
+    for px in existants:
+        if (
+            isinstance(px, dict)
+            and px.get("statut") == "en_cours"
+            and px.get("marche") == "COMBO_BOOSTER"
+        ):
+            for lg in px.get("legs") or []:
+                pmid = lg.get("pin_match_id")
+                if pmid:
+                    matchs_combo_actifs.add(str(pmid))
+
     cache = construire_cache_multi_books(contexte)
     paires = cache["paires"]
 
@@ -83,6 +96,8 @@ def detecter(contexte: dict, bankroll: float = 1000.0) -> list[dict]:
             fit = cache["fits_foot"].get(pin_mid)
             if fit:
                 foot_fits.append((fr_m, pin_m, est_inv, fit))
+        if str(pin_mid) in matchs_combo_actifs:
+            continue
 
         meilleure_jambe = None
         for l_fr in fr_m["lignes"]:
@@ -108,7 +123,7 @@ def detecter(contexte: dict, bankroll: float = 1000.0) -> list[dict]:
             if not p_pin:
                 continue
             ev_s = esperance(cote, p_pin)
-            if -0.025 <= ev_s <= 0.12 and (meilleure_jambe is None or ev_s > meilleure_jambe["ev_simple"]):
+            if -0.020 <= ev_s <= 0.12 and (meilleure_jambe is None or ev_s > meilleure_jambe["ev_simple"]):
                 meilleure_jambe = {
                     "sport": sport,
                     "ligue": fr_m.get("ligue") or "",

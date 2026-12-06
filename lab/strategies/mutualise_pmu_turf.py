@@ -33,8 +33,12 @@ def _nom_runner(runner: dict[str, Any]) -> str:
 def _trouver_correspondance_betfair(
     course: dict[str, Any],
     betfair_turf: list[dict[str, Any]],
-) -> tuple[dict[str, float], float] | None:
-    """Apparie une course PMU à sa course Betfair Exchange homologue (heure + partants/hippodrome).
+    *,
+    market_type: str = "WIN",
+    places_attendues: int | None = None,
+    liq_min: float = 250.0,
+) -> tuple[dict[int, float], float] | None:
+    """Apparie une course PMU à sa course Betfair Exchange homologue (heure + type + partants/hippodrome).
 
     Retourne ``(probas_par_num_pmu, total_matched)`` ou ``None``.
     """
@@ -43,6 +47,7 @@ def _trouver_correspondance_betfair(
     dep_pmu = instant_utc(course.get("depart"))
     partants = course.get("partants") or []
     hippo = str(course.get("hippodrome") or "")
+    mtype_cible = str(market_type or "WIN").upper()
 
     meilleur_score: tuple[int, float] | None = None
     meilleur_res: tuple[dict[int, float], float] | None = None
@@ -51,8 +56,15 @@ def _trouver_correspondance_betfair(
         if not isinstance(mkt, dict):
             continue
         est_normalise = ("start_time" in mkt) or ("total_matched" in mkt)
+        mkt_type = str(mkt.get("market_type") or "WIN").upper()
+        if mkt_type != mtype_cible:
+            continue
+        if mtype_cible == "PLACE" and places_attendues is not None and mkt.get("number_of_winners") is not None:
+            if int(mkt["number_of_winners"]) != int(places_attendues):
+                continue
+
         tot_matched = float(mkt.get("total_matched") or 0.0)
-        if est_normalise and tot_matched < 150.0:
+        if est_normalise and tot_matched < liq_min:
             continue
 
         dep_bf = instant_utc(mkt.get("start_time"))
@@ -113,9 +125,9 @@ def detecter(contexte: dict, bankroll: float = 1000.0) -> list[dict]:
         if n < 5:
             continue
         mins = float(c.get("minutes_avant_depart") or 999.0)
-        # On suit les courses proches du départ (< 45 min) pour capter les mouvements tardifs réels
         if mins > 45.0 or mins < -2.0:
             continue
+        reunion_num = int(c.get("reunion") or 99)
 
         cotes_dir = [float(pt["cote_direct"]) for pt in partants]
         p_win_list = proba_justes(cotes_dir, complet=True)
@@ -124,7 +136,7 @@ def detecter(contexte: dict, bankroll: float = 1000.0) -> list[dict]:
         places = 3 if n >= 8 else 2
         p_place_list = probas_place_harville(p_win_list, places=places, gamma=0.85)
 
-        bf_match = _trouver_correspondance_betfair(c, betfair_turf)
+        bf_match = _trouver_correspondance_betfair(c, betfair_turf, market_type="WIN", liq_min=250.0)
         bf_probs = bf_match[0] if bf_match else {}
         bf_liq = bf_match[1] if bf_match else 0.0
 
@@ -134,19 +146,22 @@ def detecter(contexte: dict, bankroll: float = 1000.0) -> list[dict]:
             grosse_prise = bool(pt.get("grosse_prise"))
             ratio_chute = (float(c_ref) / c_dir) if (c_ref and c_dir > 0) else 1.0
 
-            # Signal 1 : Chute tardive marquée + Grosse Prise PMU (argent informé en piste/pro)
-            signal_chute = (ratio_chute >= 1.28 and c_dir <= 16.0) or (
-                grosse_prise and ratio_chute >= 1.15 and c_dir <= 12.0
+            # Signal 1 : Chute tardive PMU limitée aux grosses réunions R1-R5 proches du départ (<= 15 min)
+            chute_valide = (ratio_chute >= 1.28 and c_dir <= 8.0) or (
+                grosse_prise and ratio_chute >= 1.15 and c_dir <= 8.0
             )
+            signal_chute = (reunion_num <= 5) and (-2.0 <= mins <= 15.0) and chute_valide
 
-            # Signal 2 : Croisement Betfair Exchange apparié au niveau de la course
+            # Signal 2 : Croisement Betfair Exchange WIN (toutes réunions dès >= 250 € de liquidité)
             pt_num = int(pt.get("num") or 0)
             p_bf = bf_probs.get(pt_num)
             bf_cote_val = None
-            if p_bf is not None and (c_dir * p_bf - 1.0) >= 0.08 and c_dir <= 20.0:
+            sous_signal = None
+            if p_bf is not None and (c_dir * p_bf - 1.0) >= 0.08 and c_dir <= 10.0:
                 ev = c_dir * p_bf - 1.0
                 p_est = p_bf
                 bf_cote_val = round(1.0 / p_bf, 2)
+                sous_signal = "betfair_exchange"
                 liq_txt = f" (liq {int(bf_liq):,} €)".replace(",", " ") if bf_liq > 0 else ""
                 raison = f"Betfair Exchange {bf_cote_val:.2f}{liq_txt} vs PMU {c_dir}"
             elif signal_chute:
@@ -154,17 +169,20 @@ def detecter(contexte: dict, bankroll: float = 1000.0) -> list[dict]:
                 ev = c_dir * p_est - 1.0
                 if ev < 0.05:
                     continue
-                raison = f"Chute {c_ref}->{c_dir} (x{ratio_chute:.2f}) | GrossePrise={grosse_prise} | T-{mins:.0f}m"
+                sous_signal = "chute_pmu"
+                raison = f"Chute R{reunion_num} {c_ref}->{c_dir} (x{ratio_chute:.2f}) | GrossePrise={grosse_prise} | T-{mins:.0f}m"
             else:
                 continue
 
-            mise = mise_kelly(c_dir, p_est, bankroll=bankroll, fraction=0.10, plafond_pct=0.025)
+            frac_k, plaf_k = (0.07, 0.015) if c_dir > 5.0 else (0.10, 0.025)
+            mise = mise_kelly(c_dir, p_est, bankroll=bankroll, fraction=frac_k, plafond_pct=plaf_k)
             if mise <= 0:
                 continue
             pid = f"{ID}|{c['date_pmu']}|R{c['reunion']}C{c['course']}|{pt['num']}|SG"
             pari = {
                 "id": pid,
                 "strategie": ID,
+                "sous_signal": sous_signal,
                 "type_pari": "pmu_turf",
                 "sport": "hippisme",
                 "ligue": f"{c['hippodrome']} ({c['pays']})",

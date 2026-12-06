@@ -42,7 +42,7 @@
   const GROUP_ORDER = [
     { id: "mutualise", titre: "I · Jeux mutualisés — Zéro limitation de compte", desc: "Tu joues contre les autres parieurs, jamais contre la limite d'un trader bookmaker." },
     { id: "modeles", titre: "II · Modèles mathématiques & marchés dérivés", desc: "Recalcul du juste prix à partir de Pinnacle et des livres américains (FanDuel / DraftKings)." },
-    { id: "regles_info", titre: "III · Règles françaises, Live aux pauses & Information", desc: "Avantages structurels (Winamax +2 buts, Super Sub), pauses chrono bloqué et forfaits récents." },
+    { id: "regles_info", titre: "III · Règles françaises, Live aux pauses & Information", desc: "Avantages structurels (Early Payout +2, Abandon), pauses chrono bloqué et chutes Pinnacle tardives." },
   ];
 
   const PALETTE = ["#146346", "#c8431a", "#1d4b7a", "#8f5804", "#7b2cbf", "#0f766e", "#b45309", "#334155", "#be123c"];
@@ -277,9 +277,14 @@
   function renderOppCard(o, compact = false) {
     const fiche = FICHES[o.strategie] || {};
     const stratNom = fiche.titre_court || (STRAT_MAP[o.strategie] && STRAT_MAP[o.strategie].nom) || o.strategie;
-    const zeroLimit = o.strategie === "mutualise_fdj" || o.strategie === "mutualise_pmu_turf";
+    const zeroLimit = (
+      o.strategie === "mutualise_fdj"
+      || o.strategie === "mutualise_pmu_turf"
+      || o.strategie === "mutualise_pmu_place"
+    );
     const isEp2 = o.marche === "EARLY_PAYOUT_2BUTS";
-    const isTurf = o.strategie === "mutualise_pmu_turf";
+    const isTurf = o.strategie === "mutualise_pmu_turf" || o.strategie === "mutualise_pmu_place";
+    const isPlace = o.marche === "SIMPLE_PLACE" || o.strategie === "mutualise_pmu_place";
 
     let visualExtra = "";
     if (isEp2 && o.p_win != null && o.p_ep2 != null) {
@@ -300,16 +305,16 @@
     } else if (isTurf) {
       const hasBf = o.betfair_cote != null && Number(o.betfair_cote) > 0;
       const bfBadge = hasBf
-        ? `<span class="turf-bf">Betfair Exchange : ${fmtCote(o.betfair_cote)} vs PMU ${fmtCote(o.cote)}${o.betfair_matched ? ` · liq ${fmtIntEur(o.betfair_matched)}` : ""}</span>`
+        ? `<span class="turf-bf">Betfair Exchange : ${fmtCote(o.betfair_cote)} vs PMU ${isPlace ? "Placé est. " : ""}${fmtCote(o.cote)}${o.betfair_matched ? ` · liq ${fmtIntEur(o.betfair_matched)}` : ""}</span>`
         : "";
       const chg = o.ratio_chute ? ` (×${Number(o.ratio_chute).toFixed(2)})` : "";
       let pmuBadge = "";
-      if (o.cote_ref != null && Number(o.cote) < Number(o.cote_ref)) {
+      if (isPlace && o.cote_ref != null && o.cote_win_pmu != null && Number(o.cote_win_pmu) < Number(o.cote_ref)) {
+        pmuBadge = `<span class="turf-drop">Chute WIN PMU : ${fmtCote(o.cote_ref)} → ${fmtCote(o.cote_win_pmu)}${esc(chg)}</span>`;
+      } else if (!isPlace && o.cote_ref != null && Number(o.cote) < Number(o.cote_ref)) {
         pmuBadge = `<span class="turf-drop">Chute PMU : ${fmtCote(o.cote_ref)} → ${fmtCote(o.cote)}${esc(chg)}</span>`;
-      } else if (o.cote_ref != null && Number(o.cote) > Number(o.cote_ref)) {
+      } else if (!isPlace && o.cote_ref != null && Number(o.cote) > Number(o.cote_ref)) {
         pmuBadge = `<span class="tag">PMU en hausse : ${fmtCote(o.cote_ref)} → ${fmtCote(o.cote)}</span>`;
-      } else if (o.cote_ref != null) {
-        pmuBadge = `<span class="tag">PMU stable : ${fmtCote(o.cote)}</span>`;
       } else if (!hasBf) {
         pmuBadge = `<span class="tag">PMU : ${fmtCote(o.cote)}</span>`;
       }
@@ -318,6 +323,7 @@
         <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
           ${bfBadge}
           ${pmuBadge}
+          ${o.places_payees ? `<span class="tag tag-turf">Top ${esc(o.places_payees)} payés</span>` : ""}
           ${o.grosse_prise ? `<span class="tag tag-terra">Grosse Prise PMU</span>` : ""}
           ${hp ? `<span class="tag tag-turf">${esc(hp)}</span>` : ""}
           ${o.minutes_avant_depart != null ? `<span class="tag">Départ ~${Math.round(o.minutes_avant_depart)} min</span>` : ""}
@@ -1191,6 +1197,43 @@
         </tr>`;
     }).join("");
 
+    let turfSplitHtml = "";
+    if (sid === "mutualise_pmu_turf" || sid === "mutualise_pmu_place") {
+      const calcSous = (liste) => {
+        const decides = liste.filter((p) => p.statut === "gagne" || p.statut === "perdu");
+        const mises = decides.reduce((acc, p) => acc + Number(p.mise || 0), 0);
+        const profit = decides.reduce((acc, p) => acc + Number(p.profit || 0), 0);
+        const roi = mises > 0 ? profit / mises : 0;
+        return { nb: liste.length, decides: decides.length, mises, profit, roi };
+      };
+      const isBf = (p) => p.sous_signal === "betfair_exchange" || p.betfair_cote != null;
+      const bfSt = calcSous(stratParis.filter(isBf));
+      const chSt = calcSous(stratParis.filter((p) => !isBf(p)));
+      const totNb = Math.max(1, bfSt.nb + chSt.nb);
+      const pctBf = Math.round((bfSt.nb / totNb) * 100);
+      turfSplitHtml = `
+        <div class="paper-box" style="margin-bottom:14px">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px">
+            <strong>Répartition par sous-signal : Betfair Exchange vs Chute PMU</strong>
+            <span class="small muted">${stratParis.length} tickets suivis au total</span>
+          </div>
+          <div class="ep-bar" style="margin-bottom:10px" title="Bleu = Betfair Exchange · Vert = Chute PMU">
+            <div class="ep-win-seg" style="width:${pctBf}%"></div>
+            <div class="ep-bonus-seg" style="width:${100 - pctBf}%"></div>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px">
+            <div class="book-row">
+              <strong>Betfair Exchange</strong> <span class="small muted mono">(${bfSt.nb} tickets · ${bfSt.decides} réglés)</span>
+              <div class="small ${bfSt.profit > 0 ? "pos" : (bfSt.profit < 0 ? "neg" : "muted")}">P&amp;L ${fmtEur(bfSt.profit)} · ROI ${bfSt.mises > 0 ? fmtPct(bfSt.roi) : "—"}</div>
+            </div>
+            <div class="book-row">
+              <strong>Chute PMU (R1–R5)</strong> <span class="small muted mono">(${chSt.nb} tickets · ${chSt.decides} réglés)</span>
+              <div class="small ${chSt.profit > 0 ? "pos" : (chSt.profit < 0 ? "neg" : "muted")}">P&amp;L ${fmtEur(chSt.profit)} · ROI ${chSt.mises > 0 ? fmtPct(chSt.roi) : "—"}</div>
+            </div>
+          </div>
+        </div>`;
+    }
+
     return `
       <div class="strat-switcher">${pillsHtml}</div>
 
@@ -1255,6 +1298,8 @@
         <div class="kpi-cell"><div class="kpi-cell-label">Z-score (p-value)</div><div class="kpi-cell-value">${s && s.nb_decides > 0 ? `${s.z_score.toFixed(2)}` : "—"}</div><div class="kpi-cell-sub">${s && s.nb_decides > 0 ? `p=${s.p_value.toFixed(3)}` : "Seuil ≥ +1,50"}</div></div>
       </div>
 
+      ${turfSplitHtml}
+
       <div class="paper-box" style="margin-bottom:16px">
         ${renderCurvesSvg(s ? [s] : [])}
       </div>
@@ -1282,7 +1327,7 @@
       if (state.oppsSport && o.sport !== state.oppsSport) return false;
       if (state.oppsBook && !String(o.bookmaker || "").toLowerCase().includes(state.oppsBook.toLowerCase())) return false;
       if (Number(o.ev || 0) * 100 < state.oppsMinEv) return false;
-      if (state.oppsZeroLimit && o.strategie !== "mutualise_fdj" && o.strategie !== "mutualise_pmu_turf") return false;
+      if (state.oppsZeroLimit && o.strategie !== "mutualise_fdj" && o.strategie !== "mutualise_pmu_turf" && o.strategie !== "mutualise_pmu_place") return false;
       if (q) {
         const hay = `${o.match_nom} ${o.selection} ${o.bookmaker} ${o.ligue} ${o.sport} ${o.note} ${o.explication_simple || ""}`.toLowerCase();
         if (!hay.includes(q)) return false;

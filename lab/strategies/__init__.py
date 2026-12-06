@@ -6,21 +6,21 @@ from . import (
     derives_modeles,
     live_pauses,
     mutualise_fdj,
+    mutualise_pmu_place,
     mutualise_pmu_turf,
-    news_shocks,
     props_us,
     regles_speciales,
-    sgp_correlation,
+    steam_tardif,
 )
 
 STRATEGIES = [
     mutualise_fdj,
     mutualise_pmu_turf,
+    mutualise_pmu_place,
     derives_modeles,
     props_us,
     regles_speciales,
-    sgp_correlation,
     live_pauses,
-    news_shocks,
+    steam_tardif,
     combo_freebets_outrights,
 ]

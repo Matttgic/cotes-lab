@@ -140,6 +140,7 @@ def test_app_js_rendu_toutes_vues(tmp_path):
         {
             "id": "o2",
             "strategie": "mutualise_pmu_turf",
+            "sous_signal": "betfair_exchange",
             "match_nom": "R4C3 AUTEUIL - MORGEX",
             "selection": "#1 MISTRAL MORIVIERE (Simple Gagnant)",
             "bookmaker": "PMU Turf",
@@ -155,6 +156,43 @@ def test_app_js_rendu_toutes_vues(tmp_path):
             "p_place_harville": 0.2895,
             "minutes_avant_depart": 4.0,
             "sport": "hippisme",
+        },
+        {
+            "id": "o3",
+            "strategie": "mutualise_pmu_place",
+            "sous_signal": "betfair_exchange",
+            "match_nom": "R1C4 VINCENNES - PRIX D'AMERIQUE",
+            "selection": "#3 IDAO DE TILLARD (Simple Placé · Top 3)",
+            "bookmaker": "PMU Turf",
+            "marche": "SIMPLE_PLACE",
+            "cote": 2.15,
+            "cote_win_pmu": 6.5,
+            "places_payees": 3,
+            "proba_juste": 0.54,
+            "cote_juste": 1.85,
+            "ev": 0.161,
+            "mise": 6.8,
+            "betfair_cote": 1.85,
+            "betfair_matched": 450.0,
+            "p_place_harville": 0.39,
+            "minutes_avant_depart": 8.0,
+            "sport": "hippisme",
+        },
+        {
+            "id": "o4",
+            "strategie": "steam_tardif",
+            "match_nom": "Monaco - Lille",
+            "selection": "Victoire Monaco",
+            "bookmaker": "Winamax",
+            "cote": 2.38,
+            "cote_pin_avant": 2.50,
+            "cote_pin_actuelle": 2.10,
+            "steam_fenetre_min": 25.0,
+            "proba_juste": 0.476,
+            "cote_juste": 2.10,
+            "ev": 0.1329,
+            "mise": 9.6,
+            "sport": "football",
         },
     ]
     sante = {
@@ -274,6 +312,8 @@ const routes = [
   "#/",
   "#/strategie/mutualise_fdj",
   "#/strategie/mutualise_pmu_turf",
+  "#/strategie/mutualise_pmu_place",
+  "#/strategie/steam_tardif",
   "#/opportunites",
   "#/guide-france",
   "#/journal",
@@ -294,7 +334,7 @@ for (const h of routes) {
     }
   }
   if (h === "#/strategie/mutualise_pmu_turf") {
-    for (const marker of ["Betfair Exchange : 5.80 vs PMU 7.20", "PMU en hausse : 6.20 → 7.20"]) {
+    for (const marker of ["Betfair Exchange : 5.80 vs PMU 7.20", "PMU en hausse : 6.20 → 7.20", "Répartition par sous-signal : Betfair Exchange vs Chute PMU"]) {
       if (!html.includes(marker)) {
         throw new Error(`Marqueur turf manquant sur ${h}: ${marker}`);
       }
@@ -302,6 +342,20 @@ for (const h of routes) {
     for (const interdit of ["Chute PMU : 6.20", "Chute : 6.20"]) {
       if (html.includes(interdit)) {
         throw new Error(`Texte erroné trouvé sur ${h}: ${interdit}`);
+      }
+    }
+  }
+  if (h === "#/strategie/mutualise_pmu_place") {
+    for (const marker of ["Répartition par sous-signal : Betfair Exchange vs Chute PMU", "Top 3 payés", "IDAO DE TILLARD"]) {
+      if (!html.includes(marker)) {
+        throw new Error(`Marqueur Simple Placé manquant sur ${h}: ${marker}`);
+      }
+    }
+  }
+  if (h === "#/strategie/steam_tardif") {
+    for (const marker of ["Victoire Monaco", "Chute marquée sur Pinnacle"]) {
+      if (!html.includes(marker)) {
+        throw new Error(`Marqueur Steam Tardif manquant sur ${h}: ${marker}`);
       }
     }
   }
