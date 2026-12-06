@@ -68,20 +68,28 @@ def test_pinnacle_collecter_matchups_live(monkeypatch):
             if url.endswith("/sports/29/matchups/live"):
                 return 200, [
                     {
-                        "id": 9001,
+                        "id": 9002,
                         "type": "matchup",
-                        "isLive": False,
+                        "parentId": 9001,
+                        "units": "Regular",
+                        "isLive": True,
                         "status": "started",
                         "league": {"name": "Ligue 1"},
                         "participants": [{"name": "Lyon", "alignment": "home"}, {"name": "Marseille", "alignment": "away"}],
                         "startTime": deb_live,
+                        "parent": {
+                            "id": 9001,
+                            "participants": [{"name": "Lyon", "alignment": "home"}, {"name": "Marseille", "alignment": "away"}],
+                            "startTime": deb_live,
+                            "league": None,
+                        },
                     }
                 ], {}, None
             if url.endswith("/sports/29/markets/live/straight"):
                 return 200, [
                     {
                         "type": "moneyline",
-                        "matchupId": 9001,
+                        "matchupId": 9002,
                         "period": 0,
                         "status": "open",
                         "prices": [
@@ -97,6 +105,7 @@ def test_pinnacle_collecter_matchups_live(monkeypatch):
     assert len(res["prematch"]) == 3
     assert len(res["live"]) == 3
     assert all(l["match_id"] == "pinnacle|9001" for l in res["live"])
+    assert all(l["ligue"] == "Ligue 1" for l in res["live"])
 
 
 def test_betfair_parser_win_et_place():

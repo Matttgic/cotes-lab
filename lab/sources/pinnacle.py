@@ -107,10 +107,10 @@ def _parser_match_market(
     maintenant: str,
     est_live: bool,
 ) -> list[dict]:
-    parent = par_id.get(mu.get("parentId")) if mu.get("parentId") else mu
+    parent = (par_id.get(mu.get("parentId")) or mu.get("parent")) if mu.get("parentId") else mu
     if not isinstance(parent, dict):
         return []
-    if mu.get("parentId") and mu.get("units") not in UNITES:
+    if mu.get("parentId") and mu.get("units") not in UNITES and not (est_live and mu.get("units") in ("Regular", None)):
         return []
     unite = UNITES.get(mu.get("units"), "") if mu.get("parentId") else ""
     periode = PERIODES.get(sport, {0: "MATCH"}).get(mk.get("period", 0))
@@ -169,12 +169,12 @@ def _parser_match_market(
             return []
         if issue is None:
             return []
-        debut_dt = instant_utc(parent.get("startTime"))
+        debut_dt = instant_utc(parent.get("startTime") or mu.get("startTime"))
         out.append({
             "source": "pinnacle",
             "sport": sport,
-            "ligue": (parent.get("league") or {}).get("name"),
-            "match_id": f"pinnacle|{parent['id']}",
+            "ligue": ((parent.get("league") or mu.get("league") or {}).get("name")),
+            "match_id": f"pinnacle|{parent.get('id') or mu['id']}",
             "domicile": dom,
             "exterieur": ext,
             "debut": debut_dt.isoformat() if debut_dt else None,
@@ -410,13 +410,23 @@ def collecter(
                     ml_copy = dict(ml)
                     ml_copy["isLive"] = True
                     par_id[ml["id"]] = ml_copy
-                    if ml_copy.get("type") == "matchup" and not ml_copy.get("parentId"):
-                        dom_l, ext_l = _equipes(ml_copy)
-                        deb_l = instant_utc(ml_copy.get("startTime"))
-                        if dom_l and ext_l and f"pinnacle|{ml['id']}" not in matchs:
-                            matchs[f"pinnacle|{ml['id']}"] = {
+                    p_obj = ml_copy.get("parent")
+                    if isinstance(p_obj, dict) and p_obj.get("id") is not None and p_obj["id"] not in par_id:
+                        p_copy = dict(p_obj)
+                        if not p_copy.get("league") and ml_copy.get("league"):
+                            p_copy["league"] = ml_copy["league"]
+                        par_id[p_obj["id"]] = p_copy
+                    if ml_copy.get("type") == "matchup":
+                        ref_m = par_id.get(ml_copy.get("parentId")) if ml_copy.get("parentId") else ml_copy
+                        if not isinstance(ref_m, dict):
+                            ref_m = ml_copy
+                        ref_id = ref_m.get("id") or ml["id"]
+                        dom_l, ext_l = _equipes(ref_m)
+                        deb_l = instant_utc(ref_m.get("startTime") or ml_copy.get("startTime"))
+                        if dom_l and ext_l and f"pinnacle|{ref_id}" not in matchs:
+                            matchs[f"pinnacle|{ref_id}"] = {
                                 "sport": sport,
-                                "ligue": (ml_copy.get("league") or {}).get("name"),
+                                "ligue": ((ref_m.get("league") or ml_copy.get("league") or {}).get("name")),
                                 "domicile": dom_l,
                                 "exterieur": ext_l,
                                 "debut": deb_l.isoformat() if deb_l else None,
