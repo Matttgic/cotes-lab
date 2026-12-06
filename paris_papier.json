@@ -1,5 +1,1173 @@
 [
  {
+  "id": "regles_speciales|pinnacle|1640988485|SUPERSUB|hornby|f|",
+  "strategie": "regles_speciales",
+  "type_pari": "simple",
+  "sport": "football",
+  "ligue": "Germany - Bundesliga 2",
+  "match_nom": "Wolfsbourg - Magdebourg",
+  "domicile": "Wolfsbourg",
+  "exterieur": "Magdebourg",
+  "debut": "2026-12-06T12:30:00+00:00",
+  "bookmaker": "Winamax (Garantie Remplaçant)",
+  "marche": "JOUEUR:But",
+  "periode": "MATCH",
+  "ligne": 0.5,
+  "issue": "YES",
+  "joueur": "Fraser Hornby",
+  "regle_super_sub": true,
+  "selection": "Super Sub Buteur · Fraser Hornby",
+  "cote": 2.4,
+  "proba_juste": 0.43267,
+  "cote_juste": 2.311,
+  "ev": 0.0384,
+  "mise": 2.04,
+  "statut": "en_cours",
+  "profit": null,
+  "detecte_le": "2026-12-06T03:09:34+00:00",
+  "note": "Cote Winamax (Garantie Remplaçant)=2.40 | Match offensif λ=3.43 | Transfert remplaçant (+18% rel.)"
+ },
+ {
+  "id": "mutualise_fdj|wina|7004289|221112N",
+  "strategie": "mutualise_fdj",
+  "type_pari": "grille_winamax",
+  "operateur": "Winamax",
+  "sport": "football",
+  "ligue": "Winamax Grille 7",
+  "match_nom": "Winamax Grille 7 n°4289 (7 matchs)",
+  "domicile": "Winamax Grille 7",
+  "exterieur": "n°4289",
+  "debut": "2026-12-06T05:00:00+00:00",
+  "bookmaker": "Winamax Grilles",
+  "marche": "GRILLE_1N2",
+  "periode": "GRILLE",
+  "ligne": 7.0,
+  "issue": "221112N",
+  "selection": "Grille #1 : 2-2-1-1-1-2-N",
+  "produit": "Grille 7",
+  "grid_number": 4289,
+  "pool_id": 7004289,
+  "pronos": [
+   "2",
+   "2",
+   "1",
+   "1",
+   "1",
+   "2",
+   "N"
+  ],
+  "nb_matchs": 7,
+  "nb_pin": 7,
+  "pactole_eur": 1000.0,
+  "mises_nettes_eur": 846.75,
+  "report_eur": 0.0,
+  "nb_grilles_pub": 5,
+  "source_tendance": "5 grilles collectives Winamax",
+  "ratio_pq": 5.45,
+  "heures_restantes": 1.8,
+  "events_detail": [
+   {
+    "num": 1,
+    "domicile": "Sanfrecce Hiroshima",
+    "exterieur": "Vissel Kobe",
+    "debut": "2026-12-06T05:00:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.492,
+     "2": 0.2709,
+     "N": 0.2371
+    },
+    "q_pub": {
+     "1": 0.6218,
+     "N": 0.1773,
+     "2": 0.201
+    },
+    "choix": "2",
+    "ratio_choix": 1.35
+   },
+   {
+    "num": 2,
+    "domicile": "Daejeon Citizen",
+    "exterieur": "Ulsan HD FC",
+    "debut": "2026-12-06T05:00:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.4302,
+     "2": 0.3041,
+     "N": 0.2657
+    },
+    "q_pub": {
+     "1": 0.4792,
+     "N": 0.2552,
+     "2": 0.2655
+    },
+    "choix": "2",
+    "ratio_choix": 1.15
+   },
+   {
+    "num": 3,
+    "domicile": "Gangwon FC",
+    "exterieur": "FC Séoul",
+    "debut": "2026-12-06T05:00:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.4081,
+     "2": 0.3303,
+     "N": 0.2616
+    },
+    "q_pub": {
+     "1": 0.3919,
+     "N": 0.2709,
+     "2": 0.3372
+    },
+    "choix": "1",
+    "ratio_choix": 1.04
+   },
+   {
+    "num": 4,
+    "domicile": "Jeonbuk Motors",
+    "exterieur": "Incheon United",
+    "debut": "2026-12-06T05:00:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.4097,
+     "2": 0.3325,
+     "N": 0.2578
+    },
+    "q_pub": {
+     "1": 0.3784,
+     "N": 0.2902,
+     "2": 0.3314
+    },
+    "choix": "1",
+    "ratio_choix": 1.08
+   },
+   {
+    "num": 5,
+    "domicile": "Gamba Osaka",
+    "exterieur": "Yokohama F. Marinos",
+    "debut": "2026-12-06T06:00:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.41,
+     "2": 0.3311,
+     "N": 0.259
+    },
+    "q_pub": {
+     "1": 0.3668,
+     "N": 0.277,
+     "2": 0.3562
+    },
+    "choix": "1",
+    "ratio_choix": 1.12
+   },
+   {
+    "num": 6,
+    "domicile": "Kashiwa Reysol",
+    "exterieur": "Avispa Fukuoka",
+    "debut": "2026-12-06T07:00:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.6546,
+     "2": 0.1344,
+     "N": 0.211
+    },
+    "q_pub": {
+     "1": 0.8031,
+     "N": 0.1208,
+     "2": 0.0761
+    },
+    "choix": "2",
+    "ratio_choix": 1.77
+   },
+   {
+    "num": 7,
+    "domicile": "Machida Zelvia",
+    "exterieur": "Fagiano Okayama",
+    "debut": "2026-12-06T07:00:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.5822,
+     "2": 0.1714,
+     "N": 0.2465
+    },
+    "q_pub": {
+     "1": 0.7355,
+     "N": 0.1555,
+     "2": 0.1091
+    },
+    "choix": "N",
+    "ratio_choix": 1.59
+   }
+  ],
+  "cote": 7351.69,
+  "proba_juste": 0.00018704,
+  "cote_juste": 5346.49,
+  "ev": 0.3751,
+  "mise": 1.0,
+  "statut": "en_cours",
+  "profit": null,
+  "detecte_le": "2026-12-06T03:09:33+00:00",
+  "note": "P/Q=5.45x | Pin=7/7 | 5 grilles pub. | Garanti=1,000€ | H-1.8h"
+ },
+ {
+  "id": "mutualise_fdj|wina|7004289|22111NN",
+  "strategie": "mutualise_fdj",
+  "type_pari": "grille_winamax",
+  "operateur": "Winamax",
+  "sport": "football",
+  "ligue": "Winamax Grille 7",
+  "match_nom": "Winamax Grille 7 n°4289 (7 matchs)",
+  "domicile": "Winamax Grille 7",
+  "exterieur": "n°4289",
+  "debut": "2026-12-06T05:00:00+00:00",
+  "bookmaker": "Winamax Grilles",
+  "marche": "GRILLE_1N2",
+  "periode": "GRILLE",
+  "ligne": 7.0,
+  "issue": "22111NN",
+  "selection": "Grille #2 : 2-2-1-1-1-N-N",
+  "produit": "Grille 7",
+  "grid_number": 4289,
+  "pool_id": 7004289,
+  "pronos": [
+   "2",
+   "2",
+   "1",
+   "1",
+   "1",
+   "N",
+   "N"
+  ],
+  "nb_matchs": 7,
+  "nb_pin": 7,
+  "pactole_eur": 1000.0,
+  "mises_nettes_eur": 846.75,
+  "report_eur": 0.0,
+  "nb_grilles_pub": 5,
+  "source_tendance": "5 grilles collectives Winamax",
+  "ratio_pq": 5.39,
+  "heures_restantes": 1.8,
+  "events_detail": [
+   {
+    "num": 1,
+    "domicile": "Sanfrecce Hiroshima",
+    "exterieur": "Vissel Kobe",
+    "debut": "2026-12-06T05:00:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.492,
+     "2": 0.2709,
+     "N": 0.2371
+    },
+    "q_pub": {
+     "1": 0.6218,
+     "N": 0.1773,
+     "2": 0.201
+    },
+    "choix": "2",
+    "ratio_choix": 1.35
+   },
+   {
+    "num": 2,
+    "domicile": "Daejeon Citizen",
+    "exterieur": "Ulsan HD FC",
+    "debut": "2026-12-06T05:00:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.4302,
+     "2": 0.3041,
+     "N": 0.2657
+    },
+    "q_pub": {
+     "1": 0.4792,
+     "N": 0.2552,
+     "2": 0.2655
+    },
+    "choix": "2",
+    "ratio_choix": 1.15
+   },
+   {
+    "num": 3,
+    "domicile": "Gangwon FC",
+    "exterieur": "FC Séoul",
+    "debut": "2026-12-06T05:00:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.4081,
+     "2": 0.3303,
+     "N": 0.2616
+    },
+    "q_pub": {
+     "1": 0.3919,
+     "N": 0.2709,
+     "2": 0.3372
+    },
+    "choix": "1",
+    "ratio_choix": 1.04
+   },
+   {
+    "num": 4,
+    "domicile": "Jeonbuk Motors",
+    "exterieur": "Incheon United",
+    "debut": "2026-12-06T05:00:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.4097,
+     "2": 0.3325,
+     "N": 0.2578
+    },
+    "q_pub": {
+     "1": 0.3784,
+     "N": 0.2902,
+     "2": 0.3314
+    },
+    "choix": "1",
+    "ratio_choix": 1.08
+   },
+   {
+    "num": 5,
+    "domicile": "Gamba Osaka",
+    "exterieur": "Yokohama F. Marinos",
+    "debut": "2026-12-06T06:00:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.41,
+     "2": 0.3311,
+     "N": 0.259
+    },
+    "q_pub": {
+     "1": 0.3668,
+     "N": 0.277,
+     "2": 0.3562
+    },
+    "choix": "1",
+    "ratio_choix": 1.12
+   },
+   {
+    "num": 6,
+    "domicile": "Kashiwa Reysol",
+    "exterieur": "Avispa Fukuoka",
+    "debut": "2026-12-06T07:00:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.6546,
+     "2": 0.1344,
+     "N": 0.211
+    },
+    "q_pub": {
+     "1": 0.8031,
+     "N": 0.1208,
+     "2": 0.0761
+    },
+    "choix": "N",
+    "ratio_choix": 1.75
+   },
+   {
+    "num": 7,
+    "domicile": "Machida Zelvia",
+    "exterieur": "Fagiano Okayama",
+    "debut": "2026-12-06T07:00:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.5822,
+     "2": 0.1714,
+     "N": 0.2465
+    },
+    "q_pub": {
+     "1": 0.7355,
+     "N": 0.1555,
+     "2": 0.1091
+    },
+    "choix": "N",
+    "ratio_choix": 1.59
+   }
+  ],
+  "cote": 5257.67,
+  "proba_juste": 0.00029366,
+  "cote_juste": 3405.32,
+  "ev": 0.544,
+  "mise": 1.0,
+  "statut": "en_cours",
+  "profit": null,
+  "detecte_le": "2026-12-06T03:09:33+00:00",
+  "note": "P/Q=5.39x | Pin=7/7 | 5 grilles pub. | Garanti=1,000€ | H-1.8h"
+ },
+ {
+  "id": "mutualise_fdj|wina|7004289|N2111NN",
+  "strategie": "mutualise_fdj",
+  "type_pari": "grille_winamax",
+  "operateur": "Winamax",
+  "sport": "football",
+  "ligue": "Winamax Grille 7",
+  "match_nom": "Winamax Grille 7 n°4289 (7 matchs)",
+  "domicile": "Winamax Grille 7",
+  "exterieur": "n°4289",
+  "debut": "2026-12-06T05:00:00+00:00",
+  "bookmaker": "Winamax Grilles",
+  "marche": "GRILLE_1N2",
+  "periode": "GRILLE",
+  "ligne": 7.0,
+  "issue": "N2111NN",
+  "selection": "Grille #3 : N-2-1-1-1-N-N",
+  "produit": "Grille 7",
+  "grid_number": 4289,
+  "pool_id": 7004289,
+  "pronos": [
+   "N",
+   "2",
+   "1",
+   "1",
+   "1",
+   "N",
+   "N"
+  ],
+  "nb_matchs": 7,
+  "nb_pin": 7,
+  "pactole_eur": 1000.0,
+  "mises_nettes_eur": 846.75,
+  "report_eur": 0.0,
+  "nb_grilles_pub": 5,
+  "source_tendance": "5 grilles collectives Winamax",
+  "ratio_pq": 5.34,
+  "heures_restantes": 1.8,
+  "events_detail": [
+   {
+    "num": 1,
+    "domicile": "Sanfrecce Hiroshima",
+    "exterieur": "Vissel Kobe",
+    "debut": "2026-12-06T05:00:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.492,
+     "2": 0.2709,
+     "N": 0.2371
+    },
+    "q_pub": {
+     "1": 0.6218,
+     "N": 0.1773,
+     "2": 0.201
+    },
+    "choix": "N",
+    "ratio_choix": 1.34
+   },
+   {
+    "num": 2,
+    "domicile": "Daejeon Citizen",
+    "exterieur": "Ulsan HD FC",
+    "debut": "2026-12-06T05:00:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.4302,
+     "2": 0.3041,
+     "N": 0.2657
+    },
+    "q_pub": {
+     "1": 0.4792,
+     "N": 0.2552,
+     "2": 0.2655
+    },
+    "choix": "2",
+    "ratio_choix": 1.15
+   },
+   {
+    "num": 3,
+    "domicile": "Gangwon FC",
+    "exterieur": "FC Séoul",
+    "debut": "2026-12-06T05:00:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.4081,
+     "2": 0.3303,
+     "N": 0.2616
+    },
+    "q_pub": {
+     "1": 0.3919,
+     "N": 0.2709,
+     "2": 0.3372
+    },
+    "choix": "1",
+    "ratio_choix": 1.04
+   },
+   {
+    "num": 4,
+    "domicile": "Jeonbuk Motors",
+    "exterieur": "Incheon United",
+    "debut": "2026-12-06T05:00:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.4097,
+     "2": 0.3325,
+     "N": 0.2578
+    },
+    "q_pub": {
+     "1": 0.3784,
+     "N": 0.2902,
+     "2": 0.3314
+    },
+    "choix": "1",
+    "ratio_choix": 1.08
+   },
+   {
+    "num": 5,
+    "domicile": "Gamba Osaka",
+    "exterieur": "Yokohama F. Marinos",
+    "debut": "2026-12-06T06:00:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.41,
+     "2": 0.3311,
+     "N": 0.259
+    },
+    "q_pub": {
+     "1": 0.3668,
+     "N": 0.277,
+     "2": 0.3562
+    },
+    "choix": "1",
+    "ratio_choix": 1.12
+   },
+   {
+    "num": 6,
+    "domicile": "Kashiwa Reysol",
+    "exterieur": "Avispa Fukuoka",
+    "debut": "2026-12-06T07:00:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.6546,
+     "2": 0.1344,
+     "N": 0.211
+    },
+    "q_pub": {
+     "1": 0.8031,
+     "N": 0.1208,
+     "2": 0.0761
+    },
+    "choix": "N",
+    "ratio_choix": 1.75
+   },
+   {
+    "num": 7,
+    "domicile": "Machida Zelvia",
+    "exterieur": "Fagiano Okayama",
+    "debut": "2026-12-06T07:00:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.5822,
+     "2": 0.1714,
+     "N": 0.2465
+    },
+    "q_pub": {
+     "1": 0.7355,
+     "N": 0.1555,
+     "2": 0.1091
+    },
+    "choix": "N",
+    "ratio_choix": 1.59
+   }
+  ],
+  "cote": 5807.91,
+  "proba_juste": 0.00025702,
+  "cote_juste": 3890.81,
+  "ev": 0.4927,
+  "mise": 1.0,
+  "statut": "en_cours",
+  "profit": null,
+  "detecte_le": "2026-12-06T03:09:33+00:00",
+  "note": "P/Q=5.34x | Pin=7/7 | 5 grilles pub. | Garanti=1,000€ | H-1.8h"
+ },
+ {
+  "id": "mutualise_fdj|wina|7004289|22111N2",
+  "strategie": "mutualise_fdj",
+  "type_pari": "grille_winamax",
+  "operateur": "Winamax",
+  "sport": "football",
+  "ligue": "Winamax Grille 7",
+  "match_nom": "Winamax Grille 7 n°4289 (7 matchs)",
+  "domicile": "Winamax Grille 7",
+  "exterieur": "n°4289",
+  "debut": "2026-12-06T05:00:00+00:00",
+  "bookmaker": "Winamax Grilles",
+  "marche": "GRILLE_1N2",
+  "periode": "GRILLE",
+  "ligne": 7.0,
+  "issue": "22111N2",
+  "selection": "Grille #4 : 2-2-1-1-1-N-2",
+  "produit": "Grille 7",
+  "grid_number": 4289,
+  "pool_id": 7004289,
+  "pronos": [
+   "2",
+   "2",
+   "1",
+   "1",
+   "1",
+   "N",
+   "2"
+  ],
+  "nb_matchs": 7,
+  "nb_pin": 7,
+  "pactole_eur": 1000.0,
+  "mises_nettes_eur": 846.75,
+  "report_eur": 0.0,
+  "nb_grilles_pub": 5,
+  "source_tendance": "5 grilles collectives Winamax",
+  "ratio_pq": 5.34,
+  "heures_restantes": 1.8,
+  "events_detail": [
+   {
+    "num": 1,
+    "domicile": "Sanfrecce Hiroshima",
+    "exterieur": "Vissel Kobe",
+    "debut": "2026-12-06T05:00:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.492,
+     "2": 0.2709,
+     "N": 0.2371
+    },
+    "q_pub": {
+     "1": 0.6218,
+     "N": 0.1773,
+     "2": 0.201
+    },
+    "choix": "2",
+    "ratio_choix": 1.35
+   },
+   {
+    "num": 2,
+    "domicile": "Daejeon Citizen",
+    "exterieur": "Ulsan HD FC",
+    "debut": "2026-12-06T05:00:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.4302,
+     "2": 0.3041,
+     "N": 0.2657
+    },
+    "q_pub": {
+     "1": 0.4792,
+     "N": 0.2552,
+     "2": 0.2655
+    },
+    "choix": "2",
+    "ratio_choix": 1.15
+   },
+   {
+    "num": 3,
+    "domicile": "Gangwon FC",
+    "exterieur": "FC Séoul",
+    "debut": "2026-12-06T05:00:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.4081,
+     "2": 0.3303,
+     "N": 0.2616
+    },
+    "q_pub": {
+     "1": 0.3919,
+     "N": 0.2709,
+     "2": 0.3372
+    },
+    "choix": "1",
+    "ratio_choix": 1.04
+   },
+   {
+    "num": 4,
+    "domicile": "Jeonbuk Motors",
+    "exterieur": "Incheon United",
+    "debut": "2026-12-06T05:00:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.4097,
+     "2": 0.3325,
+     "N": 0.2578
+    },
+    "q_pub": {
+     "1": 0.3784,
+     "N": 0.2902,
+     "2": 0.3314
+    },
+    "choix": "1",
+    "ratio_choix": 1.08
+   },
+   {
+    "num": 5,
+    "domicile": "Gamba Osaka",
+    "exterieur": "Yokohama F. Marinos",
+    "debut": "2026-12-06T06:00:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.41,
+     "2": 0.3311,
+     "N": 0.259
+    },
+    "q_pub": {
+     "1": 0.3668,
+     "N": 0.277,
+     "2": 0.3562
+    },
+    "choix": "1",
+    "ratio_choix": 1.12
+   },
+   {
+    "num": 6,
+    "domicile": "Kashiwa Reysol",
+    "exterieur": "Avispa Fukuoka",
+    "debut": "2026-12-06T07:00:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.6546,
+     "2": 0.1344,
+     "N": 0.211
+    },
+    "q_pub": {
+     "1": 0.8031,
+     "N": 0.1208,
+     "2": 0.0761
+    },
+    "choix": "N",
+    "ratio_choix": 1.75
+   },
+   {
+    "num": 7,
+    "domicile": "Machida Zelvia",
+    "exterieur": "Fagiano Okayama",
+    "debut": "2026-12-06T07:00:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.5822,
+     "2": 0.1714,
+     "N": 0.2465
+    },
+    "q_pub": {
+     "1": 0.7355,
+     "N": 0.1555,
+     "2": 0.1091
+    },
+    "choix": "2",
+    "ratio_choix": 1.57
+   }
+  ],
+  "cote": 6877.64,
+  "proba_juste": 0.00020419,
+  "cote_juste": 4897.5,
+  "ev": 0.4043,
+  "mise": 1.0,
+  "statut": "en_cours",
+  "profit": null,
+  "detecte_le": "2026-12-06T03:09:33+00:00",
+  "note": "P/Q=5.34x | Pin=7/7 | 5 grilles pub. | Garanti=1,000€ | H-1.8h"
+ },
+ {
+  "id": "mutualise_fdj|wina|7004289|N2111N2",
+  "strategie": "mutualise_fdj",
+  "type_pari": "grille_winamax",
+  "operateur": "Winamax",
+  "sport": "football",
+  "ligue": "Winamax Grille 7",
+  "match_nom": "Winamax Grille 7 n°4289 (7 matchs)",
+  "domicile": "Winamax Grille 7",
+  "exterieur": "n°4289",
+  "debut": "2026-12-06T05:00:00+00:00",
+  "bookmaker": "Winamax Grilles",
+  "marche": "GRILLE_1N2",
+  "periode": "GRILLE",
+  "ligne": 7.0,
+  "issue": "N2111N2",
+  "selection": "Grille #5 : N-2-1-1-1-N-2",
+  "produit": "Grille 7",
+  "grid_number": 4289,
+  "pool_id": 7004289,
+  "pronos": [
+   "N",
+   "2",
+   "1",
+   "1",
+   "1",
+   "N",
+   "2"
+  ],
+  "nb_matchs": 7,
+  "nb_pin": 7,
+  "pactole_eur": 1000.0,
+  "mises_nettes_eur": 846.75,
+  "report_eur": 0.0,
+  "nb_grilles_pub": 5,
+  "source_tendance": "5 grilles collectives Winamax",
+  "ratio_pq": 5.3,
+  "heures_restantes": 1.8,
+  "events_detail": [
+   {
+    "num": 1,
+    "domicile": "Sanfrecce Hiroshima",
+    "exterieur": "Vissel Kobe",
+    "debut": "2026-12-06T05:00:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.492,
+     "2": 0.2709,
+     "N": 0.2371
+    },
+    "q_pub": {
+     "1": 0.6218,
+     "N": 0.1773,
+     "2": 0.201
+    },
+    "choix": "N",
+    "ratio_choix": 1.34
+   },
+   {
+    "num": 2,
+    "domicile": "Daejeon Citizen",
+    "exterieur": "Ulsan HD FC",
+    "debut": "2026-12-06T05:00:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.4302,
+     "2": 0.3041,
+     "N": 0.2657
+    },
+    "q_pub": {
+     "1": 0.4792,
+     "N": 0.2552,
+     "2": 0.2655
+    },
+    "choix": "2",
+    "ratio_choix": 1.15
+   },
+   {
+    "num": 3,
+    "domicile": "Gangwon FC",
+    "exterieur": "FC Séoul",
+    "debut": "2026-12-06T05:00:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.4081,
+     "2": 0.3303,
+     "N": 0.2616
+    },
+    "q_pub": {
+     "1": 0.3919,
+     "N": 0.2709,
+     "2": 0.3372
+    },
+    "choix": "1",
+    "ratio_choix": 1.04
+   },
+   {
+    "num": 4,
+    "domicile": "Jeonbuk Motors",
+    "exterieur": "Incheon United",
+    "debut": "2026-12-06T05:00:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.4097,
+     "2": 0.3325,
+     "N": 0.2578
+    },
+    "q_pub": {
+     "1": 0.3784,
+     "N": 0.2902,
+     "2": 0.3314
+    },
+    "choix": "1",
+    "ratio_choix": 1.08
+   },
+   {
+    "num": 5,
+    "domicile": "Gamba Osaka",
+    "exterieur": "Yokohama F. Marinos",
+    "debut": "2026-12-06T06:00:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.41,
+     "2": 0.3311,
+     "N": 0.259
+    },
+    "q_pub": {
+     "1": 0.3668,
+     "N": 0.277,
+     "2": 0.3562
+    },
+    "choix": "1",
+    "ratio_choix": 1.12
+   },
+   {
+    "num": 6,
+    "domicile": "Kashiwa Reysol",
+    "exterieur": "Avispa Fukuoka",
+    "debut": "2026-12-06T07:00:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.6546,
+     "2": 0.1344,
+     "N": 0.211
+    },
+    "q_pub": {
+     "1": 0.8031,
+     "N": 0.1208,
+     "2": 0.0761
+    },
+    "choix": "N",
+    "ratio_choix": 1.75
+   },
+   {
+    "num": 7,
+    "domicile": "Machida Zelvia",
+    "exterieur": "Fagiano Okayama",
+    "debut": "2026-12-06T07:00:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.5822,
+     "2": 0.1714,
+     "N": 0.2465
+    },
+    "q_pub": {
+     "1": 0.7355,
+     "N": 0.1555,
+     "2": 0.1091
+    },
+    "choix": "2",
+    "ratio_choix": 1.57
+   }
+  ],
+  "cote": 7558.54,
+  "proba_juste": 0.00017871,
+  "cote_juste": 5595.72,
+  "ev": 0.3508,
+  "mise": 1.0,
+  "statut": "en_cours",
+  "profit": null,
+  "detecte_le": "2026-12-06T03:09:33+00:00",
+  "note": "P/Q=5.30x | Pin=7/7 | 5 grilles pub. | Garanti=1,000€ | H-1.8h"
+ },
+ {
+  "id": "mutualise_fdj|wina|7004289|22211NN",
+  "strategie": "mutualise_fdj",
+  "type_pari": "grille_winamax",
+  "operateur": "Winamax",
+  "sport": "football",
+  "ligue": "Winamax Grille 7",
+  "match_nom": "Winamax Grille 7 n°4289 (7 matchs)",
+  "domicile": "Winamax Grille 7",
+  "exterieur": "n°4289",
+  "debut": "2026-12-06T05:00:00+00:00",
+  "bookmaker": "Winamax Grilles",
+  "marche": "GRILLE_1N2",
+  "periode": "GRILLE",
+  "ligne": 7.0,
+  "issue": "22211NN",
+  "selection": "Grille #6 : 2-2-2-1-1-N-N",
+  "produit": "Grille 7",
+  "grid_number": 4289,
+  "pool_id": 7004289,
+  "pronos": [
+   "2",
+   "2",
+   "2",
+   "1",
+   "1",
+   "N",
+   "N"
+  ],
+  "nb_matchs": 7,
+  "nb_pin": 7,
+  "pactole_eur": 1000.0,
+  "mises_nettes_eur": 846.75,
+  "report_eur": 0.0,
+  "nb_grilles_pub": 5,
+  "source_tendance": "5 grilles collectives Winamax",
+  "ratio_pq": 5.07,
+  "heures_restantes": 1.8,
+  "events_detail": [
+   {
+    "num": 1,
+    "domicile": "Sanfrecce Hiroshima",
+    "exterieur": "Vissel Kobe",
+    "debut": "2026-12-06T05:00:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.492,
+     "2": 0.2709,
+     "N": 0.2371
+    },
+    "q_pub": {
+     "1": 0.6218,
+     "N": 0.1773,
+     "2": 0.201
+    },
+    "choix": "2",
+    "ratio_choix": 1.35
+   },
+   {
+    "num": 2,
+    "domicile": "Daejeon Citizen",
+    "exterieur": "Ulsan HD FC",
+    "debut": "2026-12-06T05:00:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.4302,
+     "2": 0.3041,
+     "N": 0.2657
+    },
+    "q_pub": {
+     "1": 0.4792,
+     "N": 0.2552,
+     "2": 0.2655
+    },
+    "choix": "2",
+    "ratio_choix": 1.15
+   },
+   {
+    "num": 3,
+    "domicile": "Gangwon FC",
+    "exterieur": "FC Séoul",
+    "debut": "2026-12-06T05:00:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.4081,
+     "2": 0.3303,
+     "N": 0.2616
+    },
+    "q_pub": {
+     "1": 0.3919,
+     "N": 0.2709,
+     "2": 0.3372
+    },
+    "choix": "2",
+    "ratio_choix": 0.98
+   },
+   {
+    "num": 4,
+    "domicile": "Jeonbuk Motors",
+    "exterieur": "Incheon United",
+    "debut": "2026-12-06T05:00:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.4097,
+     "2": 0.3325,
+     "N": 0.2578
+    },
+    "q_pub": {
+     "1": 0.3784,
+     "N": 0.2902,
+     "2": 0.3314
+    },
+    "choix": "1",
+    "ratio_choix": 1.08
+   },
+   {
+    "num": 5,
+    "domicile": "Gamba Osaka",
+    "exterieur": "Yokohama F. Marinos",
+    "debut": "2026-12-06T06:00:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.41,
+     "2": 0.3311,
+     "N": 0.259
+    },
+    "q_pub": {
+     "1": 0.3668,
+     "N": 0.277,
+     "2": 0.3562
+    },
+    "choix": "1",
+    "ratio_choix": 1.12
+   },
+   {
+    "num": 6,
+    "domicile": "Kashiwa Reysol",
+    "exterieur": "Avispa Fukuoka",
+    "debut": "2026-12-06T07:00:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.6546,
+     "2": 0.1344,
+     "N": 0.211
+    },
+    "q_pub": {
+     "1": 0.8031,
+     "N": 0.1208,
+     "2": 0.0761
+    },
+    "choix": "N",
+    "ratio_choix": 1.75
+   },
+   {
+    "num": 7,
+    "domicile": "Machida Zelvia",
+    "exterieur": "Fagiano Okayama",
+    "debut": "2026-12-06T07:00:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.5822,
+     "2": 0.1714,
+     "N": 0.2465
+    },
+    "q_pub": {
+     "1": 0.7355,
+     "N": 0.1555,
+     "2": 0.1091
+    },
+    "choix": "N",
+    "ratio_choix": 1.59
+   }
+  ],
+  "cote": 5970.95,
+  "proba_juste": 0.00023771,
+  "cote_juste": 4206.78,
+  "ev": 0.4194,
+  "mise": 1.0,
+  "statut": "en_cours",
+  "profit": null,
+  "detecte_le": "2026-12-06T03:09:33+00:00",
+  "note": "P/Q=5.07x | Pin=7/7 | 5 grilles pub. | Garanti=1,000€ | H-1.8h"
+ },
+ {
   "id": "props_us|basket|murray|k||Rebounds|6.5|MOINS",
   "strategie": "props_us",
   "type_pari": "simple",
