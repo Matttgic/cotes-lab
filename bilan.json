@@ -1,11 +1,11 @@
 {
  "global": {
   "nb_paris": 658,
-  "nb_regles": 420,
-  "nb_en_cours": 238,
-  "mises_totales": 1907.58,
-  "gain_net": 133.97,
-  "roi": 0.0702
+  "nb_regles": 428,
+  "nb_en_cours": 230,
+  "mises_totales": 2146.68,
+  "gain_net": 200.69,
+  "roi": 0.0935
  },
  "strategies": [
   {
@@ -1359,22 +1359,22 @@
    "description": "Consensus FanDuel + DraftKings + Pinnacle, 1 seul pari/joueur, interpolation NegBin recalibrée ±2 et détection forfaits NBA.",
    "limitation_anj": "Faible à moyenne",
    "nb_paris": 36,
-   "nb_regles": 26,
-   "nb_decides": 26,
-   "nb_en_cours": 10,
-   "mises_totales": 789.74,
-   "gain_net": 210.12,
-   "bankroll_actuelle": 1210.12,
-   "roi": 0.2661,
+   "nb_regles": 34,
+   "nb_decides": 34,
+   "nb_en_cours": 2,
+   "mises_totales": 1028.84,
+   "gain_net": 276.84,
+   "bankroll_actuelle": 1276.84,
+   "roi": 0.2691,
    "ev_moyenne": 0.1973,
-   "gagnes_reels": 22,
-   "gagnes_attendus": 20.86,
-   "brier_score": 0.1251,
-   "z_score": 1.9,
-   "p_value": 0.0569,
+   "gagnes_reels": 29,
+   "gagnes_attendus": 27.18,
+   "brier_score": 0.1221,
+   "z_score": 2.21,
+   "p_value": 0.0269,
    "clv_moyenne": null,
    "nb_clv": 0,
-   "statut": "En collecte",
+   "statut": "Prometteur",
    "courbe": [
     {
      "t": "Départ",
@@ -1510,6 +1510,46 @@
      "t": "2026-12-07T01:40",
      "bankroll": 1210.12,
      "profit_cumule": 210.12
+    },
+    {
+     "t": "2026-12-07T02:38",
+     "bankroll": 1222.93,
+     "profit_cumule": 222.93
+    },
+    {
+     "t": "2026-12-07T02:38",
+     "bankroll": 1234.49,
+     "profit_cumule": 234.49
+    },
+    {
+     "t": "2026-12-07T02:38",
+     "bankroll": 1245.74,
+     "profit_cumule": 245.74
+    },
+    {
+     "t": "2026-12-07T02:38",
+     "bankroll": 1258.78,
+     "profit_cumule": 258.78
+    },
+    {
+     "t": "2026-12-07T02:38",
+     "bankroll": 1278.15,
+     "profit_cumule": 278.15
+    },
+    {
+     "t": "2026-12-07T02:38",
+     "bankroll": 1246.91,
+     "profit_cumule": 246.91
+    },
+    {
+     "t": "2026-12-07T02:38",
+     "bankroll": 1261.22,
+     "profit_cumule": 261.22
+    },
+    {
+     "t": "2026-12-07T02:38",
+     "bankroll": 1276.84,
+     "profit_cumule": 276.84
     }
    ]
   },
