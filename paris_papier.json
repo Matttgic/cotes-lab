@@ -1,5 +1,213 @@
 [
  {
+  "id": "mutualise_fdj|Loto Foot 7|152|121111N",
+  "strategie": "mutualise_fdj",
+  "type_pari": "grille_fdj",
+  "operateur": "FDJ",
+  "sport": "football",
+  "ligue": "Loto Foot 7",
+  "match_nom": "Loto Foot 7 #152 (7 matchs)",
+  "domicile": "Loto Foot 7",
+  "exterieur": "Grille #152",
+  "debut": "2026-12-08T19:55:00+00:00",
+  "bookmaker": "FDJ Point de Vente",
+  "marche": "GRILLE_1N2",
+  "periode": "GRILLE",
+  "ligne": 7.0,
+  "issue": "121111N",
+  "selection": "Grille #3 : 1-2-1-1-1-1-N",
+  "produit": "Loto Foot 7",
+  "grid_number": 152,
+  "pronos": [
+   "1",
+   "2",
+   "1",
+   "1",
+   "1",
+   "1",
+   "N"
+  ],
+  "nb_matchs": 7,
+  "nb_pin": 6,
+  "pactole_eur": 0.0,
+  "ratio_pq": 12.84,
+  "heures_restantes": 31.1,
+  "events_detail": [
+   {
+    "num": 1,
+    "domicile": "Aston Villa",
+    "exterieur": "Paris SG",
+    "debut": "2026-12-08T20:00:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.25,
+     "2": 0.5198,
+     "N": 0.2302
+    },
+    "q_pub": {
+     "1": 0.19,
+     "N": 0.2,
+     "2": 0.61
+    },
+    "choix": "1",
+    "ratio_choix": 1.32
+   },
+   {
+    "num": 2,
+    "domicile": "FC Barcelone",
+    "exterieur": "Man. City",
+    "debut": "2026-12-08T20:00:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.4894,
+     "2": 0.2995,
+     "N": 0.2111
+    },
+    "q_pub": {
+     "1": 0.68,
+     "N": 0.21,
+     "2": 0.11
+    },
+    "choix": "2",
+    "ratio_choix": 2.72
+   },
+   {
+    "num": 3,
+    "domicile": "Man. United",
+    "exterieur": "RB Leipzig",
+    "debut": "2026-12-08T20:00:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.506,
+     "2": 0.2793,
+     "N": 0.2146
+    },
+    "q_pub": {
+     "1": 0.45,
+     "N": 0.26,
+     "2": 0.29
+    },
+    "choix": "1",
+    "ratio_choix": 1.12
+   },
+   {
+    "num": 4,
+    "domicile": "AS Rome",
+    "exterieur": "Sporting",
+    "debut": "2026-12-08T20:00:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.6636,
+     "2": 0.1478,
+     "N": 0.1886
+    },
+    "q_pub": {
+     "1": 0.68,
+     "N": 0.17,
+     "2": 0.15
+    },
+    "choix": "1",
+    "ratio_choix": 0.98
+   },
+   {
+    "num": 5,
+    "domicile": "Naples",
+    "exterieur": "Club Bruges",
+    "debut": "2026-12-08T20:00:00+00:00",
+    "handicap": 0,
+    "pin_trouve": false,
+    "p_pin": null,
+    "q_pub": {
+     "1": 0.51,
+     "N": 0.28,
+     "2": 0.21
+    },
+    "choix": "1",
+    "ratio_choix": 1.0
+   },
+   {
+    "num": 6,
+    "domicile": "AEK Athènes",
+    "exterieur": "Galatasaray",
+    "debut": "2026-12-08T20:00:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.3672,
+     "2": 0.3672,
+     "N": 0.2657
+    },
+    "q_pub": {
+     "1": 0.19,
+     "N": 0.26,
+     "2": 0.55
+    },
+    "choix": "1",
+    "ratio_choix": 1.93
+   },
+   {
+    "num": 7,
+    "domicile": "Bayern Munich",
+    "exterieur": "Slavia Prague",
+    "debut": "2026-12-08T20:00:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.8684,
+     "2": 0.0471,
+     "N": 0.0845
+    },
+    "q_pub": {
+     "1": 0.91,
+     "N": 0.05,
+     "2": 0.04
+    },
+    "choix": "N",
+    "ratio_choix": 1.69
+   }
+  ],
+  "cote": 10348.52,
+  "proba_juste": 0.00039797,
+  "cote_juste": 2512.75,
+  "ev": 3.1184,
+  "mise": 1.0,
+  "statut": "en_cours",
+  "profit": null,
+  "detecte_le": "2026-12-07T12:46:19+00:00",
+  "note": "P/Q=12.84x | Couverture Pin=6/7 | Pactole=0€ | H-31.1h"
+ },
+ {
+  "id": "props_us|basket|queen|d||Rebounds|8.5|MOINS",
+  "strategie": "props_us",
+  "type_pari": "simple",
+  "sport": "basket",
+  "ligue": "NBA",
+  "match_nom": "New Orleans Pelicans - Golden State Warriors",
+  "domicile": "New Orleans Pelicans",
+  "exterieur": "Golden State Warriors",
+  "debut": "2026-12-08T01:00:00+00:00",
+  "bookmaker": "PMU",
+  "marche": "JOUEUR:Rebounds",
+  "periode": "MATCH",
+  "ligne": 8.5,
+  "issue": "MOINS",
+  "joueur": "Derik Queen",
+  "selection": "Derik Queen · Rebounds MOINS 8.5",
+  "cote": 1.63,
+  "proba_juste": 0.76689,
+  "cote_juste": 1.304,
+  "ev": 0.25,
+  "mise": 15.0,
+  "statut": "en_cours",
+  "profit": null,
+  "detecte_le": "2026-12-07T12:46:19+00:00",
+  "note": "Interpolé NegBin (fanduel@6.5,draftkings@6.5)"
+ },
+ {
   "id": "mutualise_fdj|wina|7004292|1111121",
   "strategie": "mutualise_fdj",
   "type_pari": "grille_winamax",
@@ -574,10 +782,12 @@
   "cote_juste": 1.54,
   "ev": 0.105,
   "mise": 14.41,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "gagne",
+  "profit": 11.53,
   "detecte_le": "2026-12-07T12:02:28+00:00",
-  "note": "Chute R2 3.1->1.7 (x1.82) | GrossePrise=False | T-14m | Harville Placé=89.4%"
+  "note": "Chute R2 3.1->1.7 (x1.82) | GrossePrise=False | T-14m | Harville Placé=89.4%",
+  "cote_cloture": 1.8,
+  "regle_le": "2026-12-07T12:46:20+00:00"
  },
  {
   "id": "mutualise_pmu_turf|07122026|R3C3|3|SG",
