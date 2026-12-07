@@ -1,5 +1,574 @@
 [
  {
+  "id": "mutualise_fdj|Loto Foot 7|152|121N211",
+  "strategie": "mutualise_fdj",
+  "type_pari": "grille_fdj",
+  "operateur": "FDJ",
+  "sport": "football",
+  "ligue": "Loto Foot 7",
+  "match_nom": "Loto Foot 7 #152 (7 matchs)",
+  "domicile": "Loto Foot 7",
+  "exterieur": "Grille #152",
+  "debut": "2026-12-08T19:55:00+00:00",
+  "bookmaker": "FDJ Point de Vente",
+  "marche": "GRILLE_1N2",
+  "periode": "GRILLE",
+  "ligne": 7.0,
+  "issue": "121N211",
+  "selection": "Grille #2 : 1-2-1-N-2-1-1",
+  "produit": "Loto Foot 7",
+  "grid_number": 152,
+  "pronos": [
+   "1",
+   "2",
+   "1",
+   "N",
+   "2",
+   "1",
+   "1"
+  ],
+  "nb_matchs": 7,
+  "nb_pin": 5,
+  "pactole_eur": 0.0,
+  "ratio_pq": 7.85,
+  "heures_restantes": 32.6,
+  "events_detail": [
+   {
+    "num": 1,
+    "domicile": "Aston Villa",
+    "exterieur": "Paris SG",
+    "debut": "2026-12-08T20:00:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.248,
+     "2": 0.5242,
+     "N": 0.2279
+    },
+    "q_pub": {
+     "1": 0.2,
+     "N": 0.19,
+     "2": 0.61
+    },
+    "choix": "1",
+    "ratio_choix": 1.24
+   },
+   {
+    "num": 2,
+    "domicile": "FC Barcelone",
+    "exterieur": "Man. City",
+    "debut": "2026-12-08T20:00:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.4894,
+     "2": 0.3005,
+     "N": 0.2102
+    },
+    "q_pub": {
+     "1": 0.67,
+     "N": 0.22,
+     "2": 0.11
+    },
+    "choix": "2",
+    "ratio_choix": 2.73
+   },
+   {
+    "num": 3,
+    "domicile": "Man. United",
+    "exterieur": "RB Leipzig",
+    "debut": "2026-12-08T20:00:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.5037,
+     "2": 0.2811,
+     "N": 0.2152
+    },
+    "q_pub": {
+     "1": 0.44,
+     "N": 0.27,
+     "2": 0.29
+    },
+    "choix": "1",
+    "ratio_choix": 1.14
+   },
+   {
+    "num": 4,
+    "domicile": "AS Rome",
+    "exterieur": "Sporting",
+    "debut": "2026-12-08T20:00:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.6636,
+     "2": 0.1478,
+     "N": 0.1886
+    },
+    "q_pub": {
+     "1": 0.67,
+     "N": 0.18,
+     "2": 0.15
+    },
+    "choix": "N",
+    "ratio_choix": 1.05
+   },
+   {
+    "num": 5,
+    "domicile": "Naples",
+    "exterieur": "Club Bruges",
+    "debut": "2026-12-08T20:00:00+00:00",
+    "handicap": 0,
+    "pin_trouve": false,
+    "p_pin": null,
+    "q_pub": {
+     "1": 0.5,
+     "N": 0.29,
+     "2": 0.21
+    },
+    "choix": "2",
+    "ratio_choix": 1.0
+   },
+   {
+    "num": 6,
+    "domicile": "AEK Athènes",
+    "exterieur": "Galatasaray",
+    "debut": "2026-12-08T20:00:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.3674,
+     "2": 0.3674,
+     "N": 0.2652
+    },
+    "q_pub": {
+     "1": 0.19,
+     "N": 0.25,
+     "2": 0.56
+    },
+    "choix": "1",
+    "ratio_choix": 1.93
+   },
+   {
+    "num": 7,
+    "domicile": "Bayern Munich",
+    "exterieur": "Slavia Prague",
+    "debut": "2026-12-08T20:00:00+00:00",
+    "handicap": 0,
+    "pin_trouve": false,
+    "p_pin": null,
+    "q_pub": {
+     "1": 0.9,
+     "N": 0.05,
+     "2": 0.05
+    },
+    "choix": "1",
+    "ratio_choix": 1.0
+   }
+  ],
+  "cote": 5556.29,
+  "proba_juste": 0.00049147,
+  "cote_juste": 2034.71,
+  "ev": 1.7308,
+  "mise": 1.0,
+  "statut": "en_cours",
+  "profit": null,
+  "detecte_le": "2026-12-07T11:18:22+00:00",
+  "note": "P/Q=7.85x | Couverture Pin=5/7 | Pactole=0€ | H-32.6h"
+ },
+ {
+  "id": "mutualise_fdj|wina|7004294|1211221",
+  "strategie": "mutualise_fdj",
+  "type_pari": "grille_winamax",
+  "operateur": "Winamax",
+  "sport": "football",
+  "ligue": "Winamax Grille 7",
+  "match_nom": "Winamax Grille 7 n°4294 (7 matchs)",
+  "domicile": "Winamax Grille 7",
+  "exterieur": "n°4294",
+  "debut": "2026-12-08T20:00:00+00:00",
+  "bookmaker": "Winamax Grilles",
+  "marche": "GRILLE_1N2",
+  "periode": "GRILLE",
+  "ligne": 7.0,
+  "issue": "1211221",
+  "selection": "Grille #3 : 1-2-1-1-2-2-1",
+  "produit": "Grille 7",
+  "grid_number": 4294,
+  "pool_id": 7004294,
+  "pronos": [
+   "1",
+   "2",
+   "1",
+   "1",
+   "2",
+   "2",
+   "1"
+  ],
+  "nb_matchs": 7,
+  "nb_pin": 4,
+  "pactole_eur": 12500.0,
+  "mises_nettes_eur": 647.25,
+  "report_eur": 0.0,
+  "nb_grilles_pub": 30,
+  "source_tendance": "30 grilles collectives Winamax",
+  "ratio_pq": 3.94,
+  "heures_restantes": 32.7,
+  "events_detail": [
+   {
+    "num": 1,
+    "domicile": "Aston Villa",
+    "exterieur": "Paris SG",
+    "debut": "2026-12-08T20:00:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.248,
+     "2": 0.5242,
+     "N": 0.2279
+    },
+    "q_pub": {
+     "1": 0.1769,
+     "N": 0.2757,
+     "2": 0.5474
+    },
+    "choix": "1",
+    "ratio_choix": 1.4
+   },
+   {
+    "num": 2,
+    "domicile": "FC Barcelone",
+    "exterieur": "Manchester City",
+    "debut": "2026-12-08T20:00:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.4894,
+     "2": 0.3005,
+     "N": 0.2102
+    },
+    "q_pub": {
+     "1": 0.4785,
+     "N": 0.2877,
+     "2": 0.2338
+    },
+    "choix": "2",
+    "ratio_choix": 1.29
+   },
+   {
+    "num": 3,
+    "domicile": "Bayern Munich",
+    "exterieur": "Slavia Prague",
+    "debut": "2026-12-08T20:00:00+00:00",
+    "handicap": 0,
+    "pin_trouve": false,
+    "p_pin": null,
+    "q_pub": {
+     "1": 0.9197,
+     "N": 0.0526,
+     "2": 0.0277
+    },
+    "choix": "1",
+    "ratio_choix": 1.0
+   },
+   {
+    "num": 4,
+    "domicile": "Manchester United",
+    "exterieur": "RB Leipzig",
+    "debut": "2026-12-08T20:00:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.5037,
+     "2": 0.2811,
+     "N": 0.2152
+    },
+    "q_pub": {
+     "1": 0.4778,
+     "N": 0.2122,
+     "2": 0.3101
+    },
+    "choix": "1",
+    "ratio_choix": 1.05
+   },
+   {
+    "num": 5,
+    "domicile": "AS Rome",
+    "exterieur": "Sporting Portugal",
+    "debut": "2026-12-08T20:00:00+00:00",
+    "handicap": 0,
+    "pin_trouve": false,
+    "p_pin": null,
+    "q_pub": {
+     "1": 0.6911,
+     "N": 0.2183,
+     "2": 0.0906
+    },
+    "choix": "2",
+    "ratio_choix": 1.0
+   },
+   {
+    "num": 6,
+    "domicile": "Naples",
+    "exterieur": "Club Bruges",
+    "debut": "2026-12-08T20:00:00+00:00",
+    "handicap": 0,
+    "pin_trouve": false,
+    "p_pin": null,
+    "q_pub": {
+     "1": 0.5194,
+     "N": 0.28,
+     "2": 0.2006
+    },
+    "choix": "2",
+    "ratio_choix": 1.0
+   },
+   {
+    "num": 7,
+    "domicile": "AEK Athènes",
+    "exterieur": "Galatasaray",
+    "debut": "2026-12-08T20:00:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.3674,
+     "2": 0.3674,
+     "N": 0.2652
+    },
+    "q_pub": {
+     "1": 0.3219,
+     "N": 0.2898,
+     "2": 0.3883
+    },
+    "choix": "1",
+    "ratio_choix": 1.14
+   }
+  ],
+  "cote": 5348.44,
+  "proba_juste": 0.00041913,
+  "cote_juste": 2385.92,
+  "ev": 1.2417,
+  "mise": 1.0,
+  "statut": "en_cours",
+  "profit": null,
+  "detecte_le": "2026-12-07T11:18:22+00:00",
+  "note": "P/Q=3.94x | Pin=4/7 | 30 grilles pub. | Garanti=12,500€ | H-32.7h"
+ },
+ {
+  "id": "mutualise_fdj|wina|7004294|121N221",
+  "strategie": "mutualise_fdj",
+  "type_pari": "grille_winamax",
+  "operateur": "Winamax",
+  "sport": "football",
+  "ligue": "Winamax Grille 7",
+  "match_nom": "Winamax Grille 7 n°4294 (7 matchs)",
+  "domicile": "Winamax Grille 7",
+  "exterieur": "n°4294",
+  "debut": "2026-12-08T20:00:00+00:00",
+  "bookmaker": "Winamax Grilles",
+  "marche": "GRILLE_1N2",
+  "periode": "GRILLE",
+  "ligne": 7.0,
+  "issue": "121N221",
+  "selection": "Grille #4 : 1-2-1-N-2-2-1",
+  "produit": "Grille 7",
+  "grid_number": 4294,
+  "pool_id": 7004294,
+  "pronos": [
+   "1",
+   "2",
+   "1",
+   "N",
+   "2",
+   "2",
+   "1"
+  ],
+  "nb_matchs": 7,
+  "nb_pin": 4,
+  "pactole_eur": 12500.0,
+  "mises_nettes_eur": 647.25,
+  "report_eur": 0.0,
+  "nb_grilles_pub": 30,
+  "source_tendance": "30 grilles collectives Winamax",
+  "ratio_pq": 3.79,
+  "heures_restantes": 32.7,
+  "events_detail": [
+   {
+    "num": 1,
+    "domicile": "Aston Villa",
+    "exterieur": "Paris SG",
+    "debut": "2026-12-08T20:00:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.248,
+     "2": 0.5242,
+     "N": 0.2279
+    },
+    "q_pub": {
+     "1": 0.1769,
+     "N": 0.2757,
+     "2": 0.5474
+    },
+    "choix": "1",
+    "ratio_choix": 1.4
+   },
+   {
+    "num": 2,
+    "domicile": "FC Barcelone",
+    "exterieur": "Manchester City",
+    "debut": "2026-12-08T20:00:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.4894,
+     "2": 0.3005,
+     "N": 0.2102
+    },
+    "q_pub": {
+     "1": 0.4785,
+     "N": 0.2877,
+     "2": 0.2338
+    },
+    "choix": "2",
+    "ratio_choix": 1.29
+   },
+   {
+    "num": 3,
+    "domicile": "Bayern Munich",
+    "exterieur": "Slavia Prague",
+    "debut": "2026-12-08T20:00:00+00:00",
+    "handicap": 0,
+    "pin_trouve": false,
+    "p_pin": null,
+    "q_pub": {
+     "1": 0.9197,
+     "N": 0.0526,
+     "2": 0.0277
+    },
+    "choix": "1",
+    "ratio_choix": 1.0
+   },
+   {
+    "num": 4,
+    "domicile": "Manchester United",
+    "exterieur": "RB Leipzig",
+    "debut": "2026-12-08T20:00:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.5037,
+     "2": 0.2811,
+     "N": 0.2152
+    },
+    "q_pub": {
+     "1": 0.4778,
+     "N": 0.2122,
+     "2": 0.3101
+    },
+    "choix": "N",
+    "ratio_choix": 1.01
+   },
+   {
+    "num": 5,
+    "domicile": "AS Rome",
+    "exterieur": "Sporting Portugal",
+    "debut": "2026-12-08T20:00:00+00:00",
+    "handicap": 0,
+    "pin_trouve": false,
+    "p_pin": null,
+    "q_pub": {
+     "1": 0.6911,
+     "N": 0.2183,
+     "2": 0.0906
+    },
+    "choix": "2",
+    "ratio_choix": 1.0
+   },
+   {
+    "num": 6,
+    "domicile": "Naples",
+    "exterieur": "Club Bruges",
+    "debut": "2026-12-08T20:00:00+00:00",
+    "handicap": 0,
+    "pin_trouve": false,
+    "p_pin": null,
+    "q_pub": {
+     "1": 0.5194,
+     "N": 0.28,
+     "2": 0.2006
+    },
+    "choix": "2",
+    "ratio_choix": 1.0
+   },
+   {
+    "num": 7,
+    "domicile": "AEK Athènes",
+    "exterieur": "Galatasaray",
+    "debut": "2026-12-08T20:00:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.3674,
+     "2": 0.3674,
+     "N": 0.2652
+    },
+    "q_pub": {
+     "1": 0.3219,
+     "N": 0.2898,
+     "2": 0.3883
+    },
+    "choix": "1",
+    "ratio_choix": 1.14
+   }
+  ],
+  "cote": 10023.86,
+  "proba_juste": 0.00017907,
+  "cote_juste": 5584.44,
+  "ev": 0.795,
+  "mise": 1.0,
+  "statut": "en_cours",
+  "profit": null,
+  "detecte_le": "2026-12-07T11:18:22+00:00",
+  "note": "P/Q=3.79x | Pin=4/7 | 30 grilles pub. | Garanti=12,500€ | H-32.7h"
+ },
+ {
+  "id": "mutualise_pmu_turf|07122026|R3C2|1|SG",
+  "strategie": "mutualise_pmu_turf",
+  "sous_signal": "chute_pmu",
+  "type_pari": "pmu_turf",
+  "sport": "hippisme",
+  "ligue": "CAGNES/MER (FRA)",
+  "match_nom": "R3C2 CAGNES/MER - G. PHILIPEAU",
+  "domicile": "CAGNES/MER",
+  "exterieur": "G. PHILIPEAU",
+  "debut": "2026-12-07T11:25:00+00:00",
+  "bookmaker": "PMU Turf",
+  "marche": "SIMPLE_GAGNANT",
+  "periode": "COURSE",
+  "ligne": null,
+  "issue": "1",
+  "selection": "#1 WILD FUN (Simple Gagnant)",
+  "date_pmu": "07122026",
+  "reunion": 3,
+  "course": 2,
+  "cheval_num": 1,
+  "cote": 2.7,
+  "cote_ref": 5.2,
+  "ratio_chute": 1.93,
+  "grosse_prise": false,
+  "minutes_avant_depart": 7.0,
+  "p_place_harville": 0.7129,
+  "proba_juste": 0.43938,
+  "cote_juste": 2.28,
+  "ev": 0.1863,
+  "mise": 11.07,
+  "statut": "en_cours",
+  "profit": null,
+  "detecte_le": "2026-12-07T11:18:22+00:00",
+  "note": "Chute R3 5.2->2.7 (x1.93) | GrossePrise=False | T-7m | Harville Placé=71.3%"
+ },
+ {
   "id": "mutualise_fdj|Loto Foot 7|152|121N111",
   "strategie": "mutualise_fdj",
   "type_pari": "grille_fdj",
@@ -957,12 +1526,13 @@
   "cote_juste": 1.74,
   "ev": 0.3218,
   "mise": 24.76,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -24.76,
   "detecte_le": "2026-12-07T10:49:10+00:00",
   "note": "Betfair Exchange 1.74 (liq 2 282 €) vs PMU 2.3 | Harville Placé=63.5%",
   "betfair_cote": 1.74,
-  "betfair_matched": 2282.0
+  "betfair_matched": 2282.0,
+  "regle_le": "2026-12-07T11:18:23+00:00"
  },
  {
   "id": "mutualise_fdj|Loto Foot 8|170|1N112N1N",
