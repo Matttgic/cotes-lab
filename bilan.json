@@ -1,11 +1,11 @@
 {
  "global": {
   "nb_paris": 108,
-  "nb_regles": 12,
-  "nb_en_cours": 96,
-  "mises_totales": 111.6,
-  "gain_net": -18.73,
-  "roi": -0.1678
+  "nb_regles": 13,
+  "nb_en_cours": 95,
+  "mises_totales": 121.6,
+  "gain_net": -28.73,
+  "roi": -0.2363
  },
  "strategies": [
   {
@@ -323,19 +323,19 @@
    "description": "Combo Booster dédoublonné par match actif (5 books FR), conversion Freebets Exact Score et Outrights Polymarket.",
    "limitation_anj": "Très faible (combinés) / Moyenne",
    "nb_paris": 1,
-   "nb_regles": 0,
-   "nb_decides": 0,
-   "nb_en_cours": 1,
-   "mises_totales": 0,
-   "gain_net": 0,
-   "bankroll_actuelle": 1000.0,
-   "roi": 0.0,
+   "nb_regles": 1,
+   "nb_decides": 1,
+   "nb_en_cours": 0,
+   "mises_totales": 10.0,
+   "gain_net": -10.0,
+   "bankroll_actuelle": 990.0,
+   "roi": -1.0,
    "ev_moyenne": 0.0726,
    "gagnes_reels": 0,
-   "gagnes_attendus": 0,
-   "brier_score": null,
-   "z_score": 0.0,
-   "p_value": 1.0,
+   "gagnes_attendus": 0.13,
+   "brier_score": 0.0169,
+   "z_score": -0.37,
+   "p_value": 0.7103,
    "clv_moyenne": null,
    "nb_clv": 0,
    "statut": "En collecte",
@@ -344,6 +344,11 @@
      "t": "Départ",
      "bankroll": 1000.0,
      "profit_cumule": 0.0
+    },
+    {
+     "t": "2026-12-07T14:49",
+     "bankroll": 990.0,
+     "profit_cumule": -10.0
     }
    ]
   }
