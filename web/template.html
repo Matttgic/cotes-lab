@@ -2,7 +2,9 @@
 <html lang="fr" data-theme="paper">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="description" content="COTES·LAB — Cahier de recherche, backtests live et simulation papier de 9 stratégies compatibles marché français ANJ." />
+  <meta name="theme-color" content="#f5f1e8" />
   <title>COTES·LAB · Cahier de recherche &amp; stratégies ANJ</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -10,7 +12,7 @@
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <header class="masthead">
+  <header class="masthead" id="masthead">
     <div class="shell masthead-top">
       <a class="brand" href="#/">
         <span class="brand-mark" aria-hidden="true">CL</span>
@@ -21,13 +23,20 @@
       </a>
 
       <div class="masthead-tools">
+        <a class="status-ticker" id="cycle-ticker" href="#/sante" title="Voir la santé des collecteurs">Chargement…</a>
         <form id="global-search-form" class="search-box" role="search">
           <span class="search-icon" aria-hidden="true">⌕</span>
           <input id="global-search-input" type="search" placeholder="Chercher match, joueur, Winamax, FDJ… ( / )" aria-label="Recherche globale" />
         </form>
-        <div class="status-ticker" id="cycle-ticker">Chargement…</div>
+        <button id="mobile-search-toggle" class="btn-outline btn-icon mobile-only" type="button" title="Rechercher" aria-label="Rechercher" aria-expanded="false">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7" />
+            <line x1="21" y1="21" x2="16.65" y2="16.65" />
+          </svg>
+        </button>
         <button id="refresh-btn" class="btn-outline btn-refresh" type="button" title="Vérifier maintenant si un nouveau cycle est disponible" aria-label="Actualiser les données">↻</button>
         <button id="theme-toggle" class="btn-outline" type="button" title="Basculer entre Papier clair et Encre de nuit">
+          <span id="theme-icon" aria-hidden="true">☾</span>
           <span id="theme-label">Mode Encre</span>
         </button>
       </div>
@@ -46,6 +55,49 @@
   </header>
 
   <main id="app" class="shell main-content" aria-live="polite"></main>
+
+  <nav class="mobile-tabbar" id="mobile-tabbar" aria-label="Navigation mobile">
+    <a class="mobile-tab" data-route="home" href="#/">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
+      </svg>
+      <span>Bilan</span>
+    </a>
+    <a class="mobile-tab" data-route="strategie" id="mobile-strat-link" href="#/strategie/mutualise_pmu_turf">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="3" y="3" width="7" height="7" rx="1" />
+        <rect x="14" y="3" width="7" height="7" rx="1" />
+        <rect x="3" y="14" width="7" height="7" rx="1" />
+        <rect x="14" y="14" width="7" height="7" rx="1" />
+      </svg>
+      <span>9 Strats</span>
+    </a>
+    <a class="mobile-tab" data-route="opportunites" href="#/opportunites">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="9" />
+        <circle cx="12" cy="12" r="3" />
+        <line x1="12" y1="12" x2="18" y2="6" />
+      </svg>
+      <span>Radar</span>
+      <span class="mobile-tab-badge" id="mobile-opps-count">0</span>
+    </a>
+    <a class="mobile-tab" data-route="journal" href="#/journal">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+        <polyline points="14 2 14 8 20 8" />
+        <line x1="8" y1="13" x2="16" y2="13" />
+        <line x1="8" y1="17" x2="13" y2="17" />
+      </svg>
+      <span>Journal</span>
+    </a>
+    <a class="mobile-tab" data-route="guide-france" href="#/guide-france">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+        <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+      </svg>
+      <span>Guide</span>
+    </a>
+  </nav>
 
   <footer class="site-footer">
     <div class="shell footer-inner">

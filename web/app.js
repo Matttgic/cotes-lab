@@ -40,18 +40,22 @@
   hydrateData(window.LAB_DATA);
 
   const GROUP_ORDER = [
-    { id: "mutualise", titre: "I · Jeux mutualisés — Zéro limitation de compte", desc: "Tu joues contre les autres parieurs, jamais contre la limite d'un trader bookmaker." },
-    { id: "modeles", titre: "II · Modèles mathématiques & marchés dérivés", desc: "Recalcul du juste prix à partir de Pinnacle et des livres américains (FanDuel / DraftKings)." },
-    { id: "regles_info", titre: "III · Règles françaises, Live aux pauses & Information", desc: "Avantages structurels (Early Payout +2, Abandon), pauses chrono bloqué et chutes Pinnacle tardives." },
+    { id: "mutualise", short: "Mutualisé · 0 lim.", titre: "I · Jeux mutualisés — Zéro limitation", desc: "Tu joues contre la foule, jamais contre un trader bookmaker." },
+    { id: "modeles", short: "Modèles & Props", titre: "II · Modèles mathématiques & Props US", desc: "Recalcul du juste prix à partir de Pinnacle, FanDuel et DraftKings." },
+    { id: "regles_info", short: "Règles, Live & Steam", titre: "III · Règles FR, Live aux pauses & Steam", desc: "Avantages structurels (Early Payout +2, Abandon), pauses live et chutes Pinnacle." },
   ];
 
   const PALETTE = ["#146346", "#c8431a", "#1d4b7a", "#8f5804", "#7b2cbf", "#0f766e", "#b45309", "#334155", "#be123c"];
 
   const state = {
     homeChartMode: "global",
+    homeTab: "regles",
+    homeStratGroup: "all",
     homeFeedFilter: "all",
-    homeFeedLimit: 12,
+    homeFeedLimit: 6,
     homeActivePoint: null,
+    stratTab: "live",
+    lastStratId: "mutualise_pmu_turf",
     fdjOpFilter: "all",
     fdjGridKey: null,
     fdjComboIdx: 0,
@@ -62,13 +66,17 @@
     oppsMinEv: 0,
     oppsZeroLimit: false,
     oppsSort: "ev",
+    radarFiltersOpen: false,
+    guideTab: "anj",
     guideFilter: "all",
     journalStrat: "",
     journalStatus: "",
     journalQ: "",
+    journalLimit: 30,
   };
 
   let currentCockpitSeries = [];
+  let prevRouteKey = "";
 
   function esc(v) {
     return String(v == null ? "" : v)
@@ -153,23 +161,36 @@
   }
 
   // ---------- Thème Papier / Encre ----------
+  const mastheadEl = document.getElementById("masthead");
   const themeBtn = document.getElementById("theme-toggle");
   const themeLbl = document.getElementById("theme-label");
+  const themeIcon = document.getElementById("theme-icon");
+
   function applyTheme(t) {
     document.documentElement.setAttribute("data-theme", t);
     localStorage.setItem("cotes-lab-theme", t);
-    themeLbl.textContent = t === "ink" ? "Mode Papier" : "Mode Encre";
+    if (themeLbl) themeLbl.textContent = t === "ink" ? "Mode Papier" : "Mode Encre";
+    if (themeIcon) themeIcon.textContent = t === "ink" ? "☀" : "☾";
+    if (typeof document.querySelector === "function") {
+      const metaTheme = document.querySelector('meta[name="theme-color"]');
+      if (metaTheme) metaTheme.setAttribute("content", t === "ink" ? "#161512" : "#f5f1e8");
+    }
   }
   applyTheme(localStorage.getItem("cotes-lab-theme") === "ink" ? "ink" : "paper");
-  themeBtn.addEventListener("click", () => {
-    const cur = document.documentElement.getAttribute("data-theme");
-    applyTheme(cur === "ink" ? "paper" : "ink");
-  });
+  if (themeBtn) {
+    themeBtn.addEventListener("click", () => {
+      const cur = document.documentElement.getAttribute("data-theme");
+      applyTheme(cur === "ink" ? "paper" : "ink");
+    });
+  }
 
   // ---------- Masthead Metadata ----------
   const tickerEl = document.getElementById("cycle-ticker");
   const navOppsCountEl = document.getElementById("nav-opps-count");
+  const mobileOppsCountEl = document.getElementById("mobile-opps-count");
+  const mobileStratLinkEl = document.getElementById("mobile-strat-link");
   const refreshBtn = document.getElementById("refresh-btn");
+  const mobileSearchBtn = document.getElementById("mobile-search-toggle");
   let freshTimer = null;
 
   function countSourcesOk() {
@@ -183,10 +204,13 @@
         const ts = Date.parse(sante.dernier_cycle);
         const ageMin = Number.isNaN(ts) ? 0 : Math.max(0, Math.floor((Date.now() - ts) / 60000));
         const ageTxt = fmtAgeRelatif(sante.dernier_cycle);
-        tickerEl.textContent = `${fmtDateParis(sante.dernier_cycle)}${ageTxt ? ` (${ageTxt})` : ""} · ${nbOk}/${srcs.length || 0} sources · ${sante.duree_s || 0}s`;
+        const shortAge = ageMin < 1 ? "direct" : (ageMin < 60 ? `${ageMin}m` : `${Math.floor(ageMin / 60)}h`);
+        const fullTxt = `${fmtDateParis(sante.dernier_cycle)}${ageTxt ? ` (${ageTxt})` : ""} · ${nbOk}/${srcs.length || 0} sources · ${sante.duree_s || 0}s`;
+        const shortTxt = `${shortAge} · ${nbOk}/${srcs.length || 0}`;
+        tickerEl.innerHTML = `<span class="ticker-dot" aria-hidden="true"></span><span class="ticker-full">${esc(fullTxt)}</span><span class="ticker-short">${esc(shortTxt)}</span>`;
         tickerEl.classList.toggle("is-stale", ageMin >= 25);
       } else {
-        tickerEl.textContent = "En attente du 1er cycle";
+        tickerEl.innerHTML = `<span class="ticker-dot" aria-hidden="true"></span><span class="ticker-full">En attente du 1er cycle</span><span class="ticker-short">En attente</span>`;
         tickerEl.classList.remove("is-stale");
       }
       if (justUpdated) {
@@ -195,26 +219,43 @@
         freshTimer = setTimeout(() => tickerEl.classList.remove("is-fresh"), 3500);
       }
     }
-    if (navOppsCountEl) {
-      navOppsCountEl.textContent = String(OPPS.length);
+    if (navOppsCountEl) navOppsCountEl.textContent = String(OPPS.length);
+    if (mobileOppsCountEl) {
+      mobileOppsCountEl.textContent = String(OPPS.length);
     }
   }
 
   updateTicker(false);
 
-  // ---------- Recherche globale (/) ----------
+  // ---------- Recherche globale (/) & Recherche Mobile ----------
   const searchForm = document.getElementById("global-search-form");
   const searchInput = document.getElementById("global-search-input");
-  searchForm.addEventListener("submit", (e) => {
-    e.preventDefault();
-    const q = searchInput.value.trim();
-    state.oppsQ = q;
-    window.location.hash = q ? `#/opportunites?q=${encodeURIComponent(q)}` : "#/opportunites";
-  });
+
+  if (mobileSearchBtn && mastheadEl) {
+    mobileSearchBtn.addEventListener("click", () => {
+      const open = !mastheadEl.classList.contains("is-search-open");
+      mastheadEl.classList.toggle("is-search-open", open);
+      mobileSearchBtn.setAttribute("aria-expanded", open ? "true" : "false");
+      if (open && searchInput) searchInput.focus();
+    });
+  }
+
+  if (searchForm) {
+    searchForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const q = searchInput ? searchInput.value.trim() : "";
+      state.oppsQ = q;
+      if (mastheadEl) mastheadEl.classList.remove("is-search-open");
+      if (mobileSearchBtn) mobileSearchBtn.setAttribute("aria-expanded", "false");
+      window.location.hash = q ? `#/opportunites?q=${encodeURIComponent(q)}` : "#/opportunites";
+    });
+  }
+
   document.addEventListener("keydown", (e) => {
     if (e.key === "/" && !["INPUT", "TEXTAREA", "SELECT"].includes((document.activeElement || {}).tagName)) {
       e.preventDefault();
-      searchInput.focus();
+      if (mastheadEl) mastheadEl.classList.add("is-search-open");
+      if (searchInput) searchInput.focus();
     }
   });
 
@@ -224,12 +265,12 @@
     if (!active.length) {
       return `
         <div class="empty-state small soft">
-          <strong>Aucune courbe tracée pour l'instant :</strong> les premiers matchs / grilles ou courses PMU ne sont pas encore terminés et réglés.
-          Dès qu'un pari passe de <em>En cours</em> à <em>Gagné</em> ou <em>Perdu</em>, la courbe d'évolution sur 1 000 € apparaît automatiquement ici.
+          <strong>Aucune courbe tracée pour l'instant :</strong> les premiers paris de cette stratégie sont encore en cours.
+          Dès le premier verdict officiel (<em>Gagné</em> ou <em>Perdu</em>), la courbe sur 1 000 € apparaît ici.
         </div>`;
     }
     const W = 900;
-    const H = 230;
+    const H = 220;
     const PAD = 44;
     let minB = 990;
     let maxB = 1010;
@@ -273,6 +314,35 @@
       <div class="legend-row">${legend}</div>`;
   }
 
+  // ---------- Carte Pari Historique Mobile réutilisable ----------
+  function renderBetCardMobile(p, showStrat = true) {
+    const prCls = p.profit > 0 ? "pos" : (p.profit < 0 ? "neg" : "muted");
+    const fiche = FICHES[p.strategie] || {};
+    const stratNom = fiche.titre_court || p.strategie;
+    return `
+      <article class="bet-card">
+        <div class="bet-card-top">
+          <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+            ${showStrat ? `<a class="tag tag-plan" href="#/strategie/${esc(p.strategie)}">${esc(stratNom)}</a>` : ""}
+            <span class="tag">${esc(p.bookmaker || "—")}</span>
+          </div>
+          ${tagStatutHtml(p.statut)}
+        </div>
+        <div>
+          <div style="font-weight:700;font-size:14.5px;line-height:1.3">${esc(p.match_nom || "—")}</div>
+          <div class="small" style="margin-top:2px"><strong>${esc(p.selection || "")}</strong></div>
+          ${p.explication_simple || p.note ? `<div class="small soft" style="margin-top:3px">${esc(p.explication_simple || p.note)}</div>` : ""}
+          <div class="small muted mono" style="margin-top:3px">Détecté ${fmtDateParis(p.detecte_le)}${p.debut ? ` · Départ ${fmtDateParis(p.debut)}` : ""}</div>
+        </div>
+        <div class="bet-card-grid">
+          <div><div class="mini-stat-label">Cote</div><div class="mini-stat-val">${fmtCote(p.cote)}</div></div>
+          <div><div class="mini-stat-label">EV</div><div class="mini-stat-val">${fmtPct(p.ev)}</div></div>
+          <div><div class="mini-stat-label">Mise</div><div class="mini-stat-val">${fmtEur(p.mise, false)}</div></div>
+          <div><div class="mini-stat-label">Profit</div><div class="mini-stat-val ${prCls}">${p.profit != null ? fmtEur(p.profit) : "—"}</div></div>
+        </div>
+      </article>`;
+  }
+
   // ---------- Carte opportunité réutilisable ----------
   function renderOppCard(o, compact = false) {
     const fiche = FICHES[o.strategie] || {};
@@ -293,9 +363,9 @@
       const impl = (100 / Math.max(1.01, Number(o.cote || 2)));
       visualExtra = `
         <div class="ep-meter">
-          <div class="small muted" style="display:flex;justify-content:space-between;margin-bottom:4px">
-            <span>Proba victoire <strong>${pw.toFixed(1)}%</strong> + Bonus EP+2 <strong class="pos">+${bonus.toFixed(1)} pts</strong></span>
-            <span class="mono">Seuil cote : ${impl.toFixed(1)}%</span>
+          <div class="small muted" style="display:flex;justify-content:space-between;margin-bottom:4px;gap:8px;flex-wrap:wrap">
+            <span>Victoire <strong>${pw.toFixed(1)}%</strong> + EP+2 <strong class="pos">+${bonus.toFixed(1)} pts</strong></span>
+            <span class="mono">Seuil : ${impl.toFixed(1)}%</span>
           </div>
           <div class="ep-bar" title="Bleu = victoire finale · Vert = bonus +2 buts d'avance">
             <div class="ep-win-seg" style="width:${Math.min(100, pw).toFixed(1)}%"></div>
@@ -320,7 +390,7 @@
       }
       const hp = o.p_place_harville ? `Harville Placé : ${(Number(o.p_place_harville) * 100).toFixed(1)} %` : "";
       visualExtra = `
-        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
           ${bfBadge}
           ${pmuBadge}
           ${o.places_payees ? `<span class="tag tag-turf">Top ${esc(o.places_payees)} payés</span>` : ""}
@@ -333,7 +403,7 @@
     const compList = Array.isArray(o.comparaison_books) ? o.comparaison_books : [];
     const compHtml = compList.length >= 2 ? `
       <div class="book-compare" title="Comparaison en direct entre opérateurs ANJ (la meilleure cote est retenue)">
-        <span class="book-compare-label">Comparateur FR :</span>
+        <span class="book-compare-label">Comparateur :</span>
         ${compList.slice(0, 5).map((c, idx) => {
           const evSign = Number(c.ev || 0) >= 0 ? "+" : "";
           const evCote = `${fmtCote(c.cote)} (${evSign}${(Number(c.ev || 0) * 100).toFixed(1)}%)`;
@@ -344,46 +414,43 @@
     return `
       <article class="opp-card">
         <div class="opp-head">
-          <div>
-            <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:5px">
+          <div style="min-width:0;flex:1">
+            <div style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:5px">
               <a class="tag tag-plan" href="#/strategie/${esc(o.strategie)}">${esc(stratNom)}</a>
-              ${zeroLimit ? `<span class="tag tag-turf">Zéro limitation</span>` : ""}
+              ${zeroLimit ? `<span class="tag tag-turf">0 lim.</span>` : ""}
               <span class="tag">${esc(o.bookmaker)}</span>
             </div>
             <div class="opp-match">${esc(o.match_nom)}</div>
-            <div class="small muted">${esc(o.ligue || o.sport || "")} · Départ : ${fmtDateParis(o.debut)}</div>
+            <div class="small muted">${esc(o.ligue || o.sport || "")} · ${fmtDateParis(o.debut)}</div>
           </div>
-          <div style="text-align:right">
-            <div class="mono pos" style="font-size:17px">${fmtPct(o.ev)}</div>
-            <div class="small muted">EV estimée</div>
-          </div>
+          <div class="opp-ev-pill">EV ${fmtPct(o.ev)}</div>
         </div>
 
+        <div class="opp-selection">${esc(o.selection)}</div>
+
         <div class="opp-numbers">
-          <div><div class="mini-stat-label">Pari</div><div class="small"><strong>${esc(o.selection)}</strong></div></div>
-          <div><div class="mini-stat-label">Meilleure cote (${esc(o.bookmaker)})</div><div class="mini-stat-val">${fmtCote(o.cote)}</div></div>
-          <div><div class="mini-stat-label">Cote juste</div><div class="mini-stat-val muted">${fmtCote(o.cote_juste)}</div></div>
+          <div><div class="mini-stat-label">Cote FR</div><div class="mini-stat-val">${fmtCote(o.cote)}</div></div>
+          <div><div class="mini-stat-label">Juste prix</div><div class="mini-stat-val muted">${fmtCote(o.cote_juste)}</div></div>
           <div><div class="mini-stat-label">Mise papier</div><div class="mini-stat-val">${fmtEur(o.mise, false)}</div></div>
         </div>
 
-        ${compHtml}
-
         ${visualExtra}
+        ${compHtml}
 
         ${o.explication_simple ? `<div class="small soft">${esc(o.explication_simple)}</div>` : ""}
 
         ${!compact && o.comment_jouer ? `
           <details>
-            <summary class="small" style="cursor:pointer;font-weight:700;color:var(--turf)">Comment jouer ce coup en France →</summary>
+            <summary class="small" style="cursor:pointer;font-weight:700;color:var(--turf)">Comment jouer ce coup →</summary>
             <div class="how-to-box" style="margin-top:6px">
               <div>${esc(o.comment_jouer)}</div>
               <div class="small muted mono" style="margin-top:5px">${esc(o.note)}</div>
             </div>
           </details>` : ""}
 
-        ${compact ? `<div style="display:flex;justify-content:space-between;align-items:center">
-          <span class="small muted mono">${esc(o.note)}</span>
-          <a class="small" style="font-weight:700;color:var(--terracotta)" href="#/strategie/${esc(o.strategie)}">Voir fiche →</a>
+        ${compact ? `<div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+          <span class="small muted mono" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(o.note)}</span>
+          <a class="small" style="font-weight:700;color:var(--terracotta);white-space:nowrap" href="#/strategie/${esc(o.strategie)}">Fiche →</a>
         </div>` : ""}
       </article>`;
   }
@@ -491,7 +558,7 @@
     const isWina = curGrid.operateur === "Winamax";
 
     const opFilters = `
-      <div class="fdj-tabs" style="margin-bottom:4px">
+      <div class="fdj-tabs h-rail" style="margin-bottom:4px">
         <button type="button" class="fdj-combo-btn ${state.fdjOpFilter === "all" ? "active" : ""}" data-fdj-op="all">Toutes (${allGroups.length})</button>
         <button type="button" class="fdj-combo-btn ${state.fdjOpFilter === "FDJ" ? "active" : ""}" data-fdj-op="FDJ">FDJ Loto Foot (${nbFdj})</button>
         <button type="button" class="fdj-combo-btn ${state.fdjOpFilter === "Winamax" ? "active" : ""}" data-fdj-op="Winamax">Winamax Grilles (${nbWina})</button>
@@ -502,17 +569,17 @@
         ? `<span class="tag tag-terra" style="font-size:10px;padding:1px 5px">WINAMAX</span>`
         : `<span class="tag tag-plan" style="font-size:10px;padding:1px 5px">FDJ</span>`;
       const repTag = g.report > 0
-        ? ` <span class="tag tag-turf" style="font-size:10px;padding:1px 5px">Report +${fmtIntEur(g.report)}</span>`
+        ? ` <span class="tag tag-turf" style="font-size:10px;padding:1px 5px">+${fmtIntEur(g.report)}</span>`
         : "";
       return `
-        <button type="button" class="fdj-tab-btn ${g.key === curGrid.key ? "active" : ""}" data-fdj-grid="${esc(g.key)}">
-          <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">${opTag}<span>${esc(g.produit)} #${esc(g.grid_number)}</span>${repTag}</div>
+        <button type="button" class="fdj-tab-btn ${g.key === curGrid.key ? "active" : ""}" data-fdj-grid="${esc(g.key)}" style="flex-shrink:0">
+          <div style="display:flex;align-items:center;gap:6px">${opTag}<span>${esc(g.produit)} #${esc(g.grid_number)}</span>${repTag}</div>
           <div class="small" style="opacity:0.8;margin-top:3px">${g.combos.length} grilles · fin ${fmtDateParis(g.debut)}</div>
         </button>`;
     }).join("");
 
     const comboButtons = combos.map((c, idx) => `
-      <button type="button" class="fdj-combo-btn ${idx === state.fdjComboIdx ? "active" : ""}" data-fdj-combo="${idx}">
+      <button type="button" class="fdj-combo-btn ${idx === state.fdjComboIdx ? "active" : ""}" data-fdj-combo="${idx}" style="flex-shrink:0">
         #${idx + 1} · EV ${fmtPct(c.ev)}${c.ratio_pq ? ` · P/Q ${Number(c.ratio_pq).toFixed(2)}×` : ""}
       </button>`).join("");
 
@@ -533,14 +600,14 @@
         <div class="dual-bar">
           ${pSel != null ? `
             <div class="bar-line">
-              <span style="width:52px;color:var(--plan)">Pinnacle</span>
+              <span style="width:46px;color:var(--plan)">Pin.</span>
               <div class="bar-track"><div class="bar-pin" style="width:${Math.min(100, pSel * 100).toFixed(0)}%"></div></div>
-              <span style="width:36px;text-align:right">${(pSel * 100).toFixed(0)}%</span>
-            </div>` : `<div class="small muted">${isWina ? "Cote Winamax sans marge" : "Hors Pinnacle (neutre)"}</div>`}
+              <span style="width:32px;text-align:right">${(pSel * 100).toFixed(0)}%</span>
+            </div>` : `<div class="small muted">${isWina ? "Winamax" : "Neutre"}</div>`}
           <div class="bar-line">
-            <span style="width:52px">Public</span>
+            <span style="width:46px">Foule</span>
             <div class="bar-track"><div class="bar-pub" style="width:${Math.min(100, qSel * 100).toFixed(0)}%"></div></div>
-            <span style="width:36px;text-align:right">${(qSel * 100).toFixed(0)}%</span>
+            <span style="width:32px;text-align:right">${(qSel * 100).toFixed(0)}%</span>
           </div>
         </div>` : `<span class="small muted">—</span>`;
 
@@ -550,14 +617,14 @@
           <td class="mono muted">${r.num}</td>
           <td>
             <div><strong>${matchTitle}</strong></div>
-            <div class="small muted">${r.debut ? fmtDateParis(r.debut) : ""}${r.handicap ? ` · Handicap ${esc(r.handicap)}` : ""}</div>
+            <div class="small muted">${r.debut ? fmtDateParis(r.debut) : ""}${r.handicap ? ` · H ${esc(r.handicap)}` : ""}</div>
           </td>
           <td><div class="sign-boxes">${box("1")}${box("N")}${box("2")}</div></td>
           <td>${barsHtml}</td>
           <td class="mono">
             ${ratio != null
               ? (isContrarian
-                ? `<span class="tag tag-terra">Contrarien ×${ratio.toFixed(2)}</span>`
+                ? `<span class="tag tag-terra">×${ratio.toFixed(2)}</span>`
                 : `<span class="muted">×${ratio.toFixed(2)}</span>`)
               : `<span class="muted">—</span>`}
           </td>
@@ -569,31 +636,31 @@
       : `${curGrid.produit} #${curGrid.grid_number} · Parions Sport Point de Vente`;
 
     const winaMetaBar = isWina ? `
-      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px">
+      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px">
         <span class="tag">Garanti : ${fmtIntEur(curGrid.pactole)}</span>
-        ${curGrid.mises_nettes != null ? `<span class="tag">Mises actuelles : ${fmtEur(curGrid.mises_nettes, false)}</span>` : ""}
-        ${curGrid.report > 0 ? `<span class="tag tag-turf">Report ajouté : +${fmtIntEur(curGrid.report)}</span>` : ""}
+        ${curGrid.mises_nettes != null ? `<span class="tag">Mises : ${fmtEur(curGrid.mises_nettes, false)}</span>` : ""}
+        ${curGrid.report > 0 ? `<span class="tag tag-turf">Report +${fmtIntEur(curGrid.report)}</span>` : ""}
       </div>` : "";
 
     return `
       <div class="fdj-controls">
         ${opFilters}
-        <div class="small muted"><strong>1. Choisir une grille ouverte (${isWina ? "Winamax / FDJ" : "FDJ / Winamax"}) :</strong></div>
-        <div class="fdj-tabs">${gridButtons}</div>
-        <div class="small muted" style="margin-top:4px"><strong>2. Choisir l'une des combinaisons mathématiques recommandées (1 € la grille simple) :</strong></div>
-        <div class="fdj-tabs">${comboButtons}</div>
+        <div class="small muted"><strong>1. Grille ouverte (${isWina ? "Winamax / FDJ" : "FDJ / Winamax"}) :</strong></div>
+        <div class="fdj-tabs h-rail">${gridButtons}</div>
+        <div class="small muted" style="margin-top:2px"><strong>2. Combinaison recommandée (1 € la grille) :</strong></div>
+        <div class="fdj-tabs h-rail">${comboButtons}</div>
       </div>
 
       <div class="ticket-shell">
         <div class="ticket-banner">
           <div>
             <div class="section-kicker">${esc(kickerTxt)}</div>
-            <div style="font-family:var(--font-serif);font-size:20px;font-weight:700">${esc(curCombo.selection)}</div>
+            <div style="font-family:var(--font-serif);font-size:19px;font-weight:700">${esc(curCombo.selection)}</div>
             <div class="small soft">${esc(curCombo.explication_simple || curCombo.note || "")}</div>
             ${winaMetaBar}
           </div>
           <div style="text-align:right">
-            <div class="mono pos" style="font-size:20px">EV ${fmtPct(curCombo.ev)}</div>
+            <div class="mono pos" style="font-size:19px">EV ${fmtPct(curCombo.ev)}</div>
             <div class="small muted mono">${esc(curCombo.note)}</div>
           </div>
         </div>
@@ -604,9 +671,9 @@
               <tr>
                 <th>#</th>
                 <th>Rencontre</th>
-                <th>Bulletin (orange = choix contrarien)</th>
-                <th>Probabilité réelle (Pinnacle) vs Public ${isWina ? "Winamax" : "FDJ"}</th>
-                <th>Ratio P/Q du signe</th>
+                <th>Bulletin</th>
+                <th>Pinnacle vs Public</th>
+                <th>P/Q</th>
               </tr>
             </thead>
             <tbody>${rowsHtml}</tbody>
@@ -615,8 +682,7 @@
       </div>
 
       <div class="how-to-box" style="margin-top:12px">
-        <strong>Comment valider en France :</strong> ${esc(curCombo.comment_jouer || "")}
-        <span class="soft"> (Les cases en <strong style="color:var(--terracotta)">terracotta</strong> montrent exactement les résultats où la foule sous-estime fortement un nul ou un outsider par rapport à Pinnacle.)</span>
+        <strong>Validation ANJ :</strong> ${esc(curCombo.comment_jouer || "")}
       </div>`;
   }
 
@@ -655,8 +721,8 @@
 
   function renderMiniSparkline(courbe, gainNet) {
     if (!Array.isArray(courbe) || courbe.length < 2) return "";
-    const W = 96;
-    const H = 26;
+    const W = 90;
+    const H = 24;
     const PAD = 3;
     let minB = 1000;
     let maxB = 1000;
@@ -718,11 +784,11 @@
     }
 
     const W = 920;
-    const H = 265;
+    const H = 250;
     const PAD_L = 56;
-    const PAD_R = 18;
-    const PAD_T = 20;
-    const PAD_B = 26;
+    const PAD_R = 16;
+    const PAD_T = 18;
+    const PAD_B = 24;
     const plotW = W - PAD_L - PAD_R;
     const plotH = H - PAD_T - PAD_B;
     const n = series.length;
@@ -765,7 +831,7 @@
         `<rect class="chart-delta-bar" x="${(px - barW / 2).toFixed(1)}" y="${barY.toFixed(1)}" width="${barW.toFixed(1)}" height="${barH.toFixed(1)}" rx="1" fill="${ptCol}" fill-opacity="0.28" />`
       );
 
-      const dotR = n > 45 ? 2.6 : 3.6;
+      const dotR = n > 45 ? 2.5 : 3.5;
       dotsHtml.push(
         `<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="${dotR}" fill="${ptCol}" stroke="var(--surface)" stroke-width="1.2" />`
       );
@@ -817,7 +883,7 @@
             <text x="6" y="${H - PAD_B}" fill="currentColor" fill-opacity="0.65" font-size="11" font-family="JetBrains Mono, monospace">${fmtEur(yMin)}</text>
 
             <text x="${PAD_L}" y="${H - 6}" fill="currentColor" fill-opacity="0.55" font-size="10.5" font-family="JetBrains Mono, monospace">Départ 0 €</text>
-            <text x="${W - PAD_R}" y="${H - 6}" text-anchor="end" fill="currentColor" fill-opacity="0.65" font-size="10.5" font-family="JetBrains Mono, monospace">${n} pari${n > 1 ? "s" : ""} réglé${n > 1 ? "s" : ""} · ${esc(lastPt.dateTxt)}</text>
+            <text x="${W - PAD_R}" y="${H - 6}" text-anchor="end" fill="currentColor" fill-opacity="0.65" font-size="10.5" font-family="JetBrains Mono, monospace">${n} pari${n > 1 ? "s" : ""} · ${esc(lastPt.dateTxt)}</text>
 
             <path d="${areaPath}" fill="url(#cg-pos)" clip-path="url(#clip-above)" />
             <path d="${areaPath}" fill="url(#cg-neg)" clip-path="url(#clip-below)" />
@@ -837,7 +903,7 @@
 
   function renderMomentumRibbon(series, activeIdx) {
     if (!series.length) return "";
-    const debut = Math.max(0, series.length - 24);
+    const debut = Math.max(0, series.length - 20);
     const slice = series.slice(debut);
     const chips = slice.map((it) => {
       const st = it.pari.statut;
@@ -849,7 +915,7 @@
     }).join("");
     return `
       <div class="momentum-bar">
-        <span class="small muted mono">${slice.length} dernier${slice.length > 1 ? "s" : ""} verdict${slice.length > 1 ? "s" : ""} :</span>
+        <span class="small muted mono" style="white-space:nowrap">${slice.length} derniers :</span>
         <div class="momentum-strip">${chips}</div>
       </div>`;
   }
@@ -890,8 +956,8 @@
                 <div class="settled-meta small muted">
                   <a href="#/strategie/${esc(p.strategie)}" class="settled-strat-link">${esc(it.stratNom)}</a>
                   <span>· ${esc(p.bookmaker || "—")}</span>
-                  <span class="mono">· @${fmtCote(p.cote)} · mise ${fmtEur(p.mise, false)}</span>
-                  <span class="mono">· réglé ${esc(it.dateTxt)}</span>
+                  <span class="mono">· @${fmtCote(p.cote)} (${fmtEur(p.mise, false)})</span>
+                  <span class="mono">· ${esc(it.dateTxt)}</span>
                 </div>
               </div>
               <div class="settled-cumul">
@@ -906,71 +972,37 @@
       <section class="settled-feed paper-box">
         <div class="settled-head">
           <div>
-            <div class="section-kicker">Chronologie des résultats officiels</div>
-            <h2 style="margin:2px 0 0;font-family:var(--font-serif);font-size:21px">Derniers paris réglés · Ce qui fait bouger le bilan</h2>
+            <div class="section-kicker">Chronologie officielle</div>
+            <h2 style="margin:2px 0 0;font-family:var(--font-serif);font-size:19px">Derniers paris réglés · Impact sur le bilan</h2>
           </div>
           <div class="settled-tools">
-            <div class="cockpit-controls">
+            <div class="cockpit-controls h-rail">
               <button type="button" class="pill-btn ${state.homeFeedFilter === "all" ? "active" : ""}" data-home-feed="all">Tous (${nbAll})</button>
               <button type="button" class="pill-btn ${state.homeFeedFilter === "gagne" ? "active" : ""}" data-home-feed="gagne">Gagnés (${nbG})</button>
               <button type="button" class="pill-btn ${state.homeFeedFilter === "perdu" ? "active" : ""}" data-home-feed="perdu">Perdus (${nbP})</button>
             </div>
-            <a class="small" style="font-weight:700;color:var(--terracotta)" href="#/journal">Journal complet →</a>
+            <a class="small" style="font-weight:700;color:var(--terracotta)" href="#/journal">Journal →</a>
           </div>
         </div>
         <div class="settled-list">${rowsHtml}</div>
         ${rev.length > visible.length
-          ? `<div style="margin-top:12px;text-align:center"><button type="button" id="home-feed-more" class="btn-outline">Afficher +15 paris précédents (${rev.length - visible.length} restants)</button></div>`
+          ? `<div style="margin-top:12px;text-align:center"><button type="button" id="home-feed-more" class="btn-outline" style="width:100%">Afficher +10 précédents (${rev.length - visible.length} restants)</button></div>`
           : ""}
       </section>`;
   }
 
-  // ---------- Vue 1 : Cockpit Bilan en direct & Vue d'ensemble ----------
-  function renderHome() {
-    const gl = (DATA.bilan && DATA.bilan.global) || {};
-    const nbOk = countSourcesOk();
-    const topOpps = [...OPPS].sort((a, b) => Number(b.ev || 0) - Number(a.ev || 0)).slice(0, 6);
+  function renderHomeStrategiesTab() {
+    const groupsToShow = state.homeStratGroup === "all"
+      ? GROUP_ORDER
+      : GROUP_ORDER.filter((g) => g.id === state.homeStratGroup);
 
-    const allSeries = getSettledSeries("");
-    const activeStratFilter = state.homeChartMode === "global" || state.homeChartMode === "compare" ? "" : state.homeChartMode;
-    const chartSeries = activeStratFilter ? getSettledSeries(activeStratFilter) : allSeries;
-    currentCockpitSeries = state.homeChartMode === "compare" ? [] : chartSeries;
+    const groupFilterBar = `
+      <div class="h-rail" style="margin-bottom:12px">
+        <button type="button" class="pill-btn ${state.homeStratGroup === "all" ? "active" : ""}" data-home-strat-grp="all">Toutes (9)</button>
+        ${GROUP_ORDER.map((g) => `<button type="button" class="pill-btn ${state.homeStratGroup === g.id ? "active" : ""}" data-home-strat-grp="${esc(g.id)}">${esc(g.short)}</button>`).join("")}
+      </div>`;
 
-    const activeIdx = chartSeries.length
-      ? (state.homeActivePoint != null && state.homeActivePoint >= 0 && state.homeActivePoint < chartSeries.length
-        ? state.homeActivePoint
-        : chartSeries.length - 1)
-      : 0;
-
-    const stratObj = activeStratFilter ? STRAT_MAP[activeStratFilter] : null;
-    const displayedGain = stratObj ? Number(stratObj.gain_net || 0) : Number(gl.gain_net || 0);
-    const displayedMises = stratObj ? Number(stratObj.mises_totales || 0) : Number(gl.mises_totales || 0);
-    const displayedRoi = stratObj ? Number(stratObj.roi || 0) : Number(gl.roi || 0);
-    const displayedDec = stratObj ? Number(stratObj.nb_decides || 0) : chartSeries.length;
-    const displayedWins = chartSeries.filter((x) => x.pari.statut === "gagne").length;
-    const pnlCls = displayedGain > 0 ? "pos" : (displayedGain < 0 ? "neg" : "muted");
-
-    const lastMove = allSeries.length ? allSeries[allSeries.length - 1] : null;
-    const lastMoveHtml = lastMove
-      ? `<span class="cockpit-last-move mono ${lastMove.delta >= 0 ? "pos" : "neg"}">Dernier réglé : ${lastMove.delta >= 0 ? "▲" : "▼"} ${fmtEur(lastMove.delta)} · ${esc((lastMove.pari.selection || lastMove.pari.match_nom || "").slice(0, 34))}</span>`
-      : `<span class="cockpit-last-move muted mono">En attente du 1er règlement</span>`;
-
-    const stratsAvecVerdicts = STRATS.filter((s) => (s.nb_decides || 0) > 0);
-    const bestStrat = stratsAvecVerdicts.length
-      ? [...stratsAvecVerdicts].sort((a, b) => Number(b.gain_net || 0) - Number(a.gain_net || 0))[0]
-      : null;
-
-    const modeButtons = [
-      `<button type="button" class="pill-btn ${state.homeChartMode === "global" ? "active" : ""}" data-home-chart="global">Global (${fmtEur(gl.gain_net || 0)})</button>`,
-      ...stratsAvecVerdicts.map((s) => {
-        const fiche = FICHES[s.id] || {};
-        const nomCourt = fiche.titre_court || s.nom;
-        return `<button type="button" class="pill-btn ${state.homeChartMode === s.id ? "active" : ""}" data-home-chart="${esc(s.id)}">${esc(nomCourt)} (${fmtEur(s.gain_net)})</button>`;
-      }),
-      `<button type="button" class="pill-btn ${state.homeChartMode === "compare" ? "active" : ""}" data-home-chart="compare">Comparer les stratégies</button>`,
-    ].join("");
-
-    const shelvesHtml = GROUP_ORDER.map((grp) => {
+    const shelvesHtml = groupsToShow.map((grp) => {
       const cards = STRATS.filter((s) => {
         const f = FICHES[s.id] || {};
         return (f.groupe || "modeles") === grp.id;
@@ -990,17 +1022,17 @@
               <p class="strat-tagline">${esc(f.tagline || s.description)}</p>
             </div>
             <div class="strat-card-meta">
-              <span class="tag ${limClass}">Limitation : ${esc(f.risque_limitation_label || s.limitation_anj)}</span>
+              <span class="tag ${limClass}">Lim. : ${esc(f.risque_limitation_label || s.limitation_anj)}</span>
               ${tagStatutHtml(s.statut)}
             </div>
             <div class="strat-card-stats">
               <div><div class="mini-stat-label">Réglés / 30</div><div class="mini-stat-val">${s.nb_decides} <span class="muted small">(${s.nb_en_cours})</span></div></div>
               <div><div class="mini-stat-label">P&amp;L papier</div><div class="mini-stat-val ${gainCls}">${fmtEur(s.gain_net)}</div></div>
-              <div><div class="mini-stat-label">EV moy.</div><div class="mini-stat-val">${s.nb_paris > 0 ? fmtPct(s.ev_moyenne) : "—"}</div></div>
+              <div><div class="mini-stat-label">ROI réel</div><div class="mini-stat-val ${gainCls}">${s.mises_totales > 0 ? fmtPct(s.roi) : "—"}</div></div>
             </div>
             <div class="strat-card-foot">
               <span class="small muted">Bankroll : <strong class="mono">${fmtEur(s.bankroll_actuelle, false)}</strong></span>
-              ${spark || `<span class="strat-open-link">Comprendre &amp; voir les coups →</span>`}
+              ${spark || `<span class="strat-open-link">Ouvrir la fiche ›</span>`}
             </div>
           </a>`;
       }).join("");
@@ -1034,71 +1066,10 @@
         </tr>`;
     }).join("");
 
-    const ribbonSeries = state.homeChartMode === "compare" ? allSeries : chartSeries;
-    const ribbonActiveIdx = state.homeChartMode === "compare" ? (allSeries.length - 1) : activeIdx;
-
     return `
-      <section class="bilan-cockpit">
-        <div class="cockpit-head">
-          <div>
-            <div class="section-kicker">Tableau de bord en direct · Trajectoire P&amp;L papier</div>
-            <div class="cockpit-pnl-row">
-              <div class="cockpit-pnl-big ${pnlCls}">${fmtEur(displayedGain)}</div>
-              <span class="tag ${displayedGain >= 0 ? "tag-turf" : "tag-terra"}">ROI ${displayedMises > 0 ? fmtPct(displayedRoi) : "—"}</span>
-              <span class="tag">${displayedWins} gagné${displayedWins > 1 ? "s" : ""} / ${displayedDec} réglé${displayedDec > 1 ? "s" : ""}</span>
-            </div>
-          </div>
-          <div class="cockpit-meta-right">
-            ${lastMoveHtml}
-            ${sante.dernier_cycle ? `<span class="small muted mono">MàJ ${esc(fmtDateParis(sante.dernier_cycle))} (${esc(fmtAgeRelatif(sante.dernier_cycle) || "en direct")})</span>` : ""}
-          </div>
-        </div>
-
-        ${renderMomentumRibbon(ribbonSeries, ribbonActiveIdx)}
-        <div class="cockpit-controls">${modeButtons}</div>
-        ${renderCockpitChart(chartSeries, state.homeChartMode)}
-
-        <div class="cockpit-kpis">
-          <div class="kpi-cell">
-            <div class="kpi-cell-label">Paris réglés</div>
-            <div class="kpi-cell-value">${gl.nb_regles || 0} <span class="muted small">/ ${gl.nb_paris || 0}</span></div>
-            <div class="kpi-cell-sub">${gl.nb_en_cours || 0} en cours de jeu</div>
-          </div>
-          <div class="kpi-cell">
-            <div class="kpi-cell-label">Mises décidées &amp; ROI</div>
-            <div class="kpi-cell-value">${fmtEur(gl.mises_totales || 0, false)}</div>
-            <div class="kpi-cell-sub">ROI global : <strong class="${(gl.roi || 0) >= 0 ? "pos" : "neg"}">${(gl.mises_totales || 0) > 0 ? fmtPct(gl.roi || 0) : "—"}</strong></div>
-          </div>
-          <div class="kpi-cell">
-            <div class="kpi-cell-label">Meilleure stratégie</div>
-            <div class="kpi-cell-value" style="font-size:20px">${bestStrat ? `<a href="#/strategie/${esc(bestStrat.id)}" style="text-decoration:underline">${esc((FICHES[bestStrat.id] && FICHES[bestStrat.id].titre_court) || bestStrat.nom)}</a>` : "—"}</div>
-            <div class="kpi-cell-sub">${bestStrat ? `<strong class="${bestStrat.gain_net >= 0 ? "pos" : "neg"}">${fmtEur(bestStrat.gain_net)}</strong> · ${bestStrat.nb_decides} réglés` : "Aucun verdict encore"}</div>
-          </div>
-          <div class="kpi-cell">
-            <div class="kpi-cell-label">Signaux &amp; Collecteurs</div>
-            <div class="kpi-cell-value"><a href="#/opportunites" style="text-decoration:underline">${OPPS.length}</a> <span class="muted small">en direct</span></div>
-            <div class="kpi-cell-sub"><a href="#/sante" style="text-decoration:underline">${nbOk} / ${srcs.length} sources OK</a></div>
-          </div>
-        </div>
-      </section>
-
-      ${renderSettledFeed(allSeries)}
-
-      <div class="section-header">
-        <h2>Atlas des 9 stratégies · Choisis une fiche pour comprendre comment ça marche</h2>
-        <span class="section-kicker">Clique sur n'importe quelle carte</span>
-      </div>
+      ${groupFilterBar}
       ${shelvesHtml}
-
-      <div class="section-header">
-        <h2>À la une du dernier cycle (${topOpps.length} meilleurs écarts)</h2>
-        <a class="small" style="font-weight:700;color:var(--terracotta)" href="#/opportunites">Tout explorer dans le Radar (${OPPS.length}) →</a>
-      </div>
-      ${topOpps.length
-        ? `<div class="opps-list">${topOpps.map((o) => renderOppCard(o, true)).join("")}</div>`
-        : `<div class="empty-state small soft">Aucune opportunité détectée lors du tout dernier cycle. Consultez <a href="#/sante" style="text-decoration:underline">l'état des collecteurs</a>.</div>`}
-
-      <details class="paper-box" style="margin-top:24px">
+      <details class="paper-box" style="margin-top:12px">
         <summary style="cursor:pointer;font-weight:700">Tableau statistique complet des 9 stratégies (Z-score, Brier, CLV)</summary>
         <div class="table-scroll" style="margin-top:12px">
           <table class="data-table">
@@ -1112,21 +1083,150 @@
             <tbody>${scoreboardRows}</tbody>
           </table>
         </div>
-      </details>
+      </details>`;
+  }
 
-      <details class="paper-box" style="margin-top:12px">
-        <summary style="cursor:pointer;font-weight:700">Mode d'emploi COTES·LAB en 30 secondes (zéro argent réel engagé)</summary>
-        <div style="margin-top:12px">
+  function renderHomeRadarTab() {
+    const topOpps = [...OPPS].sort((a, b) => Number(b.ev || 0) - Number(a.ev || 0)).slice(0, 6);
+    if (!topOpps.length) {
+      return `
+        <div class="empty-state small soft">
+          Aucune opportunité détectée lors du dernier scan. Consultez <a href="#/sante" style="text-decoration:underline;font-weight:600">l'état des collecteurs</a>.
+        </div>`;
+    }
+    return `
+      <div class="opps-list">${topOpps.map((o) => renderOppCard(o, true)).join("")}</div>
+      <div style="margin-top:14px">
+        <a class="btn-outline" style="width:100%" href="#/opportunites">Tout explorer dans le Radar (${OPPS.length}) →</a>
+      </div>`;
+  }
+
+  // ---------- Vue 1 : Cockpit Bilan en direct & Vue d'ensemble ----------
+  function renderHome() {
+    const gl = (DATA.bilan && DATA.bilan.global) || {};
+    const nbOk = countSourcesOk();
+    const allSeries = getSettledSeries("");
+    const activeStratFilter = state.homeChartMode === "global" || state.homeChartMode === "compare" ? "" : state.homeChartMode;
+    const chartSeries = activeStratFilter ? getSettledSeries(activeStratFilter) : allSeries;
+    currentCockpitSeries = state.homeChartMode === "compare" ? [] : chartSeries;
+
+    const activeIdx = chartSeries.length
+      ? (state.homeActivePoint != null && state.homeActivePoint >= 0 && state.homeActivePoint < chartSeries.length
+        ? state.homeActivePoint
+        : chartSeries.length - 1)
+      : 0;
+
+    const stratObj = activeStratFilter ? STRAT_MAP[activeStratFilter] : null;
+    const displayedGain = stratObj ? Number(stratObj.gain_net || 0) : Number(gl.gain_net || 0);
+    const displayedMises = stratObj ? Number(stratObj.mises_totales || 0) : Number(gl.mises_totales || 0);
+    const displayedRoi = stratObj ? Number(stratObj.roi || 0) : Number(gl.roi || 0);
+    const displayedDec = stratObj ? Number(stratObj.nb_decides || 0) : chartSeries.length;
+    const displayedWins = chartSeries.filter((x) => x.pari.statut === "gagne").length;
+    const pnlCls = displayedGain > 0 ? "pos" : (displayedGain < 0 ? "neg" : "muted");
+
+    const lastMove = allSeries.length ? allSeries[allSeries.length - 1] : null;
+    const lastMoveHtml = lastMove
+      ? `<span class="cockpit-last-move mono ${lastMove.delta >= 0 ? "pos" : "neg"}">Dernier : ${lastMove.delta >= 0 ? "▲" : "▼"} ${fmtEur(lastMove.delta)} · ${esc((lastMove.pari.selection || lastMove.pari.match_nom || "").slice(0, 30))}</span>`
+      : `<span class="cockpit-last-move muted mono">En attente du 1er règlement</span>`;
+
+    const stratsAvecVerdicts = STRATS.filter((s) => (s.nb_decides || 0) > 0);
+    const bestStrat = stratsAvecVerdicts.length
+      ? [...stratsAvecVerdicts].sort((a, b) => Number(b.gain_net || 0) - Number(a.gain_net || 0))[0]
+      : null;
+
+    const modeButtons = [
+      `<button type="button" class="pill-btn ${state.homeChartMode === "global" ? "active" : ""}" data-home-chart="global">Global (${fmtEur(gl.gain_net || 0)})</button>`,
+      ...stratsAvecVerdicts.map((s) => {
+        const fiche = FICHES[s.id] || {};
+        const nomCourt = fiche.titre_court || s.nom;
+        return `<button type="button" class="pill-btn ${state.homeChartMode === s.id ? "active" : ""}" data-home-chart="${esc(s.id)}">${esc(nomCourt)} (${fmtEur(s.gain_net)})</button>`;
+      }),
+      `<button type="button" class="pill-btn ${state.homeChartMode === "compare" ? "active" : ""}" data-home-chart="compare">Comparer les 9</button>`,
+    ].join("");
+
+    const ribbonSeries = state.homeChartMode === "compare" ? allSeries : chartSeries;
+    const ribbonActiveIdx = state.homeChartMode === "compare" ? (allSeries.length - 1) : activeIdx;
+
+    let homeTabHtml = "";
+    if (state.homeTab === "strategies") {
+      homeTabHtml = renderHomeStrategiesTab();
+    } else if (state.homeTab === "radar") {
+      homeTabHtml = renderHomeRadarTab();
+    } else {
+      homeTabHtml = renderSettledFeed(allSeries);
+    }
+
+    return `
+      <section class="bilan-cockpit">
+        <div class="cockpit-head">
+          <div>
+            <div class="section-kicker">Tableau de bord en direct · P&amp;L papier</div>
+            <div class="cockpit-pnl-row">
+              <div class="cockpit-pnl-big ${pnlCls}">${fmtEur(displayedGain)}</div>
+              <span class="tag ${displayedGain >= 0 ? "tag-turf" : "tag-terra"}">ROI ${displayedMises > 0 ? fmtPct(displayedRoi) : "—"}</span>
+              <span class="tag">${displayedWins} G / ${displayedDec} réglés</span>
+            </div>
+          </div>
+          <div class="cockpit-meta-right">
+            ${lastMoveHtml}
+            ${sante.dernier_cycle ? `<span class="small muted mono">MàJ ${esc(fmtDateParis(sante.dernier_cycle))} (${esc(fmtAgeRelatif(sante.dernier_cycle) || "en direct")})</span>` : ""}
+          </div>
+        </div>
+
+        ${renderMomentumRibbon(ribbonSeries, ribbonActiveIdx)}
+        <div class="cockpit-controls h-rail">${modeButtons}</div>
+        ${renderCockpitChart(chartSeries, state.homeChartMode)}
+
+        <div class="cockpit-kpis">
+          <div class="kpi-cell">
+            <div class="kpi-cell-label">Paris réglés</div>
+            <div class="kpi-cell-value">${gl.nb_regles || 0} <span class="muted small">/ ${gl.nb_paris || 0}</span></div>
+            <div class="kpi-cell-sub">${gl.nb_en_cours || 0} en cours</div>
+          </div>
+          <div class="kpi-cell">
+            <div class="kpi-cell-label">Mises &amp; ROI</div>
+            <div class="kpi-cell-value">${fmtEur(gl.mises_totales || 0, false)}</div>
+            <div class="kpi-cell-sub">ROI : <strong class="${(gl.roi || 0) >= 0 ? "pos" : "neg"}">${(gl.mises_totales || 0) > 0 ? fmtPct(gl.roi || 0) : "—"}</strong></div>
+          </div>
+          <div class="kpi-cell">
+            <div class="kpi-cell-label">Top stratégie</div>
+            <div class="kpi-cell-value" style="font-size:18px">${bestStrat ? `<a href="#/strategie/${esc(bestStrat.id)}" style="text-decoration:underline">${esc((FICHES[bestStrat.id] && FICHES[bestStrat.id].titre_court) || bestStrat.nom)}</a>` : "—"}</div>
+            <div class="kpi-cell-sub">${bestStrat ? `<strong class="${bestStrat.gain_net >= 0 ? "pos" : "neg"}">${fmtEur(bestStrat.gain_net)}</strong> · ${bestStrat.nb_decides} réglés` : "Aucun verdict"}</div>
+          </div>
+          <div class="kpi-cell">
+            <div class="kpi-cell-label">Direct &amp; Sources</div>
+            <div class="kpi-cell-value"><a href="#/opportunites" style="text-decoration:underline">${OPPS.length}</a> <span class="muted small">signaux</span></div>
+            <div class="kpi-cell-sub"><a href="#/sante" style="text-decoration:underline">${nbOk} / ${srcs.length} sources OK</a></div>
+          </div>
+        </div>
+      </section>
+
+      <div class="seg-tabs" role="tablist" aria-label="Vues principales du bilan">
+        <button type="button" class="seg-tab ${state.homeTab === "regles" ? "active" : ""}" data-home-tab="regles">
+          <span>Derniers réglés</span><span class="seg-count">${allSeries.length}</span>
+        </button>
+        <button type="button" class="seg-tab ${state.homeTab === "strategies" ? "active" : ""}" data-home-tab="strategies">
+          <span>9 stratégies</span><span class="seg-count">${STRATS.length}</span>
+        </button>
+        <button type="button" class="seg-tab ${state.homeTab === "radar" ? "active" : ""}" data-home-tab="radar">
+          <span>En direct</span><span class="seg-count">${OPPS.length}</span>
+        </button>
+      </div>
+
+      ${homeTabHtml}
+
+      <details class="paper-box" style="margin-top:16px">
+        <summary style="cursor:pointer;font-weight:700">Mode d'emploi COTES·LAB en 30 secondes (zéro argent réel)</summary>
+        <div style="margin-top:10px">
           <p class="soft" style="margin-top:0">
-            Contrairement à <code>cotes-value</code> (value bets pré-match classiques), ce laboratoire explore
-            <strong>9 stratégies compatibles ANJ</strong> — grilles FDJ &amp; Winamax, turf PMU, modèles mathématiques,
-            règles cachées (+2 buts, Super Sub) et pauses live — en comparant 5 bookmakers français en direct
-            (PMU, Winamax, Betclic, OlyBet, Vbet) pour ne retenir que la meilleure cote.
+            Ce laboratoire teste <strong>9 stratégies compatibles ANJ</strong> — grilles FDJ &amp; Winamax, turf PMU
+            (Simple Gagnant + Simple Placé Betfair/chutes), modèles Dixon-Coles &amp; Markov, Props US, Early Payout +2,
+            pauses live et Steam tardif Pinnacle — en comparant les 5 bookmakers français en direct.
           </p>
           <ol class="lead-steps">
-            <li><strong>Simulation automatique :</strong> toutes les 15 minutes, 11 collecteurs scannent les cotes et les grilles, comparent les 5 books FR face à Pinnacle/US et posent un seul pari papier optimal sur la meilleure cote.</li>
-            <li><strong>Verdict objectif :</strong> dès qu'une méthode atteint <strong>30 paris réglés</strong> avec un Z-score positif, on sait si l'avantage est réel ou dû au hasard.</li>
-            <li><strong>Nouveautés France (Déc. 2026) :</strong> cliquez sur <a href="#/guide-france" style="text-decoration:underline;font-weight:600">Guide France ANJ</a> pour comprendre la fusion FDJ/Unibet, les grilles Winamax et le +2 buts Winamax.</li>
+            <li><strong>Cycle automatique 15 min :</strong> 11 collecteurs scannent les cotes et grilles, détectent les meilleurs prix FR face à Pinnacle / Betfair / US et posent des paris papier.</li>
+            <li><strong>Validation objective :</strong> dès qu'une stratégie atteint <strong>30 paris réglés</strong> avec Z-score positif, on mesure si l'avantage est statistiquement réel.</li>
+            <li><strong>Référentiel France :</strong> consultez <a href="#/guide-france" style="text-decoration:underline;font-weight:600">Guide France ANJ</a> (FDJ/Unibet, grilles Winamax, EarlyWin).</li>
           </ol>
         </div>
       </details>`;
@@ -1136,6 +1236,11 @@
   function renderStrategie(stratId) {
     const s = STRAT_MAP[stratId] || STRATS[0];
     const sid = s ? s.id : "mutualise_fdj";
+    state.lastStratId = sid;
+    if (mobileStratLinkEl) {
+      mobileStratLinkEl.setAttribute("href", `#/strategie/${encodeURIComponent(sid)}`);
+    }
+
     const fiche = FICHES[sid] || {};
     const stratOpps = OPPS.filter((o) => o.strategie === sid);
     const stratParis = PARIS.filter((p) => p.strategie === sid);
@@ -1143,7 +1248,9 @@
     const pillsHtml = STRATS.map((st) => {
       const f = FICHES[st.id] || {};
       const cnt = oppsCountFor(st.id);
+      const dotCls = st.gain_net > 0 ? "pos" : (st.gain_net < 0 ? "neg" : "");
       return `<a class="strat-pill ${st.id === sid ? "active" : ""}" href="#/strategie/${esc(st.id)}">
+        <span class="pnl-dot ${dotCls}" aria-hidden="true"></span>
         <span>${esc(f.titre_court || st.nom)}</span>
         ${cnt > 0 ? `<span class="mono" style="opacity:0.8">(${cnt})</span>` : ""}
       </a>`;
@@ -1169,34 +1276,6 @@
 
     const piegesHtml = (fiche.pieges || []).map((p) => `<li>${esc(p)}</li>`).join("");
 
-    let liveSectionHtml = "";
-    if (sid === "mutualise_fdj") {
-      liveSectionHtml = renderFdjTicketExplorer();
-    } else if (stratOpps.length) {
-      liveSectionHtml = `<div class="opps-list">${stratOpps.map((o) => renderOppCard(o, false)).join("")}</div>`;
-    } else {
-      liveSectionHtml = `
-        <div class="empty-state">
-          <strong>Aucun coup détecté sur cette stratégie lors du dernier cycle.</strong>
-          <p class="small soft" style="margin:6px 0 0"><strong>Quand est-ce que ça sonne ?</strong> ${esc(fiche.quand_ca_sonne || "")}</p>
-        </div>`;
-    }
-
-    const histRows = stratParis.slice(0, 80).map((p) => {
-      const prCls = p.profit > 0 ? "pos" : (p.profit < 0 ? "neg" : "muted");
-      return `
-        <tr>
-          <td class="mono small muted">${fmtDateParis(p.detecte_le)}</td>
-          <td><strong>${esc(p.match_nom)}</strong><div class="small muted">${fmtDateParis(p.debut)}</div></td>
-          <td>${esc(p.selection)}<div class="small soft">${esc(p.explication_simple || "")}</div></td>
-          <td class="num">${fmtCote(p.cote)}</td>
-          <td class="num">${fmtPct(p.ev)}</td>
-          <td class="num">${fmtEur(p.mise, false)}</td>
-          <td>${tagStatutHtml(p.statut)}</td>
-          <td class="num ${prCls}">${p.profit != null ? fmtEur(p.profit) : "—"}</td>
-        </tr>`;
-    }).join("");
-
     let turfSplitHtml = "";
     if (sid === "mutualise_pmu_turf" || sid === "mutualise_pmu_place") {
       const calcSous = (liste) => {
@@ -1221,17 +1300,104 @@
             <div class="ep-win-seg" style="width:${pctBf}%"></div>
             <div class="ep-bonus-seg" style="width:${100 - pctBf}%"></div>
           </div>
-          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px">
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px">
             <div class="book-row">
-              <strong>Betfair Exchange</strong> <span class="small muted mono">(${bfSt.nb} tickets · ${bfSt.decides} réglés)</span>
+              <strong>Betfair Exchange</strong> <span class="small muted mono">(${bfSt.nb} · ${bfSt.decides} réglés)</span>
               <div class="small ${bfSt.profit > 0 ? "pos" : (bfSt.profit < 0 ? "neg" : "muted")}">P&amp;L ${fmtEur(bfSt.profit)} · ROI ${bfSt.mises > 0 ? fmtPct(bfSt.roi) : "—"}</div>
             </div>
             <div class="book-row">
-              <strong>Chute PMU (R1–R5)</strong> <span class="small muted mono">(${chSt.nb} tickets · ${chSt.decides} réglés)</span>
+              <strong>Chute PMU (R1–R5)</strong> <span class="small muted mono">(${chSt.nb} · ${chSt.decides} réglés)</span>
               <div class="small ${chSt.profit > 0 ? "pos" : (chSt.profit < 0 ? "neg" : "muted")}">P&amp;L ${fmtEur(chSt.profit)} · ROI ${chSt.mises > 0 ? fmtPct(chSt.roi) : "—"}</div>
             </div>
           </div>
         </div>`;
+    }
+
+    let liveSectionHtml = "";
+    if (sid === "mutualise_fdj") {
+      liveSectionHtml = renderFdjTicketExplorer();
+    } else if (stratOpps.length) {
+      liveSectionHtml = `<div class="opps-list">${stratOpps.map((o) => renderOppCard(o, false)).join("")}</div>`;
+    } else {
+      liveSectionHtml = `
+        <div class="empty-state">
+          <strong>Aucun coup détecté sur cette stratégie lors du dernier cycle.</strong>
+          <p class="small soft" style="margin:6px 0 0"><strong>Déclencheur :</strong> ${esc(fiche.quand_ca_sonne || "")}</p>
+        </div>`;
+    }
+
+    const histRows = stratParis.slice(0, 80).map((p) => {
+      const prCls = p.profit > 0 ? "pos" : (p.profit < 0 ? "neg" : "muted");
+      return `
+        <tr>
+          <td class="mono small muted">${fmtDateParis(p.detecte_le)}</td>
+          <td><strong>${esc(p.match_nom)}</strong><div class="small muted">${fmtDateParis(p.debut)}</div></td>
+          <td>${esc(p.selection)}<div class="small soft">${esc(p.explication_simple || "")}</div></td>
+          <td class="num">${fmtCote(p.cote)}</td>
+          <td class="num">${fmtPct(p.ev)}</td>
+          <td class="num">${fmtEur(p.mise, false)}</td>
+          <td>${tagStatutHtml(p.statut)}</td>
+          <td class="num ${prCls}">${p.profit != null ? fmtEur(p.profit) : "—"}</td>
+        </tr>`;
+    }).join("");
+
+    let stratBodyHtml = "";
+    if (state.stratTab === "historique") {
+      stratBodyHtml = `
+        <div class="desktop-table table-scroll">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Détecté</th><th>Match / Événement</th><th>Sélection &amp; Pourquoi</th>
+                <th class="num">Cote</th><th class="num">EV</th><th class="num">Mise</th><th>Statut</th><th class="num">Profit</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${histRows || `<tr><td colspan="8" class="muted">Aucun pari enregistré pour cette stratégie pour le moment.</td></tr>`}
+            </tbody>
+          </table>
+        </div>
+        <div class="mobile-cards">
+          ${stratParis.length
+            ? stratParis.slice(0, 50).map((p) => renderBetCardMobile(p, false)).join("")
+            : `<div class="empty-state small soft">Aucun pari enregistré pour cette stratégie pour le moment.</div>`}
+        </div>`;
+    } else if (state.stratTab === "guide") {
+      stratBodyHtml = `
+        <div class="pedago-grid">
+          <article class="pedago-card">
+            <h3>Comment l'algo procède</h3>
+            <ol class="steps-list">${stepsHtml}</ol>
+            ${fiche.quand_ca_sonne ? `<div class="small soft" style="margin-top:10px"><strong>Déclencheur :</strong> ${esc(fiche.quand_ca_sonne)}</div>` : ""}
+          </article>
+
+          <article class="pedago-card">
+            <h3>Exemple concret &amp; chiffres</h3>
+            ${ex.titre ? `<div class="example-box">
+              <strong>${esc(ex.titre)}</strong>
+              ${exLines}
+              <div style="margin-top:6px;font-weight:600">${esc(ex.conclusion || "")}</div>
+            </div>` : ""}
+            <div style="margin-top:10px">${metricsHtml}</div>
+          </article>
+
+          <article class="pedago-card">
+            <h3>Où jouer en France (ANJ)</h3>
+            ${booksHtml}
+            ${piegesHtml ? `<h4 style="margin:12px 0 6px;font-size:13px;text-transform:uppercase;color:var(--terracotta)">Pièges à éviter</h4><ul class="steps-list">${piegesHtml}</ul>` : ""}
+          </article>
+        </div>`;
+    } else {
+      stratBodyHtml = `
+        ${turfSplitHtml}
+        <div class="paper-box" style="margin-bottom:14px">
+          ${renderCurvesSvg(s ? [s] : [])}
+        </div>
+        <div class="section-header" style="margin-top:14px">
+          <h2>Coups détectés en direct (${stratOpps.length})</h2>
+          <span class="section-kicker">Dernier scan</span>
+        </div>
+        ${liveSectionHtml}`;
     }
 
     return `
@@ -1239,84 +1405,43 @@
 
       <section class="hero-strat">
         <div class="hero-strat-head">
-          <div style="flex:1;min-width:260px">
-            <div class="section-kicker">${esc(fiche.groupe_label || s.categorie)} · Risque de limitation : ${esc(fiche.risque_limitation_label || s.limitation_anj)}</div>
+          <div style="flex:1;min-width:240px">
+            <div class="section-kicker">${esc(fiche.groupe_label || s.categorie)} · Lim. : ${esc(fiche.risque_limitation_label || s.limitation_anj)}</div>
             <h2>${esc(fiche.nom || s.nom)}</h2>
-            <p style="margin:0;color:var(--ink-soft);font-size:15.5px">${esc(fiche.principe_simple || s.description)}</p>
+            <p style="margin:0;color:var(--ink-soft);font-size:14.5px">${esc(fiche.principe_simple || s.description)}</p>
           </div>
 
           <div class="progress-n30">
             <div style="display:flex;justify-content:space-between;align-items:center">
-              <span class="small"><strong>Validation statistique</strong></span>
+              <span class="small"><strong>Validation (N≥30)</strong></span>
               ${tagStatutHtml(s ? s.statut : "En collecte")}
             </div>
             <div class="progress-track"><div class="progress-fill" style="width:${pctN30}%"></div></div>
-            <div class="small muted mono">${s ? s.nb_decides : 0} / 30 paris réglés (${s ? s.nb_en_cours : 0} en cours)</div>
+            <div class="small muted mono">${s ? s.nb_decides : 0} / 30 réglés (${s ? s.nb_en_cours : 0} en cours)</div>
           </div>
+        </div>
+
+        <div class="kpi-ledger hero-strat-kpis">
+          <div class="kpi-cell"><div class="kpi-cell-label">Bankroll</div><div class="kpi-cell-value">${s ? fmtEur(s.bankroll_actuelle, false) : "1000,00 €"}</div></div>
+          <div class="kpi-cell"><div class="kpi-cell-label">P&amp;L net</div><div class="kpi-cell-value ${gainCls}">${s ? fmtEur(s.gain_net) : "0,00 €"}</div></div>
+          <div class="kpi-cell"><div class="kpi-cell-label">ROI réel</div><div class="kpi-cell-value ${gainCls}">${s && s.mises_totales > 0 ? fmtPct(s.roi) : "—"}</div></div>
+          <div class="kpi-cell"><div class="kpi-cell-label">Z-score (p)</div><div class="kpi-cell-value">${s && s.nb_decides > 0 ? `${s.z_score.toFixed(2)}` : "—"}</div><div class="kpi-cell-sub">${s && s.nb_decides > 0 ? `p=${s.p_value.toFixed(3)}` : `G/Att ${s ? `${s.gagnes_reels}/${Number(s.gagnes_attendus || 0).toFixed(1)}` : "0/0"}`}</div></div>
         </div>
       </section>
 
-      <div class="pedago-grid">
-        <article class="pedago-card">
-          <h3>Comment l'algo procède</h3>
-          <ol class="steps-list">${stepsHtml}</ol>
-          ${fiche.quand_ca_sonne ? `<div class="small soft" style="margin-top:10px"><strong>Déclencheur :</strong> ${esc(fiche.quand_ca_sonne)}</div>` : ""}
-        </article>
-
-        <article class="pedago-card">
-          <h3>Exemple concret &amp; chiffres</h3>
-          ${ex.titre ? `<div class="example-box">
-            <strong>${esc(ex.titre)}</strong>
-            ${exLines}
-            <div style="margin-top:6px;font-weight:600">${esc(ex.conclusion || "")}</div>
-          </div>` : ""}
-          <div style="margin-top:10px">${metricsHtml}</div>
-        </article>
-
-        <article class="pedago-card">
-          <h3>Où jouer en France (ANJ)</h3>
-          ${booksHtml}
-          ${piegesHtml ? `<h4 style="margin:12px 0 6px;font-size:13px;text-transform:uppercase;color:var(--terracotta)">Pièges à éviter</h4><ul class="steps-list">${piegesHtml}</ul>` : ""}
-        </article>
+      <div class="seg-tabs" role="tablist" aria-label="Sections de la stratégie">
+        <button type="button" class="seg-tab ${state.stratTab === "live" ? "active" : ""}" data-strat-tab="live">
+          <span>En direct &amp; Bilan</span><span class="seg-count">${stratOpps.length}</span>
+        </button>
+        <button type="button" class="seg-tab ${state.stratTab === "historique" ? "active" : ""}" data-strat-tab="historique">
+          <span>Historique</span><span class="seg-count">${stratParis.length}</span>
+        </button>
+        <button type="button" class="seg-tab ${state.stratTab === "guide" ? "active" : ""}" data-strat-tab="guide">
+          <span>Comprendre</span>
+        </button>
       </div>
 
-      <div class="section-header">
-        <h2>Coups détectés en direct (${stratOpps.length})</h2>
-        <span class="section-kicker">Données réelles du dernier scan</span>
-      </div>
-      ${liveSectionHtml}
-
-      <div class="section-header">
-        <h2>Bilan statistique &amp; historique de cette stratégie</h2>
-        <span class="section-kicker">Bankroll virtuelle 1 000 €</span>
-      </div>
-      <div class="kpi-ledger" style="grid-template-columns:repeat(auto-fit,minmax(160px,1fr));margin-bottom:14px">
-        <div class="kpi-cell"><div class="kpi-cell-label">Bankroll</div><div class="kpi-cell-value">${s ? fmtEur(s.bankroll_actuelle, false) : "1000,00 €"}</div></div>
-        <div class="kpi-cell"><div class="kpi-cell-label">P&amp;L net</div><div class="kpi-cell-value ${gainCls}">${s ? fmtEur(s.gain_net) : "0,00 €"}</div></div>
-        <div class="kpi-cell"><div class="kpi-cell-label">ROI réel</div><div class="kpi-cell-value ${gainCls}">${s && s.mises_totales > 0 ? fmtPct(s.roi) : "—"}</div></div>
-        <div class="kpi-cell"><div class="kpi-cell-label">Gagnés / Attendus</div><div class="kpi-cell-value">${s ? `${s.gagnes_reels} / ${Number(s.gagnes_attendus || 0).toFixed(1)}` : "0 / 0.0"}</div></div>
-        <div class="kpi-cell"><div class="kpi-cell-label">Z-score (p-value)</div><div class="kpi-cell-value">${s && s.nb_decides > 0 ? `${s.z_score.toFixed(2)}` : "—"}</div><div class="kpi-cell-sub">${s && s.nb_decides > 0 ? `p=${s.p_value.toFixed(3)}` : "Seuil ≥ +1,50"}</div></div>
-      </div>
-
-      ${turfSplitHtml}
-
-      <div class="paper-box" style="margin-bottom:16px">
-        ${renderCurvesSvg(s ? [s] : [])}
-      </div>
-
-      <div class="table-scroll">
-        <table class="data-table">
-          <thead>
-            <tr>
-              <th>Détecté</th><th>Match / Événement</th><th>Sélection &amp; Pourquoi</th>
-              <th class="num">Cote</th><th class="num">EV</th><th class="num">Mise</th><th>Statut</th><th class="num">Profit</th>
-            </tr>
-          </thead>
-          <tbody>
-            ${histRows || `<tr><td colspan="8" class="muted">Aucun pari enregistré pour cette stratégie pour le moment.</td></tr>`}
-          </tbody>
-        </table>
-      </div>`;
+      ${stratBodyHtml}`;
   }
 
   // ---------- Vue 3 : Radar en direct & Recherche ----------
@@ -1345,6 +1470,7 @@
     const books = Array.from(new Set(OPPS.map((o) => o.bookmaker).filter(Boolean))).sort();
     const filtered = getFilteredOpps();
 
+    const activeAdvCount = (state.oppsStrat ? 1 : 0) + (state.oppsSport ? 1 : 0) + (state.oppsBook ? 1 : 0) + (state.oppsMinEv > 0 ? 1 : 0);
     const stratOpts = STRATS.map((s) => `<option value="${esc(s.id)}" ${state.oppsStrat === s.id ? "selected" : ""}>${esc(s.nom)} (${oppsCountFor(s.id)})</option>`).join("");
     const sportOpts = sports.map((sp) => `<option value="${esc(sp)}" ${state.oppsSport === sp ? "selected" : ""}>${esc(sp)}</option>`).join("");
     const bookOpts = books.map((bk) => `<option value="${esc(bk)}" ${state.oppsBook === bk ? "selected" : ""}>${esc(bk)}</option>`).join("");
@@ -1352,27 +1478,40 @@
     return `
       <div class="section-header" style="margin-top:0">
         <h2>Radar en direct · ${filtered.length} opportunité${filtered.length > 1 ? "s" : ""}</h2>
-        <span class="section-kicker">Clique sur « Comment jouer ce coup » dans n'importe quelle carte</span>
+        <span class="section-kicker">Appuie sur « Comment jouer ce coup »</span>
       </div>
 
       <div class="toolbar">
-        <input id="radar-q" type="search" value="${esc(state.oppsQ)}" placeholder="Filtrer match, joueur, Winamax, FDJ…" style="min-width:220px;flex:1" />
-        <select id="radar-strat"><option value="">Toutes stratégies</option>${stratOpts}</select>
-        <select id="radar-sport"><option value="">Tous sports</option>${sportOpts}</select>
-        <select id="radar-book"><option value="">Tous bookmakers</option>${bookOpts}</select>
-        <label class="range-wrap">
-          <span>EV min : <strong id="radar-ev-val" class="mono">${state.oppsMinEv}%</strong></span>
-          <input id="radar-ev" type="range" min="0" max="25" step="1" value="${state.oppsMinEv}" />
-        </label>
-        <label class="checkbox-wrap">
-          <input id="radar-zero" type="checkbox" ${state.oppsZeroLimit ? "checked" : ""} />
-          <span>Zéro limitation uniquement</span>
-        </label>
-        <select id="radar-sort">
-          <option value="ev" ${state.oppsSort === "ev" ? "selected" : ""}>Trier par EV</option>
-          <option value="debut" ${state.oppsSort === "debut" ? "selected" : ""}>Départ le plus proche</option>
-          <option value="mise" ${state.oppsSort === "mise" ? "selected" : ""}>Mise papier décroissante</option>
-        </select>
+        <div class="toolbar-top">
+          <input id="radar-q" type="search" value="${esc(state.oppsQ)}" placeholder="Filtrer match, joueur, Winamax, FDJ…" style="min-width:190px;flex:1" />
+          <select id="radar-sort">
+            <option value="ev" ${state.oppsSort === "ev" ? "selected" : ""}>Tri : EV ↓</option>
+            <option value="debut" ${state.oppsSort === "debut" ? "selected" : ""}>Tri : Départ</option>
+            <option value="mise" ${state.oppsSort === "mise" ? "selected" : ""}>Tri : Mise</option>
+          </select>
+        </div>
+
+        <div class="radar-quick-bar h-rail">
+          <button type="button" class="pill-btn ${state.oppsZeroLimit ? "active" : ""}" id="radar-quick-zero">0 limitation</button>
+          <button type="button" class="pill-btn ${state.oppsMinEv >= 5 ? "active" : ""}" id="radar-quick-ev5">EV ≥ 5 %</button>
+          <button type="button" class="btn-outline mobile-only ${state.radarFiltersOpen || activeAdvCount > 0 ? "active" : ""}" id="radar-filters-toggle">
+            Filtres${activeAdvCount > 0 ? ` (${activeAdvCount})` : ""}
+          </button>
+        </div>
+
+        <div class="radar-advanced-filters${state.radarFiltersOpen || activeAdvCount > 0 ? " is-open" : ""}" id="radar-advanced-box">
+          <select id="radar-strat"><option value="">Toutes stratégies</option>${stratOpts}</select>
+          <select id="radar-sport"><option value="">Tous sports</option>${sportOpts}</select>
+          <select id="radar-book"><option value="">Tous bookmakers</option>${bookOpts}</select>
+          <label class="range-wrap">
+            <span>EV min : <strong id="radar-ev-val" class="mono">${state.oppsMinEv}%</strong></span>
+            <input id="radar-ev" type="range" min="0" max="25" step="1" value="${state.oppsMinEv}" />
+          </label>
+          <label class="checkbox-wrap">
+            <input id="radar-zero" type="checkbox" ${state.oppsZeroLimit ? "checked" : ""} />
+            <span>Zéro limitation uniquement</span>
+          </label>
+        </div>
       </div>
 
       <div id="radar-results">
@@ -1394,103 +1533,142 @@
     });
     const lexique = GUIDE.lexique || [];
 
+    let bodyHtml = "";
+    if (state.guideTab === "comparatif") {
+      bodyHtml = `
+        <div class="h-rail" style="margin-bottom:12px">
+          <button type="button" class="fdj-tab-btn ${state.guideFilter === "all" ? "active" : ""}" data-gf="all" style="flex-shrink:0">Tous (9)</button>
+          <button type="button" class="fdj-tab-btn ${state.guideFilter === "grilles" ? "active" : ""}" data-gf="grilles" style="flex-shrink:0">Grilles mutualisées</button>
+          <button type="button" class="fdj-tab-btn ${state.guideFilter === "ep_defaut" ? "active" : ""}" data-gf="ep_defaut" style="flex-shrink:0">EP +2 inclus</button>
+          <button type="button" class="fdj-tab-btn ${state.guideFilter === "super_sub" ? "active" : ""}" data-gf="super_sub" style="flex-shrink:0">Garantie Super Sub</button>
+        </div>
+
+        <div class="desktop-table table-scroll">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th class="sticky-col">Bookmaker ANJ</th>
+                <th>Grilles</th>
+                <th>Early Payout +2 buts</th>
+                <th>Super Sub / Buteur</th>
+                <th>Combo Booster</th>
+                <th>Bet Builder</th>
+                <th>Limitation &amp; nuance</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${books.map((b) => `
+                <tr>
+                  <td class="sticky-col"><strong>${esc(b.bookmaker)}</strong></td>
+                  <td>${b.grilles ? `<span class="tag tag-turf">${esc(b.grilles_txt)}</span>` : `<span class="small muted">${esc(b.grilles_txt)}</span>`}</td>
+                  <td>
+                    <div>${String(b.ep_mode).includes("par défaut")
+                      ? `<span class="tag tag-turf">${esc(b.ep_mode)}</span>`
+                      : (b.ep_2buts ? `<span class="tag tag-ochre">${esc(b.ep_mode)}</span>` : `<span class="muted small">Non</span>`)}</div>
+                    <div class="small soft" style="margin-top:4px">${esc(b.ep_note)}</div>
+                  </td>
+                  <td>${b.super_sub ? `<span class="tag tag-plan">${esc(b.super_sub_txt)}</span>` : `<span class="small muted">${esc(b.super_sub_txt)}</span>`}</td>
+                  <td class="small">${esc(b.combo)}</td>
+                  <td class="small">${esc(b.builder)}</td>
+                  <td class="small soft">${esc(b.limitation)}</td>
+                </tr>`).join("")}
+            </tbody>
+          </table>
+        </div>
+
+        <div class="mobile-cards">
+          ${books.map((b) => `
+            <article class="bet-card">
+              <div class="bet-card-top">
+                <strong style="font-size:16px">${esc(b.bookmaker)}</strong>
+                ${b.grilles ? `<span class="tag tag-turf">${esc(b.grilles_txt)}</span>` : `<span class="tag">${esc(b.grilles_txt)}</span>`}
+              </div>
+              <div style="display:flex;gap:6px;flex-wrap:wrap">
+                ${String(b.ep_mode).includes("par défaut")
+                  ? `<span class="tag tag-turf">EP+2 : ${esc(b.ep_mode)}</span>`
+                  : (b.ep_2buts ? `<span class="tag tag-ochre">EP+2 : ${esc(b.ep_mode)}</span>` : `<span class="tag">EP+2 : Non</span>`)}
+                ${b.super_sub ? `<span class="tag tag-plan">${esc(b.super_sub_txt)}</span>` : ""}
+              </div>
+              ${b.ep_note ? `<div class="small soft">${esc(b.ep_note)}</div>` : ""}
+              <div class="small"><strong>Combo :</strong> <span class="soft">${esc(b.combo)}</span> · <strong>Builder :</strong> <span class="soft">${esc(b.builder)}</span></div>
+              <div class="small muted">${esc(b.limitation)}</div>
+            </article>`).join("")}
+        </div>`;
+    } else if (state.guideTab === "lexique") {
+      bodyHtml = `
+        <div class="lexique-grid">
+          ${lexique.map((lx) => `
+            <div class="paper-box" style="padding:14px 16px">
+              <div style="font-family:var(--font-serif);font-size:17px;font-weight:700;margin-bottom:5px">${esc(lx.terme)}</div>
+              <div class="small soft">${esc(lx.simple)}</div>
+            </div>`).join("")}
+        </div>`;
+    } else {
+      bodyHtml = `
+        <section class="paper-box" style="border-top:3px solid var(--terracotta);margin-bottom:16px">
+          <h3 style="margin:0 0 8px;font-family:var(--font-serif);font-size:20px">${esc(fdjUni.titre || "")}</h3>
+          <p style="margin:0 0 12px" class="soft">${esc(fdjUni.resume || "")}</p>
+          <div class="two-col">
+            ${(fdjUni.points || []).map((pt) => `
+              <div style="background:var(--bg);border:1px solid var(--rule);padding:12px 14px;border-radius:var(--radius-sm)">
+                <div style="display:flex;justify-content:space-between;gap:8px;align-items:center;margin-bottom:4px;flex-wrap:wrap">
+                  <strong>${esc(pt.entite)}</strong>
+                  <span class="tag tag-plan">${esc(pt.statut)}</span>
+                </div>
+                <div class="small soft">${esc(pt.detail)}</div>
+              </div>`).join("")}
+          </div>
+        </section>
+
+        <div class="section-header" style="margin-top:8px">
+          <h2>Où jouer aux Grilles en France ?</h2>
+          <span class="section-kicker">Statut vérifié opérateur par opérateur</span>
+        </div>
+
+        <div class="desktop-table table-scroll">
+          <table class="data-table">
+            <thead>
+              <tr><th>Opérateur</th><th>Statut</th><th>Format</th><th>Produits actifs</th><th>Ce qu'il faut retenir</th></tr>
+            </thead>
+            <tbody>
+              ${grilles.map((g) => `
+                <tr>
+                  <td><strong>${esc(g.operateur)}</strong></td>
+                  <td>${tagStatutHtml(g.statut)}</td>
+                  <td class="small">${esc(g.type)}</td>
+                  <td class="small mono">${esc(g.produits)}</td>
+                  <td class="small soft">${esc(g.detail)}</td>
+                </tr>`).join("")}
+            </tbody>
+          </table>
+        </div>
+
+        <div class="mobile-cards">
+          ${grilles.map((g) => `
+            <article class="bet-card">
+              <div class="bet-card-top">
+                <strong>${esc(g.operateur)}</strong>
+                ${tagStatutHtml(g.statut)}
+              </div>
+              <div class="small mono">${esc(g.produits)} · ${esc(g.type)}</div>
+              <div class="small soft">${esc(g.detail)}</div>
+            </article>`).join("")}
+        </div>`;
+    }
+
     return `
       <div class="section-header" style="margin-top:0">
-        <h2>Enquête marché français ANJ (${esc(GUIDE.maj || "Décembre 2026")})</h2>
-        <span class="section-kicker">Réponses vérifiées sur FDJ / Unibet / Winamax / Bet365.fr / NetBet / Betclic</span>
+        <h2>Guide marché français ANJ (${esc(GUIDE.maj || "Décembre 2026")})</h2>
+        <a class="tag tag-plan" href="#/sante">Collecteurs (${countSourcesOk()}/${srcs.length}) →</a>
       </div>
 
-      <section class="paper-box" style="border-top:3px solid var(--terracotta)">
-        <h3 style="margin:0 0 8px;font-family:var(--font-serif);font-size:22px">${esc(fdjUni.titre || "")}</h3>
-        <p style="margin:0 0 14px" class="soft">${esc(fdjUni.resume || "")}</p>
-        <div class="two-col">
-          ${(fdjUni.points || []).map((pt) => `
-            <div style="background:var(--bg);border:1px solid var(--rule);padding:12px 14px;border-radius:2px">
-              <div style="display:flex;justify-content:space-between;gap:8px;align-items:center;margin-bottom:4px">
-                <strong>${esc(pt.entite)}</strong>
-                <span class="tag tag-plan">${esc(pt.statut)}</span>
-              </div>
-              <div class="small soft">${esc(pt.detail)}</div>
-            </div>`).join("")}
-        </div>
-      </section>
-
-      <div class="section-header">
-        <h2>Où jouer aux Grilles (Loto Foot) en France en décembre 2026 ?</h2>
-        <span class="section-kicker">Statut vérifié opérateur par opérateur</span>
-      </div>
-      <div class="table-scroll">
-        <table class="data-table">
-          <thead>
-            <tr><th>Opérateur</th><th>Statut</th><th>Format</th><th>Produits actifs</th><th>Ce qu'il faut retenir</th></tr>
-          </thead>
-          <tbody>
-            ${grilles.map((g) => `
-              <tr>
-                <td><strong>${esc(g.operateur)}</strong></td>
-                <td>${tagStatutHtml(g.statut)}</td>
-                <td class="small">${esc(g.type)}</td>
-                <td class="small mono">${esc(g.produits)}</td>
-                <td class="small soft">${esc(g.detail)}</td>
-              </tr>`).join("")}
-          </tbody>
-        </table>
+      <div class="seg-tabs" role="tablist" aria-label="Sections du guide ANJ">
+        <button type="button" class="seg-tab ${state.guideTab === "anj" ? "active" : ""}" data-guide-tab="anj">FDJ &amp; Grilles</button>
+        <button type="button" class="seg-tab ${state.guideTab === "comparatif" ? "active" : ""}" data-guide-tab="comparatif">9 Books ANJ</button>
+        <button type="button" class="seg-tab ${state.guideTab === "lexique" ? "active" : ""}" data-guide-tab="lexique">Lexique (${lexique.length})</button>
       </div>
 
-      <div class="section-header">
-        <h2>Comparatif des bookmakers ANJ : Grilles, Early Payout +2, Super Sub &amp; Combo</h2>
-        <div style="display:flex;gap:6px;flex-wrap:wrap">
-          <button type="button" class="fdj-tab-btn ${state.guideFilter === "all" ? "active" : ""}" data-gf="all">Tous (9 groupes)</button>
-          <button type="button" class="fdj-tab-btn ${state.guideFilter === "grilles" ? "active" : ""}" data-gf="grilles">Grilles mutualisées</button>
-          <button type="button" class="fdj-tab-btn ${state.guideFilter === "ep_defaut" ? "active" : ""}" data-gf="ep_defaut">EP +2 inclus par défaut</button>
-          <button type="button" class="fdj-tab-btn ${state.guideFilter === "super_sub" ? "active" : ""}" data-gf="super_sub">Garantie Super Sub</button>
-        </div>
-      </div>
-
-      <div class="table-scroll">
-        <table class="data-table">
-          <thead>
-            <tr>
-              <th class="sticky-col">Bookmaker ANJ</th>
-              <th>Grilles</th>
-              <th>Early Payout +2 buts</th>
-              <th>Super Sub / Buteur</th>
-              <th>Combo Booster</th>
-              <th>Bet Builder</th>
-              <th>Limitation &amp; nuance importante</th>
-            </tr>
-          </thead>
-          <tbody>
-            ${books.map((b) => `
-              <tr>
-                <td class="sticky-col"><strong>${esc(b.bookmaker)}</strong></td>
-                <td>${b.grilles ? `<span class="tag tag-turf">${esc(b.grilles_txt)}</span>` : `<span class="small muted">${esc(b.grilles_txt)}</span>`}</td>
-                <td>
-                  <div>${String(b.ep_mode).includes("par défaut")
-                    ? `<span class="tag tag-turf">${esc(b.ep_mode)}</span>`
-                    : (b.ep_2buts ? `<span class="tag tag-ochre">${esc(b.ep_mode)}</span>` : `<span class="muted small">Non</span>`)}</div>
-                  <div class="small soft" style="margin-top:4px">${esc(b.ep_note)}</div>
-                </td>
-                <td>${b.super_sub ? `<span class="tag tag-plan">${esc(b.super_sub_txt)}</span>` : `<span class="small muted">${esc(b.super_sub_txt)}</span>`}</td>
-                <td class="small">${esc(b.combo)}</td>
-                <td class="small">${esc(b.builder)}</td>
-                <td class="small soft">${esc(b.limitation)}</td>
-              </tr>`).join("")}
-          </tbody>
-        </table>
-      </div>
-
-      <div class="section-header">
-        <h2>Lexique sans jargon · Comprendre chaque terme en 10 secondes</h2>
-        <span class="section-kicker">Les bases mathématiques du labo</span>
-      </div>
-      <div class="lexique-grid">
-        ${lexique.map((lx) => `
-          <div class="paper-box" style="padding:14px 16px">
-            <div style="font-family:var(--font-serif);font-size:17px;font-weight:700;margin-bottom:5px">${esc(lx.terme)}</div>
-            <div class="small soft">${esc(lx.simple)}</div>
-          </div>`).join("")}
-      </div>`;
+      ${bodyHtml}`;
   }
 
   // ---------- Vue 5 : Journal & Preuves ----------
@@ -1527,6 +1705,7 @@
 
   function renderJournal() {
     const rows = getFilteredParis();
+    const visibleRows = rows.slice(0, state.journalLimit);
     const nbEnCours = PARIS.filter((p) => p.statut === "en_cours").length;
     const nbG = PARIS.filter((p) => p.statut === "gagne").length;
     const nbP = PARIS.filter((p) => p.statut === "perdu").length;
@@ -1535,30 +1714,48 @@
 
     return `
       <div class="section-header" style="margin-top:0">
-        <h2>Journal des paris papier &amp; preuves statistiques</h2>
-        <button id="export-csv-btn" class="btn-outline" type="button">Exporter CSV (${rows.length})</button>
+        <h2>Journal des paris papier (${rows.length})</h2>
+        <button id="export-csv-btn" class="btn-outline" type="button">CSV (${rows.length})</button>
       </div>
 
-      <div class="kpi-ledger" style="grid-template-columns:repeat(auto-fit,minmax(160px,1fr));margin-bottom:14px">
-        <div class="kpi-cell"><div class="kpi-cell-label">En cours</div><div class="kpi-cell-value">${nbEnCours}</div><div class="kpi-cell-sub">Attente résultat officiel</div></div>
-        <div class="kpi-cell"><div class="kpi-cell-label">Gagnés</div><div class="kpi-cell-value pos">${nbG}</div></div>
-        <div class="kpi-cell"><div class="kpi-cell-label">Perdus</div><div class="kpi-cell-value neg">${nbP}</div></div>
-        <div class="kpi-cell"><div class="kpi-cell-label">Remboursés</div><div class="kpi-cell-value">${nbR}</div></div>
+      <div class="kpi-ledger" style="margin-bottom:14px">
+        <button type="button" class="kpi-cell kpi-cell-btn ${state.journalStatus === "en_cours" ? "active" : ""}" data-journal-status="en_cours">
+          <div class="kpi-cell-label">En cours</div>
+          <div class="kpi-cell-value">${nbEnCours}</div>
+          <div class="kpi-cell-sub">Cliquer pour filtrer</div>
+        </button>
+        <button type="button" class="kpi-cell kpi-cell-btn ${state.journalStatus === "gagne" ? "active" : ""}" data-journal-status="gagne">
+          <div class="kpi-cell-label">Gagnés</div>
+          <div class="kpi-cell-value pos">${nbG}</div>
+          <div class="kpi-cell-sub">Cliquer pour filtrer</div>
+        </button>
+        <button type="button" class="kpi-cell kpi-cell-btn ${state.journalStatus === "perdu" ? "active" : ""}" data-journal-status="perdu">
+          <div class="kpi-cell-label">Perdus</div>
+          <div class="kpi-cell-value neg">${nbP}</div>
+          <div class="kpi-cell-sub">Cliquer pour filtrer</div>
+        </button>
+        <button type="button" class="kpi-cell kpi-cell-btn ${state.journalStatus === "rembourse" ? "active" : ""}" data-journal-status="rembourse">
+          <div class="kpi-cell-label">Remboursés</div>
+          <div class="kpi-cell-value">${nbR}</div>
+          <div class="kpi-cell-sub">Cliquer pour filtrer</div>
+        </button>
       </div>
 
       <div class="toolbar">
-        <input id="journal-q" type="search" value="${esc(state.journalQ)}" placeholder="Rechercher match, sélection, bookmaker…" style="min-width:220px;flex:1" />
-        <select id="journal-strat"><option value="">Toutes stratégies</option>${stratOpts}</select>
-        <select id="journal-status">
-          <option value="" ${state.journalStatus === "" ? "selected" : ""}>Tous statuts</option>
-          <option value="en_cours" ${state.journalStatus === "en_cours" ? "selected" : ""}>En cours</option>
-          <option value="gagne" ${state.journalStatus === "gagne" ? "selected" : ""}>Gagné</option>
-          <option value="perdu" ${state.journalStatus === "perdu" ? "selected" : ""}>Perdu</option>
-          <option value="rembourse" ${state.journalStatus === "rembourse" ? "selected" : ""}>Remboursé</option>
-        </select>
+        <div class="toolbar-top">
+          <input id="journal-q" type="search" value="${esc(state.journalQ)}" placeholder="Rechercher match, sélection, bookmaker…" style="min-width:190px;flex:1" />
+          <select id="journal-strat"><option value="">Toutes stratégies</option>${stratOpts}</select>
+          <select id="journal-status">
+            <option value="" ${state.journalStatus === "" ? "selected" : ""}>Tous statuts</option>
+            <option value="en_cours" ${state.journalStatus === "en_cours" ? "selected" : ""}>En cours</option>
+            <option value="gagne" ${state.journalStatus === "gagne" ? "selected" : ""}>Gagné</option>
+            <option value="perdu" ${state.journalStatus === "perdu" ? "selected" : ""}>Perdu</option>
+            <option value="rembourse" ${state.journalStatus === "rembourse" ? "selected" : ""}>Remboursé</option>
+          </select>
+        </div>
       </div>
 
-      <div class="table-scroll">
+      <div class="desktop-table table-scroll">
         <table class="data-table">
           <thead>
             <tr>
@@ -1567,7 +1764,7 @@
             </tr>
           </thead>
           <tbody>
-            ${rows.slice(0, 300).map((p) => {
+            ${visibleRows.map((p) => {
               const prCls = p.profit > 0 ? "pos" : (p.profit < 0 ? "neg" : "muted");
               const fiche = FICHES[p.strategie] || {};
               return `
@@ -1589,11 +1786,22 @@
             }).join("") || `<tr><td colspan="10" class="muted">Aucun pari enregistré pour ce filtre.</td></tr>`}
           </tbody>
         </table>
-      </div>`;
+      </div>
+
+      <div class="mobile-cards">
+        ${visibleRows.length
+          ? visibleRows.map((p) => renderBetCardMobile(p, true)).join("")
+          : `<div class="empty-state small soft">Aucun pari enregistré pour ce filtre.</div>`}
+      </div>
+
+      ${rows.length > visibleRows.length
+        ? `<div style="margin-top:12px;text-align:center"><button type="button" id="journal-load-more" class="btn-outline" style="width:100%">Afficher +30 paris (${rows.length - visibleRows.length} restants)</button></div>`
+        : ""}`;
   }
 
   // ---------- Vue 6 : Salle des machines ----------
   function renderSante() {
+    const nbOk = countSourcesOk();
     const cards = srcs.map((src) => {
       const errs = (src.erreurs || []).length
         ? `<div class="small neg" style="margin-top:6px">${esc(src.erreurs.join(" ; "))}</div>`
@@ -1612,22 +1820,22 @@
 
     return `
       <div class="section-header" style="margin-top:0">
-        <h2>Santé des collecteurs en direct</h2>
+        <h2>Santé des collecteurs (${nbOk}/${srcs.length})</h2>
         <span class="section-kicker">${sante.dernier_cycle ? `Cycle du ${fmtDateParis(sante.dernier_cycle)} · ${sante.duree_s || 0}s` : "En attente"}</span>
       </div>
+
       <div class="sources-grid">${cards || `<div class="empty-state small">Aucun diagnostic de source disponible.</div>`}</div>
 
-      <div class="section-header">
-        <h2>Configuration GitHub Actions &amp; Alertes Pushover</h2>
-        <span class="section-kicker">Matttgic/cotes-lab</span>
-      </div>
-      <div class="paper-box">
-        <ol class="lead-steps">
-          <li><strong>Collecte automatique fiable (15 min) &amp; actualisation auto :</strong> lorsque la variable <code>COLLECTE_AUTO=oui</code> est définie dans <em>Settings → Secrets and variables → Actions → Variables</em>, le workflow <code>cycle.yml</code> s'auto-relance toutes les 15 minutes (avec garde-fou <code>surveillance.yml</code> toutes les 30 min et veille horaire <code>7 * * * *</code>). La page interroge <code>version.json</code> / <code>data.json</code> toutes les 60 s sans cache pour s'actualiser en direct.</li>
-          <li><strong>Alertes Pushover sélectives :</strong> une fois qu'une stratégie dépasse 30 paris décidés avec succès, renseigner les secrets <code>PUSHOVER_USER</code>, <code>PUSHOVER_TOKEN</code> et la variable <code>PUSHOVER_STRATEGIES</code> (ex. <code>mutualise_fdj,regles_speciales</code>).</li>
-          <li><strong>Betfair Exchange Hippique (Actif — Irlande <code>eu-west-1</code>) :</strong> relais dédié <code>cotes-lab-betfair-relais</code> branché via <code>BETFAIR_RELAIS_URL</code> et <code>BETFAIR_RELAIS_SECRET</code> pour croiser les cotes PMU avec le carnet anglais (<code>scan-inbf</code> + <code>bymarket</code>).</li>
-        </ol>
-      </div>`;
+      <details class="paper-box" style="margin-top:18px">
+        <summary style="cursor:pointer;font-weight:700">Configuration GitHub Actions, Betfair Exchange &amp; Alertes Pushover</summary>
+        <div style="margin-top:10px">
+          <ol class="lead-steps">
+            <li><strong>Collecte automatique fiable (15 min) &amp; actualisation auto :</strong> lorsque la variable <code>COLLECTE_AUTO=oui</code> est définie, le workflow <code>cycle.yml</code> s'auto-relance toutes les 15 minutes (avec garde-fou <code>surveillance.yml</code> toutes les 30 min et veille horaire <code>7 * * * *</code>). La page interroge <code>version.json</code> / <code>data.json</code> toutes les 60 s sans cache.</li>
+            <li><strong>Alertes Pushover sélectives :</strong> une fois qu'une stratégie dépasse 30 paris décidés avec succès, renseigner <code>PUSHOVER_USER</code>, <code>PUSHOVER_TOKEN</code> et <code>PUSHOVER_STRATEGIES</code>.</li>
+            <li><strong>Betfair Exchange Hippique (Actif — Irlande <code>eu-west-1</code>) :</strong> relais dédié <code>cotes-lab-betfair-relais</code> croisant PMU Simple Gagnant et Simple Placé avec <code>WIN</code> + <code>PLACE</code>.</li>
+          </ol>
+        </div>
+      </details>`;
   }
 
   // ---------- Routeur Principal ----------
@@ -1640,7 +1848,7 @@
       const sp = new URLSearchParams(queryPart);
       if (sp.has("q")) {
         state.oppsQ = sp.get("q") || "";
-        searchInput.value = state.oppsQ;
+        if (searchInput) searchInput.value = state.oppsQ;
       }
     }
     const clean = pathPart || "/";
@@ -1656,6 +1864,20 @@
 
   function bindDynamicEvents(route) {
     if (route.page === "home") {
+      appEl.querySelectorAll("[data-home-tab]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.homeTab = btn.getAttribute("data-home-tab") || "regles";
+          renderPreservingFocus();
+        });
+      });
+
+      appEl.querySelectorAll("[data-home-strat-grp]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.homeStratGroup = btn.getAttribute("data-home-strat-grp") || "all";
+          renderPreservingFocus();
+        });
+      });
+
       appEl.querySelectorAll("[data-home-chart]").forEach((btn) => {
         btn.addEventListener("click", () => {
           state.homeChartMode = btn.getAttribute("data-home-chart") || "global";
@@ -1667,7 +1889,7 @@
       appEl.querySelectorAll("[data-home-feed]").forEach((btn) => {
         btn.addEventListener("click", () => {
           state.homeFeedFilter = btn.getAttribute("data-home-feed") || "all";
-          state.homeFeedLimit = 12;
+          state.homeFeedLimit = 6;
           renderPreservingFocus();
         });
       });
@@ -1675,7 +1897,7 @@
       const moreBtn = document.getElementById("home-feed-more");
       if (moreBtn) {
         moreBtn.addEventListener("click", () => {
-          state.homeFeedLimit += 15;
+          state.homeFeedLimit += 10;
           renderPreservingFocus();
         });
       }
@@ -1687,7 +1909,11 @@
         const insp = document.getElementById("cockpit-inspector");
         if (insp) insp.innerHTML = renderCockpitInspectorHtml(item, currentCockpitSeries.length);
 
-        const hit = appEl.querySelector(`.chart-hit[data-pt-idx="${idx}"]`);
+        const hits = appEl.querySelectorAll(".chart-hit");
+        let hit = null;
+        hits.forEach((hEl) => {
+          if (Number(hEl.getAttribute("data-pt-idx")) === idx) hit = hEl;
+        });
         if (hit) {
           const px = hit.getAttribute("data-pt-x");
           const py = hit.getAttribute("data-pt-y");
@@ -1716,6 +1942,21 @@
         el.addEventListener("click", () => selectCockpitPoint(idx));
       });
 
+      const cockpitSvg = typeof appEl.querySelector === "function" ? appEl.querySelector(".cockpit-svg") : null;
+      if (cockpitSvg && typeof cockpitSvg.getBoundingClientRect === "function") {
+        const handleTouch = (ev) => {
+          if (!currentCockpitSeries.length || !ev.touches || !ev.touches[0]) return;
+          const rect = cockpitSvg.getBoundingClientRect();
+          if (!rect || rect.width <= 0) return;
+          const relX = ((ev.touches[0].clientX - rect.left) / rect.width) * 920;
+          const ratio = Math.max(0, Math.min(1, (relX - 56) / (920 - 56 - 16)));
+          const idx = Math.max(0, Math.min(currentCockpitSeries.length - 1, Math.round(ratio * currentCockpitSeries.length - 0.5)));
+          selectCockpitPoint(idx);
+        };
+        cockpitSvg.addEventListener("touchstart", handleTouch, { passive: true });
+        cockpitSvg.addEventListener("touchmove", handleTouch, { passive: true });
+      }
+
       appEl.querySelectorAll("[data-ribbon-idx]").forEach((chip) => {
         const idx = Number(chip.getAttribute("data-ribbon-idx"));
         chip.addEventListener("mouseenter", () => {
@@ -1733,28 +1974,37 @@
       });
     }
 
-    if (route.page === "strategie" && (route.param === "mutualise_fdj" || (!route.param && STRATS[0]?.id === "mutualise_fdj"))) {
-      appEl.querySelectorAll("[data-fdj-op]").forEach((btn) => {
+    if (route.page === "strategie") {
+      appEl.querySelectorAll("[data-strat-tab]").forEach((btn) => {
         btn.addEventListener("click", () => {
-          state.fdjOpFilter = btn.getAttribute("data-fdj-op") || "all";
-          state.fdjGridKey = null;
-          state.fdjComboIdx = 0;
-          render();
+          state.stratTab = btn.getAttribute("data-strat-tab") || "live";
+          renderPreservingFocus();
         });
       });
-      appEl.querySelectorAll("[data-fdj-grid]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          state.fdjGridKey = btn.getAttribute("data-fdj-grid");
-          state.fdjComboIdx = 0;
-          render();
+
+      if (route.param === "mutualise_fdj" || (!route.param && STRATS[0]?.id === "mutualise_fdj")) {
+        appEl.querySelectorAll("[data-fdj-op]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            state.fdjOpFilter = btn.getAttribute("data-fdj-op") || "all";
+            state.fdjGridKey = null;
+            state.fdjComboIdx = 0;
+            renderPreservingFocus();
+          });
         });
-      });
-      appEl.querySelectorAll("[data-fdj-combo]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          state.fdjComboIdx = Number(btn.getAttribute("data-fdj-combo") || 0);
-          render();
+        appEl.querySelectorAll("[data-fdj-grid]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            state.fdjGridKey = btn.getAttribute("data-fdj-grid");
+            state.fdjComboIdx = 0;
+            renderPreservingFocus();
+          });
         });
-      });
+        appEl.querySelectorAll("[data-fdj-combo]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            state.fdjComboIdx = Number(btn.getAttribute("data-fdj-combo") || 0);
+            renderPreservingFocus();
+          });
+        });
+      }
     }
 
     if (route.page === "opportunites") {
@@ -1766,11 +2016,12 @@
             ? `<div class="opps-list">${filtered.slice(0, 150).map((o) => renderOppCard(o, false)).join("")}</div>`
             : `<div class="empty-state small soft">Aucune opportunité ne correspond aux filtres sélectionnés.</div>`;
         }
-        const h2 = appEl.querySelector(".section-header h2");
+        const h2 = typeof appEl.querySelector === "function" ? appEl.querySelector(".section-header h2") : null;
         if (h2) h2.textContent = `Radar en direct · ${filtered.length} opportunité${filtered.length > 1 ? "s" : ""}`;
       };
+
       const rq = document.getElementById("radar-q");
-      if (rq) rq.addEventListener("input", () => { state.oppsQ = rq.value; searchInput.value = rq.value; rerenderResults(); });
+      if (rq) rq.addEventListener("input", () => { state.oppsQ = rq.value; if (searchInput) searchInput.value = rq.value; rerenderResults(); });
       const rs = document.getElementById("radar-strat");
       if (rs) rs.addEventListener("change", () => { state.oppsStrat = rs.value; rerenderResults(); });
       const rsp = document.getElementById("radar-sport");
@@ -1785,16 +2036,45 @@
         rerenderResults();
       });
       const rzl = document.getElementById("radar-zero");
-      if (rzl) rzl.addEventListener("change", () => { state.oppsZeroLimit = rzl.checked; rerenderResults(); });
+      if (rzl) rzl.addEventListener("change", () => {
+        state.oppsZeroLimit = rzl.checked;
+        const qz = document.getElementById("radar-quick-zero");
+        if (qz) qz.classList.toggle("active", state.oppsZeroLimit);
+        rerenderResults();
+      });
       const rso = document.getElementById("radar-sort");
       if (rso) rso.addEventListener("change", () => { state.oppsSort = rso.value; rerenderResults(); });
+
+      const qZero = document.getElementById("radar-quick-zero");
+      if (qZero) qZero.addEventListener("click", () => {
+        state.oppsZeroLimit = !state.oppsZeroLimit;
+        renderPreservingFocus();
+      });
+      const qEv5 = document.getElementById("radar-quick-ev5");
+      if (qEv5) qEv5.addEventListener("click", () => {
+        state.oppsMinEv = state.oppsMinEv >= 5 ? 0 : 5;
+        renderPreservingFocus();
+      });
+      const fTog = document.getElementById("radar-filters-toggle");
+      if (fTog) fTog.addEventListener("click", () => {
+        state.radarFiltersOpen = !state.radarFiltersOpen;
+        const box = document.getElementById("radar-advanced-box");
+        if (box) box.classList.toggle("is-open", state.radarFiltersOpen);
+        fTog.classList.toggle("active", state.radarFiltersOpen);
+      });
     }
 
     if (route.page === "guide-france") {
+      appEl.querySelectorAll("[data-guide-tab]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.guideTab = btn.getAttribute("data-guide-tab") || "anj";
+          renderPreservingFocus();
+        });
+      });
       appEl.querySelectorAll("[data-gf]").forEach((btn) => {
         btn.addEventListener("click", () => {
           state.guideFilter = btn.getAttribute("data-gf") || "all";
-          render();
+          renderPreservingFocus();
         });
       });
     }
@@ -1802,31 +2082,52 @@
     if (route.page === "journal") {
       const exp = document.getElementById("export-csv-btn");
       if (exp) exp.addEventListener("click", exportJournalCsv);
+
+      appEl.querySelectorAll("[data-journal-status]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const stVal = btn.getAttribute("data-journal-status") || "";
+          state.journalStatus = state.journalStatus === stVal ? "" : stVal;
+          state.journalLimit = 30;
+          renderPreservingFocus();
+        });
+      });
+
+      const jMore = document.getElementById("journal-load-more");
+      if (jMore) {
+        jMore.addEventListener("click", () => {
+          state.journalLimit += 30;
+          renderPreservingFocus();
+        });
+      }
+
       const jq = document.getElementById("journal-q");
       const js = document.getElementById("journal-strat");
       const jst = document.getElementById("journal-status");
-      const rerenderJournal = () => {
-        const focusId = document.activeElement ? document.activeElement.id : null;
-        render();
-        if (focusId) {
-          const el = document.getElementById(focusId);
-          if (el && typeof el.focus === "function") {
-            el.focus();
-            if (typeof el.setSelectionRange === "function" && el.value) {
-              el.setSelectionRange(el.value.length, el.value.length);
-            }
-          }
-        }
-      };
-      if (jq) jq.addEventListener("input", () => { state.journalQ = jq.value; rerenderJournal(); });
-      if (js) js.addEventListener("change", () => { state.journalStrat = js.value; render(); });
-      if (jst) jst.addEventListener("change", () => { state.journalStatus = jst.value; render(); });
+      if (jq) jq.addEventListener("input", () => {
+        state.journalQ = jq.value;
+        state.journalLimit = 30;
+        renderPreservingFocus();
+      });
+      if (js) js.addEventListener("change", () => { state.journalStrat = js.value; state.journalLimit = 30; renderPreservingFocus(); });
+      if (jst) jst.addEventListener("change", () => { state.journalStatus = jst.value; state.journalLimit = 30; renderPreservingFocus(); });
     }
   }
 
   function render() {
     const route = parseRoute();
+    const routeKey = `${route.page}:${route.param || ""}`;
+    const routeChanged = routeKey !== prevRouteKey;
+    if (routeChanged) {
+      if (route.page === "strategie") state.stratTab = "live";
+      prevRouteKey = routeKey;
+      if (mastheadEl) mastheadEl.classList.remove("is-search-open");
+      if (mobileSearchBtn) mobileSearchBtn.setAttribute("aria-expanded", "false");
+    }
+
     document.querySelectorAll("#main-nav .nav-link").forEach((lnk) => {
+      lnk.classList.toggle("active", lnk.getAttribute("data-route") === route.page);
+    });
+    document.querySelectorAll("#mobile-tabbar .mobile-tab").forEach((lnk) => {
       lnk.classList.toggle("active", lnk.getAttribute("data-route") === route.page);
     });
 
@@ -1914,7 +2215,10 @@
     refreshBtn.addEventListener("click", () => checkForUpdates(true));
   }
 
-  window.addEventListener("hashchange", render);
+  window.addEventListener("hashchange", () => {
+    render();
+    window.scrollTo(0, 0);
+  });
   render();
 
   checkForUpdates(false);

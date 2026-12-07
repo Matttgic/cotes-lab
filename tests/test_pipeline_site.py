@@ -51,6 +51,8 @@ def test_site_echappement_script(tmp_path):
     construire_site(donnees, sortie)
     html = (sortie / "index.html").read_text(encoding="utf-8")
     assert "<\\/script>test" in html
+    assert 'id="mobile-tabbar"' in html
+    assert 'id="mobile-search-toggle"' in html
     assert (sortie / ".nojekyll").exists()
     assert (sortie / "app.js").exists()
     assert (sortie / "style.css").exists()
@@ -240,18 +242,46 @@ function makeEl(id = "") {
   };
 }
 
+let appButtons = {};
+const appEl = makeEl("app");
+appEl.querySelectorAll = (sel) => {
+  const m = /^\[([a-z0-9-]+)\]$/.exec(sel);
+  if (!m) return [];
+  const attr = m[1];
+  const re = new RegExp(`${attr}="([^"]+)"`, "g");
+  const list = [];
+  let match;
+  while ((match = re.exec(appEl.innerHTML)) !== null) {
+    const btn = makeEl();
+    btn.setAttribute(attr, match[1]);
+    list.push(btn);
+  }
+  appButtons[sel] = list;
+  return list;
+};
+
 const byId = {
-  "app": makeEl("app"),
+  "app": appEl,
+  "masthead": makeEl("masthead"),
   "theme-toggle": makeEl("theme-toggle"),
   "theme-label": makeEl("theme-label"),
+  "theme-icon": makeEl("theme-icon"),
   "cycle-ticker": makeEl("cycle-ticker"),
   "nav-opps-count": makeEl("nav-opps-count"),
+  "mobile-opps-count": makeEl("mobile-opps-count"),
+  "mobile-strat-link": makeEl("mobile-strat-link"),
+  "mobile-search-toggle": makeEl("mobile-search-toggle"),
   "refresh-btn": makeEl("refresh-btn"),
   "global-search-form": makeEl("global-search-form"),
   "global-search-input": makeEl("global-search-input"),
 };
 
 const navLinks = ["home", "strategie", "opportunites", "guide-france", "journal", "sante"].map((r) => {
+  const e = makeEl();
+  e.setAttribute("data-route", r);
+  return e;
+});
+const mobileTabs = ["home", "strategie", "opportunites", "journal", "guide-france"].map((r) => {
   const e = makeEl();
   e.setAttribute("data-route", r);
   return e;
@@ -287,8 +317,10 @@ const sandbox = {
     activeElement: null,
     visibilityState: "visible",
     getElementById(id) { return byId[id] || makeEl(id); },
+    querySelector() { return null; },
     querySelectorAll(sel) {
       if (sel === "#main-nav .nav-link") return navLinks;
+      if (sel === "#mobile-tabbar .mobile-tab") return mobileTabs;
       return [];
     },
     addEventListener(ev, fn) { (docListeners[ev] ||= []).push(fn); },
@@ -305,6 +337,12 @@ const sandbox = {
 };
 sandbox.window.document = sandbox.document;
 vm.runInNewContext(appCode, sandbox, { filename: "web/app.js" });
+
+function clickTab(sel, attr, val) {
+  const btn = (appButtons[sel] || []).find((b) => b.getAttribute(attr) === val);
+  if (!btn) throw new Error(`Bouton introuvable: ${sel} ${attr}=${val}`);
+  btn.trigger("click");
+}
 
 const routes = [
   "#/",
@@ -344,6 +382,14 @@ for (const h of routes) {
         throw new Error(`Texte erroné trouvé sur ${h}: ${interdit}`);
       }
     }
+    clickTab("[data-strat-tab]", "data-strat-tab", "historique");
+    if (!byId.app.innerHTML.includes("MARIA JOANA") || !byId.app.innerHTML.includes("bet-card")) {
+      throw new Error("Onglet historique stratégie non rendu");
+    }
+    clickTab("[data-strat-tab]", "data-strat-tab", "guide");
+    if (!byId.app.innerHTML.includes("pedago-card")) {
+      throw new Error("Onglet comprendre stratégie non rendu");
+    }
   }
   if (h === "#/strategie/mutualise_pmu_place") {
     for (const marker of ["Répartition par sous-signal : Betfair Exchange vs Chute PMU", "Top 3 payés", "IDAO DE TILLARD"]) {
@@ -359,6 +405,30 @@ for (const h of routes) {
       }
     }
   }
+  if (h === "#/guide-france") {
+    clickTab("[data-guide-tab]", "data-guide-tab", "comparatif");
+    if (!byId.app.innerHTML.includes("Bookmaker ANJ") || !byId.app.innerHTML.includes("bet-card")) {
+      throw new Error("Onglet comparatif guide non rendu");
+    }
+    clickTab("[data-guide-tab]", "data-guide-tab", "lexique");
+    if (!byId.app.innerHTML.includes("lexique-grid")) {
+      throw new Error("Onglet lexique guide non rendu");
+    }
+  }
+}
+
+// Vérifie aussi les 2 sous-onglets de #/
+clickTab("[data-home-tab]", "data-home-tab", "strategies");
+if (!byId.app.innerHTML.includes("strat-grid") || !byId.app.innerHTML.includes("strat-card")) {
+  throw new Error("Onglet 9 stratégies de la home non rendu");
+}
+clickTab("[data-home-tab]", "data-home-tab", "radar");
+if (!byId.app.innerHTML.includes("opp-card")) {
+  throw new Error("Onglet En direct de la home non rendu");
+}
+clickTab("[data-home-tab]", "data-home-tab", "regles");
+if (!byId.app.innerHTML.includes("settled-feed")) {
+  throw new Error("Retour onglet Derniers réglés de la home non rendu");
 }
 """
     proc = subprocess.run(
