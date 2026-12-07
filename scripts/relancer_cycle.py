@@ -12,7 +12,7 @@ import time
 
 WORKFLOW = "cycle.yml"
 MARGE_S = 30
-INTERVALLE_DEFAUT_S = 900
+INTERVALLE_DEFAUT_S = 600
 FANTOME_MINUTES = 3
 DELAIS_RETRY = (20, 40, 60, 80, 100)
 
@@ -391,7 +391,7 @@ def relancer(
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="Relance automatique du cycle 15 min.")
+    parser = argparse.ArgumentParser(description="Relance automatique du cycle 10 min.")
     parser.add_argument("--depot", default=None)
     parser.add_argument("--debut", type=int, default=None)
     parser.add_argument("--intervalle", type=int, default=None)

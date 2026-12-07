@@ -50,11 +50,11 @@ jobs:
           derniere=$(jq -r '[.[] | select(.conclusion != "startup_failure" and .conclusion != "cancelled") | .createdAt] | max // empty' <<<"$executions")
           if [ -n "$derniere" ]; then
             age=$((maintenant - $(date -u -d "$derniere" +%s)))
-            if [ "$age" -lt 1200 ]; then
-              echo "Dernier cycle lancé il y a ${age}s (< 20 min) : délai normal."
+            if [ "$age" -lt 900 ]; then
+              echo "Dernier cycle lancé il y a ${age}s (< 15 min) : délai normal."
               exit 0
             fi
           fi
 
-          echo "Aucun cycle actif et dernier lancement >= 20 min : relance de secours."
+          echo "Aucun cycle actif et dernier lancement >= 15 min : relance de secours."
           gh workflow run cycle.yml --repo "$DEPOT" --ref "$BRANCHE"

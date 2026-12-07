@@ -19,6 +19,25 @@ ESPN_SCOREBOARDS = {
     "tennis": ["tennis/atp", "tennis/wta"],
 }
 
+LIVESCORE_SPORTS = {
+    "football": "soccer",
+    "basket": "basketball",
+    "hockey": "hockey",
+    "tennis": "tennis",
+}
+
+_LS_FINIS_PAR_SPORT = {
+    "football": {"FT", "AET", "AP"},
+    "basket": {"FT", "OT", "AOT"},
+    "hockey": {"FT", "OT", "AOT", "AP", "SO"},
+    "tennis": {"FT", "AET"},
+}
+
+_LS_RETIRED = {
+    "RET.", "RET", "WO", "W.O.", "CANC.", "CANC",
+    "POSTP.", "POSTP", "ABAND.", "ABAND", "AW", "AWRD.",
+}
+
 
 def _fetch_espn_scoreboard(
     http: HttpClient,
@@ -94,6 +113,7 @@ def _extraire_scores_espn(ev: dict, sport: str) -> dict | None:
         s_dom, s_ext = sets_gagnes_dom, sets_gagnes_ext
 
     return {
+        "source": "espn",
         "event_id": str(ev.get("id") or ""),
         "path": ev.get("_espn_path", ""),
         "domicile": dom,
@@ -142,6 +162,139 @@ def _trouver_match_espn(
             if not sc or not sc["domicile"] or not sc["exterieur"]:
                 continue
             ok, inv = memes_matchs(dom, ext, debut_iso, sc["domicile"], sc["exterieur"], sc["debut"], seuil=0.72, tolerance_heures=12.0)
+            if ok:
+                return sc, inv
+    return None, False
+
+
+def _int_ou_none(val: Any) -> int | None:
+    if val is None or isinstance(val, bool):
+        return None
+    try:
+        return int(float(val))
+    except (TypeError, ValueError):
+        return None
+
+
+def _fetch_livescore_date(
+    http: HttpClient,
+    cache: dict[tuple[str, str], list[dict]],
+    sport: str,
+    date_yyyymmdd: str,
+) -> list[dict]:
+    cle = (sport, date_yyyymmdd)
+    if cle in cache:
+        return cache[cle]
+    ls_sport = LIVESCORE_SPORTS.get(sport)
+    if not ls_sport:
+        cache[cle] = []
+        return []
+    code, doc, _h, err = http.get_json(
+        f"https://prod-public-api.livescore.com/v1/api/app/date/{ls_sport}/{date_yyyymmdd}/0",
+        params={"locale": "en"},
+        timeout=10.0,
+    )
+    if err or code != 200 or not isinstance(doc, dict):
+        cache[cle] = []
+        return []
+    events: list[dict] = []
+    for stage in doc.get("Stages") or []:
+        if not isinstance(stage, dict):
+            continue
+        for ev in stage.get("Events") or []:
+            if isinstance(ev, dict):
+                events.append(ev)
+    cache[cle] = events
+    return events
+
+
+def _extraire_scores_livescore(ev: dict, sport: str) -> dict | None:
+    eps_up = str(ev.get("Eps") or "").strip().upper()
+    retired = eps_up in _LS_RETIRED
+    completed = eps_up in _LS_FINIS_PAR_SPORT.get(sport, {"FT"})
+    if not completed and not retired:
+        return None
+
+    dom = str(((ev.get("T1") or [{}])[0]).get("Nm") or "").strip()
+    ext = str(((ev.get("T2") or [{}])[0]).get("Nm") or "").strip()
+    if not dom or not ext:
+        return None
+
+    esd_raw = str(ev.get("Esd") or "").strip()
+    debut_iso = None
+    if len(esd_raw) >= 14 and esd_raw[:14].isdigit():
+        try:
+            debut_iso = datetime.strptime(esd_raw[:14], "%Y%m%d%H%M%S").replace(tzinfo=timezone.utc).isoformat()
+        except ValueError:
+            debut_iso = None
+
+    tr1, tr2 = _int_ou_none(ev.get("Tr1")), _int_ou_none(ev.get("Tr2"))
+    tr1_or, tr2_or = _int_ou_none(ev.get("Tr1OR")), _int_ou_none(ev.get("Tr2OR"))
+
+    s_dom = s_ext = None
+    sets_dom: list[int] = []
+    sets_ext: list[int] = []
+
+    if sport == "football":
+        if tr1_or is not None and tr2_or is not None:
+            s_dom, s_ext = tr1_or, tr2_or
+        else:
+            s_dom, s_ext = tr1, tr2
+    elif sport in ("basket", "hockey"):
+        s_dom, s_ext = tr1, tr2
+    elif sport == "tennis":
+        for i in range(1, 6):
+            s1 = _int_ou_none(ev.get(f"Tr1S{i}"))
+            s2 = _int_ou_none(ev.get(f"Tr2S{i}"))
+            if s1 is not None and s2 is not None:
+                sets_dom.append(s1)
+                sets_ext.append(s2)
+        if sets_dom and sets_ext:
+            s_dom = sum(1 for a, b in zip(sets_dom, sets_ext) if a > b)
+            s_ext = sum(1 for a, b in zip(sets_dom, sets_ext) if b > a)
+        else:
+            s_dom, s_ext = tr1, tr2
+    else:
+        s_dom, s_ext = tr1, tr2
+
+    return {
+        "source": "livescore",
+        "event_id": str(ev.get("Eid") or ""),
+        "path": "",
+        "domicile": dom,
+        "exterieur": ext,
+        "debut": debut_iso,
+        "s_dom": s_dom,
+        "s_ext": s_ext,
+        "s_dom_reg": tr1_or,
+        "s_ext_reg": tr2_or,
+        "sets_dom": sets_dom,
+        "sets_ext": sets_ext,
+        "retired": retired,
+        "status_name": eps_up,
+    }
+
+
+def _trouver_match_livescore(
+    http: HttpClient,
+    ls_cache: dict,
+    sport: str,
+    dom: str,
+    ext: str,
+    debut_iso: str | None,
+) -> tuple[dict | None, bool]:
+    deb_dt = instant_utc(debut_iso) or datetime.now(timezone.utc)
+    for delta_j in (0, -1, 1):
+        d_str = (deb_dt + timedelta(days=delta_j)).strftime("%Y%m%d")
+        for ev in _fetch_livescore_date(http, ls_cache, sport, d_str):
+            sc = _extraire_scores_livescore(ev, sport)
+            if not sc or not sc["domicile"] or not sc["exterieur"]:
+                continue
+            ok, inv = memes_matchs(
+                dom, ext, debut_iso,
+                sc["domicile"], sc["exterieur"], sc["debut"],
+                seuil=0.72, tolerance_heures=12.0,
+            )
             if ok:
                 return sc, inv
     return None, False
@@ -202,7 +355,17 @@ def _stat_joueur_espn(summary: dict, joueur: str, stat: str, sport: str) -> tupl
     }
     wanted_labels = col_map.get(stat, ())
 
+    equipes_completes = 0
     for team_blk in players_blocks:
+        avec_stats = 0
+        for stat_grp in team_blk.get("statistics") or []:
+            for ath_row in stat_grp.get("athletes") or []:
+                st_vals = ath_row.get("stats") or []
+                if any(str(v).strip() not in ("", "--", "-") for v in st_vals):
+                    avec_stats += 1
+        if avec_stats >= 5:
+            equipes_completes += 1
+
         for stat_grp in team_blk.get("statistics") or []:
             labels = [str(x).upper() for x in (stat_grp.get("labels") or stat_grp.get("names") or [])]
             idx = None
@@ -217,15 +380,22 @@ def _stat_joueur_espn(summary: dict, joueur: str, stat: str, sport: str) -> tupl
                 if ath_row.get("didNotPlay"):
                     return None, True
                 stats = ath_row.get("stats") or []
+                if not stats:
+                    return None, True
                 if idx is None or idx >= len(stats):
                     return None, False
-                raw = str(stats[idx])
+                raw = str(stats[idx]).strip()
+                if raw in ("", "--", "-"):
+                    return None, True
                 if "-" in raw and stat == "ThreePoints":
                     raw = raw.split("-", 1)[0]
                 try:
                     return float(raw), False
                 except ValueError:
                     return None, False
+
+    if equipes_completes >= 2:
+        return None, True
     return None, False
 
 
@@ -234,6 +404,7 @@ def _evaluer_jambe(
     http: HttpClient,
     sb_cache: dict,
     sum_cache: dict,
+    ls_cache: dict | None = None,
 ) -> str | None:
     """Retourne 'gagne', 'perdu', 'rembourse' ou None si pas encore terminé."""
     sport = str(leg.get("sport") or "")
@@ -241,10 +412,20 @@ def _evaluer_jambe(
     ext = str(leg.get("exterieur") or "")
     debut_iso = leg.get("debut")
     deb_dt = instant_utc(debut_iso)
-    if deb_dt and (datetime.now(timezone.utc) - deb_dt).total_seconds() < 5400:
+    delai_min_s = 1800 if sport == "tennis" else 3600
+    if deb_dt and (datetime.now(timezone.utc) - deb_dt).total_seconds() < delai_min_s:
         return None
 
     sc, inv = _trouver_match_espn(http, sb_cache, sport, dom, ext, debut_iso)
+    if not sc:
+        sc, inv = _trouver_match_livescore(
+            http,
+            ls_cache if ls_cache is not None else {},
+            sport,
+            dom,
+            ext,
+            debut_iso,
+        )
     if not sc:
         return None
 
@@ -259,7 +440,7 @@ def _evaluer_jambe(
     s_dom, s_ext = sc["s_dom"], sc["s_ext"]
     if s_dom is None or s_ext is None:
         return None
-    # Rétablit l'orientation DOM/EXT du pari si ESPN est inversé
+    # Rétablit l'orientation DOM/EXT du pari si la source est inversée
     hd, ad = (s_ext, s_dom) if inv else (s_dom, s_ext)
     tot = hd + ad
     btts = hd >= 1 and ad >= 1
@@ -269,12 +450,15 @@ def _evaluer_jambe(
     ligne = leg.get("ligne")
 
     if marche == "RESULTAT_1N2":
+        h_1n2, a_1n2 = hd, ad
+        if sport == "hockey" and sc.get("s_dom_reg") is not None and sc.get("s_ext_reg") is not None:
+            h_1n2, a_1n2 = (sc["s_ext_reg"], sc["s_dom_reg"]) if inv else (sc["s_dom_reg"], sc["s_ext_reg"])
         if issue == "DOM":
-            return "gagne" if hd > ad else "perdu"
+            return "gagne" if h_1n2 > a_1n2 else "perdu"
         if issue == "NUL":
-            return "gagne" if hd == ad else "perdu"
+            return "gagne" if h_1n2 == a_1n2 else "perdu"
         if issue == "EXT":
-            return "gagne" if ad > hd else "perdu"
+            return "gagne" if a_1n2 > h_1n2 else "perdu"
 
     if marche == "VAINQUEUR":
         if hd == ad:
@@ -340,6 +524,8 @@ def _evaluer_jambe(
         victoire = (hd > ad) if issue == "DOM" else (ad > hd)
         if victoire:
             return "gagne"
+        if sc.get("source", "espn") != "espn":
+            return None
         summary = _fetch_espn_summary(http, sum_cache, sc["path"], sc["event_id"])
         is_home_espn = (issue == "DOM" and not inv) or (issue == "EXT" and inv)
         mene2 = _a_mene_de_2_buts(summary, is_home_espn)
@@ -361,6 +547,8 @@ def _evaluer_jambe(
             return "gagne" if ((issue == "PLUS" and s1 > ligne) or (issue == "MOINS" and s1 < ligne)) else "perdu"
 
     if marche.startswith("JOUEUR:"):
+        if sc.get("source", "espn") != "espn":
+            return None
         stat = marche.split(":", 1)[1]
         joueur = str(leg.get("joueur") or "")
         summary = _fetch_espn_summary(http, sum_cache, sc["path"], sc["event_id"])
@@ -412,6 +600,7 @@ def regler_paris(
     client = http or HttpClient(timeout=10.0)
     sb_cache: dict[tuple[str, str], list[dict]] = {}
     sum_cache: dict[str, dict] = {}
+    ls_cache: dict[tuple[str, str], list[dict]] = {}
     turf_cache: dict[tuple[str, int, int], dict | None] = {}
 
     fdj_index = {
@@ -496,7 +685,7 @@ def regler_paris(
         # 2. PMU Turf
         if tp == "pmu_turf":
             dep_dt = instant_utc(p.get("debut"))
-            if dep_dt and (maintenant_dt - dep_dt).total_seconds() < 900:
+            if dep_dt and (maintenant_dt - dep_dt).total_seconds() < 300:
                 out.append(p)
                 continue
             cle_t = (str(p.get("date_pmu") or ""), int(p.get("reunion") or 0), int(p.get("course") or 0))
@@ -515,6 +704,9 @@ def regler_paris(
                 continue
             num_s = str(p.get("cheval_num") or "")
             table = rap["simple_gagnant"] if p.get("marche") == "SIMPLE_GAGNANT" else rap["simple_place"]
+            if not table:
+                out.append(p)
+                continue
             if num_s in table:
                 cote_def = float(table[num_s])
                 p["cote_cloture"] = cote_def
@@ -531,7 +723,7 @@ def regler_paris(
         # 3. Combiné multi-jambes (Combo Booster / SGP)
         if tp == "combo":
             legs = p.get("legs") or []
-            res_legs = [_evaluer_jambe(lg, client, sb_cache, sum_cache) for lg in legs]
+            res_legs = [_evaluer_jambe(lg, client, sb_cache, sum_cache, ls_cache=ls_cache) for lg in legs]
             if any(r == "perdu" for r in res_legs):
                 p["statut"] = "perdu"
                 p["profit"] = round(-float(p["mise"]), 2)
@@ -561,7 +753,7 @@ def regler_paris(
         if p.get("marche") == "OUTRIGHT":
             out.append(p)
             continue
-        res = _evaluer_jambe(p, client, sb_cache, sum_cache)
+        res = _evaluer_jambe(p, client, sb_cache, sum_cache, ls_cache=ls_cache)
         if res == "gagne":
             p["statut"] = "gagne"
             p["profit"] = round(float(p["mise"]) * (float(p["cote"]) - 1.0), 2)

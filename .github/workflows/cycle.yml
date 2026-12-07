@@ -6,9 +6,9 @@ on:
   workflow_dispatch:
     inputs:
       intervalle_s:
-        description: "Intervalle avant la prochaine relance en secondes (défaut 900 = 15 min)"
+        description: "Intervalle avant la prochaine relance en secondes (défaut 600 = 10 min)"
         required: false
-        default: "900"
+        default: "600"
         type: string
 
 permissions: {}
@@ -113,12 +113,12 @@ jobs:
         with:
           sparse-checkout: scripts/relancer_cycle.py
           sparse-checkout-cone-mode: false
-      - name: Relancer le cycle dans 15 minutes
+      - name: Relancer le cycle dans 10 minutes
         env:
           GH_TOKEN: ${{ github.token }}
           DEPOT: ${{ github.repository }}
           DEBUT: ${{ needs.cycle.outputs.debut }}
-          INTERVALLE_S: ${{ inputs.intervalle_s || '900' }}
+          INTERVALLE_S: ${{ inputs.intervalle_s || '600' }}
           COLLECTE_AUTO: ${{ vars.COLLECTE_AUTO }}
           REF: ${{ github.ref_name }}
           RUN_ID: ${{ github.run_id }}
