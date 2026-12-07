@@ -1,5 +1,110 @@
 [
  {
+  "id": "combo_freebets_outrights|COMBO4|2026-12-07|2546fe618e",
+  "strategie": "combo_freebets_outrights",
+  "type_pari": "combo",
+  "sport": "multi",
+  "ligue": "Combo Booster 4 matchs",
+  "match_nom": "Combo 4 sélections (+10%)",
+  "domicile": "Prievidza",
+  "exterieur": "+3 matchs",
+  "debut": "2026-12-08T19:00:00+00:00",
+  "bookmaker": "OlyBet (Combo Booster)",
+  "marche": "COMBO_BOOSTER",
+  "periode": "MATCH",
+  "ligne": 4.0,
+  "issue": "4LEGS",
+  "legs": [
+   {
+    "sport": "basket",
+    "ligue": "Coupe d'Europe FIBA",
+    "match_id": "olybet|31748392",
+    "pin_match_id": "pinnacle|1641491564",
+    "domicile": "Prievidza",
+    "exterieur": "Benfica",
+    "debut": "2026-12-08T18:00:00+00:00",
+    "marche": "HANDICAP",
+    "periode": "MATCH",
+    "ligne": 2.5,
+    "issue": "DOM",
+    "cote": 2.0,
+    "proba_juste": 0.548269,
+    "ev_simple": 0.09653800000000001
+   },
+   {
+    "sport": "basket",
+    "ligue": "Ligue des Champions",
+    "match_id": "olybet|31673269",
+    "pin_match_id": "pinnacle|1641491567",
+    "domicile": "Rasta Vechta",
+    "exterieur": "Cholet Basket",
+    "debut": "2026-12-08T18:00:00+00:00",
+    "marche": "HANDICAP",
+    "periode": "MATCH",
+    "ligne": -2.5,
+    "issue": "EXT",
+    "cote": 1.96,
+    "proba_juste": 0.556259,
+    "ev_simple": 0.09026763999999998
+   },
+   {
+    "sport": "basket",
+    "ligue": "Championnat Elite 2",
+    "match_id": "olybet|31727397",
+    "pin_match_id": "pinnacle|1641502028",
+    "domicile": "Caen Basket Calvados",
+    "exterieur": "Hermine Nantes Atlantique",
+    "debut": "2026-12-08T19:00:00+00:00",
+    "marche": "HANDICAP",
+    "periode": "MATCH",
+    "ligne": 2.5,
+    "issue": "DOM",
+    "cote": 1.98,
+    "proba_juste": 0.541882,
+    "ev_simple": 0.07292635999999986
+   },
+   {
+    "sport": "basket",
+    "ligue": "Championnat Elite 2",
+    "match_id": "olybet|31727393",
+    "pin_match_id": "pinnacle|1641717617",
+    "domicile": "Beliers de Kemper Ujap Quimper",
+    "exterieur": "Rouen Métropole Basket",
+    "debut": "2026-12-08T19:00:00+00:00",
+    "marche": "HANDICAP",
+    "periode": "MATCH",
+    "ligne": 2.0,
+    "issue": "DOM",
+    "cote": 1.67,
+    "proba_juste": 0.608025,
+    "ev_simple": 0.015401750000000103
+   }
+  ],
+  "bonus_pct": 0.1,
+  "selection": "Prievidza(DOM@2.0) + Rasta Vechta(EXT@1.96) + Caen Basket Calvados(DOM@1.98) + Beliers de Kemper Ujap Quimper(DOM@1.67)",
+  "cote": 14.16,
+  "proba_juste": 0.10048,
+  "cote_juste": 9.95,
+  "ev": 0.4227,
+  "mise": 3.18,
+  "statut": "en_cours",
+  "profit": null,
+  "detecte_le": "2026-12-07T18:12:45+00:00",
+  "note": "Cote brute 12.96 -> 14.16 (+10% cash)",
+  "comparaison_books": [
+   {
+    "bookmaker": "OlyBet (Combo Booster)",
+    "cote": 14.16,
+    "ev": 0.4227
+   },
+   {
+    "bookmaker": "Vbet (Combo Booster)",
+    "cote": 13.28,
+    "ev": 0.36
+   }
+  ]
+ },
+ {
   "id": "mutualise_fdj|wina|7004294|1222121",
   "strategie": "mutualise_fdj",
   "type_pari": "grille_winamax",
@@ -394,12 +499,14 @@
   "cote_juste": 3.12,
   "ev": 0.536,
   "mise": 13.84,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "gagne",
+  "profit": 29.06,
   "detecte_le": "2026-12-07T17:43:41+00:00",
   "note": "Betfair Exchange 3.12 (liq 597 €) vs PMU 4.8 | Harville Placé=50.6%",
   "betfair_cote": 3.12,
-  "betfair_matched": 598.0
+  "betfair_matched": 598.0,
+  "cote_cloture": 3.1,
+  "regle_le": "2026-12-07T18:12:45+00:00"
  },
  {
   "id": "mutualise_fdj|wina|7004292|N1221N1",

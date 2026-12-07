@@ -1,11 +1,11 @@
 {
  "global": {
-  "nb_paris": 154,
-  "nb_regles": 23,
+  "nb_paris": 155,
+  "nb_regles": 24,
   "nb_en_cours": 131,
-  "mises_totales": 179.05,
-  "gain_net": -12.57,
-  "roi": -0.0702
+  "mises_totales": 192.89,
+  "gain_net": 16.49,
+  "roi": 0.0855
  },
  "strategies": [
   {
@@ -46,21 +46,21 @@
    "description": "Surcotes Betfair Exchange WIN (toutes réunions, ≥ 250 €) et chutes tardives R1–R5 (≤ 15 min avant départ).",
    "limitation_anj": "Nulle (jeu mutualisé)",
    "nb_paris": 17,
-   "nb_regles": 16,
-   "nb_decides": 16,
-   "nb_en_cours": 1,
-   "mises_totales": 122.08,
-   "gain_net": 13.31,
-   "bankroll_actuelle": 1013.31,
-   "roi": 0.109,
+   "nb_regles": 17,
+   "nb_decides": 17,
+   "nb_en_cours": 0,
+   "mises_totales": 135.92,
+   "gain_net": 42.37,
+   "bankroll_actuelle": 1042.37,
+   "roi": 0.3117,
    "ev_moyenne": 0.2696,
-   "gagnes_reels": 6,
-   "gagnes_attendus": 5.27,
-   "brier_score": 0.2409,
-   "z_score": 0.25,
-   "p_value": 0.8038,
-   "clv_moyenne": -0.0184,
-   "nb_clv": 6,
+   "gagnes_reels": 7,
+   "gagnes_attendus": 5.59,
+   "brier_score": 0.2539,
+   "z_score": 0.71,
+   "p_value": 0.4799,
+   "clv_moyenne": 0.0626,
+   "nb_clv": 7,
    "statut": "En collecte",
    "courbe": [
     {
@@ -147,6 +147,11 @@
      "t": "2026-12-07T17:43",
      "bankroll": 1013.31,
      "profit_cumule": 13.31
+    },
+    {
+     "t": "2026-12-07T18:12",
+     "bankroll": 1042.37,
+     "profit_cumule": 42.37
     }
    ]
   },
@@ -372,15 +377,15 @@
    "categorie": "Ingénierie",
    "description": "Combo Booster dédoublonné par match actif (5 books FR), conversion Freebets Exact Score et Outrights Polymarket.",
    "limitation_anj": "Très faible (combinés) / Moyenne",
-   "nb_paris": 2,
+   "nb_paris": 3,
    "nb_regles": 1,
    "nb_decides": 1,
-   "nb_en_cours": 1,
+   "nb_en_cours": 2,
    "mises_totales": 10.0,
    "gain_net": -10.0,
    "bankroll_actuelle": 990.0,
    "roi": -1.0,
-   "ev_moyenne": 0.1753,
+   "ev_moyenne": 0.2578,
    "gagnes_reels": 0,
    "gagnes_attendus": 0.13,
    "brier_score": 0.0169,
