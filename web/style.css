@@ -430,6 +430,9 @@ button, input, select {
   border-radius: var(--radius);
   padding: 16px 18px;
   box-shadow: var(--shadow);
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
 }
 
 /* ---------- Horizontal Scroll Rails & Segmented Tabs ---------- */
@@ -441,13 +444,14 @@ button, input, select {
 
 .seg-tabs {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 4px;
   background: var(--surface-alt);
   border: 1px solid var(--rule);
   border-radius: var(--radius);
   padding: 4px;
   margin-bottom: 16px;
+  max-width: 100%;
 }
 
 .seg-tab {
@@ -457,6 +461,7 @@ button, input, select {
   border-radius: var(--radius-sm);
   padding: 9px 12px;
   min-height: 40px;
+  min-width: 0;
   font-size: 13.5px;
   font-weight: 600;
   color: var(--ink-soft);
@@ -505,7 +510,7 @@ button, input, select {
 
 .kpi-ledger {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 10px;
 }
 
@@ -564,6 +569,8 @@ button, input, select {
   padding: 18px 20px;
   box-shadow: var(--shadow);
   margin-bottom: 16px;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .cockpit-head {
@@ -572,6 +579,11 @@ button, input, select {
   align-items: flex-start;
   gap: 14px;
   flex-wrap: wrap;
+}
+
+.cockpit-head > * {
+  min-width: 0;
+  max-width: 100%;
 }
 
 .cockpit-pnl-row {
@@ -596,9 +608,12 @@ button, input, select {
   flex-direction: column;
   align-items: flex-end;
   gap: 5px;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .cockpit-last-move {
+  display: block;
   font-size: 12px;
   padding: 4px 9px;
   background: var(--bg);
@@ -1285,8 +1300,9 @@ button, input, select {
 /* ---------- Opp Cards / EP+2 / Turf ---------- */
 .opps-list {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
   gap: 12px;
+  max-width: 100%;
 }
 
 .opp-card {
@@ -1298,6 +1314,14 @@ button, input, select {
   flex-direction: column;
   gap: 9px;
   box-shadow: var(--shadow);
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.opp-card > * {
+  min-width: 0;
+  max-width: 100%;
 }
 
 .opp-head {
@@ -1309,9 +1333,9 @@ button, input, select {
 
 .opp-ev-pill {
   font-family: var(--font-mono);
-  font-size: 13.5px;
+  font-size: 13px;
   font-weight: 700;
-  padding: 4px 9px;
+  padding: 4px 8px;
   border-radius: var(--radius-sm);
   background: var(--turf-bg);
   color: var(--turf);
@@ -1333,11 +1357,12 @@ button, input, select {
   background: var(--surface-alt);
   border-left: 3px solid var(--rule-strong);
   border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  overflow-wrap: anywhere;
 }
 
 .opp-numbers {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 8px;
   background: var(--bg);
   border: 1px solid var(--rule);
@@ -1661,11 +1686,11 @@ button, input, select {
 
 /* ---------- Responsive (Tablet & Mobile Ergonomics) ---------- */
 @media (max-width: 960px) {
-  .pedago-grid { grid-template-columns: 1fr; }
-  .two-col { grid-template-columns: 1fr; }
-  .cockpit-kpis { grid-template-columns: repeat(2, 1fr); }
-  .kpi-ledger { grid-template-columns: repeat(2, 1fr); }
-  .cockpit-meta-right { align-items: flex-start; }
+  .pedago-grid { grid-template-columns: minmax(0, 1fr); }
+  .two-col { grid-template-columns: minmax(0, 1fr); }
+  .cockpit-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .kpi-ledger { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cockpit-meta-right { align-items: flex-start; width: 100%; }
 }
 
 @media (max-width: 760px) {
@@ -1693,13 +1718,15 @@ button, input, select {
   }
 
   .brand {
-    gap: 9px;
+    gap: 7px;
+    flex: 1 1 auto;
+    min-width: 0;
   }
 
   .brand-mark {
-    width: 32px;
-    height: 32px;
-    font-size: 14px;
+    width: 28px;
+    height: 28px;
+    font-size: 13px;
   }
 
   .brand-kicker {
@@ -1707,12 +1734,16 @@ button, input, select {
   }
 
   .brand-title {
-    font-size: 19px;
+    font-size: 16px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 
   .masthead-tools {
-    gap: 6px;
+    gap: 5px;
     flex-wrap: nowrap;
+    flex-shrink: 0;
   }
 
   .search-box {
@@ -1739,9 +1770,10 @@ button, input, select {
   }
 
   .status-ticker {
-    padding: 5px 8px;
+    padding: 4px 7px;
     font-size: 11px;
-    min-height: 34px;
+    min-height: 32px;
+    gap: 5px;
   }
 
   #theme-label {
@@ -1751,8 +1783,8 @@ button, input, select {
   #theme-toggle,
   .btn-icon,
   .btn-refresh {
-    width: 34px;
-    min-height: 34px;
+    width: 32px;
+    min-height: 32px;
     padding: 0;
   }
 
@@ -1763,7 +1795,7 @@ button, input, select {
 
   .mobile-tabbar {
     display: grid;
-    grid-template-columns: repeat(5, 1fr);
+    grid-template-columns: repeat(5, minmax(0, 1fr));
     position: fixed;
     left: 0;
     right: 0;
@@ -1825,6 +1857,7 @@ button, input, select {
     scrollbar-width: none;
     -webkit-overflow-scrolling: touch;
     padding-bottom: 2px;
+    max-width: 100%;
   }
 
   .momentum-strip {
@@ -1834,9 +1867,21 @@ button, input, select {
   }
 
   .seg-tab {
-    padding: 8px 6px;
-    font-size: 12px;
+    padding: 8px 4px;
+    font-size: 11.5px;
     gap: 4px;
+  }
+
+  .seg-count {
+    padding: 1px 5px;
+    font-size: 10px;
+  }
+
+  .opps-list,
+  .strat-grid,
+  .lexique-grid,
+  .sources-grid {
+    grid-template-columns: minmax(0, 1fr);
   }
 
   /* Desktop table -> mobile card stack */
@@ -1891,12 +1936,12 @@ button, input, select {
   }
 
   .cockpit-kpis {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 8px;
   }
 
   .kpi-ledger {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 8px;
   }
 
@@ -1909,32 +1954,33 @@ button, input, select {
   }
 
   .opps-list {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .strat-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   /* Keep 3 columns for Cote / Juste / Mise even on 360px screens */
   .opp-numbers {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 6px;
     padding: 8px 9px;
   }
 
   .bet-card-grid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .settled-row {
-    grid-template-columns: auto 1fr auto;
+    grid-template-columns: 78px minmax(0, 1fr) auto;
     gap: 10px;
     padding: 10px 4px;
   }
 
   .settled-delta-col {
-    min-width: 78px;
+    min-width: 0;
+    width: 78px;
   }
 
   .settled-badge {

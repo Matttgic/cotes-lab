@@ -448,9 +448,9 @@
             </div>
           </details>` : ""}
 
-        ${compact ? `<div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
-          <span class="small muted mono" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(o.note)}</span>
-          <a class="small" style="font-weight:700;color:var(--terracotta);white-space:nowrap" href="#/strategie/${esc(o.strategie)}">Fiche →</a>
+        ${compact ? `<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;min-width:0;max-width:100%">
+          <span class="small muted mono" style="min-width:0;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(o.note)}</span>
+          <a class="small" style="font-weight:700;color:var(--terracotta);white-space:nowrap;flex-shrink:0" href="#/strategie/${esc(o.strategie)}">Fiche →</a>
         </div>` : ""}
       </article>`;
   }
