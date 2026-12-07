@@ -1,11 +1,11 @@
 {
  "global": {
-  "nb_paris": 656,
-  "nb_regles": 405,
-  "nb_en_cours": 251,
-  "mises_totales": 1595.02,
-  "gain_net": 85.99,
-  "roi": 0.0539
+  "nb_paris": 658,
+  "nb_regles": 416,
+  "nb_en_cours": 242,
+  "mises_totales": 1896.87,
+  "gain_net": 133.97,
+  "roi": 0.0706
  },
  "strategies": [
   {
@@ -14,15 +14,15 @@
    "categorie": "Mutualisé",
    "description": "Grilles FDJ Loto Foot et Winamax (7/9/12) ciblées sur pactoles, reports et ratios contrariens Pinnacle vs public.",
    "limitation_anj": "Nulle (jeu mutualisé)",
-   "nb_paris": 324,
+   "nb_paris": 326,
    "nb_regles": 176,
    "nb_decides": 176,
-   "nb_en_cours": 148,
+   "nb_en_cours": 150,
    "mises_totales": 176.0,
    "gain_net": -128.14,
    "bankroll_actuelle": 871.86,
    "roi": -0.7281,
-   "ev_moyenne": 5.0345,
+   "ev_moyenne": 5.0064,
    "gagnes_reels": 1,
    "gagnes_attendus": 0.03,
    "brier_score": 0.0057,
@@ -1359,19 +1359,19 @@
    "description": "Consensus FanDuel + DraftKings + Pinnacle, 1 seul pari/joueur, interpolation NegBin recalibrée ±2 et détection forfaits NBA.",
    "limitation_anj": "Faible à moyenne",
    "nb_paris": 36,
-   "nb_regles": 16,
-   "nb_decides": 16,
-   "nb_en_cours": 20,
-   "mises_totales": 489.92,
-   "gain_net": 160.11,
-   "bankroll_actuelle": 1160.11,
-   "roi": 0.3268,
+   "nb_regles": 26,
+   "nb_decides": 26,
+   "nb_en_cours": 10,
+   "mises_totales": 789.74,
+   "gain_net": 210.12,
+   "bankroll_actuelle": 1210.12,
+   "roi": 0.2661,
    "ev_moyenne": 0.1973,
-   "gagnes_reels": 14,
-   "gagnes_attendus": 12.85,
-   "brier_score": 0.1114,
-   "z_score": 1.83,
-   "p_value": 0.0678,
+   "gagnes_reels": 22,
+   "gagnes_attendus": 20.86,
+   "brier_score": 0.1251,
+   "z_score": 1.9,
+   "p_value": 0.0569,
    "clv_moyenne": null,
    "nb_clv": 0,
    "statut": "En collecte",
@@ -1460,6 +1460,56 @@
      "t": "2026-12-07T00:27",
      "bankroll": 1160.11,
      "profit_cumule": 160.11
+    },
+    {
+     "t": "2026-12-07T01:40",
+     "bankroll": 1174.48,
+     "profit_cumule": 174.48
+    },
+    {
+     "t": "2026-12-07T01:40",
+     "bankroll": 1186.35,
+     "profit_cumule": 186.35
+    },
+    {
+     "t": "2026-12-07T01:40",
+     "bankroll": 1155.11,
+     "profit_cumule": 155.11
+    },
+    {
+     "t": "2026-12-07T01:40",
+     "bankroll": 1123.87,
+     "profit_cumule": 123.87
+    },
+    {
+     "t": "2026-12-07T01:40",
+     "bankroll": 1137.62,
+     "profit_cumule": 137.62
+    },
+    {
+     "t": "2026-12-07T01:40",
+     "bankroll": 1147.35,
+     "profit_cumule": 147.35
+    },
+    {
+     "t": "2026-12-07T01:40",
+     "bankroll": 1159.22,
+     "profit_cumule": 159.22
+    },
+    {
+     "t": "2026-12-07T01:40",
+     "bankroll": 1176.09,
+     "profit_cumule": 176.09
+    },
+    {
+     "t": "2026-12-07T01:40",
+     "bankroll": 1192.33,
+     "profit_cumule": 192.33
+    },
+    {
+     "t": "2026-12-07T01:40",
+     "bankroll": 1210.12,
+     "profit_cumule": 210.12
     }
    ]
   },
@@ -1470,19 +1520,19 @@
    "description": "Meilleure cote FR sur Early Payout +2 buts (Winamax, Betclic, OlyBet, Vbet) et Abandon Tennis (Super Sub non référencé coupé).",
    "limitation_anj": "Faible",
    "nb_paris": 216,
-   "nb_regles": 142,
-   "nb_decides": 142,
-   "nb_en_cours": 74,
-   "mises_totales": 423.34,
-   "gain_net": -141.66,
-   "bankroll_actuelle": 858.34,
-   "roi": -0.3346,
+   "nb_regles": 143,
+   "nb_decides": 143,
+   "nb_en_cours": 73,
+   "mises_totales": 425.37,
+   "gain_net": -143.69,
+   "bankroll_actuelle": 856.31,
+   "roi": -0.3378,
    "ev_moyenne": 0.0458,
    "gagnes_reels": 40,
-   "gagnes_attendus": 67.44,
-   "brier_score": 0.2354,
-   "z_score": -3.32,
-   "p_value": 0.0009,
+   "gagnes_attendus": 67.89,
+   "brier_score": 0.2352,
+   "z_score": -3.36,
+   "p_value": 0.0008,
    "clv_moyenne": null,
    "nb_clv": 0,
    "statut": "Sous-performant",
@@ -2201,6 +2251,11 @@
      "t": "2026-12-06T23:06",
      "bankroll": 858.34,
      "profit_cumule": -141.66
+    },
+    {
+     "t": "2026-12-07T01:40",
+     "bankroll": 856.31,
+     "profit_cumule": -143.69
     }
    ]
   },
