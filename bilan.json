@@ -1,11 +1,11 @@
 {
  "global": {
-  "nb_paris": 168,
-  "nb_regles": 29,
-  "nb_en_cours": 139,
-  "mises_totales": 231.03,
-  "gain_net": 16.44,
-  "roi": 0.0712
+  "nb_paris": 169,
+  "nb_regles": 81,
+  "nb_en_cours": 88,
+  "mises_totales": 283.03,
+  "gain_net": -35.56,
+  "roi": -0.1256
  },
  "strategies": [
   {
@@ -14,28 +14,288 @@
    "categorie": "Mutualisé",
    "description": "Grilles FDJ Loto Foot et Winamax (7/9/12) ciblées sur pactoles, reports et ratios contrariens Pinnacle vs public.",
    "limitation_anj": "Nulle (jeu mutualisé)",
-   "nb_paris": 123,
-   "nb_regles": 0,
-   "nb_decides": 0,
-   "nb_en_cours": 123,
-   "mises_totales": 0,
-   "gain_net": 0,
-   "bankroll_actuelle": 1000.0,
-   "roi": 0.0,
-   "ev_moyenne": 1.8838,
+   "nb_paris": 124,
+   "nb_regles": 52,
+   "nb_decides": 52,
+   "nb_en_cours": 72,
+   "mises_totales": 52.0,
+   "gain_net": -52.0,
+   "bankroll_actuelle": 948.0,
+   "roi": -1.0,
+   "ev_moyenne": 1.9105,
    "gagnes_reels": 0,
-   "gagnes_attendus": 0,
-   "brier_score": null,
-   "z_score": 0.0,
-   "p_value": 1.0,
+   "gagnes_attendus": 0.01,
+   "brier_score": 0.0,
+   "z_score": -0.07,
+   "p_value": 0.942,
    "clv_moyenne": null,
    "nb_clv": 0,
-   "statut": "En collecte",
+   "statut": "Neutre",
    "courbe": [
     {
      "t": "Départ",
      "bankroll": 1000.0,
      "profit_cumule": 0.0
+    },
+    {
+     "t": "2026-12-07T22:13",
+     "bankroll": 999.0,
+     "profit_cumule": -1.0
+    },
+    {
+     "t": "2026-12-07T22:13",
+     "bankroll": 998.0,
+     "profit_cumule": -2.0
+    },
+    {
+     "t": "2026-12-07T22:13",
+     "bankroll": 997.0,
+     "profit_cumule": -3.0
+    },
+    {
+     "t": "2026-12-07T22:13",
+     "bankroll": 996.0,
+     "profit_cumule": -4.0
+    },
+    {
+     "t": "2026-12-07T22:13",
+     "bankroll": 995.0,
+     "profit_cumule": -5.0
+    },
+    {
+     "t": "2026-12-07T22:13",
+     "bankroll": 994.0,
+     "profit_cumule": -6.0
+    },
+    {
+     "t": "2026-12-07T22:13",
+     "bankroll": 993.0,
+     "profit_cumule": -7.0
+    },
+    {
+     "t": "2026-12-07T22:13",
+     "bankroll": 992.0,
+     "profit_cumule": -8.0
+    },
+    {
+     "t": "2026-12-07T22:13",
+     "bankroll": 991.0,
+     "profit_cumule": -9.0
+    },
+    {
+     "t": "2026-12-07T22:13",
+     "bankroll": 990.0,
+     "profit_cumule": -10.0
+    },
+    {
+     "t": "2026-12-07T22:13",
+     "bankroll": 989.0,
+     "profit_cumule": -11.0
+    },
+    {
+     "t": "2026-12-07T22:13",
+     "bankroll": 988.0,
+     "profit_cumule": -12.0
+    },
+    {
+     "t": "2026-12-07T22:13",
+     "bankroll": 987.0,
+     "profit_cumule": -13.0
+    },
+    {
+     "t": "2026-12-07T22:13",
+     "bankroll": 986.0,
+     "profit_cumule": -14.0
+    },
+    {
+     "t": "2026-12-07T22:13",
+     "bankroll": 985.0,
+     "profit_cumule": -15.0
+    },
+    {
+     "t": "2026-12-07T22:13",
+     "bankroll": 984.0,
+     "profit_cumule": -16.0
+    },
+    {
+     "t": "2026-12-07T22:13",
+     "bankroll": 983.0,
+     "profit_cumule": -17.0
+    },
+    {
+     "t": "2026-12-07T22:13",
+     "bankroll": 982.0,
+     "profit_cumule": -18.0
+    },
+    {
+     "t": "2026-12-07T22:13",
+     "bankroll": 981.0,
+     "profit_cumule": -19.0
+    },
+    {
+     "t": "2026-12-07T22:13",
+     "bankroll": 980.0,
+     "profit_cumule": -20.0
+    },
+    {
+     "t": "2026-12-07T22:13",
+     "bankroll": 979.0,
+     "profit_cumule": -21.0
+    },
+    {
+     "t": "2026-12-07T22:13",
+     "bankroll": 978.0,
+     "profit_cumule": -22.0
+    },
+    {
+     "t": "2026-12-07T22:13",
+     "bankroll": 977.0,
+     "profit_cumule": -23.0
+    },
+    {
+     "t": "2026-12-07T22:13",
+     "bankroll": 976.0,
+     "profit_cumule": -24.0
+    },
+    {
+     "t": "2026-12-07T22:13",
+     "bankroll": 975.0,
+     "profit_cumule": -25.0
+    },
+    {
+     "t": "2026-12-07T22:13",
+     "bankroll": 974.0,
+     "profit_cumule": -26.0
+    },
+    {
+     "t": "2026-12-07T22:13",
+     "bankroll": 973.0,
+     "profit_cumule": -27.0
+    },
+    {
+     "t": "2026-12-07T22:13",
+     "bankroll": 972.0,
+     "profit_cumule": -28.0
+    },
+    {
+     "t": "2026-12-07T22:13",
+     "bankroll": 971.0,
+     "profit_cumule": -29.0
+    },
+    {
+     "t": "2026-12-07T22:13",
+     "bankroll": 970.0,
+     "profit_cumule": -30.0
+    },
+    {
+     "t": "2026-12-07T22:13",
+     "bankroll": 969.0,
+     "profit_cumule": -31.0
+    },
+    {
+     "t": "2026-12-07T22:13",
+     "bankroll": 968.0,
+     "profit_cumule": -32.0
+    },
+    {
+     "t": "2026-12-07T22:13",
+     "bankroll": 967.0,
+     "profit_cumule": -33.0
+    },
+    {
+     "t": "2026-12-07T22:13",
+     "bankroll": 966.0,
+     "profit_cumule": -34.0
+    },
+    {
+     "t": "2026-12-07T22:13",
+     "bankroll": 965.0,
+     "profit_cumule": -35.0
+    },
+    {
+     "t": "2026-12-07T22:13",
+     "bankroll": 964.0,
+     "profit_cumule": -36.0
+    },
+    {
+     "t": "2026-12-07T22:13",
+     "bankroll": 963.0,
+     "profit_cumule": -37.0
+    },
+    {
+     "t": "2026-12-07T22:13",
+     "bankroll": 962.0,
+     "profit_cumule": -38.0
+    },
+    {
+     "t": "2026-12-07T22:13",
+     "bankroll": 961.0,
+     "profit_cumule": -39.0
+    },
+    {
+     "t": "2026-12-07T22:13",
+     "bankroll": 960.0,
+     "profit_cumule": -40.0
+    },
+    {
+     "t": "2026-12-07T22:13",
+     "bankroll": 959.0,
+     "profit_cumule": -41.0
+    },
+    {
+     "t": "2026-12-07T22:13",
+     "bankroll": 958.0,
+     "profit_cumule": -42.0
+    },
+    {
+     "t": "2026-12-07T22:13",
+     "bankroll": 957.0,
+     "profit_cumule": -43.0
+    },
+    {
+     "t": "2026-12-07T22:13",
+     "bankroll": 956.0,
+     "profit_cumule": -44.0
+    },
+    {
+     "t": "2026-12-07T22:13",
+     "bankroll": 955.0,
+     "profit_cumule": -45.0
+    },
+    {
+     "t": "2026-12-07T22:13",
+     "bankroll": 954.0,
+     "profit_cumule": -46.0
+    },
+    {
+     "t": "2026-12-07T22:13",
+     "bankroll": 953.0,
+     "profit_cumule": -47.0
+    },
+    {
+     "t": "2026-12-07T22:13",
+     "bankroll": 952.0,
+     "profit_cumule": -48.0
+    },
+    {
+     "t": "2026-12-07T22:13",
+     "bankroll": 951.0,
+     "profit_cumule": -49.0
+    },
+    {
+     "t": "2026-12-07T22:13",
+     "bankroll": 950.0,
+     "profit_cumule": -50.0
+    },
+    {
+     "t": "2026-12-07T22:13",
+     "bankroll": 949.0,
+     "profit_cumule": -51.0
+    },
+    {
+     "t": "2026-12-07T22:13",
+     "bankroll": 948.0,
+     "profit_cumule": -52.0
     }
    ]
   },
