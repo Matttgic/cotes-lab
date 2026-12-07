@@ -208,7 +208,7 @@
         const fullTxt = `${fmtDateParis(sante.dernier_cycle)}${ageTxt ? ` (${ageTxt})` : ""} · ${nbOk}/${srcs.length || 0} sources · ${sante.duree_s || 0}s`;
         const shortTxt = `${shortAge} · ${nbOk}/${srcs.length || 0}`;
         tickerEl.innerHTML = `<span class="ticker-dot" aria-hidden="true"></span><span class="ticker-full">${esc(fullTxt)}</span><span class="ticker-short">${esc(shortTxt)}</span>`;
-        tickerEl.classList.toggle("is-stale", ageMin >= 25);
+        tickerEl.classList.toggle("is-stale", ageMin >= 15);
       } else {
         tickerEl.innerHTML = `<span class="ticker-dot" aria-hidden="true"></span><span class="ticker-full">En attente du 1er cycle</span><span class="ticker-short">En attente</span>`;
         tickerEl.classList.remove("is-stale");
@@ -1224,7 +1224,7 @@
             pauses live et Steam tardif Pinnacle — en comparant les 5 bookmakers français en direct.
           </p>
           <ol class="lead-steps">
-            <li><strong>Cycle automatique 10 min :</strong> 11 collecteurs scannent les cotes et grilles, détectent les meilleurs prix FR face à Pinnacle / Betfair / US et posent des paris papier.</li>
+            <li><strong>Cycle automatique 5 min :</strong> 11 collecteurs scannent les cotes et grilles, détectent les meilleurs prix FR face à Pinnacle / Betfair / US et posent des paris papier.</li>
             <li><strong>Validation objective :</strong> dès qu'une stratégie atteint <strong>30 paris réglés</strong> avec Z-score positif, on mesure si l'avantage est statistiquement réel.</li>
             <li><strong>Référentiel France :</strong> consultez <a href="#/guide-france" style="text-decoration:underline;font-weight:600">Guide France ANJ</a> (FDJ/Unibet, grilles Winamax, EarlyWin).</li>
           </ol>
@@ -1830,7 +1830,7 @@
         <summary style="cursor:pointer;font-weight:700">Configuration GitHub Actions, Betfair Exchange &amp; Alertes Pushover</summary>
         <div style="margin-top:10px">
           <ol class="lead-steps">
-            <li><strong>Collecte automatique fiable (10 min) &amp; actualisation auto :</strong> lorsque la variable <code>COLLECTE_AUTO=oui</code> est définie, le workflow <code>cycle.yml</code> s'auto-relance toutes les 10 minutes (avec garde-fou <code>surveillance.yml</code> toutes les 30 min et veille horaire <code>7 * * * *</code>). La page interroge <code>version.json</code> / <code>data.json</code> toutes les 60 s sans cache.</li>
+            <li><strong>Collecte automatique fiable (5 min) &amp; actualisation auto :</strong> lorsque la variable <code>COLLECTE_AUTO=oui</code> est définie, le workflow <code>cycle.yml</code> s'auto-relance toutes les 5 minutes avec backoff progressif (~50 min en cas d'incident GitHub) et garde-fou indépendant <code>surveillance.yml</code> en double chaîne (toutes les 15 min + veilles cron). La page interroge <code>version.json</code> / <code>data.json</code> toutes les 30 s sans cache.</li>
             <li><strong>Alertes Pushover sélectives :</strong> une fois qu'une stratégie dépasse 30 paris décidés avec succès, renseigner <code>PUSHOVER_USER</code>, <code>PUSHOVER_TOKEN</code> et <code>PUSHOVER_STRATEGIES</code>.</li>
             <li><strong>Betfair Exchange Hippique (Actif — Irlande <code>eu-west-1</code>) :</strong> relais dédié <code>cotes-lab-betfair-relais</code> croisant PMU Simple Gagnant et Simple Placé avec <code>WIN</code> + <code>PLACE</code>.</li>
           </ol>
@@ -2223,7 +2223,7 @@
 
   checkForUpdates(false);
   window.setInterval(() => updateTicker(false), 30000);
-  window.setInterval(() => checkForUpdates(false), 60000);
+  window.setInterval(() => checkForUpdates(false), 30000);
   document.addEventListener("visibilitychange", () => {
     if (document.visibilityState === "visible") {
       updateTicker(false);

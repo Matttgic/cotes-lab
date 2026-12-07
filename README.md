@@ -51,8 +51,8 @@ python -m lab bilan --donnees donnees
 
 Par défaut, toutes les stratégies tournent **silencieusement en mode papier** (`PUSHOVER_STRATEGIES` vide).
 
-1. **Activer la collecte automatique toutes les 15 minutes :**
-   - *Settings → Secrets and variables → Actions → Variables* → `COLLECTE_AUTO` = `oui`
+1. **Activer la collecte automatique toutes les 5 minutes :**
+   - *Settings → Secrets and variables → Actions → Variables* → `COLLECTE_AUTO` = `oui` (optionnel : `INTERVALLE_CYCLE_S` en secondes, défaut `300`)
 2. **Activer les alertes Pushover pour les stratégies validées :**
    - Secrets : `PUSHOVER_USER`, `PUSHOVER_TOKEN`
    - Variable : `PUSHOVER_STRATEGIES` = `mutualise_fdj,derives_modeles` (ou `toutes`)

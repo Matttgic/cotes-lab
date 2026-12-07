@@ -517,9 +517,9 @@ def test_nba_joueur_out_absent_boxscore_complet_vs_incomplet():
 
 
 # ----------------------------------------------------------------------
-# 4. Cadence 10 min
+# 4. Cadence 5 min
 # ----------------------------------------------------------------------
 
 
-def test_cadence_auto_relance_10_min():
-    assert relancer_cycle.INTERVALLE_DEFAUT_S == 600
+def test_cadence_auto_relance_5_min():
+    assert relancer_cycle.INTERVALLE_DEFAUT_S == 300

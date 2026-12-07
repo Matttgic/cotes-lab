@@ -376,3 +376,213 @@ def test_enrichir_pari_turf_betfair_vs_chute():
     assert "Chute tardive" in chute_pmu["explication_simple"]
     assert "5.30 → 3.90" in chute_pmu["explication_simple"]
     assert "Grosse Prise PMU" in chute_pmu["explication_simple"]
+
+
+def test_existe_plus_recent_ignore_fantome_et_detecte_attente(monkeypatch):
+    # Maintenant = 2026-12-07T20:00:00Z
+    now_ts = datetime(2026, 12, 7, 20, 0, 0, tzinfo=timezone.utc).timestamp()
+
+    # 1. Run fantôme (queued > 3 min avec 0 job) ignoré
+    def fake_fantome(cmd, **_kwargs):
+        if cmd[:3] == ["gh", "run", "list"]:
+            return subprocess.CompletedProcess(
+                cmd,
+                0,
+                stdout=json.dumps([
+                    {"databaseId": 2002, "createdAt": "2026-12-07T19:50:00Z", "status": "queued", "conclusion": None},
+                    {"databaseId": 2000, "createdAt": "2026-12-07T19:40:00Z", "status": "in_progress", "conclusion": None},
+                ]),
+                stderr="",
+            )
+        if cmd[:2] == ["gh", "api"] and "/jobs" in cmd[2]:
+            return subprocess.CompletedProcess(cmd, 0, stdout="0\n", stderr="")
+        raise AssertionError(f"Unexpected cmd: {cmd}")
+
+    monkeypatch.setattr(relancer_cycle.subprocess, "run", fake_fantome)
+    assert relancer_cycle.inspecter_plus_recent(
+        "Matttgic/cotes-lab", "2000", "2026-12-07T19:40:00Z", maintenant=now_ts
+    ) == ("aucun", 0, "")
+    assert relancer_cycle.existe_plus_recent(
+        "Matttgic/cotes-lab", "2000", "2026-12-07T19:40:00Z", maintenant=now_ts
+    ) == (False, 0, "")
+
+    # 2. Run récent (< 3 min) queued sans job -> 'en_attente' (à surveiller au lieu d'abandonner la chaîne)
+    def fake_attente(cmd, **_kwargs):
+        if cmd[:3] == ["gh", "run", "list"]:
+            return subprocess.CompletedProcess(
+                cmd,
+                0,
+                stdout=json.dumps([
+                    {"databaseId": 2003, "createdAt": "2026-12-07T19:59:00Z", "status": "queued", "conclusion": None},
+                    {"databaseId": 2000, "createdAt": "2026-12-07T19:40:00Z", "status": "in_progress", "conclusion": None},
+                ]),
+                stderr="",
+            )
+        if cmd[:2] == ["gh", "api"] and "/jobs" in cmd[2]:
+            return subprocess.CompletedProcess(cmd, 0, stdout="0\n", stderr="")
+        raise AssertionError(f"Unexpected cmd: {cmd}")
+
+    monkeypatch.setattr(relancer_cycle.subprocess, "run", fake_attente)
+    assert relancer_cycle.inspecter_plus_recent(
+        "Matttgic/cotes-lab", "2000", "2026-12-07T19:40:00Z", maintenant=now_ts
+    ) == ("en_attente", 0, "")
+
+
+def test_etat_dernier_apres_priorise_demarre_et_verifier_cancelled(monkeypatch):
+    # etat_dernier_apres doit préférer un candidat plus ancien déjà 'in_progress' à un plus récent 'queued'
+    def fake_multi(cmd, **_kwargs):
+        return subprocess.CompletedProcess(
+            cmd,
+            0,
+            stdout=json.dumps([
+                {"databaseId": 3003, "createdAt": "2026-12-07T20:10:00Z", "status": "queued", "conclusion": None},
+                {"databaseId": 3002, "createdAt": "2026-12-07T20:06:00Z", "status": "in_progress", "conclusion": None},
+                {"databaseId": 3000, "createdAt": "2026-12-07T20:00:00Z", "status": "completed", "conclusion": "success"},
+            ]),
+            stderr="",
+        )
+
+    monkeypatch.setattr(relancer_cycle.subprocess, "run", fake_multi)
+    assert relancer_cycle.etat_dernier_apres("Matttgic/cotes-lab", "2026-12-07T20:00:00Z", "3000") == (
+        "3002",
+        "in_progress",
+        "",
+    )
+
+    # verifier_demarrage doit relancer en cas de conclusion 'cancelled' (ne pas croire qu'il a démarré)
+    dispatches = []
+    etats = iter([
+        ("3101", "completed", "cancelled"),
+        ("3102", "in_progress", ""),
+    ])
+    monkeypatch.setattr(relancer_cycle, "etat_dernier_apres", lambda *_a, **_kw: next(etats))
+    monkeypatch.setattr(
+        relancer_cycle,
+        "_executer_gh",
+        lambda args: dispatches.append(args) or subprocess.CompletedProcess(args, 0, stdout="", stderr=""),
+    )
+    assert relancer_cycle.verifier_demarrage("Matttgic/cotes-lab", "main", "2026-12-07T20:00:00Z", "3100", poll_s=0) == 0
+    assert len(dispatches) == 1
+
+    # _attendre_backoff_avec_verification sort dès qu'un run précédent se réveille
+    monkeypatch.setattr(relancer_cycle.time, "sleep", lambda _s: None)
+    etats_bo = iter([
+        ("3201", "queued", ""),
+        ("3201", "in_progress", ""),
+    ])
+    monkeypatch.setattr(relancer_cycle, "etat_dernier_apres", lambda *_a, **_kw: next(etats_bo))
+    monkeypatch.setattr(relancer_cycle, "sans_job", lambda *_a, **_kw: True)
+    assert relancer_cycle._attendre_backoff_avec_verification(
+        "Matttgic/cotes-lab", "2026-12-07T20:00:00Z", "3200", 120, poll_s=30
+    ) is True
+
+
+def test_surveillance_ignore_fantomes_et_relance_avec_verification(monkeypatch):
+    monkeypatch.setattr(relancer_cycle.time, "sleep", lambda _s: None)
+    now_ts = datetime(2026, 12, 7, 20, 0, 0, tzinfo=timezone.utc).timestamp()
+
+    # Scénario réel du 7 déc : 3 runs fantômes récents (5-10 min) + dernier cycle réel il y a 50 min
+    dispatches = []
+
+    def fake_surv(cmd, **_kwargs):
+        if cmd[:3] == ["gh", "api", "repos/Matttgic/cotes-lab/actions/workflows/cycle.yml"]:
+            return subprocess.CompletedProcess(cmd, 0, stdout="active\n", stderr="")
+        if cmd[:3] == ["gh", "run", "list"]:
+            runs = [
+                {"databaseId": 4003, "createdAt": "2026-12-07T19:55:00Z", "status": "queued", "conclusion": None},
+                {"databaseId": 4002, "createdAt": "2026-12-07T19:52:00Z", "status": "queued", "conclusion": None},
+                {"databaseId": 4001, "createdAt": "2026-12-07T19:49:00Z", "status": "completed", "conclusion": "startup_failure"},
+                {"databaseId": 4000, "createdAt": "2026-12-07T19:10:00Z", "status": "completed", "conclusion": "success"},
+            ]
+            if dispatches:
+                runs.insert(0, {"databaseId": 4004, "createdAt": "2026-12-07T20:00:02Z", "status": "in_progress", "conclusion": None})
+            return subprocess.CompletedProcess(cmd, 0, stdout=json.dumps(runs), stderr="")
+        if cmd[:2] == ["gh", "api"] and "/jobs" in cmd[2]:
+            return subprocess.CompletedProcess(cmd, 0, stdout="0\n", stderr="")
+        if cmd[:3] == ["gh", "workflow", "run"]:
+            dispatches.append(cmd)
+            return subprocess.CompletedProcess(cmd, 0, stdout="", stderr="")
+        raise AssertionError(f"Unexpected cmd: {cmd}")
+
+    monkeypatch.setattr(relancer_cycle.subprocess, "run", fake_surv)
+    rc = relancer_cycle.verifier_et_reprendre_cycle(
+        "Matttgic/cotes-lab", "main", seuil_inactivite_s=720, poll_s=0, maintenant=now_ts
+    )
+    assert rc == 0
+    assert len(dispatches) == 1
+    assert dispatches[0][:4] == ["gh", "workflow", "run", "cycle.yml"]
+
+    # Si un cycle réel est déjà in_progress -> aucune relance
+    dispatches.clear()
+
+    def fake_actif(cmd, **_kwargs):
+        if cmd[:3] == ["gh", "api", "repos/Matttgic/cotes-lab/actions/workflows/cycle.yml"]:
+            return subprocess.CompletedProcess(cmd, 0, stdout="active\n", stderr="")
+        if cmd[:3] == ["gh", "run", "list"]:
+            return subprocess.CompletedProcess(
+                cmd,
+                0,
+                stdout=json.dumps([
+                    {"databaseId": 4010, "createdAt": "2026-12-07T19:58:00Z", "status": "in_progress", "conclusion": None},
+                ]),
+                stderr="",
+            )
+        raise AssertionError(f"Unexpected cmd: {cmd}")
+
+    monkeypatch.setattr(relancer_cycle.subprocess, "run", fake_actif)
+    assert relancer_cycle.verifier_et_reprendre_cycle(
+        "Matttgic/cotes-lab", "main", seuil_inactivite_s=720, poll_s=0, maintenant=now_ts
+    ) == 0
+    assert dispatches == []
+
+
+def test_assurer_surveillance_active_reveille_si_morte(monkeypatch):
+    now_ts = datetime(2026, 12, 7, 20, 0, 0, tzinfo=timezone.utc).timestamp()
+    dispatches = []
+
+    def fake_morte(cmd, **_kwargs):
+        if cmd[:3] == ["gh", "api", "repos/Matttgic/cotes-lab/actions/workflows/surveillance.yml"]:
+            return subprocess.CompletedProcess(cmd, 0, stdout="active\n", stderr="")
+        if cmd[:3] == ["gh", "run", "list"]:
+            return subprocess.CompletedProcess(
+                cmd,
+                0,
+                stdout=json.dumps([
+                    {"databaseId": 5002, "createdAt": "2026-12-07T19:50:00Z", "status": "queued", "conclusion": None},
+                    {"databaseId": 5001, "createdAt": "2026-12-07T09:01:00Z", "status": "completed", "conclusion": "success"},
+                ]),
+                stderr="",
+            )
+        if cmd[:2] == ["gh", "api"] and "/jobs" in cmd[2]:
+            return subprocess.CompletedProcess(cmd, 0, stdout="0\n", stderr="")
+        if cmd[:3] == ["gh", "workflow", "run"]:
+            dispatches.append(cmd)
+            return subprocess.CompletedProcess(cmd, 0, stdout="", stderr="")
+        raise AssertionError(f"Unexpected cmd: {cmd}")
+
+    monkeypatch.setattr(relancer_cycle.subprocess, "run", fake_morte)
+    assert relancer_cycle.assurer_surveillance_active("Matttgic/cotes-lab", "main", maintenant=now_ts) is True
+    assert len(dispatches) == 1
+    assert dispatches[0][:4] == ["gh", "workflow", "run", "surveillance.yml"]
+
+    # Si surveillance.yml a tourné il y a 10 min (< 30 min) -> aucun réveil
+    dispatches.clear()
+
+    def fake_vivante(cmd, **_kwargs):
+        if cmd[:3] == ["gh", "api", "repos/Matttgic/cotes-lab/actions/workflows/surveillance.yml"]:
+            return subprocess.CompletedProcess(cmd, 0, stdout="active\n", stderr="")
+        if cmd[:3] == ["gh", "run", "list"]:
+            return subprocess.CompletedProcess(
+                cmd,
+                0,
+                stdout=json.dumps([
+                    {"databaseId": 5010, "createdAt": "2026-12-07T19:50:00Z", "status": "completed", "conclusion": "success"},
+                ]),
+                stderr="",
+            )
+        raise AssertionError(f"Unexpected cmd: {cmd}")
+
+    monkeypatch.setattr(relancer_cycle.subprocess, "run", fake_vivante)
+    assert relancer_cycle.assurer_surveillance_active("Matttgic/cotes-lab", "main", maintenant=now_ts) is False
+    assert dispatches == []
+

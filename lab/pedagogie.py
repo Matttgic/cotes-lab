@@ -305,7 +305,7 @@ FICHES_STRATEGIES: dict[str, dict[str, Any]] = {
             {"bookmaker": "PMU Live / OlyBet Live / Vbet Live", "statut": "Comparés en pause", "detail": "Sur ces flux, les délais d'acceptation de 5–8 s ne gênent pas puisque le jeu est arrêté."},
         ],
         "pieges": [
-            "Un cycle toutes les 10 minutes rate parfois certaines mi-temps : sur serveur continu (ou en week-end intense), la fréquence est bien meilleure.",
+            "Un cycle toutes les 5 minutes capte mieux les mi-temps, mais certaines pauses courtes peuvent encore échapper : sur serveur continu, la fréquence descend encore plus bas.",
             "Ne jamais valider une fois la seconde mi-temps reprise si la cote a déjà bougé.",
         ],
         "quand_ca_sonne": "Uniquement lorsqu'un match suivi sur Pinnacle ET un book FR (PMU / OlyBet / Vbet) est exactement en pause au moment du scan (EV ≥ +4 %).",

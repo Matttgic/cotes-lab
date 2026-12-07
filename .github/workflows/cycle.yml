@@ -2,20 +2,20 @@ name: Cycle simulation et mise à jour Pages
 
 on:
   schedule:
-    - cron: "7 * * * *"
+    - cron: "13,43 * * * *"
   workflow_dispatch:
     inputs:
       intervalle_s:
-        description: "Intervalle avant la prochaine relance en secondes (défaut 600 = 10 min)"
+        description: "Intervalle avant la prochaine relance en secondes (défaut 300 = 5 min)"
         required: false
-        default: "600"
+        default: ""
         type: string
 
 permissions: {}
 
 jobs:
   cycle:
-    if: github.event_name == 'workflow_dispatch' || vars.COLLECTE_AUTO == 'oui'
+    if: (github.event_name == 'workflow_dispatch' && github.actor != 'github-actions[bot]') || vars.COLLECTE_AUTO == 'oui'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     concurrency:
@@ -104,7 +104,7 @@ jobs:
     needs: cycle
     if: always() && vars.COLLECTE_AUTO == 'oui' && needs.cycle.result != 'skipped'
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 60
     permissions:
       actions: write
       contents: read
@@ -113,13 +113,13 @@ jobs:
         with:
           sparse-checkout: scripts/relancer_cycle.py
           sparse-checkout-cone-mode: false
-      - name: Relancer le cycle dans 10 minutes
+      - name: Relancer le cycle dans 5 minutes
         env:
           GH_TOKEN: ${{ github.token }}
           DEPOT: ${{ github.repository }}
           DEBUT: ${{ needs.cycle.outputs.debut }}
-          INTERVALLE_S: ${{ inputs.intervalle_s || '600' }}
+          INTERVALLE_S: ${{ inputs.intervalle_s || vars.INTERVALLE_CYCLE_S || '300' }}
           COLLECTE_AUTO: ${{ vars.COLLECTE_AUTO }}
           REF: ${{ github.ref_name }}
           RUN_ID: ${{ github.run_id }}
-        run: python3 -u scripts/relancer_cycle.py
+        run: python3 -u scripts/relancer_cycle.py --poll-s 30 --reveiller-surveillance

@@ -4,57 +4,63 @@ on:
   schedule:
     - cron: "17,47 * * * *"
   workflow_dispatch:
+    inputs:
+      intervalle_s:
+        description: "Intervalle avant la prochaine vérification en secondes (défaut 900 = 15 min)"
+        required: false
+        default: ""
+        type: string
 
-permissions:
-  actions: write
-  contents: read
+permissions: {}
 
 jobs:
   verifier:
-    if: github.event_name == 'workflow_dispatch' || vars.COLLECTE_AUTO == 'oui'
+    if: (github.event_name == 'workflow_dispatch' && github.actor != 'github-actions[bot]') || vars.COLLECTE_AUTO == 'oui'
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 25
     concurrency:
       group: surveillance-lab
       cancel-in-progress: false
+    permissions:
+      actions: write
+      contents: read
+    outputs:
+      debut: ${{ steps.horloge.outputs.debut }}
     steps:
+      - id: horloge
+        run: echo "debut=$(date +%s)" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          sparse-checkout: scripts/relancer_cycle.py
+          sparse-checkout-cone-mode: false
       - name: Redémarrer cycle.yml si la chaîne est arrêtée
         env:
           GH_TOKEN: ${{ github.token }}
           DEPOT: ${{ github.repository }}
-          BRANCHE: ${{ github.event.repository.default_branch }}
-        shell: bash
-        run: |
-          set -euo pipefail
-          executions=$(gh run list --repo "$DEPOT" --workflow cycle.yml \
-            --limit 20 --json databaseId,createdAt,status,conclusion)
-          maintenant=$(date -u +%s)
-          actives=0
+          REF: ${{ github.ref_name }}
+          COLLECTE_AUTO: ${{ vars.COLLECTE_AUTO }}
+        run: python3 -u scripts/relancer_cycle.py --mode surveillance --seuil-s 720 --poll-s 30
 
-          while read -r id statut cree; do
-            [ -n "$id" ] || continue
-            age_cree=$((maintenant - $(date -u -d "$cree" +%s)))
-            if [ "$statut" = queued ] && [ "$age_cree" -gt 600 ] \
-               && [ "$(gh api "repos/$DEPOT/actions/runs/$id/jobs" --jq .total_count)" = 0 ]; then
-              echo "Run $id queued sans job depuis > 10 min (${age_cree}s) : fantôme ignoré."
-              continue
-            fi
-            actives=$((actives + 1))
-          done < <(jq -r '.[] | select(.status == "queued" or .status == "in_progress" or .status == "waiting" or .status == "pending" or .status == "requested") | "\(.databaseId) \(.status) \(.createdAt)"' <<<"$executions")
-
-          if [ "$actives" -gt 0 ]; then
-            echo "Cycle déjà en cours ou en file ($actives actif(s)) : aucune relance."
-            exit 0
-          fi
-
-          derniere=$(jq -r '[.[] | select(.conclusion != "startup_failure" and .conclusion != "cancelled") | .createdAt] | max // empty' <<<"$executions")
-          if [ -n "$derniere" ]; then
-            age=$((maintenant - $(date -u -d "$derniere" +%s)))
-            if [ "$age" -lt 900 ]; then
-              echo "Dernier cycle lancé il y a ${age}s (< 15 min) : délai normal."
-              exit 0
-            fi
-          fi
-
-          echo "Aucun cycle actif et dernier lancement >= 15 min : relance de secours."
-          gh workflow run cycle.yml --repo "$DEPOT" --ref "$BRANCHE"
+  relancer_surveillance:
+    needs: verifier
+    if: always() && vars.COLLECTE_AUTO == 'oui' && needs.verifier.result != 'skipped'
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    permissions:
+      actions: write
+      contents: read
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          sparse-checkout: scripts/relancer_cycle.py
+          sparse-checkout-cone-mode: false
+      - name: Relancer la surveillance dans 15 minutes
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DEPOT: ${{ github.repository }}
+          DEBUT: ${{ needs.verifier.outputs.debut }}
+          INTERVALLE_S: ${{ inputs.intervalle_s || '900' }}
+          COLLECTE_AUTO: ${{ vars.COLLECTE_AUTO }}
+          REF: ${{ github.ref_name }}
+          RUN_ID: ${{ github.run_id }}
+        run: python3 -u scripts/relancer_cycle.py --workflow surveillance.yml --poll-s 30
