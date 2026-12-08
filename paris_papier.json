@@ -1,5 +1,43 @@
 [
  {
+  "id": "mutualise_pmu_turf|08122026|R2C8|2|SG",
+  "strategie": "mutualise_pmu_turf",
+  "sous_signal": "betfair_exchange",
+  "type_pari": "pmu_turf",
+  "sport": "hippisme",
+  "ligue": "FONTAINEBLEAU (FRA)",
+  "match_nom": "R2C8 FONTAINEBLEAU - COL.BEAUJEAN",
+  "domicile": "FONTAINEBLEAU",
+  "exterieur": "COL.BEAUJEAN",
+  "debut": "2026-12-08T13:46:00+00:00",
+  "bookmaker": "PMU Turf",
+  "marche": "SIMPLE_GAGNANT",
+  "periode": "COURSE",
+  "ligne": null,
+  "issue": "2",
+  "selection": "#2 GIROLLE DE SIVOLA (Simple Gagnant)",
+  "date_pmu": "08122026",
+  "reunion": 2,
+  "course": 8,
+  "cheval_num": 2,
+  "cote": 5.9,
+  "cote_ref": 5.3,
+  "ratio_chute": 0.9,
+  "grosse_prise": false,
+  "minutes_avant_depart": 19.0,
+  "p_place_harville": 0.4918,
+  "proba_juste": 0.22222,
+  "cote_juste": 4.5,
+  "ev": 0.3111,
+  "mise": 4.71,
+  "statut": "en_cours",
+  "profit": null,
+  "detecte_le": "2026-12-08T13:27:06+00:00",
+  "note": "Betfair Exchange 4.50 (liq 280 €) vs PMU 5.9 | Harville Placé=49.2%",
+  "betfair_cote": 4.5,
+  "betfair_matched": 281.0
+ },
+ {
   "id": "mutualise_pmu_turf|08122026|R1C2|5|SG",
   "strategie": "mutualise_pmu_turf",
   "sous_signal": "chute_pmu",
@@ -2841,10 +2879,11 @@
   "cote_juste": 4.86,
   "ev": 0.131,
   "mise": 2.16,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -2.16,
   "detecte_le": "2026-12-08T13:13:21+00:00",
-  "note": "Chute R3 9.8->5.5 (x1.78) | GrossePrise=False | T--1m | Harville Placé=43.4%"
+  "note": "Chute R3 9.8->5.5 (x1.78) | GrossePrise=False | T--1m | Harville Placé=43.4%",
+  "regle_le": "2026-12-08T13:27:07+00:00"
  },
  {
   "id": "mutualise_pmu_place|08122026|R3C5|13|SP",
@@ -2879,10 +2918,12 @@
   "cote_juste": 1.78,
   "ev": 0.0874,
   "mise": 7.27,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "gagne",
+  "profit": 8.72,
   "detecte_le": "2026-12-08T13:13:21+00:00",
-  "note": "Chute Simple Placé R3 WIN 9.8->5.5 (x1.78) | Placé est ~1.94 | T--1m | Harville PMU=43.4%"
+  "note": "Chute Simple Placé R3 WIN 9.8->5.5 (x1.78) | Placé est ~1.94 | T--1m | Harville PMU=43.4%",
+  "cote_cloture": 2.2,
+  "regle_le": "2026-12-08T13:27:07+00:00"
  },
  {
   "id": "mutualise_pmu_place|08122026|R3C5|4|SP",
@@ -2917,10 +2958,11 @@
   "cote_juste": 1.71,
   "ev": 0.078,
   "mise": 7.26,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -7.26,
   "detecte_le": "2026-12-08T13:08:40+00:00",
-  "note": "Chute Simple Placé R3 WIN 9.1->5.2 (x1.75) | Placé est ~1.84 | T-4m | Harville PMU=45.6%"
+  "note": "Chute Simple Placé R3 WIN 9.1->5.2 (x1.75) | Placé est ~1.84 | T-4m | Harville PMU=45.6%",
+  "regle_le": "2026-12-08T13:27:07+00:00"
  },
  {
   "id": "mutualise_pmu_turf|08122026|R3C5|4|SG",
@@ -2953,12 +2995,13 @@
   "cote_juste": 4.75,
   "ev": 0.3684,
   "mise": 4.97,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -4.97,
   "detecte_le": "2026-12-08T13:03:55+00:00",
   "note": "Betfair Exchange 4.75 (liq 376 €) vs PMU 6.5 | Harville Placé=38.8%",
   "betfair_cote": 4.75,
-  "betfair_matched": 377.0
+  "betfair_matched": 377.0,
+  "regle_le": "2026-12-08T13:27:07+00:00"
  },
  {
   "id": "mutualise_fdj|Loto Foot 8|171|12N21221",
