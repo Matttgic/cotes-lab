@@ -1,11 +1,11 @@
 {
  "global": {
   "nb_paris": 193,
-  "nb_regles": 104,
-  "nb_en_cours": 89,
-  "mises_totales": 413.16,
-  "gain_net": -34.24,
-  "roi": -0.0829
+  "nb_regles": 110,
+  "nb_en_cours": 83,
+  "mises_totales": 497.1,
+  "gain_net": -5.68,
+  "roi": -0.0114
  },
  "strategies": [
   {
@@ -609,19 +609,19 @@
    "description": "Consensus FanDuel + DraftKings + Pinnacle, 1 seul pari/joueur, interpolation NegBin recalibrée ±2 et détection forfaits NBA.",
    "limitation_anj": "Faible à moyenne",
    "nb_paris": 16,
-   "nb_regles": 8,
-   "nb_decides": 8,
-   "nb_en_cours": 8,
-   "mises_totales": 115.13,
-   "gain_net": 16.32,
-   "bankroll_actuelle": 1016.32,
-   "roi": 0.1418,
+   "nb_regles": 14,
+   "nb_decides": 14,
+   "nb_en_cours": 2,
+   "mises_totales": 199.07,
+   "gain_net": 44.88,
+   "bankroll_actuelle": 1044.88,
+   "roi": 0.2254,
    "ev_moyenne": 0.177,
-   "gagnes_reels": 6,
-   "gagnes_attendus": 6.17,
-   "brier_score": 0.1842,
-   "z_score": 0.55,
-   "p_value": 0.583,
+   "gagnes_reels": 11,
+   "gagnes_attendus": 10.72,
+   "brier_score": 0.1501,
+   "z_score": 1.16,
+   "p_value": 0.2472,
    "clv_moyenne": null,
    "nb_clv": 0,
    "statut": "En collecte",
@@ -670,6 +670,36 @@
      "t": "2026-12-08T03:15",
      "bankroll": 1016.32,
      "profit_cumule": 16.32
+    },
+    {
+     "t": "2026-12-08T03:19",
+     "bankroll": 1007.38,
+     "profit_cumule": 7.38
+    },
+    {
+     "t": "2026-12-08T03:19",
+     "bankroll": 1016.08,
+     "profit_cumule": 16.08
+    },
+    {
+     "t": "2026-12-08T03:19",
+     "bankroll": 1024.78,
+     "profit_cumule": 24.78
+    },
+    {
+     "t": "2026-12-08T03:19",
+     "bankroll": 1032.28,
+     "profit_cumule": 32.28
+    },
+    {
+     "t": "2026-12-08T03:19",
+     "bankroll": 1037.98,
+     "profit_cumule": 37.98
+    },
+    {
+     "t": "2026-12-08T03:19",
+     "bankroll": 1044.88,
+     "profit_cumule": 44.88
     }
    ]
   },
