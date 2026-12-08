@@ -1,11 +1,11 @@
 {
  "global": {
-  "nb_paris": 526,
-  "nb_regles": 172,
-  "nb_en_cours": 354,
-  "mises_totales": 1054.46,
-  "gain_net": -21.48,
-  "roi": -0.0204
+  "nb_paris": 530,
+  "nb_regles": 174,
+  "nb_en_cours": 356,
+  "mises_totales": 1063.16,
+  "gain_net": -30.18,
+  "roi": -0.0284
  },
  "strategies": [
   {
@@ -14,15 +14,15 @@
    "categorie": "Mutualisé",
    "description": "Grilles FDJ Loto Foot et Winamax (7/9/12) ciblées sur pactoles, reports et ratios contrariens Pinnacle vs public.",
    "limitation_anj": "Nulle (jeu mutualisé)",
-   "nb_paris": 411,
+   "nb_paris": 414,
    "nb_regles": 67,
    "nb_decides": 67,
-   "nb_en_cours": 344,
+   "nb_en_cours": 347,
    "mises_totales": 67.0,
    "gain_net": -67.0,
    "bankroll_actuelle": 933.0,
    "roi": -1.0,
-   "ev_moyenne": 5.6277,
+   "ev_moyenne": 5.5939,
    "gagnes_reels": 0,
    "gagnes_attendus": 0.01,
    "brier_score": 0.0,
@@ -380,20 +380,20 @@
    "categorie": "Mutualisé",
    "description": "Surcotes Betfair Exchange WIN (toutes réunions, ≥ 250 €) et chutes tardives R1–R5 (≤ 15 min avant départ).",
    "limitation_anj": "Nulle (jeu mutualisé)",
-   "nb_paris": 57,
-   "nb_regles": 54,
-   "nb_decides": 54,
-   "nb_en_cours": 3,
-   "mises_totales": 426.01,
-   "gain_net": 105.78,
-   "bankroll_actuelle": 1105.78,
-   "roi": 0.2483,
-   "ev_moyenne": 0.2659,
+   "nb_paris": 58,
+   "nb_regles": 56,
+   "nb_decides": 56,
+   "nb_en_cours": 2,
+   "mises_totales": 434.71,
+   "gain_net": 97.08,
+   "bankroll_actuelle": 1097.08,
+   "roi": 0.2233,
+   "ev_moyenne": 0.2643,
    "gagnes_reels": 19,
-   "gagnes_attendus": 17.78,
-   "brier_score": 0.2256,
-   "z_score": 0.99,
-   "p_value": 0.3241,
+   "gagnes_attendus": 18.36,
+   "brier_score": 0.2206,
+   "z_score": 0.9,
+   "p_value": 0.3681,
    "clv_moyenne": 0.0379,
    "nb_clv": 19,
    "statut": "Neutre",
@@ -672,6 +672,16 @@
      "t": "2026-12-08T19:33",
      "bankroll": 1105.78,
      "profit_cumule": 105.78
+    },
+    {
+     "t": "2026-12-08T19:47",
+     "bankroll": 1099.47,
+     "profit_cumule": 99.47
+    },
+    {
+     "t": "2026-12-08T19:47",
+     "bankroll": 1097.08,
+     "profit_cumule": 97.08
     }
    ]
   },
