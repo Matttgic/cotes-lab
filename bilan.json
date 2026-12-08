@@ -1,11 +1,11 @@
 {
  "global": {
   "nb_paris": 555,
-  "nb_regles": 180,
-  "nb_en_cours": 375,
-  "mises_totales": 1112.3,
-  "gain_net": -36.43,
-  "roi": -0.0328
+  "nb_regles": 181,
+  "nb_en_cours": 374,
+  "mises_totales": 1115.13,
+  "gain_net": -39.26,
+  "roi": -0.0352
  },
  "strategies": [
   {
@@ -1010,19 +1010,19 @@
    "description": "Meilleure cote FR sur Early Payout +2 buts (Winamax, Betclic, OlyBet, Vbet) et Abandon Tennis (Super Sub non référencé coupé).",
    "limitation_anj": "Faible",
    "nb_paris": 3,
-   "nb_regles": 2,
-   "nb_decides": 2,
-   "nb_en_cours": 1,
-   "mises_totales": 5.78,
-   "gain_net": 5.91,
-   "bankroll_actuelle": 1005.91,
-   "roi": 1.0225,
+   "nb_regles": 3,
+   "nb_decides": 3,
+   "nb_en_cours": 0,
+   "mises_totales": 8.61,
+   "gain_net": 3.08,
+   "bankroll_actuelle": 1003.08,
+   "roi": 0.3577,
    "ev_moyenne": 0.0284,
    "gagnes_reels": 2,
-   "gagnes_attendus": 1.02,
-   "brier_score": 0.2426,
-   "z_score": 1.43,
-   "p_value": 0.1535,
+   "gagnes_attendus": 1.55,
+   "brier_score": 0.256,
+   "z_score": 0.62,
+   "p_value": 0.5346,
    "clv_moyenne": null,
    "nb_clv": 0,
    "statut": "En collecte",
@@ -1041,6 +1041,11 @@
      "t": "2026-12-08T18:48",
      "bankroll": 1005.91,
      "profit_cumule": 5.91
+    },
+    {
+     "t": "2026-12-08T21:52",
+     "bankroll": 1003.08,
+     "profit_cumule": 3.08
     }
    ]
   },
