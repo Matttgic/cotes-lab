@@ -1,11 +1,11 @@
 {
  "global": {
-  "nb_paris": 343,
-  "nb_regles": 136,
-  "nb_en_cours": 207,
-  "mises_totales": 691.58,
-  "gain_net": -14.87,
-  "roi": -0.0215
+  "nb_paris": 347,
+  "nb_regles": 137,
+  "nb_en_cours": 210,
+  "mises_totales": 717.81,
+  "gain_net": 21.85,
+  "roi": 0.0304
  },
  "strategies": [
   {
@@ -14,15 +14,15 @@
    "categorie": "Mutualisé",
    "description": "Grilles FDJ Loto Foot et Winamax (7/9/12) ciblées sur pactoles, reports et ratios contrariens Pinnacle vs public.",
    "limitation_anj": "Nulle (jeu mutualisé)",
-   "nb_paris": 264,
+   "nb_paris": 268,
    "nb_regles": 67,
    "nb_decides": 67,
-   "nb_en_cours": 197,
+   "nb_en_cours": 201,
    "mises_totales": 67.0,
    "gain_net": -67.0,
    "bankroll_actuelle": 933.0,
    "roi": -1.0,
-   "ev_moyenne": 7.3956,
+   "ev_moyenne": 7.346,
    "gagnes_reels": 0,
    "gagnes_attendus": 0.01,
    "brier_score": 0.0,
@@ -381,21 +381,21 @@
    "description": "Surcotes Betfair Exchange WIN (toutes réunions, ≥ 250 €) et chutes tardives R1–R5 (≤ 15 min avant départ).",
    "limitation_anj": "Nulle (jeu mutualisé)",
    "nb_paris": 38,
-   "nb_regles": 33,
-   "nb_decides": 33,
-   "nb_en_cours": 5,
-   "mises_totales": 219.99,
-   "gain_net": 52.77,
-   "bankroll_actuelle": 1052.77,
-   "roi": 0.2399,
+   "nb_regles": 34,
+   "nb_decides": 34,
+   "nb_en_cours": 4,
+   "mises_totales": 246.22,
+   "gain_net": 89.49,
+   "bankroll_actuelle": 1089.49,
+   "roi": 0.3635,
    "ev_moyenne": 0.2577,
-   "gagnes_reels": 12,
-   "gagnes_attendus": 10.04,
-   "brier_score": 0.2358,
-   "z_score": 0.74,
-   "p_value": 0.459,
-   "clv_moyenne": 0.0821,
-   "nb_clv": 12,
+   "gagnes_reels": 13,
+   "gagnes_attendus": 10.69,
+   "brier_score": 0.2326,
+   "z_score": 1.19,
+   "p_value": 0.2358,
+   "clv_moyenne": 0.0598,
+   "nb_clv": 13,
    "statut": "Neutre",
    "courbe": [
     {
@@ -567,6 +567,11 @@
      "t": "2026-12-08T13:27",
      "bankroll": 1052.77,
      "profit_cumule": 52.77
+    },
+    {
+     "t": "2026-12-08T13:45",
+     "bankroll": 1089.49,
+     "profit_cumule": 89.49
     }
    ]
   },
