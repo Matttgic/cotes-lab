@@ -1,5 +1,797 @@
 [
  {
+  "id": "mutualise_fdj|Loto Foot 8|171|1122N221",
+  "strategie": "mutualise_fdj",
+  "type_pari": "grille_fdj",
+  "operateur": "FDJ",
+  "sport": "football",
+  "ligue": "Loto Foot 8",
+  "match_nom": "Loto Foot 8 #171 (8 matchs)",
+  "domicile": "Loto Foot 8",
+  "exterieur": "Grille #171",
+  "debut": "2026-12-09T17:40:00+00:00",
+  "bookmaker": "FDJ Point de Vente",
+  "marche": "GRILLE_1N2",
+  "periode": "GRILLE",
+  "ligne": 8.0,
+  "issue": "1122N221",
+  "selection": "Grille #1 : 1-1-2-2-N-2-2-1",
+  "produit": "Loto Foot 8",
+  "grid_number": 171,
+  "pronos": [
+   "1",
+   "1",
+   "2",
+   "2",
+   "N",
+   "2",
+   "2",
+   "1"
+  ],
+  "nb_matchs": 8,
+  "nb_pin": 6,
+  "pactole_eur": 150000.0,
+  "ratio_pq": 4.34,
+  "heures_restantes": 34.6,
+  "events_detail": [
+   {
+    "num": 1,
+    "domicile": "Lens",
+    "exterieur": "Bodø/Glimt",
+    "debut": "2026-12-09T20:00:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.4165,
+     "2": 0.3462,
+     "N": 0.2373
+    },
+    "q_pub": {
+     "1": 0.35,
+     "N": 0.25,
+     "2": 0.4
+    },
+    "choix": "1",
+    "ratio_choix": 1.19
+   },
+   {
+    "num": 2,
+    "domicile": "Stuttgart",
+    "exterieur": "Lille",
+    "debut": "2026-12-09T20:00:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.5349,
+     "2": 0.2372,
+     "N": 0.2279
+    },
+    "q_pub": {
+     "1": 0.48,
+     "N": 0.24,
+     "2": 0.28
+    },
+    "choix": "1",
+    "ratio_choix": 1.11
+   },
+   {
+    "num": 3,
+    "domicile": "Liverpool",
+    "exterieur": "FC Porto",
+    "debut": "2026-12-09T20:00:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.6548,
+     "2": 0.1504,
+     "N": 0.1948
+    },
+    "q_pub": {
+     "1": 0.64,
+     "N": 0.24,
+     "2": 0.12
+    },
+    "choix": "2",
+    "ratio_choix": 1.25
+   },
+   {
+    "num": 4,
+    "domicile": "Betis Séville",
+    "exterieur": "Como 1907",
+    "debut": "2026-12-09T17:45:00+00:00",
+    "handicap": 0,
+    "pin_trouve": false,
+    "p_pin": null,
+    "q_pub": {
+     "1": 0.52,
+     "N": 0.19,
+     "2": 0.29
+    },
+    "choix": "2",
+    "ratio_choix": 1.0
+   },
+   {
+    "num": 5,
+    "domicile": "Slo.Bratislava",
+    "exterieur": "Shakht.Donetsk",
+    "debut": "2026-12-09T17:45:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.1806,
+     "2": 0.5984,
+     "N": 0.221
+    },
+    "q_pub": {
+     "1": 0.23,
+     "N": 0.2,
+     "2": 0.57
+    },
+    "choix": "N",
+    "ratio_choix": 1.1
+   },
+   {
+    "num": 6,
+    "domicile": "Dortmund",
+    "exterieur": "Inter Milan",
+    "debut": "2026-12-09T20:00:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.386,
+     "2": 0.3651,
+     "N": 0.2488
+    },
+    "q_pub": {
+     "1": 0.45,
+     "N": 0.36,
+     "2": 0.19
+    },
+    "choix": "2",
+    "ratio_choix": 1.92
+   },
+   {
+    "num": 7,
+    "domicile": "PSV Eindhoven",
+    "exterieur": "Atl. Madrid",
+    "debut": "2026-12-09T20:00:00+00:00",
+    "handicap": 0,
+    "pin_trouve": false,
+    "p_pin": null,
+    "q_pub": {
+     "1": 0.23,
+     "N": 0.17,
+     "2": 0.6
+    },
+    "choix": "2",
+    "ratio_choix": 1.0
+   },
+   {
+    "num": 8,
+    "domicile": "Arsenal",
+    "exterieur": "Real Madrid",
+    "debut": "2026-12-09T20:00:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.4548,
+     "2": 0.3152,
+     "N": 0.23
+    },
+    "q_pub": {
+     "1": 0.37,
+     "N": 0.25,
+     "2": 0.38
+    },
+    "choix": "1",
+    "ratio_choix": 1.23
+   }
+  ],
+  "cote": 12672.19,
+  "proba_juste": 0.00021396,
+  "cote_juste": 4673.81,
+  "ev": 1.7113,
+  "mise": 1.0,
+  "statut": "en_cours",
+  "profit": null,
+  "detecte_le": "2026-12-08T07:02:40+00:00",
+  "note": "P/Q=4.34x | Couverture Pin=6/8 | Pactole=150,000€ | H-34.6h"
+ },
+ {
+  "id": "mutualise_fdj|Loto Foot 8|171|1121N221",
+  "strategie": "mutualise_fdj",
+  "type_pari": "grille_fdj",
+  "operateur": "FDJ",
+  "sport": "football",
+  "ligue": "Loto Foot 8",
+  "match_nom": "Loto Foot 8 #171 (8 matchs)",
+  "domicile": "Loto Foot 8",
+  "exterieur": "Grille #171",
+  "debut": "2026-12-09T17:40:00+00:00",
+  "bookmaker": "FDJ Point de Vente",
+  "marche": "GRILLE_1N2",
+  "periode": "GRILLE",
+  "ligne": 8.0,
+  "issue": "1121N221",
+  "selection": "Grille #2 : 1-1-2-1-N-2-2-1",
+  "produit": "Loto Foot 8",
+  "grid_number": 171,
+  "pronos": [
+   "1",
+   "1",
+   "2",
+   "1",
+   "N",
+   "2",
+   "2",
+   "1"
+  ],
+  "nb_matchs": 8,
+  "nb_pin": 6,
+  "pactole_eur": 150000.0,
+  "ratio_pq": 4.34,
+  "heures_restantes": 34.6,
+  "events_detail": [
+   {
+    "num": 1,
+    "domicile": "Lens",
+    "exterieur": "Bodø/Glimt",
+    "debut": "2026-12-09T20:00:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.4165,
+     "2": 0.3462,
+     "N": 0.2373
+    },
+    "q_pub": {
+     "1": 0.35,
+     "N": 0.25,
+     "2": 0.4
+    },
+    "choix": "1",
+    "ratio_choix": 1.19
+   },
+   {
+    "num": 2,
+    "domicile": "Stuttgart",
+    "exterieur": "Lille",
+    "debut": "2026-12-09T20:00:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.5349,
+     "2": 0.2372,
+     "N": 0.2279
+    },
+    "q_pub": {
+     "1": 0.48,
+     "N": 0.24,
+     "2": 0.28
+    },
+    "choix": "1",
+    "ratio_choix": 1.11
+   },
+   {
+    "num": 3,
+    "domicile": "Liverpool",
+    "exterieur": "FC Porto",
+    "debut": "2026-12-09T20:00:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.6548,
+     "2": 0.1504,
+     "N": 0.1948
+    },
+    "q_pub": {
+     "1": 0.64,
+     "N": 0.24,
+     "2": 0.12
+    },
+    "choix": "2",
+    "ratio_choix": 1.25
+   },
+   {
+    "num": 4,
+    "domicile": "Betis Séville",
+    "exterieur": "Como 1907",
+    "debut": "2026-12-09T17:45:00+00:00",
+    "handicap": 0,
+    "pin_trouve": false,
+    "p_pin": null,
+    "q_pub": {
+     "1": 0.52,
+     "N": 0.19,
+     "2": 0.29
+    },
+    "choix": "1",
+    "ratio_choix": 1.0
+   },
+   {
+    "num": 5,
+    "domicile": "Slo.Bratislava",
+    "exterieur": "Shakht.Donetsk",
+    "debut": "2026-12-09T17:45:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.1806,
+     "2": 0.5984,
+     "N": 0.221
+    },
+    "q_pub": {
+     "1": 0.23,
+     "N": 0.2,
+     "2": 0.57
+    },
+    "choix": "N",
+    "ratio_choix": 1.1
+   },
+   {
+    "num": 6,
+    "domicile": "Dortmund",
+    "exterieur": "Inter Milan",
+    "debut": "2026-12-09T20:00:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.386,
+     "2": 0.3651,
+     "N": 0.2488
+    },
+    "q_pub": {
+     "1": 0.45,
+     "N": 0.36,
+     "2": 0.19
+    },
+    "choix": "2",
+    "ratio_choix": 1.92
+   },
+   {
+    "num": 7,
+    "domicile": "PSV Eindhoven",
+    "exterieur": "Atl. Madrid",
+    "debut": "2026-12-09T20:00:00+00:00",
+    "handicap": 0,
+    "pin_trouve": false,
+    "p_pin": null,
+    "q_pub": {
+     "1": 0.23,
+     "N": 0.17,
+     "2": 0.6
+    },
+    "choix": "2",
+    "ratio_choix": 1.0
+   },
+   {
+    "num": 8,
+    "domicile": "Arsenal",
+    "exterieur": "Real Madrid",
+    "debut": "2026-12-09T20:00:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.4548,
+     "2": 0.3152,
+     "N": 0.23
+    },
+    "q_pub": {
+     "1": 0.37,
+     "N": 0.25,
+     "2": 0.38
+    },
+    "choix": "1",
+    "ratio_choix": 1.23
+   }
+  ],
+  "cote": 7067.24,
+  "proba_juste": 0.00038365,
+  "cote_juste": 2606.55,
+  "ev": 1.7113,
+  "mise": 1.0,
+  "statut": "en_cours",
+  "profit": null,
+  "detecte_le": "2026-12-08T07:02:40+00:00",
+  "note": "P/Q=4.34x | Couverture Pin=6/8 | Pactole=150,000€ | H-34.6h"
+ },
+ {
+  "id": "mutualise_fdj|Loto Foot 8|171|11212211",
+  "strategie": "mutualise_fdj",
+  "type_pari": "grille_fdj",
+  "operateur": "FDJ",
+  "sport": "football",
+  "ligue": "Loto Foot 8",
+  "match_nom": "Loto Foot 8 #171 (8 matchs)",
+  "domicile": "Loto Foot 8",
+  "exterieur": "Grille #171",
+  "debut": "2026-12-09T17:40:00+00:00",
+  "bookmaker": "FDJ Point de Vente",
+  "marche": "GRILLE_1N2",
+  "periode": "GRILLE",
+  "ligne": 8.0,
+  "issue": "11212211",
+  "selection": "Grille #3 : 1-1-2-1-2-2-1-1",
+  "produit": "Loto Foot 8",
+  "grid_number": 171,
+  "pronos": [
+   "1",
+   "1",
+   "2",
+   "1",
+   "2",
+   "2",
+   "1",
+   "1"
+  ],
+  "nb_matchs": 8,
+  "nb_pin": 6,
+  "pactole_eur": 150000.0,
+  "ratio_pq": 4.12,
+  "heures_restantes": 34.6,
+  "events_detail": [
+   {
+    "num": 1,
+    "domicile": "Lens",
+    "exterieur": "Bodø/Glimt",
+    "debut": "2026-12-09T20:00:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.4165,
+     "2": 0.3462,
+     "N": 0.2373
+    },
+    "q_pub": {
+     "1": 0.35,
+     "N": 0.25,
+     "2": 0.4
+    },
+    "choix": "1",
+    "ratio_choix": 1.19
+   },
+   {
+    "num": 2,
+    "domicile": "Stuttgart",
+    "exterieur": "Lille",
+    "debut": "2026-12-09T20:00:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.5349,
+     "2": 0.2372,
+     "N": 0.2279
+    },
+    "q_pub": {
+     "1": 0.48,
+     "N": 0.24,
+     "2": 0.28
+    },
+    "choix": "1",
+    "ratio_choix": 1.11
+   },
+   {
+    "num": 3,
+    "domicile": "Liverpool",
+    "exterieur": "FC Porto",
+    "debut": "2026-12-09T20:00:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.6548,
+     "2": 0.1504,
+     "N": 0.1948
+    },
+    "q_pub": {
+     "1": 0.64,
+     "N": 0.24,
+     "2": 0.12
+    },
+    "choix": "2",
+    "ratio_choix": 1.25
+   },
+   {
+    "num": 4,
+    "domicile": "Betis Séville",
+    "exterieur": "Como 1907",
+    "debut": "2026-12-09T17:45:00+00:00",
+    "handicap": 0,
+    "pin_trouve": false,
+    "p_pin": null,
+    "q_pub": {
+     "1": 0.52,
+     "N": 0.19,
+     "2": 0.29
+    },
+    "choix": "1",
+    "ratio_choix": 1.0
+   },
+   {
+    "num": 5,
+    "domicile": "Slo.Bratislava",
+    "exterieur": "Shakht.Donetsk",
+    "debut": "2026-12-09T17:45:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.1806,
+     "2": 0.5984,
+     "N": 0.221
+    },
+    "q_pub": {
+     "1": 0.23,
+     "N": 0.2,
+     "2": 0.57
+    },
+    "choix": "2",
+    "ratio_choix": 1.05
+   },
+   {
+    "num": 6,
+    "domicile": "Dortmund",
+    "exterieur": "Inter Milan",
+    "debut": "2026-12-09T20:00:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.386,
+     "2": 0.3651,
+     "N": 0.2488
+    },
+    "q_pub": {
+     "1": 0.45,
+     "N": 0.36,
+     "2": 0.19
+    },
+    "choix": "2",
+    "ratio_choix": 1.92
+   },
+   {
+    "num": 7,
+    "domicile": "PSV Eindhoven",
+    "exterieur": "Atl. Madrid",
+    "debut": "2026-12-09T20:00:00+00:00",
+    "handicap": 0,
+    "pin_trouve": false,
+    "p_pin": null,
+    "q_pub": {
+     "1": 0.23,
+     "N": 0.17,
+     "2": 0.6
+    },
+    "choix": "1",
+    "ratio_choix": 1.0
+   },
+   {
+    "num": 8,
+    "domicile": "Arsenal",
+    "exterieur": "Real Madrid",
+    "debut": "2026-12-09T20:00:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.4548,
+     "2": 0.3152,
+     "N": 0.23
+    },
+    "q_pub": {
+     "1": 0.37,
+     "N": 0.25,
+     "2": 0.38
+    },
+    "choix": "1",
+    "ratio_choix": 1.23
+   }
+  ],
+  "cote": 6468.87,
+  "proba_juste": 0.00039828,
+  "cote_juste": 2510.77,
+  "ev": 1.5764,
+  "mise": 1.0,
+  "statut": "en_cours",
+  "profit": null,
+  "detecte_le": "2026-12-08T07:02:40+00:00",
+  "note": "P/Q=4.12x | Couverture Pin=6/8 | Pactole=150,000€ | H-34.6h"
+ },
+ {
+  "id": "mutualise_fdj|Loto Foot 8|171|11212221",
+  "strategie": "mutualise_fdj",
+  "type_pari": "grille_fdj",
+  "operateur": "FDJ",
+  "sport": "football",
+  "ligue": "Loto Foot 8",
+  "match_nom": "Loto Foot 8 #171 (8 matchs)",
+  "domicile": "Loto Foot 8",
+  "exterieur": "Grille #171",
+  "debut": "2026-12-09T17:40:00+00:00",
+  "bookmaker": "FDJ Point de Vente",
+  "marche": "GRILLE_1N2",
+  "periode": "GRILLE",
+  "ligne": 8.0,
+  "issue": "11212221",
+  "selection": "Grille #4 : 1-1-2-1-2-2-2-1",
+  "produit": "Loto Foot 8",
+  "grid_number": 171,
+  "pronos": [
+   "1",
+   "1",
+   "2",
+   "1",
+   "2",
+   "2",
+   "2",
+   "1"
+  ],
+  "nb_matchs": 8,
+  "nb_pin": 6,
+  "pactole_eur": 150000.0,
+  "ratio_pq": 4.12,
+  "heures_restantes": 34.6,
+  "events_detail": [
+   {
+    "num": 1,
+    "domicile": "Lens",
+    "exterieur": "Bodø/Glimt",
+    "debut": "2026-12-09T20:00:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.4165,
+     "2": 0.3462,
+     "N": 0.2373
+    },
+    "q_pub": {
+     "1": 0.35,
+     "N": 0.25,
+     "2": 0.4
+    },
+    "choix": "1",
+    "ratio_choix": 1.19
+   },
+   {
+    "num": 2,
+    "domicile": "Stuttgart",
+    "exterieur": "Lille",
+    "debut": "2026-12-09T20:00:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.5349,
+     "2": 0.2372,
+     "N": 0.2279
+    },
+    "q_pub": {
+     "1": 0.48,
+     "N": 0.24,
+     "2": 0.28
+    },
+    "choix": "1",
+    "ratio_choix": 1.11
+   },
+   {
+    "num": 3,
+    "domicile": "Liverpool",
+    "exterieur": "FC Porto",
+    "debut": "2026-12-09T20:00:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.6548,
+     "2": 0.1504,
+     "N": 0.1948
+    },
+    "q_pub": {
+     "1": 0.64,
+     "N": 0.24,
+     "2": 0.12
+    },
+    "choix": "2",
+    "ratio_choix": 1.25
+   },
+   {
+    "num": 4,
+    "domicile": "Betis Séville",
+    "exterieur": "Como 1907",
+    "debut": "2026-12-09T17:45:00+00:00",
+    "handicap": 0,
+    "pin_trouve": false,
+    "p_pin": null,
+    "q_pub": {
+     "1": 0.52,
+     "N": 0.19,
+     "2": 0.29
+    },
+    "choix": "1",
+    "ratio_choix": 1.0
+   },
+   {
+    "num": 5,
+    "domicile": "Slo.Bratislava",
+    "exterieur": "Shakht.Donetsk",
+    "debut": "2026-12-09T17:45:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.1806,
+     "2": 0.5984,
+     "N": 0.221
+    },
+    "q_pub": {
+     "1": 0.23,
+     "N": 0.2,
+     "2": 0.57
+    },
+    "choix": "2",
+    "ratio_choix": 1.05
+   },
+   {
+    "num": 6,
+    "domicile": "Dortmund",
+    "exterieur": "Inter Milan",
+    "debut": "2026-12-09T20:00:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.386,
+     "2": 0.3651,
+     "N": 0.2488
+    },
+    "q_pub": {
+     "1": 0.45,
+     "N": 0.36,
+     "2": 0.19
+    },
+    "choix": "2",
+    "ratio_choix": 1.92
+   },
+   {
+    "num": 7,
+    "domicile": "PSV Eindhoven",
+    "exterieur": "Atl. Madrid",
+    "debut": "2026-12-09T20:00:00+00:00",
+    "handicap": 0,
+    "pin_trouve": false,
+    "p_pin": null,
+    "q_pub": {
+     "1": 0.23,
+     "N": 0.17,
+     "2": 0.6
+    },
+    "choix": "2",
+    "ratio_choix": 1.0
+   },
+   {
+    "num": 8,
+    "domicile": "Arsenal",
+    "exterieur": "Real Madrid",
+    "debut": "2026-12-09T20:00:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.4548,
+     "2": 0.3152,
+     "N": 0.23
+    },
+    "q_pub": {
+     "1": 0.37,
+     "N": 0.25,
+     "2": 0.38
+    },
+    "choix": "1",
+    "ratio_choix": 1.23
+   }
+  ],
+  "cote": 2479.73,
+  "proba_juste": 0.001039,
+  "cote_juste": 962.46,
+  "ev": 1.5764,
+  "mise": 1.0,
+  "statut": "en_cours",
+  "profit": null,
+  "detecte_le": "2026-12-08T07:02:40+00:00",
+  "note": "P/Q=4.12x | Couverture Pin=6/8 | Pactole=150,000€ | H-34.6h"
+ },
+ {
   "id": "mutualise_fdj|Loto Foot 8|171|11122221",
   "strategie": "mutualise_fdj",
   "type_pari": "grille_fdj",
