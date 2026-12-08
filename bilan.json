@@ -1,11 +1,11 @@
 {
  "global": {
   "nb_paris": 543,
-  "nb_regles": 177,
-  "nb_en_cours": 366,
-  "mises_totales": 1080.17,
-  "gain_net": -22.26,
-  "roi": -0.0206
+  "nb_regles": 178,
+  "nb_en_cours": 365,
+  "mises_totales": 1095.06,
+  "gain_net": -37.15,
+  "roi": -0.0339
  },
  "strategies": [
   {
@@ -381,19 +381,19 @@
    "description": "Surcotes Betfair Exchange WIN (toutes réunions, ≥ 250 €) et chutes tardives R1–R5 (≤ 15 min avant départ).",
    "limitation_anj": "Nulle (jeu mutualisé)",
    "nb_paris": 59,
-   "nb_regles": 58,
-   "nb_decides": 58,
-   "nb_en_cours": 1,
-   "mises_totales": 448.54,
-   "gain_net": 108.18,
-   "bankroll_actuelle": 1108.18,
-   "roi": 0.2412,
+   "nb_regles": 59,
+   "nb_decides": 59,
+   "nb_en_cours": 0,
+   "mises_totales": 463.43,
+   "gain_net": 93.29,
+   "bankroll_actuelle": 1093.29,
+   "roi": 0.2013,
    "ev_moyenne": 0.2631,
    "gagnes_reels": 20,
-   "gagnes_attendus": 19.04,
-   "brier_score": 0.2219,
-   "z_score": 0.99,
-   "p_value": 0.3207,
+   "gagnes_attendus": 19.54,
+   "brier_score": 0.2223,
+   "z_score": 0.85,
+   "p_value": 0.3979,
    "clv_moyenne": 0.041,
    "nb_clv": 20,
    "statut": "Neutre",
@@ -692,6 +692,11 @@
      "t": "2026-12-08T20:10",
      "bankroll": 1108.18,
      "profit_cumule": 108.18
+    },
+    {
+     "t": "2026-12-08T20:28",
+     "bankroll": 1093.29,
+     "profit_cumule": 93.29
     }
    ]
   },
