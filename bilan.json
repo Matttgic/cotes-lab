@@ -1,11 +1,11 @@
 {
  "global": {
-  "nb_paris": 748,
-  "nb_regles": 417,
-  "nb_en_cours": 331,
-  "mises_totales": 1985.67,
-  "gain_net": -132.68,
-  "roi": -0.0668
+  "nb_paris": 750,
+  "nb_regles": 418,
+  "nb_en_cours": 332,
+  "mises_totales": 1995.67,
+  "gain_net": -142.68,
+  "roi": -0.0715
  },
  "strategies": [
   {
@@ -14,15 +14,15 @@
    "categorie": "Mutualisé",
    "description": "Grilles FDJ Loto Foot et Winamax (7/9/12) ciblées sur pactoles, reports et ratios contrariens Pinnacle vs public.",
    "limitation_anj": "Nulle (jeu mutualisé)",
-   "nb_paris": 551,
+   "nb_paris": 553,
    "nb_regles": 222,
    "nb_decides": 222,
-   "nb_en_cours": 329,
+   "nb_en_cours": 331,
    "mises_totales": 222.0,
    "gain_net": -199.69,
    "bankroll_actuelle": 800.31,
    "roi": -0.8995,
-   "ev_moyenne": 5.0839,
+   "ev_moyenne": 5.0726,
    "gagnes_reels": 1,
    "gagnes_attendus": 0.06,
    "brier_score": 0.0045,
@@ -2323,19 +2323,19 @@
    "description": "Combo Booster dédoublonné par match actif (5 books FR), conversion Freebets Exact Score et Outrights Polymarket.",
    "limitation_anj": "Très faible (combinés) / Moyenne",
    "nb_paris": 7,
-   "nb_regles": 5,
-   "nb_decides": 5,
-   "nb_en_cours": 2,
-   "mises_totales": 43.18,
-   "gain_net": -43.18,
-   "bankroll_actuelle": 956.82,
+   "nb_regles": 6,
+   "nb_decides": 6,
+   "nb_en_cours": 1,
+   "mises_totales": 53.18,
+   "gain_net": -53.18,
+   "bankroll_actuelle": 946.82,
    "roi": -1.0,
    "ev_moyenne": 0.143,
    "gagnes_reels": 0,
-   "gagnes_attendus": 0.38,
-   "brier_score": 0.0068,
-   "z_score": -0.51,
-   "p_value": 0.6098,
+   "gagnes_attendus": 0.43,
+   "brier_score": 0.0061,
+   "z_score": -0.56,
+   "p_value": 0.5784,
    "clv_moyenne": null,
    "nb_clv": 0,
    "statut": "En collecte",
@@ -2369,6 +2369,11 @@
      "t": "2026-12-09T21:01",
      "bankroll": 956.82,
      "profit_cumule": -43.18
+    },
+    {
+     "t": "2026-12-09T21:57",
+     "bankroll": 946.82,
+     "profit_cumule": -53.18
     }
    ]
   }
