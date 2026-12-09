@@ -1,11 +1,11 @@
 {
  "global": {
-  "nb_paris": 706,
-  "nb_regles": 364,
-  "nb_en_cours": 342,
-  "mises_totales": 1541.03,
-  "gain_net": -232.65,
-  "roi": -0.151
+  "nb_paris": 712,
+  "nb_regles": 374,
+  "nb_en_cours": 338,
+  "mises_totales": 1612.41,
+  "gain_net": -286.59,
+  "roi": -0.1777
  },
  "strategies": [
   {
@@ -1155,20 +1155,20 @@
    "categorie": "Mutualisé",
    "description": "Surcotes Betfair Exchange WIN (toutes réunions, ≥ 250 €) et chutes tardives R1–R5 (≤ 15 min avant départ).",
    "limitation_anj": "Nulle (jeu mutualisé)",
-   "nb_paris": 78,
-   "nb_regles": 72,
-   "nb_decides": 72,
-   "nb_en_cours": 6,
-   "mises_totales": 544.54,
-   "gain_net": 52.05,
-   "bankroll_actuelle": 1052.05,
-   "roi": 0.0956,
-   "ev_moyenne": 0.2524,
+   "nb_paris": 80,
+   "nb_regles": 76,
+   "nb_decides": 76,
+   "nb_en_cours": 4,
+   "mises_totales": 565.97,
+   "gain_net": 30.62,
+   "bankroll_actuelle": 1030.62,
+   "roi": 0.0541,
+   "ev_moyenne": 0.2596,
    "gagnes_reels": 22,
-   "gagnes_attendus": 23.81,
-   "brier_score": 0.2121,
-   "z_score": 0.44,
-   "p_value": 0.6578,
+   "gagnes_attendus": 24.72,
+   "brier_score": 0.2038,
+   "z_score": 0.26,
+   "p_value": 0.7985,
    "clv_moyenne": 0.0361,
    "nb_clv": 22,
    "statut": "Neutre",
@@ -1537,6 +1537,26 @@
      "t": "2026-12-09T17:34",
      "bankroll": 1052.05,
      "profit_cumule": 52.05
+    },
+    {
+     "t": "2026-12-09T17:48",
+     "bankroll": 1048.53,
+     "profit_cumule": 48.53
+    },
+    {
+     "t": "2026-12-09T17:48",
+     "bankroll": 1042.15,
+     "profit_cumule": 42.15
+    },
+    {
+     "t": "2026-12-09T17:48",
+     "bankroll": 1035.5,
+     "profit_cumule": 35.5
+    },
+    {
+     "t": "2026-12-09T17:48",
+     "bankroll": 1030.62,
+     "profit_cumule": 30.62
     }
    ]
   },
@@ -1546,22 +1566,22 @@
    "categorie": "Mutualisé",
    "description": "Croisement Betfair Exchange PLACE + modèle Harville sur le Simple Placé PMU (zéro limitation, variance réduite).",
    "limitation_anj": "Nulle (jeu mutualisé)",
-   "nb_paris": 41,
-   "nb_regles": 31,
-   "nb_decides": 31,
-   "nb_en_cours": 10,
-   "mises_totales": 249.12,
-   "gain_net": -122.16,
-   "bankroll_actuelle": 877.84,
-   "roi": -0.4904,
-   "ev_moyenne": 0.1721,
-   "gagnes_reels": 8,
-   "gagnes_attendus": 16.33,
-   "brier_score": 0.2821,
-   "z_score": -2.23,
-   "p_value": 0.026,
-   "clv_moyenne": 0.113,
-   "nb_clv": 8,
+   "nb_paris": 43,
+   "nb_regles": 37,
+   "nb_decides": 37,
+   "nb_en_cours": 6,
+   "mises_totales": 299.07,
+   "gain_net": -154.67,
+   "bankroll_actuelle": 845.33,
+   "roi": -0.5172,
+   "ev_moyenne": 0.1792,
+   "gagnes_reels": 9,
+   "gagnes_attendus": 18.93,
+   "brier_score": 0.2791,
+   "z_score": -2.46,
+   "p_value": 0.014,
+   "clv_moyenne": 0.2817,
+   "nb_clv": 9,
    "statut": "Sous-performant",
    "courbe": [
     {
@@ -1723,6 +1743,36 @@
      "t": "2026-12-09T17:34",
      "bankroll": 877.84,
      "profit_cumule": -122.16
+    },
+    {
+     "t": "2026-12-09T17:48",
+     "bankroll": 869.18,
+     "profit_cumule": -130.82
+    },
+    {
+     "t": "2026-12-09T17:48",
+     "bankroll": 856.92,
+     "profit_cumule": -143.08
+    },
+    {
+     "t": "2026-12-09T17:48",
+     "bankroll": 854.25,
+     "profit_cumule": -145.75
+    },
+    {
+     "t": "2026-12-09T17:48",
+     "bankroll": 841.4,
+     "profit_cumule": -158.6
+    },
+    {
+     "t": "2026-12-09T17:48",
+     "bankroll": 849.66,
+     "profit_cumule": -150.34
+    },
+    {
+     "t": "2026-12-09T17:48",
+     "bankroll": 845.33,
+     "profit_cumule": -154.67
     }
    ]
   },
@@ -1955,15 +2005,15 @@
    "categorie": "Live",
    "description": "Détection strictement pendant les pauses de jeu (mi-temps, inter-tiers, sets) sur PMU, OlyBet et Vbet vs Pinnacle Live.",
    "limitation_anj": "Moyenne",
-   "nb_paris": 10,
+   "nb_paris": 12,
    "nb_regles": 10,
    "nb_decides": 10,
-   "nb_en_cours": 0,
+   "nb_en_cours": 2,
    "mises_totales": 144.94,
    "gain_net": 13.43,
    "bankroll_actuelle": 1013.43,
    "roi": 0.0927,
-   "ev_moyenne": 0.155,
+   "ev_moyenne": 0.1411,
    "gagnes_reels": 6,
    "gagnes_attendus": 4.86,
    "brier_score": 0.2781,
