@@ -1,8 +1,8 @@
 {
- "dernier_cycle": "2026-12-09T14:13:46+00:00",
- "duree_s": 18.03,
- "nb_opportunites_cycle": 20,
- "nb_nouveaux_paris": 2,
+ "dernier_cycle": "2026-12-09T14:18:28+00:00",
+ "duree_s": 13.42,
+ "nb_opportunites_cycle": 21,
+ "nb_nouveaux_paris": 1,
  "nb_paris_regles": 0,
  "alertes": {
   "envoyes": 0,
@@ -13,10 +13,10 @@
   {
    "source": "Pinnacle",
    "ok": true,
-   "nb_items": 34962,
-   "details": "32719 pré-match, 2071 live, 172 props",
+   "nb_items": 34599,
+   "details": "32880 pré-match, 1547 live, 172 props",
    "erreurs": [],
-   "duree_s": 3.04
+   "duree_s": 1.64
   },
   {
    "source": "PMU Kambi",
@@ -24,7 +24,7 @@
    "nb_items": 2088,
    "details": "145 matchs, 1357 lignes, 392 props, 339 outrights, 0 matchs en pause",
    "erreurs": [],
-   "duree_s": 4.92
+   "duree_s": 3.84
   },
   {
    "source": "Winamax Direct",
@@ -32,7 +32,7 @@
    "nb_items": 6428,
    "details": "160 matchs (75 EP), 5409 lignes, 88 SGP, 925 buteurs, 6 grilles",
    "erreurs": [],
-   "duree_s": 11.18
+   "duree_s": 8.99
   },
   {
    "source": "Betclic Direct",
@@ -40,7 +40,7 @@
    "nb_items": 1512,
    "details": "37 matchs lus, 1442 lignes (dont EarlyWin +2), 70 SGP",
    "erreurs": [],
-   "duree_s": 4.27
+   "duree_s": 3.67
   },
   {
    "source": "OlyBet Swarm",
@@ -48,7 +48,7 @@
    "nb_items": 594,
    "details": "16 matchs, 594 lignes, 0 SGP, 0 pauses live",
    "erreurs": [],
-   "duree_s": 0.61
+   "duree_s": 1.03
   },
   {
    "source": "Vbet Swarm",
@@ -56,7 +56,7 @@
    "nb_items": 620,
    "details": "17 matchs, 620 lignes, 0 SGP, 0 pauses live",
    "erreurs": [],
-   "duree_s": 0.51
+   "duree_s": 0.84
   },
   {
    "source": "FDJ Grilles",
@@ -64,15 +64,15 @@
    "nb_items": 24,
    "details": "5 grilles ouvertes, 19 grilles réglées",
    "erreurs": [],
-   "duree_s": 1.16
+   "duree_s": 0.99
   },
   {
    "source": "PMU Turf",
    "ok": true,
-   "nb_items": 240,
-   "details": "7 courses à venir (84 partants), Betfair=14 WIN / 12 PLACE (156 partants)",
+   "nb_items": 236,
+   "details": "7 courses à venir (84 partants), Betfair=14 WIN / 12 PLACE (152 partants)",
    "erreurs": [],
-   "duree_s": 2.13
+   "duree_s": 2.42
   },
   {
    "source": "Props US (FD/DK)",
@@ -80,7 +80,7 @@
    "nb_items": 352,
    "details": "FanDuel=78, DraftKings=274, FR(cotes-value)=69",
    "erreurs": [],
-   "duree_s": 4.29
+   "duree_s": 2.11
   },
   {
    "source": "Polymarket",
@@ -88,15 +88,17 @@
    "nb_items": 535,
    "details": "535 sélections outrights liquides",
    "erreurs": [],
-   "duree_s": 1.41
+   "duree_s": 0.23
   },
   {
    "source": "News (ESPN / DailyFaceoff)",
    "ok": true,
-   "nb_items": 116,
-   "details": "NBA injuries=96, NHL goalies=3, Foot infos=17",
-   "erreurs": [],
-   "duree_s": 0.47
+   "nb_items": 113,
+   "details": "NBA injuries=96, NHL goalies=0, Foot infos=17",
+   "erreurs": [
+    "NHL goalies: HTTP 403"
+   ],
+   "duree_s": 0.66
   }
  ]
 }
