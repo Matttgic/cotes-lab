@@ -1,11 +1,11 @@
 {
  "global": {
   "nb_paris": 677,
-  "nb_regles": 356,
-  "nb_en_cours": 321,
-  "mises_totales": 1469.3,
-  "gain_net": -186.07,
-  "roi": -0.1266
+  "nb_regles": 357,
+  "nb_en_cours": 320,
+  "mises_totales": 1487.14,
+  "gain_net": -178.76,
+  "roi": -0.1202
  },
  "strategies": [
   {
@@ -1703,19 +1703,19 @@
    "description": "Comparaison multi-books FR (PMU, Winamax, Betclic, OlyBet, Vbet) sur marchés dérivés Foot & Tennis ancrés sur Pinnacle.",
    "limitation_anj": "Faible à moyenne",
    "nb_paris": 1,
-   "nb_regles": 0,
-   "nb_decides": 0,
-   "nb_en_cours": 1,
-   "mises_totales": 0,
-   "gain_net": 0,
-   "bankroll_actuelle": 1000.0,
-   "roi": 0.0,
+   "nb_regles": 1,
+   "nb_decides": 1,
+   "nb_en_cours": 0,
+   "mises_totales": 17.84,
+   "gain_net": 7.31,
+   "bankroll_actuelle": 1007.31,
+   "roi": 0.4098,
    "ev_moyenne": 0.0585,
-   "gagnes_reels": 0,
-   "gagnes_attendus": 0,
-   "brier_score": null,
-   "z_score": 0.0,
-   "p_value": 1.0,
+   "gagnes_reels": 1,
+   "gagnes_attendus": 0.75,
+   "brier_score": 0.0621,
+   "z_score": 0.64,
+   "p_value": 0.5222,
    "clv_moyenne": null,
    "nb_clv": 0,
    "statut": "En collecte",
@@ -1724,6 +1724,11 @@
      "t": "Départ",
      "bankroll": 1000.0,
      "profit_cumule": 0.0
+    },
+    {
+     "t": "2026-12-09T15:28",
+     "bankroll": 1007.31,
+     "profit_cumule": 7.31
     }
    ]
   },
