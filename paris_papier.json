@@ -1,5 +1,31 @@
 [
  {
+  "id": "derives_modeles|pinnacle|1641915975|TENNIS_TIEBREAK|MATCH|None|NO",
+  "strategie": "derives_modeles",
+  "type_pari": "simple",
+  "sport": "tennis",
+  "ligue": "Next Gen Finals",
+  "match_nom": "Federico Cina - Darwin Blanch",
+  "domicile": "Federico Cina",
+  "exterieur": "Darwin Blanch",
+  "debut": "2026-12-09T18:36:00+00:00",
+  "bookmaker": "PMU",
+  "marche": "TENNIS_TIEBREAK",
+  "periode": "MATCH",
+  "ligne": null,
+  "issue": "NO",
+  "selection": "TENNIS_TIEBREAK · NO",
+  "cote": 1.58,
+  "proba_juste": 0.69313,
+  "cote_juste": 1.443,
+  "ev": 0.0952,
+  "mise": 20.25,
+  "statut": "en_cours",
+  "profit": null,
+  "detecte_le": "2026-12-09T18:37:01+00:00",
+  "note": "Markov Tennis (sA=0.552, sB=0.557)"
+ },
+ {
   "id": "live_pauses|pinnacle|1641135999|1ère mi-temps|TOTAL|2.5|PLUS",
   "strategie": "live_pauses",
   "type_pari": "simple",
@@ -381,10 +407,12 @@
   "cote_juste": 2.26,
   "ev": 0.1946,
   "mise": 11.69,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "gagne",
+  "profit": 24.55,
   "detecte_le": "2026-12-09T18:16:22+00:00",
-  "note": "Chute R4 5.6->2.7 (x2.07) | GrossePrise=False | T-1m | Harville Placé=67.4%"
+  "note": "Chute R4 5.6->2.7 (x2.07) | GrossePrise=False | T-1m | Harville Placé=67.4%",
+  "cote_cloture": 3.1,
+  "regle_le": "2026-12-09T18:37:01+00:00"
  },
  {
   "id": "mutualise_pmu_turf|09122026|R5C6|5|SG",
@@ -615,10 +643,11 @@
   "cote_juste": 4.06,
   "ev": 0.0843,
   "mise": 2.55,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -2.55,
   "detecte_le": "2026-12-09T18:02:34+00:00",
-  "note": "Chute R4 6.1->4.4 (x1.39) | GrossePrise=False | T-15m | Harville Placé=49.0%"
+  "note": "Chute R4 6.1->4.4 (x1.39) | GrossePrise=False | T-15m | Harville Placé=49.0%",
+  "regle_le": "2026-12-09T18:37:01+00:00"
  },
  {
   "id": "mutualise_pmu_place|09122026|R5C5|7|SP",
