@@ -1,11 +1,11 @@
 {
  "global": {
   "nb_paris": 748,
-  "nb_regles": 407,
-  "nb_en_cours": 341,
-  "mises_totales": 1886.39,
-  "gain_net": -180.54,
-  "roi": -0.0957
+  "nb_regles": 413,
+  "nb_en_cours": 335,
+  "mises_totales": 1939.19,
+  "gain_net": -158.18,
+  "roi": -0.0816
  },
  "strategies": [
   {
@@ -2146,19 +2146,19 @@
    "description": "Détection strictement pendant les pauses de jeu (mi-temps, inter-tiers, sets) sur PMU, OlyBet et Vbet vs Pinnacle Live.",
    "limitation_anj": "Moyenne",
    "nb_paris": 22,
-   "nb_regles": 15,
-   "nb_decides": 15,
-   "nb_en_cours": 7,
-   "mises_totales": 179.06,
-   "gain_net": 50.94,
-   "bankroll_actuelle": 1050.94,
-   "roi": 0.2845,
+   "nb_regles": 19,
+   "nb_decides": 19,
+   "nb_en_cours": 3,
+   "mises_totales": 211.86,
+   "gain_net": 93.3,
+   "bankroll_actuelle": 1093.3,
+   "roi": 0.4404,
    "ev_moyenne": 0.1228,
-   "gagnes_reels": 9,
-   "gagnes_attendus": 6.85,
-   "brier_score": 0.2893,
-   "z_score": 0.87,
-   "p_value": 0.3845,
+   "gagnes_reels": 12,
+   "gagnes_attendus": 8.5,
+   "brier_score": 0.2784,
+   "z_score": 1.5,
+   "p_value": 0.1344,
    "clv_moyenne": null,
    "nb_clv": 0,
    "statut": "En collecte",
@@ -2242,6 +2242,26 @@
      "t": "2026-12-09T18:55",
      "bankroll": 1050.94,
      "profit_cumule": 50.94
+    },
+    {
+     "t": "2026-12-09T21:01",
+     "bankroll": 1065.2,
+     "profit_cumule": 65.2
+    },
+    {
+     "t": "2026-12-09T21:01",
+     "bankroll": 1063.12,
+     "profit_cumule": 63.12
+    },
+    {
+     "t": "2026-12-09T21:01",
+     "bankroll": 1085.1,
+     "profit_cumule": 85.1
+    },
+    {
+     "t": "2026-12-09T21:01",
+     "bankroll": 1093.3,
+     "profit_cumule": 93.3
     }
    ]
   },
@@ -2283,19 +2303,19 @@
    "description": "Combo Booster dédoublonné par match actif (5 books FR), conversion Freebets Exact Score et Outrights Polymarket.",
    "limitation_anj": "Très faible (combinés) / Moyenne",
    "nb_paris": 7,
-   "nb_regles": 3,
-   "nb_decides": 3,
-   "nb_en_cours": 4,
-   "mises_totales": 23.18,
-   "gain_net": -23.18,
-   "bankroll_actuelle": 976.82,
+   "nb_regles": 5,
+   "nb_decides": 5,
+   "nb_en_cours": 2,
+   "mises_totales": 43.18,
+   "gain_net": -43.18,
+   "bankroll_actuelle": 956.82,
    "roi": -1.0,
    "ev_moyenne": 0.143,
    "gagnes_reels": 0,
-   "gagnes_attendus": 0.28,
-   "brier_score": 0.0099,
-   "z_score": -0.43,
-   "p_value": 0.6646,
+   "gagnes_attendus": 0.38,
+   "brier_score": 0.0068,
+   "z_score": -0.51,
+   "p_value": 0.6098,
    "clv_moyenne": null,
    "nb_clv": 0,
    "statut": "En collecte",
@@ -2319,6 +2339,16 @@
      "t": "2026-12-08T21:01",
      "bankroll": 976.82,
      "profit_cumule": -23.18
+    },
+    {
+     "t": "2026-12-09T21:01",
+     "bankroll": 966.82,
+     "profit_cumule": -33.18
+    },
+    {
+     "t": "2026-12-09T21:01",
+     "bankroll": 956.82,
+     "profit_cumule": -43.18
     }
    ]
   }
