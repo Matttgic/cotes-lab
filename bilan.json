@@ -1,11 +1,11 @@
 {
  "global": {
-  "nb_paris": 716,
-  "nb_regles": 376,
+  "nb_paris": 723,
+  "nb_regles": 383,
   "nb_en_cours": 340,
-  "mises_totales": 1626.93,
-  "gain_net": -284.35,
-  "roi": -0.1748
+  "mises_totales": 1693.57,
+  "gain_net": -317.44,
+  "roi": -0.1874
  },
  "strategies": [
   {
@@ -14,15 +14,15 @@
    "categorie": "Mutualisé",
    "description": "Grilles FDJ Loto Foot et Winamax (7/9/12) ciblées sur pactoles, reports et ratios contrariens Pinnacle vs public.",
    "limitation_anj": "Nulle (jeu mutualisé)",
-   "nb_paris": 547,
+   "nb_paris": 548,
    "nb_regles": 222,
    "nb_decides": 222,
-   "nb_en_cours": 325,
+   "nb_en_cours": 326,
    "mises_totales": 222.0,
    "gain_net": -199.69,
    "bankroll_actuelle": 800.31,
    "roi": -0.8995,
-   "ev_moyenne": 5.1012,
+   "ev_moyenne": 5.0953,
    "gagnes_reels": 1,
    "gagnes_attendus": 0.06,
    "brier_score": 0.0045,
@@ -1155,20 +1155,20 @@
    "categorie": "Mutualisé",
    "description": "Surcotes Betfair Exchange WIN (toutes réunions, ≥ 250 €) et chutes tardives R1–R5 (≤ 15 min avant départ).",
    "limitation_anj": "Nulle (jeu mutualisé)",
-   "nb_paris": 81,
-   "nb_regles": 77,
-   "nb_decides": 77,
+   "nb_paris": 83,
+   "nb_regles": 79,
+   "nb_decides": 79,
    "nb_en_cours": 4,
-   "mises_totales": 575.7,
-   "gain_net": 20.89,
-   "bankroll_actuelle": 1020.89,
-   "roi": 0.0363,
-   "ev_moyenne": 0.2574,
+   "mises_totales": 588.41,
+   "gain_net": 8.18,
+   "bankroll_actuelle": 1008.18,
+   "roi": 0.0139,
+   "ev_moyenne": 0.2677,
    "gagnes_reels": 22,
-   "gagnes_attendus": 25.13,
-   "brier_score": 0.2034,
-   "z_score": 0.17,
-   "p_value": 0.8625,
+   "gagnes_attendus": 25.58,
+   "brier_score": 0.1996,
+   "z_score": 0.07,
+   "p_value": 0.9468,
    "clv_moyenne": 0.0361,
    "nb_clv": 22,
    "statut": "Neutre",
@@ -1562,6 +1562,16 @@
      "t": "2026-12-09T18:07",
      "bankroll": 1020.89,
      "profit_cumule": 20.89
+    },
+    {
+     "t": "2026-12-09T18:16",
+     "bankroll": 1014.81,
+     "profit_cumule": 14.81
+    },
+    {
+     "t": "2026-12-09T18:16",
+     "bankroll": 1008.18,
+     "profit_cumule": 8.18
     }
    ]
   },
@@ -1571,22 +1581,22 @@
    "categorie": "Mutualisé",
    "description": "Croisement Betfair Exchange PLACE + modèle Harville sur le Simple Placé PMU (zéro limitation, variance réduite).",
    "limitation_anj": "Nulle (jeu mutualisé)",
-   "nb_paris": 46,
-   "nb_regles": 38,
-   "nb_decides": 38,
-   "nb_en_cours": 8,
-   "mises_totales": 303.86,
-   "gain_net": -142.7,
-   "bankroll_actuelle": 857.3,
-   "roi": -0.4696,
-   "ev_moyenne": 0.1833,
-   "gagnes_reels": 10,
-   "gagnes_attendus": 19.36,
-   "brier_score": 0.2803,
-   "z_score": -2.26,
-   "p_value": 0.024,
-   "clv_moyenne": 0.2273,
-   "nb_clv": 10,
+   "nb_paris": 49,
+   "nb_regles": 43,
+   "nb_decides": 43,
+   "nb_en_cours": 6,
+   "mises_totales": 357.79,
+   "gain_net": -163.08,
+   "bankroll_actuelle": 836.92,
+   "roi": -0.4558,
+   "ev_moyenne": 0.185,
+   "gagnes_reels": 12,
+   "gagnes_attendus": 21.66,
+   "brier_score": 0.2763,
+   "z_score": -2.3,
+   "p_value": 0.0215,
+   "clv_moyenne": 0.2841,
+   "nb_clv": 12,
    "statut": "Sous-performant",
    "courbe": [
     {
@@ -1783,6 +1793,31 @@
      "t": "2026-12-09T18:07",
      "bankroll": 857.3,
      "profit_cumule": -142.7
+    },
+    {
+     "t": "2026-12-09T18:16",
+     "bankroll": 846.64,
+     "profit_cumule": -153.36
+    },
+    {
+     "t": "2026-12-09T18:16",
+     "bankroll": 851.91,
+     "profit_cumule": -148.09
+    },
+    {
+     "t": "2026-12-09T18:16",
+     "bankroll": 858.66,
+     "profit_cumule": -141.34
+    },
+    {
+     "t": "2026-12-09T18:16",
+     "bankroll": 840.97,
+     "profit_cumule": -159.03
+    },
+    {
+     "t": "2026-12-09T18:16",
+     "bankroll": 836.92,
+     "profit_cumule": -163.08
     }
    ]
   },
@@ -2127,15 +2162,15 @@
    "categorie": "Ingénierie",
    "description": "Combo Booster dédoublonné par match actif (5 books FR), conversion Freebets Exact Score et Outrights Polymarket.",
    "limitation_anj": "Très faible (combinés) / Moyenne",
-   "nb_paris": 4,
+   "nb_paris": 5,
    "nb_regles": 3,
    "nb_decides": 3,
-   "nb_en_cours": 1,
+   "nb_en_cours": 2,
    "mises_totales": 23.18,
    "gain_net": -23.18,
    "bankroll_actuelle": 976.82,
    "roi": -1.0,
-   "ev_moyenne": 0.2137,
+   "ev_moyenne": 0.1778,
    "gagnes_reels": 0,
    "gagnes_attendus": 0.28,
    "brier_score": 0.0099,
