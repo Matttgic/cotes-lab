@@ -1,5 +1,81 @@
 [
  {
+  "id": "live_pauses|pinnacle|1641507649|timeout|RESULTAT_1N2|None|EXT",
+  "strategie": "live_pauses",
+  "type_pari": "simple",
+  "sport": "hockey",
+  "ligue": "",
+  "match_nom": "Montreal Canadiens - Vegas Golden Knights",
+  "domicile": "Montreal Canadiens",
+  "exterieur": "Vegas Golden Knights",
+  "debut": "2026-12-09T00:00:00+00:00",
+  "bookmaker": "OlyBet Live",
+  "marche": "RESULTAT_1N2",
+  "periode": "TEMPS_REG",
+  "ligne": null,
+  "issue": "EXT",
+  "selection": "[PAUSE: timeout] RESULTAT_1N2 EXT ()",
+  "cote": 2.7,
+  "proba_juste": 0.39087,
+  "cote_juste": 2.558,
+  "ev": 0.0554,
+  "mise": 4.06,
+  "statut": "en_cours",
+  "profit": null,
+  "detecte_le": "2026-12-09T00:53:15+00:00",
+  "note": "Pause=timeout | Score=0-0 | vs Pinnacle Live",
+  "comparaison_books": [
+   {
+    "bookmaker": "OlyBet Live",
+    "cote": 2.7,
+    "ev": 0.0554
+   },
+   {
+    "bookmaker": "Vbet Live",
+    "cote": 2.45,
+    "ev": -0.0424
+   }
+  ]
+ },
+ {
+  "id": "live_pauses|pinnacle|1641507651|timeout|VAINQUEUR|None|DOM",
+  "strategie": "live_pauses",
+  "type_pari": "simple",
+  "sport": "hockey",
+  "ligue": "",
+  "match_nom": "Winnipeg Jets - Philadelphia Flyers",
+  "domicile": "Winnipeg Jets",
+  "exterieur": "Philadelphia Flyers",
+  "debut": "2026-12-09T00:00:00+00:00",
+  "bookmaker": "OlyBet Live",
+  "marche": "VAINQUEUR",
+  "periode": "MATCH",
+  "ligne": null,
+  "issue": "DOM",
+  "selection": "[PAUSE: timeout] VAINQUEUR DOM ()",
+  "cote": 1.75,
+  "proba_juste": 0.70592,
+  "cote_juste": 1.417,
+  "ev": 0.2354,
+  "mise": 29.92,
+  "statut": "en_cours",
+  "profit": null,
+  "detecte_le": "2026-12-09T00:53:15+00:00",
+  "note": "Pause=timeout | Score=2-2 | vs Pinnacle Live",
+  "comparaison_books": [
+   {
+    "bookmaker": "OlyBet Live",
+    "cote": 1.75,
+    "ev": 0.2354
+   },
+   {
+    "bookmaker": "Vbet Live",
+    "cote": 1.6,
+    "ev": 0.1295
+   }
+  ]
+ },
+ {
   "id": "mutualise_fdj|Loto Foot 8|171|N2N11221",
   "strategie": "mutualise_fdj",
   "type_pari": "grille_fdj",
