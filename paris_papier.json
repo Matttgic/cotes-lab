@@ -1,5 +1,633 @@
 [
  {
+  "id": "props_us|basket|shamet|l||Rebounds|4.5|MOINS",
+  "strategie": "props_us",
+  "type_pari": "simple",
+  "sport": "basket",
+  "ligue": "NBA",
+  "match_nom": "Charlotte Hornets - New York Knicks",
+  "domicile": "Charlotte Hornets",
+  "exterieur": "New York Knicks",
+  "debut": "2026-12-11T00:00:00+00:00",
+  "bookmaker": "PMU",
+  "marche": "JOUEUR:Rebounds",
+  "periode": "MATCH",
+  "ligne": 4.5,
+  "issue": "MOINS",
+  "joueur": "Landry Shamet",
+  "selection": "Landry Shamet · Rebounds MOINS 4.5",
+  "cote": 1.3,
+  "proba_juste": 0.89369,
+  "cote_juste": 1.119,
+  "ev": 0.1618,
+  "mise": 15.84,
+  "statut": "en_cours",
+  "profit": null,
+  "detecte_le": "2026-12-10T18:29:20+00:00",
+  "note": "Interpolé NegBin (draftkings@2.5)"
+ },
+ {
+  "id": "props_us|basket|nesmith|a||Rebounds|5.5|MOINS",
+  "strategie": "props_us",
+  "type_pari": "simple",
+  "sport": "basket",
+  "ligue": "NBA",
+  "match_nom": "Washington Wizards - Indiana Pacers",
+  "domicile": "Washington Wizards",
+  "exterieur": "Indiana Pacers",
+  "debut": "2026-12-11T00:00:00+00:00",
+  "bookmaker": "PMU",
+  "marche": "JOUEUR:Rebounds",
+  "periode": "MATCH",
+  "ligne": 5.5,
+  "issue": "MOINS",
+  "joueur": "Aaron Nesmith",
+  "selection": "Aaron Nesmith · Rebounds MOINS 5.5",
+  "cote": 1.71,
+  "proba_juste": 0.72233,
+  "cote_juste": 1.384,
+  "ev": 0.2352,
+  "mise": 15.84,
+  "statut": "en_cours",
+  "profit": null,
+  "detecte_le": "2026-12-10T18:29:20+00:00",
+  "note": "Interpolé NegBin (draftkings@3.5,pinnacle@4.5)"
+ },
+ {
+  "id": "mutualise_fdj|Loto Foot 8|172|21222N11",
+  "strategie": "mutualise_fdj",
+  "type_pari": "grille_fdj",
+  "operateur": "FDJ",
+  "sport": "football",
+  "ligue": "Loto Foot 8",
+  "match_nom": "Loto Foot 8 #172 (8 matchs)",
+  "domicile": "Loto Foot 8",
+  "exterieur": "Grille #172",
+  "debut": "2026-12-11T18:55:00+00:00",
+  "bookmaker": "FDJ Point de Vente",
+  "marche": "GRILLE_1N2",
+  "periode": "GRILLE",
+  "ligne": 8.0,
+  "issue": "21222N11",
+  "selection": "Grille #2 : 2-1-2-2-2-N-1-1",
+  "produit": "Loto Foot 8",
+  "grid_number": 172,
+  "pronos": [
+   "2",
+   "1",
+   "2",
+   "2",
+   "2",
+   "N",
+   "1",
+   "1"
+  ],
+  "nb_matchs": 8,
+  "nb_pin": 7,
+  "pactole_eur": 150000.0,
+  "ratio_pq": 7.76,
+  "heures_restantes": 24.4,
+  "events_detail": [
+   {
+    "num": 1,
+    "domicile": "Auxerre",
+    "exterieur": "Toulouse",
+    "debut": "2026-12-11T19:45:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.2318,
+     "2": 0.5241,
+     "N": 0.244
+    },
+    "q_pub": {
+     "1": 0.35,
+     "N": 0.27,
+     "2": 0.38
+    },
+    "choix": "2",
+    "ratio_choix": 1.38
+   },
+   {
+    "num": 2,
+    "domicile": "Nantes",
+    "exterieur": "Annecy FC",
+    "debut": "2026-12-11T19:00:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.6151,
+     "2": 0.1578,
+     "N": 0.2271
+    },
+    "q_pub": {
+     "1": 0.58,
+     "N": 0.23,
+     "2": 0.19
+    },
+    "choix": "1",
+    "ratio_choix": 1.06
+   },
+   {
+    "num": 3,
+    "domicile": "Laval",
+    "exterieur": "Dunkerque",
+    "debut": "2026-12-11T19:00:00+00:00",
+    "handicap": 0,
+    "pin_trouve": false,
+    "p_pin": null,
+    "q_pub": {
+     "1": 0.33,
+     "N": 0.32,
+     "2": 0.35
+    },
+    "choix": "2",
+    "ratio_choix": 1.0
+   },
+   {
+    "num": 4,
+    "domicile": "Guingamp",
+    "exterieur": "Dijon",
+    "debut": "2026-12-11T19:00:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.4327,
+     "2": 0.3047,
+     "N": 0.2627
+    },
+    "q_pub": {
+     "1": 0.56,
+     "N": 0.27,
+     "2": 0.17
+    },
+    "choix": "2",
+    "ratio_choix": 1.79
+   },
+   {
+    "num": 5,
+    "domicile": "Boulogne",
+    "exterieur": "Rodez",
+    "debut": "2026-12-11T19:00:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.4249,
+     "2": 0.3018,
+     "N": 0.2733
+    },
+    "q_pub": {
+     "1": 0.43,
+     "N": 0.31,
+     "2": 0.26
+    },
+    "choix": "2",
+    "ratio_choix": 1.16
+   },
+   {
+    "num": 6,
+    "domicile": "Nancy",
+    "exterieur": "Clermont",
+    "debut": "2026-12-11T19:00:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.6356,
+     "2": 0.142,
+     "N": 0.2224
+    },
+    "q_pub": {
+     "1": 0.72,
+     "N": 0.15,
+     "2": 0.13
+    },
+    "choix": "N",
+    "ratio_choix": 1.48
+   },
+   {
+    "num": 7,
+    "domicile": "Udinese",
+    "exterieur": "Frosinone",
+    "debut": "2026-12-11T19:45:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.3128,
+     "2": 0.4398,
+     "N": 0.2474
+    },
+    "q_pub": {
+     "1": 0.29,
+     "N": 0.29,
+     "2": 0.42
+    },
+    "choix": "1",
+    "ratio_choix": 1.08
+   },
+   {
+    "num": 8,
+    "domicile": "Elche",
+    "exterieur": "FC Séville",
+    "debut": "2026-12-11T20:00:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.2391,
+     "2": 0.5019,
+     "N": 0.259
+    },
+    "q_pub": {
+     "1": 0.15,
+     "N": 0.19,
+     "2": 0.66
+    },
+    "choix": "1",
+    "ratio_choix": 1.59
+   }
+  ],
+  "cote": 25000.0,
+  "proba_juste": 0.00017261,
+  "cote_juste": 5793.39,
+  "ev": 3.8259,
+  "mise": 1.0,
+  "statut": "en_cours",
+  "profit": null,
+  "detecte_le": "2026-12-10T18:29:19+00:00",
+  "note": "P/Q=7.76x | Couverture Pin=7/8 | Pactole=150,000€ | H-24.4h"
+ },
+ {
+  "id": "mutualise_fdj|wina|7004297|2N212N1",
+  "strategie": "mutualise_fdj",
+  "type_pari": "grille_winamax",
+  "operateur": "Winamax",
+  "sport": "football",
+  "ligue": "Winamax Grille 7",
+  "match_nom": "Winamax Grille 7 n°4297 (7 matchs)",
+  "domicile": "Winamax Grille 7",
+  "exterieur": "n°4297",
+  "debut": "2026-12-10T20:00:00+00:00",
+  "bookmaker": "Winamax Grilles",
+  "marche": "GRILLE_1N2",
+  "periode": "GRILLE",
+  "ligne": 7.0,
+  "issue": "2N212N1",
+  "selection": "Grille #1 : 2-N-2-1-2-N-1",
+  "produit": "Grille 7",
+  "grid_number": 4297,
+  "pool_id": 7004297,
+  "pronos": [
+   "2",
+   "N",
+   "2",
+   "1",
+   "2",
+   "N",
+   "1"
+  ],
+  "nb_matchs": 7,
+  "nb_pin": 6,
+  "pactole_eur": 3000.0,
+  "mises_nettes_eur": 2188.5,
+  "report_eur": 0.0,
+  "nb_grilles_pub": 17,
+  "source_tendance": "17 grilles collectives Winamax",
+  "ratio_pq": 38.72,
+  "heures_restantes": 1.5,
+  "events_detail": [
+   {
+    "num": 1,
+    "domicile": "Lyon",
+    "exterieur": "Union Saint-Gilloise",
+    "debut": "2026-12-10T20:00:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.4065,
+     "2": 0.3209,
+     "N": 0.2726
+    },
+    "q_pub": {
+     "1": 0.431,
+     "N": 0.2858,
+     "2": 0.2832
+    },
+    "choix": "2",
+    "ratio_choix": 1.13
+   },
+   {
+    "num": 2,
+    "domicile": "Brighton",
+    "exterieur": "Monaco",
+    "debut": "2026-12-10T20:00:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.6377,
+     "2": 0.1415,
+     "N": 0.2208
+    },
+    "q_pub": {
+     "1": 0.6698,
+     "N": 0.1585,
+     "2": 0.1717
+    },
+    "choix": "N",
+    "ratio_choix": 1.39
+   },
+   {
+    "num": 3,
+    "domicile": "Milan AC",
+    "exterieur": "Sunderland",
+    "debut": "2026-12-10T20:00:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.487,
+     "2": 0.233,
+     "N": 0.2799
+    },
+    "q_pub": {
+     "1": 0.5405,
+     "N": 0.3086,
+     "2": 0.151
+    },
+    "choix": "2",
+    "ratio_choix": 1.54
+   },
+   {
+    "num": 4,
+    "domicile": "Bayer Leverkusen",
+    "exterieur": "Besiktas",
+    "debut": "2026-12-10T20:00:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.6961,
+     "2": 0.1332,
+     "N": 0.1707
+    },
+    "q_pub": {
+     "1": 0.6691,
+     "N": 0.2315,
+     "2": 0.0995
+    },
+    "choix": "1",
+    "ratio_choix": 1.04
+   },
+   {
+    "num": 5,
+    "domicile": "Bournemouth",
+    "exterieur": "Viktoria Plzen",
+    "debut": "2026-12-10T20:00:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.7525,
+     "2": 0.0942,
+     "N": 0.1533
+    },
+    "q_pub": {
+     "1": 0.7756,
+     "N": 0.1793,
+     "2": 0.045
+    },
+    "choix": "2",
+    "ratio_choix": 2.09
+   },
+   {
+    "num": 6,
+    "domicile": "Benfica",
+    "exterieur": "OFI Crète",
+    "debut": "2026-12-10T20:00:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.9037,
+     "2": 0.0308,
+     "N": 0.0655
+    },
+    "q_pub": {
+     "1": 0.9635,
+     "N": 0.0149,
+     "2": 0.0216
+    },
+    "choix": "N",
+    "ratio_choix": 4.37
+   },
+   {
+    "num": 7,
+    "domicile": "Saint-Trond",
+    "exterieur": "Ajax Amsterdam",
+    "debut": "2026-12-10T20:00:00+00:00",
+    "handicap": 0,
+    "pin_trouve": false,
+    "p_pin": null,
+    "q_pub": {
+     "1": 0.1825,
+     "N": 0.3088,
+     "2": 0.5087
+    },
+    "choix": "1",
+    "ratio_choix": 1.0
+   }
+  ],
+  "cote": 25000.0,
+  "proba_juste": 2.163e-05,
+  "cote_juste": 46224.84,
+  "ev": 0.0978,
+  "mise": 1.0,
+  "statut": "en_cours",
+  "profit": null,
+  "detecte_le": "2026-12-10T18:29:19+00:00",
+  "note": "P/Q=38.72x | Pin=6/7 | 17 grilles pub. | Garanti=3,000€ | H-1.5h"
+ },
+ {
+  "id": "mutualise_fdj|wina|7004297|2N221N1",
+  "strategie": "mutualise_fdj",
+  "type_pari": "grille_winamax",
+  "operateur": "Winamax",
+  "sport": "football",
+  "ligue": "Winamax Grille 7",
+  "match_nom": "Winamax Grille 7 n°4297 (7 matchs)",
+  "domicile": "Winamax Grille 7",
+  "exterieur": "n°4297",
+  "debut": "2026-12-10T20:00:00+00:00",
+  "bookmaker": "Winamax Grilles",
+  "marche": "GRILLE_1N2",
+  "periode": "GRILLE",
+  "ligne": 7.0,
+  "issue": "2N221N1",
+  "selection": "Grille #4 : 2-N-2-2-1-N-1",
+  "produit": "Grille 7",
+  "grid_number": 4297,
+  "pool_id": 7004297,
+  "pronos": [
+   "2",
+   "N",
+   "2",
+   "2",
+   "1",
+   "N",
+   "1"
+  ],
+  "nb_matchs": 7,
+  "nb_pin": 6,
+  "pactole_eur": 3000.0,
+  "mises_nettes_eur": 2188.5,
+  "report_eur": 0.0,
+  "nb_grilles_pub": 17,
+  "source_tendance": "17 grilles collectives Winamax",
+  "ratio_pq": 23.1,
+  "heures_restantes": 1.5,
+  "events_detail": [
+   {
+    "num": 1,
+    "domicile": "Lyon",
+    "exterieur": "Union Saint-Gilloise",
+    "debut": "2026-12-10T20:00:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.4065,
+     "2": 0.3209,
+     "N": 0.2726
+    },
+    "q_pub": {
+     "1": 0.431,
+     "N": 0.2858,
+     "2": 0.2832
+    },
+    "choix": "2",
+    "ratio_choix": 1.13
+   },
+   {
+    "num": 2,
+    "domicile": "Brighton",
+    "exterieur": "Monaco",
+    "debut": "2026-12-10T20:00:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.6377,
+     "2": 0.1415,
+     "N": 0.2208
+    },
+    "q_pub": {
+     "1": 0.6698,
+     "N": 0.1585,
+     "2": 0.1717
+    },
+    "choix": "N",
+    "ratio_choix": 1.39
+   },
+   {
+    "num": 3,
+    "domicile": "Milan AC",
+    "exterieur": "Sunderland",
+    "debut": "2026-12-10T20:00:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.487,
+     "2": 0.233,
+     "N": 0.2799
+    },
+    "q_pub": {
+     "1": 0.5405,
+     "N": 0.3086,
+     "2": 0.151
+    },
+    "choix": "2",
+    "ratio_choix": 1.54
+   },
+   {
+    "num": 4,
+    "domicile": "Bayer Leverkusen",
+    "exterieur": "Besiktas",
+    "debut": "2026-12-10T20:00:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.6961,
+     "2": 0.1332,
+     "N": 0.1707
+    },
+    "q_pub": {
+     "1": 0.6691,
+     "N": 0.2315,
+     "2": 0.0995
+    },
+    "choix": "2",
+    "ratio_choix": 1.34
+   },
+   {
+    "num": 5,
+    "domicile": "Bournemouth",
+    "exterieur": "Viktoria Plzen",
+    "debut": "2026-12-10T20:00:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.7525,
+     "2": 0.0942,
+     "N": 0.1533
+    },
+    "q_pub": {
+     "1": 0.7756,
+     "N": 0.1793,
+     "2": 0.045
+    },
+    "choix": "1",
+    "ratio_choix": 0.97
+   },
+   {
+    "num": 6,
+    "domicile": "Benfica",
+    "exterieur": "OFI Crète",
+    "debut": "2026-12-10T20:00:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.9037,
+     "2": 0.0308,
+     "N": 0.0655
+    },
+    "q_pub": {
+     "1": 0.9635,
+     "N": 0.0149,
+     "2": 0.0216
+    },
+    "choix": "N",
+    "ratio_choix": 4.37
+   },
+   {
+    "num": 7,
+    "domicile": "Saint-Trond",
+    "exterieur": "Ajax Amsterdam",
+    "debut": "2026-12-10T20:00:00+00:00",
+    "handicap": 0,
+    "pin_trouve": false,
+    "p_pin": null,
+    "q_pub": {
+     "1": 0.1825,
+     "N": 0.3088,
+     "2": 0.5087
+    },
+    "choix": "1",
+    "ratio_choix": 1.0
+   }
+  ],
+  "cote": 25000.0,
+  "proba_juste": 3.308e-05,
+  "cote_juste": 30230.82,
+  "ev": 0.3939,
+  "mise": 1.0,
+  "statut": "en_cours",
+  "profit": null,
+  "detecte_le": "2026-12-10T18:29:19+00:00",
+  "note": "P/Q=23.10x | Pin=6/7 | 17 grilles pub. | Garanti=3,000€ | H-1.5h"
+ },
+ {
   "id": "live_pauses|pinnacle|1641577006|1ère mi-temps|HANDICAP|-0.5|DOM",
   "strategie": "live_pauses",
   "type_pari": "simple",
@@ -244,10 +872,20 @@
   "cote_juste": 1.5,
   "ev": 0.0716,
   "mise": 8.11,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -8.11,
   "detecte_le": "2026-12-10T18:06:11+00:00",
-  "note": "Chute Simple Placé R5 WIN 7.0->4.0 (x1.75) | Placé est ~1.61 | T-5m | Harville PMU=52.1%"
+  "note": "Chute Simple Placé R5 WIN 7.0->4.0 (x1.75) | Placé est ~1.61 | T-5m | Harville PMU=52.1%",
+  "resultat": {
+   "source": "PMU (rapports définitifs)",
+   "url": "https://www.pmu.fr/turf/10122026/R5/C2/",
+   "api": "https://online.turfinfo.api.pmu.fr/rest/client/61/programme/10122026/R5/C2/rapports-definitifs?specialisation=INTERNET",
+   "evenement": "R5C2 CONCEPCION (CHL)",
+   "score": "n°2 SAFAT 6e",
+   "detail": "Arrivée officielle : 3-11-12-1-5 · Rapports Simple Placé (pour 1 €) : n°12 : 1,80 €, n°11 : 3,30 €, n°3 : 3,40 €",
+   "verifie_le": "2026-12-10T18:29:21+00:00"
+  },
+  "regle_le": "2026-12-10T18:29:21+00:00"
  },
  {
   "id": "mutualise_pmu_place|10122026|R5C2|11|SP",
@@ -282,10 +920,21 @@
   "cote_juste": 2.21,
   "ev": 0.1089,
   "mise": 5.19,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "gagne",
+  "profit": 11.94,
   "detecte_le": "2026-12-10T18:06:11+00:00",
-  "note": "Chute Simple Placé R5 WIN 12.0->7.2 (x1.67) | Placé est ~2.45 | T-5m | Harville PMU=34.4%"
+  "note": "Chute Simple Placé R5 WIN 12.0->7.2 (x1.67) | Placé est ~2.45 | T-5m | Harville PMU=34.4%",
+  "cote_cloture": 3.3,
+  "resultat": {
+   "source": "PMU (rapports définitifs)",
+   "url": "https://www.pmu.fr/turf/10122026/R5/C2/",
+   "api": "https://online.turfinfo.api.pmu.fr/rest/client/61/programme/10122026/R5/C2/rapports-definitifs?specialisation=INTERNET",
+   "evenement": "R5C2 CONCEPCION (CHL)",
+   "score": "n°11 SIMONE BULL 2e",
+   "detail": "Arrivée officielle : 3-11-12-1-5 · Rapports Simple Placé (pour 1 €) : n°12 : 1,80 €, n°11 : 3,30 €, n°3 : 3,40 €",
+   "verifie_le": "2026-12-10T18:29:21+00:00"
+  },
+  "regle_le": "2026-12-10T18:29:21+00:00"
  },
  {
   "id": "mutualise_pmu_turf|10122026|R5C2|11|SG",
@@ -318,10 +967,20 @@
   "cote_juste": 3.05,
   "ev": 0.1795,
   "mise": 6.99,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -6.99,
   "detecte_le": "2026-12-10T18:01:24+00:00",
-  "note": "Chute R5 12.0->3.6 (x3.33) | GrossePrise=True | T-10m | Harville Placé=57.0%"
+  "note": "Chute R5 12.0->3.6 (x3.33) | GrossePrise=True | T-10m | Harville Placé=57.0%",
+  "resultat": {
+   "source": "PMU (rapports définitifs)",
+   "url": "https://www.pmu.fr/turf/10122026/R5/C2/",
+   "api": "https://online.turfinfo.api.pmu.fr/rest/client/61/programme/10122026/R5/C2/rapports-definitifs?specialisation=INTERNET",
+   "evenement": "R5C2 CONCEPCION (CHL)",
+   "score": "n°11 SIMONE BULL 2e",
+   "detail": "Arrivée officielle : 3-11-12-1-5 · Rapports Simple Gagnant (pour 1 €) : n°3 : 14,40 €",
+   "verifie_le": "2026-12-10T18:29:21+00:00"
+  },
+  "regle_le": "2026-12-10T18:29:21+00:00"
  },
  {
   "id": "mutualise_pmu_turf|10122026|R4C5|10|SG",
@@ -400,10 +1059,20 @@
   "cote_juste": 4.5,
   "ev": 0.0887,
   "mise": 2.32,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -2.32,
   "detecte_le": "2026-12-10T17:56:46+00:00",
-  "note": "Chute R5 7.0->4.9 (x1.43) | GrossePrise=False | T-15m | Harville Placé=44.8%"
+  "note": "Chute R5 7.0->4.9 (x1.43) | GrossePrise=False | T-15m | Harville Placé=44.8%",
+  "resultat": {
+   "source": "PMU (rapports définitifs)",
+   "url": "https://www.pmu.fr/turf/10122026/R5/C2/",
+   "api": "https://online.turfinfo.api.pmu.fr/rest/client/61/programme/10122026/R5/C2/rapports-definitifs?specialisation=INTERNET",
+   "evenement": "R5C2 CONCEPCION (CHL)",
+   "score": "n°2 SAFAT 6e",
+   "detail": "Arrivée officielle : 3-11-12-1-5 · Rapports Simple Gagnant (pour 1 €) : n°3 : 14,40 €",
+   "verifie_le": "2026-12-10T18:29:21+00:00"
+  },
+  "regle_le": "2026-12-10T18:29:21+00:00"
  },
  {
   "id": "combo_freebets_outrights|COMBO4|2026-12-10|7fb9631049",
