@@ -1,5 +1,269 @@
 [
  {
+  "id": "mutualise_pmu_turf|10122026|R3C6|7|SG",
+  "strategie": "mutualise_pmu_turf",
+  "sous_signal": "chute_pmu",
+  "type_pari": "pmu_turf",
+  "sport": "hippisme",
+  "ligue": "CHANTILLY (FRA)",
+  "match_nom": "R3C6 CHANTILLY - GALLERIE PSYCHE",
+  "domicile": "CHANTILLY",
+  "exterieur": "GALLERIE PSYCHE",
+  "debut": "2026-12-10T13:54:00+00:00",
+  "bookmaker": "PMU Turf",
+  "marche": "SIMPLE_GAGNANT",
+  "periode": "COURSE",
+  "ligne": null,
+  "issue": "7",
+  "selection": "#7 HARTWOOD MAN (Simple Gagnant)",
+  "date_pmu": "10122026",
+  "reunion": 3,
+  "course": 6,
+  "cheval_num": 7,
+  "cote": 3.8,
+  "cote_ref": 5.7,
+  "ratio_chute": 1.5,
+  "grosse_prise": false,
+  "minutes_avant_depart": 2.0,
+  "p_place_harville": 0.5253,
+  "proba_juste": 0.30243,
+  "cote_juste": 3.31,
+  "ev": 0.1492,
+  "mise": 5.54,
+  "statut": "en_cours",
+  "profit": null,
+  "detecte_le": "2026-12-10T13:52:09+00:00",
+  "note": "Chute R3 5.7->3.8 (x1.50) | GrossePrise=False | T-2m | Harville Placé=52.5%"
+ },
+ {
+  "id": "mutualise_pmu_turf|10122026|R2C8|2|SG",
+  "strategie": "mutualise_pmu_turf",
+  "sous_signal": "betfair_exchange",
+  "type_pari": "pmu_turf",
+  "sport": "hippisme",
+  "ligue": "MOULINS (FRA)",
+  "match_nom": "R2C8 MOULINS - AUX FINS PALAIS",
+  "domicile": "MOULINS",
+  "exterieur": "AUX FINS PALAIS",
+  "debut": "2026-12-10T13:55:00+00:00",
+  "bookmaker": "PMU Turf",
+  "marche": "SIMPLE_GAGNANT",
+  "periode": "COURSE",
+  "ligne": null,
+  "issue": "2",
+  "selection": "#2 NALYA DES PINS (Simple Gagnant)",
+  "date_pmu": "10122026",
+  "reunion": 2,
+  "course": 8,
+  "cheval_num": 2,
+  "cote": 3.5,
+  "cote_ref": 2.8,
+  "ratio_chute": 0.8,
+  "grosse_prise": false,
+  "minutes_avant_depart": 3.0,
+  "p_place_harville": 0.5952,
+  "proba_juste": 0.33113,
+  "cote_juste": 3.02,
+  "ev": 0.159,
+  "mise": 6.6,
+  "statut": "en_cours",
+  "profit": null,
+  "detecte_le": "2026-12-10T13:52:09+00:00",
+  "note": "Betfair Exchange 3.02 (liq 707 €) vs PMU 3.5 | Harville Placé=59.5%",
+  "betfair_cote": 3.02,
+  "betfair_matched": 708.0
+ },
+ {
+  "id": "mutualise_pmu_turf|10122026|R2C8|12|SG",
+  "strategie": "mutualise_pmu_turf",
+  "sous_signal": "chute_pmu",
+  "type_pari": "pmu_turf",
+  "sport": "hippisme",
+  "ligue": "MOULINS (FRA)",
+  "match_nom": "R2C8 MOULINS - AUX FINS PALAIS",
+  "domicile": "MOULINS",
+  "exterieur": "AUX FINS PALAIS",
+  "debut": "2026-12-10T13:55:00+00:00",
+  "bookmaker": "PMU Turf",
+  "marche": "SIMPLE_GAGNANT",
+  "periode": "COURSE",
+  "ligne": null,
+  "issue": "12",
+  "selection": "#12 NO LIMIT STAR (Simple Gagnant)",
+  "date_pmu": "10122026",
+  "reunion": 2,
+  "course": 8,
+  "cheval_num": 12,
+  "cote": 4.3,
+  "cote_ref": 8.4,
+  "ratio_chute": 1.95,
+  "grosse_prise": false,
+  "minutes_avant_depart": 3.0,
+  "p_place_harville": 0.5248,
+  "proba_juste": 0.26484,
+  "cote_juste": 3.78,
+  "ev": 0.1388,
+  "mise": 4.37,
+  "statut": "en_cours",
+  "profit": null,
+  "detecte_le": "2026-12-10T13:52:09+00:00",
+  "note": "Chute R2 8.4->4.3 (x1.95) | GrossePrise=False | T-3m | Harville Placé=52.5%"
+ },
+ {
+  "id": "mutualise_pmu_place|10122026|R3C6|3|SP",
+  "strategie": "mutualise_pmu_place",
+  "sous_signal": "betfair_exchange",
+  "type_pari": "pmu_turf",
+  "sport": "hippisme",
+  "ligue": "CHANTILLY (FRA)",
+  "match_nom": "R3C6 CHANTILLY - GALLERIE PSYCHE",
+  "domicile": "CHANTILLY",
+  "exterieur": "GALLERIE PSYCHE",
+  "debut": "2026-12-10T13:54:00+00:00",
+  "bookmaker": "PMU Turf",
+  "marche": "SIMPLE_PLACE",
+  "periode": "COURSE",
+  "ligne": null,
+  "issue": "3",
+  "selection": "#3 CAREGIVER (Simple Placé · Top 3)",
+  "date_pmu": "10122026",
+  "reunion": 3,
+  "course": 6,
+  "cheval_num": 3,
+  "places_payees": 3,
+  "cote": 3.28,
+  "cote_win_pmu": 10.0,
+  "cote_ref": 8.4,
+  "ratio_chute": 0.84,
+  "grosse_prise": false,
+  "minutes_avant_depart": 2.0,
+  "p_place_harville": 0.2564,
+  "proba_juste": 0.39287,
+  "cote_juste": 2.55,
+  "ev": 0.2886,
+  "mise": 8.66,
+  "statut": "en_cours",
+  "profit": null,
+  "detecte_le": "2026-12-10T13:52:09+00:00",
+  "note": "Betfair WIN->Harville Placé 2.55 (liq 2 711 €) (WIN BF 7.00 vs PMU 10.00) | Harville PMU=25.6%",
+  "betfair_cote": 2.55,
+  "betfair_matched": 2712.0
+ },
+ {
+  "id": "mutualise_pmu_place|10122026|R3C6|7|SP",
+  "strategie": "mutualise_pmu_place",
+  "sous_signal": "chute_pmu",
+  "type_pari": "pmu_turf",
+  "sport": "hippisme",
+  "ligue": "CHANTILLY (FRA)",
+  "match_nom": "R3C6 CHANTILLY - GALLERIE PSYCHE",
+  "domicile": "CHANTILLY",
+  "exterieur": "GALLERIE PSYCHE",
+  "debut": "2026-12-10T13:54:00+00:00",
+  "bookmaker": "PMU Turf",
+  "marche": "SIMPLE_PLACE",
+  "periode": "COURSE",
+  "ligne": null,
+  "issue": "7",
+  "selection": "#7 HARTWOOD MAN (Simple Placé · Top 3)",
+  "date_pmu": "10122026",
+  "reunion": 3,
+  "course": 6,
+  "cheval_num": 7,
+  "places_payees": 3,
+  "cote": 1.6,
+  "cote_win_pmu": 3.8,
+  "cote_ref": 5.7,
+  "ratio_chute": 1.5,
+  "grosse_prise": false,
+  "minutes_avant_depart": 2.0,
+  "p_place_harville": 0.5253,
+  "proba_juste": 0.67138,
+  "cote_juste": 1.49,
+  "ev": 0.0742,
+  "mise": 8.46,
+  "statut": "en_cours",
+  "profit": null,
+  "detecte_le": "2026-12-10T13:52:09+00:00",
+  "note": "Chute Simple Placé R3 WIN 5.7->3.8 (x1.50) | Placé est ~1.60 | T-2m | Harville PMU=52.5%"
+ },
+ {
+  "id": "mutualise_pmu_place|10122026|R2C8|7|SP",
+  "strategie": "mutualise_pmu_place",
+  "sous_signal": "chute_pmu",
+  "type_pari": "pmu_turf",
+  "sport": "hippisme",
+  "ligue": "MOULINS (FRA)",
+  "match_nom": "R2C8 MOULINS - AUX FINS PALAIS",
+  "domicile": "MOULINS",
+  "exterieur": "AUX FINS PALAIS",
+  "debut": "2026-12-10T13:55:00+00:00",
+  "bookmaker": "PMU Turf",
+  "marche": "SIMPLE_PLACE",
+  "periode": "COURSE",
+  "ligne": null,
+  "issue": "7",
+  "selection": "#7 NOAILLY (Simple Placé · Top 3)",
+  "date_pmu": "10122026",
+  "reunion": 2,
+  "course": 8,
+  "cheval_num": 7,
+  "places_payees": 3,
+  "cote": 1.92,
+  "cote_win_pmu": 5.6,
+  "cote_ref": 9.8,
+  "ratio_chute": 1.75,
+  "grosse_prise": false,
+  "minutes_avant_depart": 3.0,
+  "p_place_harville": 0.4377,
+  "proba_juste": 0.56339,
+  "cote_juste": 1.77,
+  "ev": 0.0817,
+  "mise": 6.07,
+  "statut": "en_cours",
+  "profit": null,
+  "detecte_le": "2026-12-10T13:52:09+00:00",
+  "note": "Chute Simple Placé R2 WIN 9.8->5.6 (x1.75) | Placé est ~1.92 | T-3m | Harville PMU=43.8%"
+ },
+ {
+  "id": "mutualise_pmu_place|10122026|R2C8|12|SP",
+  "strategie": "mutualise_pmu_place",
+  "sous_signal": "chute_pmu",
+  "type_pari": "pmu_turf",
+  "sport": "hippisme",
+  "ligue": "MOULINS (FRA)",
+  "match_nom": "R2C8 MOULINS - AUX FINS PALAIS",
+  "domicile": "MOULINS",
+  "exterieur": "AUX FINS PALAIS",
+  "debut": "2026-12-10T13:55:00+00:00",
+  "bookmaker": "PMU Turf",
+  "marche": "SIMPLE_PLACE",
+  "periode": "COURSE",
+  "ligne": null,
+  "issue": "12",
+  "selection": "#12 NO LIMIT STAR (Simple Placé · Top 3)",
+  "date_pmu": "10122026",
+  "reunion": 2,
+  "course": 8,
+  "cheval_num": 12,
+  "places_payees": 3,
+  "cote": 1.6,
+  "cote_win_pmu": 4.3,
+  "cote_ref": 8.4,
+  "ratio_chute": 1.95,
+  "grosse_prise": false,
+  "minutes_avant_depart": 3.0,
+  "p_place_harville": 0.5248,
+  "proba_juste": 0.66367,
+  "cote_juste": 1.51,
+  "ev": 0.0619,
+  "mise": 7.05,
+  "statut": "en_cours",
+  "profit": null,
+  "detecte_le": "2026-12-10T13:52:09+00:00",
+  "note": "Chute Simple Placé R2 WIN 8.4->4.3 (x1.95) | Placé est ~1.60 | T-3m | Harville PMU=52.5%"
+ },
+ {
   "id": "mutualise_pmu_place|10122026|R3C6|4|SP",
   "strategie": "mutualise_pmu_place",
   "sous_signal": "betfair_exchange",
@@ -129626,7 +129890,16 @@
   "detecte_le": "2026-12-07T17:24:10+00:00",
   "note": "P/Q=5.72x | Pin=5/7 | 10 grilles pub. | Garanti=2,000€ | H-0.1h",
   "bonnes_reponses": 3,
-  "regle_le": "2026-12-07T22:13:46+00:00"
+  "regle_le": "2026-12-07T22:13:46+00:00",
+  "resultat": {
+   "source": "Winamax (pool clôturé)",
+   "url": "https://www.winamax.fr/paris-sportifs",
+   "api": "winamax getPool 7004292",
+   "evenement": "Winamax Grille 7 n°4292",
+   "score": "3/7 bons pronostics",
+   "detail": "Résultats : 1-1-2-1-2-1-1 · Rangs payés : 7 bons : 18,32 €, 6 bons : 4,06 € · Venise–Sassuolo 1 ✗ · Cordoue–Las Palmas 1 ✓ · Rodez–Reims 2 ✓ · Fiorentina–Cagliari 1 ✗ · Hibernian FC–Glasgow Rangers 2 ✓ · FC Séville–Malaga 1 ✗ · Alverca FC–Moreirense 1 ✗",
+   "verifie_le": "2026-12-10T13:52:09+00:00"
+  }
  },
  {
   "id": "mutualise_fdj|Loto Foot 7|152|122N212",
@@ -129809,7 +130082,16 @@
   "detecte_le": "2026-12-07T17:14:34+00:00",
   "note": "P/Q=42.07x | Couverture Pin=6/7 | Pactole=0€ | H-26.7h",
   "bonnes_reponses": 2,
-  "regle_le": "2026-12-08T22:25:00+00:00"
+  "regle_le": "2026-12-08T22:25:00+00:00",
+  "resultat": {
+   "source": "FDJ (résultats officiels)",
+   "url": "https://www.pointdevente.parionssport.fdj.fr/grilles/resultats",
+   "api": "https://www.pointdevente.parionssport.fdj.fr/grilles/resultats",
+   "evenement": "Loto Foot 7 n°152",
+   "score": "2/7 bons pronostics",
+   "detail": "Résultats : N-1-N-N-1-N-2 · Rangs payés : 7 bons : 15 393,00 €, 6 bons : 289,40 € · Aston Villa–Paris SG N ✗ · FC Barcelone–Man. City 1 ✗ · Man. United–RB Leipzig N ✗ · AS Rome–Sporting N ✓ · Naples–Club Bruges 1 ✗ · AEK Athènes–Galatasaray N ✗ · Bayern Munich–Slavia Prague 2 ✓",
+   "verifie_le": "2026-12-10T13:52:09+00:00"
+  }
  },
  {
   "id": "mutualise_fdj|Loto Foot 8|170|12111111",
@@ -130017,7 +130299,16 @@
   "detecte_le": "2026-12-07T17:14:34+00:00",
   "note": "P/Q=3.48x | Couverture Pin=8/8 | Pactole=0€ | H-0.2h",
   "bonnes_reponses": 5,
-  "regle_le": "2026-12-07T22:32:11+00:00"
+  "regle_le": "2026-12-07T22:32:11+00:00",
+  "resultat": {
+   "source": "FDJ (résultats officiels)",
+   "url": "https://www.pointdevente.parionssport.fdj.fr/grilles/resultats",
+   "api": "https://www.pointdevente.parionssport.fdj.fr/grilles/resultats",
+   "evenement": "Loto Foot 8 n°170",
+   "score": "5/8 bons pronostics",
+   "detail": "Résultats : 2-1-1-1-2-1-1-1 · Rangs payés : 8 bons : 20,00 €, 7 bons : 5,20 € · Rodez–Reims 2 ✗ · FC Séville–Malaga 1 ✗ · Cordoba–Las Palmas 1 ✓ · Alverca FC–Moreirense 1 ✓ · Hibernian–Rangers 2 ✗ · Viborg FF–Sønderjyske 1 ✓ · Venezia FC–Sassuolo 1 ✓ · Fiorentina–Cagliari 1 ✓",
+   "verifie_le": "2026-12-10T13:52:09+00:00"
+  }
  },
  {
   "id": "mutualise_fdj|wina|7004292|N112222",
@@ -130201,7 +130492,16 @@
   "detecte_le": "2026-12-07T17:14:34+00:00",
   "note": "P/Q=8.58x | Pin=5/7 | 11 grilles pub. | Garanti=2,000€ | H-0.3h",
   "bonnes_reponses": 2,
-  "regle_le": "2026-12-07T22:13:46+00:00"
+  "regle_le": "2026-12-07T22:13:46+00:00",
+  "resultat": {
+   "source": "Winamax (pool clôturé)",
+   "url": "https://www.winamax.fr/paris-sportifs",
+   "api": "winamax getPool 7004292",
+   "evenement": "Winamax Grille 7 n°4292",
+   "score": "2/7 bons pronostics",
+   "detail": "Résultats : 1-1-2-1-2-1-1 · Rangs payés : 7 bons : 18,32 €, 6 bons : 4,06 € · Venise–Sassuolo 1 ✗ · Cordoue–Las Palmas 1 ✓ · Rodez–Reims 2 ✗ · Fiorentina–Cagliari 1 ✗ · Hibernian FC–Glasgow Rangers 2 ✓ · FC Séville–Malaga 1 ✗ · Alverca FC–Moreirense 1 ✗",
+   "verifie_le": "2026-12-10T13:52:09+00:00"
+  }
  },
  {
   "id": "mutualise_fdj|wina|7004292|N1122N2",
@@ -130385,7 +130685,16 @@
   "detecte_le": "2026-12-07T17:14:34+00:00",
   "note": "P/Q=7.61x | Pin=5/7 | 11 grilles pub. | Garanti=2,000€ | H-0.3h",
   "bonnes_reponses": 2,
-  "regle_le": "2026-12-07T22:13:46+00:00"
+  "regle_le": "2026-12-07T22:13:46+00:00",
+  "resultat": {
+   "source": "Winamax (pool clôturé)",
+   "url": "https://www.winamax.fr/paris-sportifs",
+   "api": "winamax getPool 7004292",
+   "evenement": "Winamax Grille 7 n°4292",
+   "score": "2/7 bons pronostics",
+   "detail": "Résultats : 1-1-2-1-2-1-1 · Rangs payés : 7 bons : 18,32 €, 6 bons : 4,06 € · Venise–Sassuolo 1 ✗ · Cordoue–Las Palmas 1 ✓ · Rodez–Reims 2 ✗ · Fiorentina–Cagliari 1 ✗ · Hibernian FC–Glasgow Rangers 2 ✓ · FC Séville–Malaga 1 ✗ · Alverca FC–Moreirense 1 ✗",
+   "verifie_le": "2026-12-10T13:52:09+00:00"
+  }
  },
  {
   "id": "mutualise_fdj|wina|7004292|N112221",
@@ -130569,7 +130878,16 @@
   "detecte_le": "2026-12-07T17:14:34+00:00",
   "note": "P/Q=7.18x | Pin=5/7 | 11 grilles pub. | Garanti=2,000€ | H-0.3h",
   "bonnes_reponses": 3,
-  "regle_le": "2026-12-07T22:13:46+00:00"
+  "regle_le": "2026-12-07T22:13:46+00:00",
+  "resultat": {
+   "source": "Winamax (pool clôturé)",
+   "url": "https://www.winamax.fr/paris-sportifs",
+   "api": "winamax getPool 7004292",
+   "evenement": "Winamax Grille 7 n°4292",
+   "score": "3/7 bons pronostics",
+   "detail": "Résultats : 1-1-2-1-2-1-1 · Rangs payés : 7 bons : 18,32 €, 6 bons : 4,06 € · Venise–Sassuolo 1 ✗ · Cordoue–Las Palmas 1 ✓ · Rodez–Reims 2 ✗ · Fiorentina–Cagliari 1 ✗ · Hibernian FC–Glasgow Rangers 2 ✓ · FC Séville–Malaga 1 ✗ · Alverca FC–Moreirense 1 ✓",
+   "verifie_le": "2026-12-10T13:52:09+00:00"
+  }
  },
  {
   "id": "mutualise_fdj|wina|7004292|N111N22",
@@ -130753,7 +131071,16 @@
   "detecte_le": "2026-12-07T17:04:57+00:00",
   "note": "P/Q=5.50x | Pin=5/7 | 7 grilles pub. | Garanti=2,000€ | H-0.4h",
   "bonnes_reponses": 2,
-  "regle_le": "2026-12-07T22:13:46+00:00"
+  "regle_le": "2026-12-07T22:13:46+00:00",
+  "resultat": {
+   "source": "Winamax (pool clôturé)",
+   "url": "https://www.winamax.fr/paris-sportifs",
+   "api": "winamax getPool 7004292",
+   "evenement": "Winamax Grille 7 n°4292",
+   "score": "2/7 bons pronostics",
+   "detail": "Résultats : 1-1-2-1-2-1-1 · Rangs payés : 7 bons : 18,32 €, 6 bons : 4,06 € · Venise–Sassuolo 1 ✗ · Cordoue–Las Palmas 1 ✓ · Rodez–Reims 2 ✗ · Fiorentina–Cagliari 1 ✓ · Hibernian FC–Glasgow Rangers 2 ✗ · FC Séville–Malaga 1 ✗ · Alverca FC–Moreirense 1 ✗",
+   "verifie_le": "2026-12-10T13:52:09+00:00"
+  }
  },
  {
   "id": "mutualise_fdj|wina|7004292|N112NN1",
@@ -130937,7 +131264,16 @@
   "detecte_le": "2026-12-07T17:04:57+00:00",
   "note": "P/Q=5.35x | Pin=5/7 | 7 grilles pub. | Garanti=2,000€ | H-0.4h",
   "bonnes_reponses": 2,
-  "regle_le": "2026-12-07T22:13:46+00:00"
+  "regle_le": "2026-12-07T22:13:46+00:00",
+  "resultat": {
+   "source": "Winamax (pool clôturé)",
+   "url": "https://www.winamax.fr/paris-sportifs",
+   "api": "winamax getPool 7004292",
+   "evenement": "Winamax Grille 7 n°4292",
+   "score": "2/7 bons pronostics",
+   "detail": "Résultats : 1-1-2-1-2-1-1 · Rangs payés : 7 bons : 18,32 €, 6 bons : 4,06 € · Venise–Sassuolo 1 ✗ · Cordoue–Las Palmas 1 ✓ · Rodez–Reims 2 ✗ · Fiorentina–Cagliari 1 ✗ · Hibernian FC–Glasgow Rangers 2 ✗ · FC Séville–Malaga 1 ✗ · Alverca FC–Moreirense 1 ✓",
+   "verifie_le": "2026-12-10T13:52:09+00:00"
+  }
  },
  {
   "id": "mutualise_fdj|wina|7004292|N1121N1",
@@ -131121,7 +131457,16 @@
   "detecte_le": "2026-12-07T17:04:57+00:00",
   "note": "P/Q=5.28x | Pin=5/7 | 7 grilles pub. | Garanti=2,000€ | H-0.4h",
   "bonnes_reponses": 2,
-  "regle_le": "2026-12-07T22:13:46+00:00"
+  "regle_le": "2026-12-07T22:13:46+00:00",
+  "resultat": {
+   "source": "Winamax (pool clôturé)",
+   "url": "https://www.winamax.fr/paris-sportifs",
+   "api": "winamax getPool 7004292",
+   "evenement": "Winamax Grille 7 n°4292",
+   "score": "2/7 bons pronostics",
+   "detail": "Résultats : 1-1-2-1-2-1-1 · Rangs payés : 7 bons : 18,32 €, 6 bons : 4,06 € · Venise–Sassuolo 1 ✗ · Cordoue–Las Palmas 1 ✓ · Rodez–Reims 2 ✗ · Fiorentina–Cagliari 1 ✗ · Hibernian FC–Glasgow Rangers 2 ✗ · FC Séville–Malaga 1 ✗ · Alverca FC–Moreirense 1 ✓",
+   "verifie_le": "2026-12-10T13:52:09+00:00"
+  }
  },
  {
   "id": "mutualise_pmu_turf|07122026|R4C5|5|SG",
@@ -131161,7 +131506,16 @@
   "betfair_cote": 3.55,
   "betfair_matched": 466.0,
   "cote_cloture": 4.3,
-  "regle_le": "2026-12-07T17:43:42+00:00"
+  "regle_le": "2026-12-07T17:43:42+00:00",
+  "resultat": {
+   "source": "PMU (rapports définitifs)",
+   "url": "https://www.pmu.fr/turf/07122026/R4/C5/",
+   "api": "https://online.turfinfo.api.pmu.fr/rest/client/61/programme/07122026/R4/C5/rapports-definitifs?specialisation=INTERNET",
+   "evenement": "R4C5 LYON LA SOIE (FRA)",
+   "score": "n°5 DSCHINGIS HEIGHTS 1er",
+   "detail": "Arrivée officielle : 5-3-4-7-10 · Rapports Simple Gagnant (pour 1 €) : n°5 : 4,30 €",
+   "verifie_le": "2026-12-10T13:52:09+00:00"
+  }
  },
  {
   "id": "mutualise_pmu_turf|07122026|R1C8|6|SG",
@@ -131198,7 +131552,16 @@
   "profit": -3.17,
   "detecte_le": "2026-12-07T16:55:18+00:00",
   "note": "Chute R1 8.7->5.0 (x1.74) | GrossePrise=False | T-5m | Harville Placé=46.1%",
-  "regle_le": "2026-12-07T17:14:34+00:00"
+  "regle_le": "2026-12-07T17:14:34+00:00",
+  "resultat": {
+   "source": "PMU (rapports définitifs)",
+   "url": "https://www.pmu.fr/turf/07122026/R1/C8/",
+   "api": "https://online.turfinfo.api.pmu.fr/rest/client/61/programme/07122026/R1/C8/rapports-definitifs?specialisation=INTERNET",
+   "evenement": "R1C8 VINCENNES (FRA)",
+   "score": "n°6 KEIGHT BLESS 8e",
+   "detail": "Arrivée officielle : 1-3-2-5-14 · Rapports Simple Gagnant (pour 1 €) : n°1 : 5,40 €",
+   "verifie_le": "2026-12-10T13:52:09+00:00"
+  }
  },
  {
   "id": "mutualise_pmu_place|07122026|R1C8|6|SP",
@@ -131237,7 +131600,16 @@
   "profit": -7.65,
   "detecte_le": "2026-12-07T16:55:18+00:00",
   "note": "Chute Simple Placé R1 WIN 8.7->5.0 (x1.74) | Placé est ~1.82 | T-5m | Harville PMU=46.1%",
-  "regle_le": "2026-12-07T17:14:34+00:00"
+  "regle_le": "2026-12-07T17:14:34+00:00",
+  "resultat": {
+   "source": "PMU (rapports définitifs)",
+   "url": "https://www.pmu.fr/turf/07122026/R1/C8/",
+   "api": "https://online.turfinfo.api.pmu.fr/rest/client/61/programme/07122026/R1/C8/rapports-definitifs?specialisation=INTERNET",
+   "evenement": "R1C8 VINCENNES (FRA)",
+   "score": "n°6 KEIGHT BLESS 8e",
+   "detail": "Arrivée officielle : 1-3-2-5-14 · Rapports Simple Placé (pour 1 €) : n°1 : 2,50 €, n°2 : 3,60 €, n°3 : 3,80 €",
+   "verifie_le": "2026-12-10T13:52:09+00:00"
+  }
  },
  {
   "id": "mutualise_fdj|Loto Foot 8|170|2N11NN11",
@@ -131445,7 +131817,16 @@
   "detecte_le": "2026-12-07T16:55:17+00:00",
   "note": "P/Q=4.80x | Couverture Pin=8/8 | Pactole=0€ | H-0.5h",
   "bonnes_reponses": 5,
-  "regle_le": "2026-12-07T22:32:11+00:00"
+  "regle_le": "2026-12-07T22:32:11+00:00",
+  "resultat": {
+   "source": "FDJ (résultats officiels)",
+   "url": "https://www.pointdevente.parionssport.fdj.fr/grilles/resultats",
+   "api": "https://www.pointdevente.parionssport.fdj.fr/grilles/resultats",
+   "evenement": "Loto Foot 8 n°170",
+   "score": "5/8 bons pronostics",
+   "detail": "Résultats : 2-1-1-1-2-1-1-1 · Rangs payés : 8 bons : 20,00 €, 7 bons : 5,20 € · Rodez–Reims 2 ✓ · FC Séville–Malaga 1 ✗ · Cordoba–Las Palmas 1 ✓ · Alverca FC–Moreirense 1 ✓ · Hibernian–Rangers 2 ✗ · Viborg FF–Sønderjyske 1 ✗ · Venezia FC–Sassuolo 1 ✓ · Fiorentina–Cagliari 1 ✓",
+   "verifie_le": "2026-12-10T13:52:09+00:00"
+  }
  },
  {
   "id": "mutualise_fdj|wina|7004292|112N1N2",
@@ -131629,7 +132010,16 @@
   "detecte_le": "2026-12-07T16:55:17+00:00",
   "note": "P/Q=5.38x | Pin=5/7 | 8 grilles pub. | Garanti=2,000€ | H-0.6h",
   "bonnes_reponses": 3,
-  "regle_le": "2026-12-07T22:13:46+00:00"
+  "regle_le": "2026-12-07T22:13:46+00:00",
+  "resultat": {
+   "source": "Winamax (pool clôturé)",
+   "url": "https://www.winamax.fr/paris-sportifs",
+   "api": "winamax getPool 7004292",
+   "evenement": "Winamax Grille 7 n°4292",
+   "score": "3/7 bons pronostics",
+   "detail": "Résultats : 1-1-2-1-2-1-1 · Rangs payés : 7 bons : 18,32 €, 6 bons : 4,06 € · Venise–Sassuolo 1 ✓ · Cordoue–Las Palmas 1 ✓ · Rodez–Reims 2 ✓ · Fiorentina–Cagliari 1 ✗ · Hibernian FC–Glasgow Rangers 2 ✗ · FC Séville–Malaga 1 ✗ · Alverca FC–Moreirense 1 ✗",
+   "verifie_le": "2026-12-10T13:52:09+00:00"
+  }
  },
  {
   "id": "mutualise_fdj|wina|7004292|112NNN2",
@@ -131813,7 +132203,16 @@
   "detecte_le": "2026-12-07T16:55:17+00:00",
   "note": "P/Q=5.37x | Pin=5/7 | 8 grilles pub. | Garanti=2,000€ | H-0.6h",
   "bonnes_reponses": 3,
-  "regle_le": "2026-12-07T22:13:46+00:00"
+  "regle_le": "2026-12-07T22:13:46+00:00",
+  "resultat": {
+   "source": "Winamax (pool clôturé)",
+   "url": "https://www.winamax.fr/paris-sportifs",
+   "api": "winamax getPool 7004292",
+   "evenement": "Winamax Grille 7 n°4292",
+   "score": "3/7 bons pronostics",
+   "detail": "Résultats : 1-1-2-1-2-1-1 · Rangs payés : 7 bons : 18,32 €, 6 bons : 4,06 € · Venise–Sassuolo 1 ✓ · Cordoue–Las Palmas 1 ✓ · Rodez–Reims 2 ✓ · Fiorentina–Cagliari 1 ✗ · Hibernian FC–Glasgow Rangers 2 ✗ · FC Séville–Malaga 1 ✗ · Alverca FC–Moreirense 1 ✗",
+   "verifie_le": "2026-12-10T13:52:09+00:00"
+  }
  },
  {
   "id": "mutualise_fdj|Loto Foot 8|170|1N111111",
@@ -132021,7 +132420,16 @@
   "detecte_le": "2026-12-07T16:45:38+00:00",
   "note": "P/Q=5.09x | Couverture Pin=8/8 | Pactole=0€ | H-0.7h",
   "bonnes_reponses": 5,
-  "regle_le": "2026-12-07T22:32:11+00:00"
+  "regle_le": "2026-12-07T22:32:11+00:00",
+  "resultat": {
+   "source": "FDJ (résultats officiels)",
+   "url": "https://www.pointdevente.parionssport.fdj.fr/grilles/resultats",
+   "api": "https://www.pointdevente.parionssport.fdj.fr/grilles/resultats",
+   "evenement": "Loto Foot 8 n°170",
+   "score": "5/8 bons pronostics",
+   "detail": "Résultats : 2-1-1-1-2-1-1-1 · Rangs payés : 8 bons : 20,00 €, 7 bons : 5,20 € · Rodez–Reims 2 ✗ · FC Séville–Malaga 1 ✗ · Cordoba–Las Palmas 1 ✓ · Alverca FC–Moreirense 1 ✓ · Hibernian–Rangers 2 ✗ · Viborg FF–Sønderjyske 1 ✓ · Venezia FC–Sassuolo 1 ✓ · Fiorentina–Cagliari 1 ✓",
+   "verifie_le": "2026-12-10T13:52:09+00:00"
+  }
  },
  {
   "id": "mutualise_fdj|wina|7004292|21121N1",
@@ -132205,7 +132613,16 @@
   "detecte_le": "2026-12-07T16:45:38+00:00",
   "note": "P/Q=6.67x | Pin=5/7 | 10 grilles pub. | Garanti=2,000€ | H-0.7h",
   "bonnes_reponses": 2,
-  "regle_le": "2026-12-07T22:13:46+00:00"
+  "regle_le": "2026-12-07T22:13:46+00:00",
+  "resultat": {
+   "source": "Winamax (pool clôturé)",
+   "url": "https://www.winamax.fr/paris-sportifs",
+   "api": "winamax getPool 7004292",
+   "evenement": "Winamax Grille 7 n°4292",
+   "score": "2/7 bons pronostics",
+   "detail": "Résultats : 1-1-2-1-2-1-1 · Rangs payés : 7 bons : 18,32 €, 6 bons : 4,06 € · Venise–Sassuolo 1 ✗ · Cordoue–Las Palmas 1 ✓ · Rodez–Reims 2 ✗ · Fiorentina–Cagliari 1 ✗ · Hibernian FC–Glasgow Rangers 2 ✗ · FC Séville–Malaga 1 ✗ · Alverca FC–Moreirense 1 ✓",
+   "verifie_le": "2026-12-10T13:52:09+00:00"
+  }
  },
  {
   "id": "mutualise_fdj|wina|7004292|N11N1N1",
@@ -132389,7 +132806,16 @@
   "detecte_le": "2026-12-07T16:45:38+00:00",
   "note": "P/Q=6.50x | Pin=5/7 | 10 grilles pub. | Garanti=2,000€ | H-0.7h",
   "bonnes_reponses": 2,
-  "regle_le": "2026-12-07T22:13:46+00:00"
+  "regle_le": "2026-12-07T22:13:46+00:00",
+  "resultat": {
+   "source": "Winamax (pool clôturé)",
+   "url": "https://www.winamax.fr/paris-sportifs",
+   "api": "winamax getPool 7004292",
+   "evenement": "Winamax Grille 7 n°4292",
+   "score": "2/7 bons pronostics",
+   "detail": "Résultats : 1-1-2-1-2-1-1 · Rangs payés : 7 bons : 18,32 €, 6 bons : 4,06 € · Venise–Sassuolo 1 ✗ · Cordoue–Las Palmas 1 ✓ · Rodez–Reims 2 ✗ · Fiorentina–Cagliari 1 ✗ · Hibernian FC–Glasgow Rangers 2 ✗ · FC Séville–Malaga 1 ✗ · Alverca FC–Moreirense 1 ✓",
+   "verifie_le": "2026-12-10T13:52:09+00:00"
+  }
  },
  {
   "id": "mutualise_fdj|Loto Foot 7|152|122N112",
@@ -132572,7 +132998,16 @@
   "detecte_le": "2026-12-07T16:26:34+00:00",
   "note": "P/Q=36.68x | Couverture Pin=6/7 | Pactole=0€ | H-27.5h",
   "bonnes_reponses": 3,
-  "regle_le": "2026-12-08T22:25:00+00:00"
+  "regle_le": "2026-12-08T22:25:00+00:00",
+  "resultat": {
+   "source": "FDJ (résultats officiels)",
+   "url": "https://www.pointdevente.parionssport.fdj.fr/grilles/resultats",
+   "api": "https://www.pointdevente.parionssport.fdj.fr/grilles/resultats",
+   "evenement": "Loto Foot 7 n°152",
+   "score": "3/7 bons pronostics",
+   "detail": "Résultats : N-1-N-N-1-N-2 · Rangs payés : 7 bons : 15 393,00 €, 6 bons : 289,40 € · Aston Villa–Paris SG N ✗ · FC Barcelone–Man. City 1 ✗ · Man. United–RB Leipzig N ✗ · AS Rome–Sporting N ✓ · Naples–Club Bruges 1 ✓ · AEK Athènes–Galatasaray N ✗ · Bayern Munich–Slavia Prague 2 ✓",
+   "verifie_le": "2026-12-10T13:52:09+00:00"
+  }
  },
  {
   "id": "mutualise_fdj|wina|7004292|111N1N1",
@@ -132756,7 +133191,16 @@
   "detecte_le": "2026-12-07T16:26:34+00:00",
   "note": "P/Q=7.28x | Pin=5/7 | 11 grilles pub. | Garanti=2,000€ | H-1.1h",
   "bonnes_reponses": 3,
-  "regle_le": "2026-12-07T22:13:46+00:00"
+  "regle_le": "2026-12-07T22:13:46+00:00",
+  "resultat": {
+   "source": "Winamax (pool clôturé)",
+   "url": "https://www.winamax.fr/paris-sportifs",
+   "api": "winamax getPool 7004292",
+   "evenement": "Winamax Grille 7 n°4292",
+   "score": "3/7 bons pronostics",
+   "detail": "Résultats : 1-1-2-1-2-1-1 · Rangs payés : 7 bons : 18,32 €, 6 bons : 4,06 € · Venise–Sassuolo 1 ✓ · Cordoue–Las Palmas 1 ✓ · Rodez–Reims 2 ✗ · Fiorentina–Cagliari 1 ✗ · Hibernian FC–Glasgow Rangers 2 ✗ · FC Séville–Malaga 1 ✗ · Alverca FC–Moreirense 1 ✓",
+   "verifie_le": "2026-12-10T13:52:09+00:00"
+  }
  },
  {
   "id": "mutualise_pmu_place|07122026|R1C7|10|SP",
@@ -132795,7 +133239,16 @@
   "profit": -6.57,
   "detecte_le": "2026-12-07T16:26:34+00:00",
   "note": "Chute Simple Placé R1 WIN 9.9->6.2 (x1.60) | Placé est ~1.96 | T--0m | Harville PMU=42.9%",
-  "regle_le": "2026-12-07T16:45:39+00:00"
+  "regle_le": "2026-12-07T16:45:39+00:00",
+  "resultat": {
+   "source": "PMU (rapports définitifs)",
+   "url": "https://www.pmu.fr/turf/07122026/R1/C7/",
+   "api": "https://online.turfinfo.api.pmu.fr/rest/client/61/programme/07122026/R1/C7/rapports-definitifs?specialisation=INTERNET",
+   "evenement": "R1C7 VINCENNES (FRA)",
+   "score": "n°10 INSERT BOY 6e",
+   "detail": "Arrivée officielle : 8-13-3-1-11 · Rapports Simple Placé (pour 1 €) : n°3 : 4,40 €, n°8 : 6,00 €, n°13 : 14,40 €",
+   "verifie_le": "2026-12-10T13:52:09+00:00"
+  }
  },
  {
   "id": "mutualise_fdj|wina|7004292|N11NNN2",
@@ -132979,7 +133432,16 @@
   "detecte_le": "2026-12-07T16:16:41+00:00",
   "note": "P/Q=8.57x | Pin=5/7 | 11 grilles pub. | Garanti=2,000€ | H-1.2h",
   "bonnes_reponses": 1,
-  "regle_le": "2026-12-07T22:13:46+00:00"
+  "regle_le": "2026-12-07T22:13:46+00:00",
+  "resultat": {
+   "source": "Winamax (pool clôturé)",
+   "url": "https://www.winamax.fr/paris-sportifs",
+   "api": "winamax getPool 7004292",
+   "evenement": "Winamax Grille 7 n°4292",
+   "score": "1/7 bons pronostics",
+   "detail": "Résultats : 1-1-2-1-2-1-1 · Rangs payés : 7 bons : 18,32 €, 6 bons : 4,06 € · Venise–Sassuolo 1 ✗ · Cordoue–Las Palmas 1 ✓ · Rodez–Reims 2 ✗ · Fiorentina–Cagliari 1 ✗ · Hibernian FC–Glasgow Rangers 2 ✗ · FC Séville–Malaga 1 ✗ · Alverca FC–Moreirense 1 ✗",
+   "verifie_le": "2026-12-10T13:52:09+00:00"
+  }
  },
  {
   "id": "mutualise_fdj|wina|7004292|N11N2N2",
@@ -133163,7 +133625,16 @@
   "detecte_le": "2026-12-07T16:16:41+00:00",
   "note": "P/Q=7.98x | Pin=5/7 | 11 grilles pub. | Garanti=2,000€ | H-1.2h",
   "bonnes_reponses": 2,
-  "regle_le": "2026-12-07T22:13:46+00:00"
+  "regle_le": "2026-12-07T22:13:46+00:00",
+  "resultat": {
+   "source": "Winamax (pool clôturé)",
+   "url": "https://www.winamax.fr/paris-sportifs",
+   "api": "winamax getPool 7004292",
+   "evenement": "Winamax Grille 7 n°4292",
+   "score": "2/7 bons pronostics",
+   "detail": "Résultats : 1-1-2-1-2-1-1 · Rangs payés : 7 bons : 18,32 €, 6 bons : 4,06 € · Venise–Sassuolo 1 ✗ · Cordoue–Las Palmas 1 ✓ · Rodez–Reims 2 ✗ · Fiorentina–Cagliari 1 ✗ · Hibernian FC–Glasgow Rangers 2 ✓ · FC Séville–Malaga 1 ✗ · Alverca FC–Moreirense 1 ✗",
+   "verifie_le": "2026-12-10T13:52:09+00:00"
+  }
  },
  {
   "id": "mutualise_pmu_turf|07122026|R4C4|3|SG",
@@ -133202,7 +133673,16 @@
   "note": "Betfair Exchange 5.35 (liq 503 €) vs PMU 9.1 | Harville Placé=28.0%",
   "betfair_cote": 5.35,
   "betfair_matched": 503.0,
-  "regle_le": "2026-12-07T16:55:18+00:00"
+  "regle_le": "2026-12-07T16:55:18+00:00",
+  "resultat": {
+   "source": "PMU (rapports définitifs)",
+   "url": "https://www.pmu.fr/turf/07122026/R4/C4/",
+   "api": "https://online.turfinfo.api.pmu.fr/rest/client/61/programme/07122026/R4/C4/rapports-definitifs?specialisation=INTERNET",
+   "evenement": "R4C4 LYON LA SOIE (FRA)",
+   "score": "n°3 BELLO LEO 8e",
+   "detail": "Arrivée officielle : 8-4-10-5-7 · Rapports Simple Gagnant (pour 1 €) : n°8 : 15,60 €",
+   "verifie_le": "2026-12-10T13:52:09+00:00"
+  }
  },
  {
   "id": "mutualise_pmu_turf|07122026|R4C4|10|SG",
@@ -133241,7 +133721,16 @@
   "note": "Betfair Exchange 5.90 (liq 503 €) vs PMU 7.6 | Harville Placé=32.4%",
   "betfair_cote": 5.9,
   "betfair_matched": 503.0,
-  "regle_le": "2026-12-07T16:55:18+00:00"
+  "regle_le": "2026-12-07T16:55:18+00:00",
+  "resultat": {
+   "source": "PMU (rapports définitifs)",
+   "url": "https://www.pmu.fr/turf/07122026/R4/C4/",
+   "api": "https://online.turfinfo.api.pmu.fr/rest/client/61/programme/07122026/R4/C4/rapports-definitifs?specialisation=INTERNET",
+   "evenement": "R4C4 LYON LA SOIE (FRA)",
+   "score": "n°10 TEPITO 3e",
+   "detail": "Arrivée officielle : 8-4-10-5-7 · Rapports Simple Gagnant (pour 1 €) : n°8 : 15,60 €",
+   "verifie_le": "2026-12-10T13:52:09+00:00"
+  }
  },
  {
   "id": "combo_freebets_outrights|OUTRIGHT|NBA_CHAMPION|Minnesota Timberwolves",
@@ -133450,7 +133939,16 @@
   "detecte_le": "2026-12-07T15:57:24+00:00",
   "note": "P/Q=46.26x | Couverture Pin=6/7 | Pactole=0€ | H-28.0h",
   "bonnes_reponses": 1,
-  "regle_le": "2026-12-08T22:25:00+00:00"
+  "regle_le": "2026-12-08T22:25:00+00:00",
+  "resultat": {
+   "source": "FDJ (résultats officiels)",
+   "url": "https://www.pointdevente.parionssport.fdj.fr/grilles/resultats",
+   "api": "https://www.pointdevente.parionssport.fdj.fr/grilles/resultats",
+   "evenement": "Loto Foot 7 n°152",
+   "score": "1/7 bons pronostics",
+   "detail": "Résultats : N-1-N-N-1-N-2 · Rangs payés : 7 bons : 15 393,00 €, 6 bons : 289,40 € · Aston Villa–Paris SG N ✗ · FC Barcelone–Man. City 1 ✗ · Man. United–RB Leipzig N ✗ · AS Rome–Sporting N ✗ · Naples–Club Bruges 1 ✗ · AEK Athènes–Galatasaray N ✗ · Bayern Munich–Slavia Prague 2 ✓",
+   "verifie_le": "2026-12-10T13:52:09+00:00"
+  }
  },
  {
   "id": "mutualise_pmu_turf|07122026|R4C3|3|SG",
@@ -133487,7 +133985,16 @@
   "profit": -8.33,
   "detecte_le": "2026-12-07T15:57:24+00:00",
   "note": "Chute R4 3.9->2.7 (x1.44) | GrossePrise=False | T-10m | Harville Placé=68.3%",
-  "regle_le": "2026-12-07T16:26:35+00:00"
+  "regle_le": "2026-12-07T16:26:35+00:00",
+  "resultat": {
+   "source": "PMU (rapports définitifs)",
+   "url": "https://www.pmu.fr/turf/07122026/R4/C3/",
+   "api": "https://online.turfinfo.api.pmu.fr/rest/client/61/programme/07122026/R4/C3/rapports-definitifs?specialisation=INTERNET",
+   "evenement": "R4C3 LYON LA SOIE (FRA)",
+   "score": "n°3 J'AURAIS DU 4e",
+   "detail": "Arrivée officielle : 6-12-8-3-4 · Rapports Simple Gagnant (pour 1 €) : n°6 : 8,30 €",
+   "verifie_le": "2026-12-10T13:52:09+00:00"
+  }
  },
  {
   "id": "mutualise_fdj|wina|7004292|1112NN2",
@@ -133671,7 +134178,16 @@
   "detecte_le": "2026-12-07T15:47:48+00:00",
   "note": "P/Q=8.81x | Pin=5/7 | 13 grilles pub. | Garanti=2,000€ | H-1.7h",
   "bonnes_reponses": 2,
-  "regle_le": "2026-12-07T22:13:46+00:00"
+  "regle_le": "2026-12-07T22:13:46+00:00",
+  "resultat": {
+   "source": "Winamax (pool clôturé)",
+   "url": "https://www.winamax.fr/paris-sportifs",
+   "api": "winamax getPool 7004292",
+   "evenement": "Winamax Grille 7 n°4292",
+   "score": "2/7 bons pronostics",
+   "detail": "Résultats : 1-1-2-1-2-1-1 · Rangs payés : 7 bons : 18,32 €, 6 bons : 4,06 € · Venise–Sassuolo 1 ✓ · Cordoue–Las Palmas 1 ✓ · Rodez–Reims 2 ✗ · Fiorentina–Cagliari 1 ✗ · Hibernian FC–Glasgow Rangers 2 ✗ · FC Séville–Malaga 1 ✗ · Alverca FC–Moreirense 1 ✗",
+   "verifie_le": "2026-12-10T13:52:09+00:00"
+  }
  },
  {
   "id": "mutualise_fdj|wina|7004292|111NNN2",
@@ -133855,7 +134371,16 @@
   "detecte_le": "2026-12-07T15:47:48+00:00",
   "note": "P/Q=8.33x | Pin=5/7 | 13 grilles pub. | Garanti=2,000€ | H-1.7h",
   "bonnes_reponses": 2,
-  "regle_le": "2026-12-07T22:13:46+00:00"
+  "regle_le": "2026-12-07T22:13:46+00:00",
+  "resultat": {
+   "source": "Winamax (pool clôturé)",
+   "url": "https://www.winamax.fr/paris-sportifs",
+   "api": "winamax getPool 7004292",
+   "evenement": "Winamax Grille 7 n°4292",
+   "score": "2/7 bons pronostics",
+   "detail": "Résultats : 1-1-2-1-2-1-1 · Rangs payés : 7 bons : 18,32 €, 6 bons : 4,06 € · Venise–Sassuolo 1 ✓ · Cordoue–Las Palmas 1 ✓ · Rodez–Reims 2 ✗ · Fiorentina–Cagliari 1 ✗ · Hibernian FC–Glasgow Rangers 2 ✗ · FC Séville–Malaga 1 ✗ · Alverca FC–Moreirense 1 ✗",
+   "verifie_le": "2026-12-10T13:52:09+00:00"
+  }
  },
  {
   "id": "mutualise_pmu_turf|07122026|R4C3|5|SG",
@@ -133894,7 +134419,16 @@
   "note": "Betfair Exchange 4.65 (liq 354 €) vs PMU 6.5 | Harville Placé=38.5%",
   "betfair_cote": 4.65,
   "betfair_matched": 355.0,
-  "regle_le": "2026-12-07T16:26:35+00:00"
+  "regle_le": "2026-12-07T16:26:35+00:00",
+  "resultat": {
+   "source": "PMU (rapports définitifs)",
+   "url": "https://www.pmu.fr/turf/07122026/R4/C3/",
+   "api": "https://online.turfinfo.api.pmu.fr/rest/client/61/programme/07122026/R4/C3/rapports-definitifs?specialisation=INTERNET",
+   "evenement": "R4C3 LYON LA SOIE (FRA)",
+   "score": "n°5 REDSIA FAL 8e",
+   "detail": "Arrivée officielle : 6-12-8-3-4 · Rapports Simple Gagnant (pour 1 €) : n°6 : 8,30 €",
+   "verifie_le": "2026-12-10T13:52:09+00:00"
+  }
  },
  {
   "id": "mutualise_fdj|Loto Foot 7|152|121N21N",
@@ -134077,7 +134611,16 @@
   "detecte_le": "2026-12-07T15:38:17+00:00",
   "note": "P/Q=19.14x | Couverture Pin=6/7 | Pactole=0€ | H-28.3h",
   "bonnes_reponses": 1,
-  "regle_le": "2026-12-08T22:25:00+00:00"
+  "regle_le": "2026-12-08T22:25:00+00:00",
+  "resultat": {
+   "source": "FDJ (résultats officiels)",
+   "url": "https://www.pointdevente.parionssport.fdj.fr/grilles/resultats",
+   "api": "https://www.pointdevente.parionssport.fdj.fr/grilles/resultats",
+   "evenement": "Loto Foot 7 n°152",
+   "score": "1/7 bons pronostics",
+   "detail": "Résultats : N-1-N-N-1-N-2 · Rangs payés : 7 bons : 15 393,00 €, 6 bons : 289,40 € · Aston Villa–Paris SG N ✗ · FC Barcelone–Man. City 1 ✗ · Man. United–RB Leipzig N ✗ · AS Rome–Sporting N ✓ · Naples–Club Bruges 1 ✗ · AEK Athènes–Galatasaray N ✗ · Bayern Munich–Slavia Prague 2 ✗",
+   "verifie_le": "2026-12-10T13:52:09+00:00"
+  }
  },
  {
   "id": "mutualise_fdj|wina|7004292|11122N2",
@@ -134261,7 +134804,16 @@
   "detecte_le": "2026-12-07T15:38:17+00:00",
   "note": "P/Q=9.00x | Pin=5/7 | 13 grilles pub. | Garanti=2,000€ | H-1.9h",
   "bonnes_reponses": 3,
-  "regle_le": "2026-12-07T22:13:46+00:00"
+  "regle_le": "2026-12-07T22:13:46+00:00",
+  "resultat": {
+   "source": "Winamax (pool clôturé)",
+   "url": "https://www.winamax.fr/paris-sportifs",
+   "api": "winamax getPool 7004292",
+   "evenement": "Winamax Grille 7 n°4292",
+   "score": "3/7 bons pronostics",
+   "detail": "Résultats : 1-1-2-1-2-1-1 · Rangs payés : 7 bons : 18,32 €, 6 bons : 4,06 € · Venise–Sassuolo 1 ✓ · Cordoue–Las Palmas 1 ✓ · Rodez–Reims 2 ✗ · Fiorentina–Cagliari 1 ✗ · Hibernian FC–Glasgow Rangers 2 ✓ · FC Séville–Malaga 1 ✗ · Alverca FC–Moreirense 1 ✗",
+   "verifie_le": "2026-12-10T13:52:09+00:00"
+  }
  },
  {
   "id": "mutualise_fdj|wina|7004294|12N1221",
@@ -134445,7 +134997,16 @@
   "detecte_le": "2026-12-07T15:38:17+00:00",
   "note": "P/Q=11.40x | Pin=5/7 | 34 grilles pub. | Garanti=12,500€ | H-28.4h",
   "bonnes_reponses": 0,
-  "regle_le": "2026-12-08T22:06:18+00:00"
+  "regle_le": "2026-12-08T22:06:18+00:00",
+  "resultat": {
+   "source": "Winamax (pool clôturé)",
+   "url": "https://www.winamax.fr/paris-sportifs",
+   "api": "winamax getPool 7004294",
+   "evenement": "Winamax Grille 7 n°4294",
+   "score": "0/7 bons pronostics",
+   "detail": "Résultats : N-1-2-N-N-1-N · Rangs payés : 6 bons : 257,87 €, 5 bons : 22,31 € · Aston Villa–Paris SG N ✗ · FC Barcelone–Manchester City 1 ✗ · Bayern Munich–Slavia Prague 2 ✗ · Manchester United–RB Leipzig N ✗ · AS Rome–Sporting Portugal N ✗ · Naples–Club Bruges 1 ✗ · AEK Athènes–Galatasaray N ✗",
+   "verifie_le": "2026-12-10T13:52:09+00:00"
+  }
  },
  {
   "id": "mutualise_pmu_turf|07122026|R1C6|11|SG",
@@ -134483,7 +135044,16 @@
   "detecte_le": "2026-12-07T15:38:17+00:00",
   "note": "Chute R1 5.6->4.1 (x1.37) | GrossePrise=False | T-12m | Harville Placé=54.4%",
   "cote_cloture": 4.1,
-  "regle_le": "2026-12-07T16:07:10+00:00"
+  "regle_le": "2026-12-07T16:07:10+00:00",
+  "resultat": {
+   "source": "PMU (rapports définitifs)",
+   "url": "https://www.pmu.fr/turf/07122026/R1/C6/",
+   "api": "https://online.turfinfo.api.pmu.fr/rest/client/61/programme/07122026/R1/C6/rapports-definitifs?specialisation=INTERNET",
+   "evenement": "R1C6 VINCENNES (FRA)",
+   "score": "n°11 MISTIGRI JIBE 1er",
+   "detail": "Arrivée officielle : 11-9-8-10-6 · Rapports Simple Gagnant (pour 1 €) : n°11 : 4,10 €",
+   "verifie_le": "2026-12-10T13:52:09+00:00"
+  }
  },
  {
   "id": "mutualise_fdj|wina|7004292|121N22N",
@@ -134667,7 +135237,16 @@
   "detecte_le": "2026-12-07T15:18:54+00:00",
   "note": "P/Q=9.03x | Pin=5/7 | 14 grilles pub. | Garanti=2,000€ | H-2.2h",
   "bonnes_reponses": 2,
-  "regle_le": "2026-12-07T22:13:46+00:00"
+  "regle_le": "2026-12-07T22:13:46+00:00",
+  "resultat": {
+   "source": "Winamax (pool clôturé)",
+   "url": "https://www.winamax.fr/paris-sportifs",
+   "api": "winamax getPool 7004292",
+   "evenement": "Winamax Grille 7 n°4292",
+   "score": "2/7 bons pronostics",
+   "detail": "Résultats : 1-1-2-1-2-1-1 · Rangs payés : 7 bons : 18,32 €, 6 bons : 4,06 € · Venise–Sassuolo 1 ✓ · Cordoue–Las Palmas 1 ✗ · Rodez–Reims 2 ✗ · Fiorentina–Cagliari 1 ✗ · Hibernian FC–Glasgow Rangers 2 ✓ · FC Séville–Malaga 1 ✗ · Alverca FC–Moreirense 1 ✗",
+   "verifie_le": "2026-12-10T13:52:09+00:00"
+  }
  },
  {
   "id": "mutualise_fdj|wina|7004292|1211N21",
@@ -134851,7 +135430,16 @@
   "detecte_le": "2026-12-07T15:18:54+00:00",
   "note": "P/Q=8.58x | Pin=5/7 | 14 grilles pub. | Garanti=2,000€ | H-2.2h",
   "bonnes_reponses": 3,
-  "regle_le": "2026-12-07T22:13:46+00:00"
+  "regle_le": "2026-12-07T22:13:46+00:00",
+  "resultat": {
+   "source": "Winamax (pool clôturé)",
+   "url": "https://www.winamax.fr/paris-sportifs",
+   "api": "winamax getPool 7004292",
+   "evenement": "Winamax Grille 7 n°4292",
+   "score": "3/7 bons pronostics",
+   "detail": "Résultats : 1-1-2-1-2-1-1 · Rangs payés : 7 bons : 18,32 €, 6 bons : 4,06 € · Venise–Sassuolo 1 ✓ · Cordoue–Las Palmas 1 ✗ · Rodez–Reims 2 ✗ · Fiorentina–Cagliari 1 ✓ · Hibernian FC–Glasgow Rangers 2 ✗ · FC Séville–Malaga 1 ✗ · Alverca FC–Moreirense 1 ✓",
+   "verifie_le": "2026-12-10T13:52:09+00:00"
+  }
  },
  {
   "id": "mutualise_fdj|wina|7004292|111112N",
@@ -135035,7 +135623,16 @@
   "detecte_le": "2026-12-07T15:18:54+00:00",
   "note": "P/Q=8.53x | Pin=5/7 | 14 grilles pub. | Garanti=2,000€ | H-2.2h",
   "bonnes_reponses": 3,
-  "regle_le": "2026-12-07T22:13:46+00:00"
+  "regle_le": "2026-12-07T22:13:46+00:00",
+  "resultat": {
+   "source": "Winamax (pool clôturé)",
+   "url": "https://www.winamax.fr/paris-sportifs",
+   "api": "winamax getPool 7004292",
+   "evenement": "Winamax Grille 7 n°4292",
+   "score": "3/7 bons pronostics",
+   "detail": "Résultats : 1-1-2-1-2-1-1 · Rangs payés : 7 bons : 18,32 €, 6 bons : 4,06 € · Venise–Sassuolo 1 ✓ · Cordoue–Las Palmas 1 ✓ · Rodez–Reims 2 ✗ · Fiorentina–Cagliari 1 ✓ · Hibernian FC–Glasgow Rangers 2 ✗ · FC Séville–Malaga 1 ✗ · Alverca FC–Moreirense 1 ✗",
+   "verifie_le": "2026-12-10T13:52:09+00:00"
+  }
  },
  {
   "id": "mutualise_pmu_turf|07122026|R1C5|5|SG",
@@ -135073,7 +135670,16 @@
   "detecte_le": "2026-12-07T15:18:54+00:00",
   "note": "Chute R1 9.7->3.8 (x2.55) | GrossePrise=False | T--1m | Harville Placé=56.4%",
   "cote_cloture": 4.1,
-  "regle_le": "2026-12-07T15:38:17+00:00"
+  "regle_le": "2026-12-07T15:38:17+00:00",
+  "resultat": {
+   "source": "PMU (rapports définitifs)",
+   "url": "https://www.pmu.fr/turf/07122026/R1/C5/",
+   "api": "https://online.turfinfo.api.pmu.fr/rest/client/61/programme/07122026/R1/C5/rapports-definitifs?specialisation=INTERNET",
+   "evenement": "R1C5 VINCENNES (FRA)",
+   "score": "n°5 MITRI SALIBA 1er",
+   "detail": "Arrivée officielle : 5-9-12-11-14 · Rapports Simple Gagnant (pour 1 €) : n°5 : 4,10 €",
+   "verifie_le": "2026-12-10T13:52:09+00:00"
+  }
  },
  {
   "id": "mutualise_fdj|Loto Foot 7|152|1211N12",
@@ -135256,7 +135862,16 @@
   "detecte_le": "2026-12-07T15:09:12+00:00",
   "note": "P/Q=54.55x | Couverture Pin=6/7 | Pactole=0€ | H-28.8h",
   "bonnes_reponses": 1,
-  "regle_le": "2026-12-08T22:25:00+00:00"
+  "regle_le": "2026-12-08T22:25:00+00:00",
+  "resultat": {
+   "source": "FDJ (résultats officiels)",
+   "url": "https://www.pointdevente.parionssport.fdj.fr/grilles/resultats",
+   "api": "https://www.pointdevente.parionssport.fdj.fr/grilles/resultats",
+   "evenement": "Loto Foot 7 n°152",
+   "score": "1/7 bons pronostics",
+   "detail": "Résultats : N-1-N-N-1-N-2 · Rangs payés : 7 bons : 15 393,00 €, 6 bons : 289,40 € · Aston Villa–Paris SG N ✗ · FC Barcelone–Man. City 1 ✗ · Man. United–RB Leipzig N ✗ · AS Rome–Sporting N ✗ · Naples–Club Bruges 1 ✗ · AEK Athènes–Galatasaray N ✗ · Bayern Munich–Slavia Prague 2 ✓",
+   "verifie_le": "2026-12-10T13:52:09+00:00"
+  }
  },
  {
   "id": "mutualise_fdj|Loto Foot 8|170|12112211",
@@ -135464,7 +136079,16 @@
   "detecte_le": "2026-12-07T14:59:33+00:00",
   "note": "P/Q=6.35x | Couverture Pin=8/8 | Pactole=0€ | H-2.4h",
   "bonnes_reponses": 5,
-  "regle_le": "2026-12-07T22:32:11+00:00"
+  "regle_le": "2026-12-07T22:32:11+00:00",
+  "resultat": {
+   "source": "FDJ (résultats officiels)",
+   "url": "https://www.pointdevente.parionssport.fdj.fr/grilles/resultats",
+   "api": "https://www.pointdevente.parionssport.fdj.fr/grilles/resultats",
+   "evenement": "Loto Foot 8 n°170",
+   "score": "5/8 bons pronostics",
+   "detail": "Résultats : 2-1-1-1-2-1-1-1 · Rangs payés : 8 bons : 20,00 €, 7 bons : 5,20 € · Rodez–Reims 2 ✗ · FC Séville–Malaga 1 ✗ · Cordoba–Las Palmas 1 ✓ · Alverca FC–Moreirense 1 ✓ · Hibernian–Rangers 2 ✓ · Viborg FF–Sønderjyske 1 ✗ · Venezia FC–Sassuolo 1 ✓ · Fiorentina–Cagliari 1 ✓",
+   "verifie_le": "2026-12-10T13:52:09+00:00"
+  }
  },
  {
   "id": "mutualise_fdj|Loto Foot 7|152|1212112",
@@ -135647,7 +136271,16 @@
   "detecte_le": "2026-12-07T14:28:51+00:00",
   "note": "P/Q=47.84x | Couverture Pin=6/7 | Pactole=0€ | H-29.4h",
   "bonnes_reponses": 2,
-  "regle_le": "2026-12-08T22:25:00+00:00"
+  "regle_le": "2026-12-08T22:25:00+00:00",
+  "resultat": {
+   "source": "FDJ (résultats officiels)",
+   "url": "https://www.pointdevente.parionssport.fdj.fr/grilles/resultats",
+   "api": "https://www.pointdevente.parionssport.fdj.fr/grilles/resultats",
+   "evenement": "Loto Foot 7 n°152",
+   "score": "2/7 bons pronostics",
+   "detail": "Résultats : N-1-N-N-1-N-2 · Rangs payés : 7 bons : 15 393,00 €, 6 bons : 289,40 € · Aston Villa–Paris SG N ✗ · FC Barcelone–Man. City 1 ✗ · Man. United–RB Leipzig N ✗ · AS Rome–Sporting N ✗ · Naples–Club Bruges 1 ✓ · AEK Athènes–Galatasaray N ✗ · Bayern Munich–Slavia Prague 2 ✓",
+   "verifie_le": "2026-12-10T13:52:09+00:00"
+  }
  },
  {
   "id": "mutualise_fdj|wina|7004292|N111121",
@@ -135831,7 +136464,16 @@
   "detecte_le": "2026-12-07T14:28:51+00:00",
   "note": "P/Q=6.68x | Pin=5/7 | 13 grilles pub. | Garanti=2,000€ | H-3.0h",
   "bonnes_reponses": 3,
-  "regle_le": "2026-12-07T22:13:46+00:00"
+  "regle_le": "2026-12-07T22:13:46+00:00",
+  "resultat": {
+   "source": "Winamax (pool clôturé)",
+   "url": "https://www.winamax.fr/paris-sportifs",
+   "api": "winamax getPool 7004292",
+   "evenement": "Winamax Grille 7 n°4292",
+   "score": "3/7 bons pronostics",
+   "detail": "Résultats : 1-1-2-1-2-1-1 · Rangs payés : 7 bons : 18,32 €, 6 bons : 4,06 € · Venise–Sassuolo 1 ✗ · Cordoue–Las Palmas 1 ✓ · Rodez–Reims 2 ✗ · Fiorentina–Cagliari 1 ✓ · Hibernian FC–Glasgow Rangers 2 ✗ · FC Séville–Malaga 1 ✗ · Alverca FC–Moreirense 1 ✓",
+   "verifie_le": "2026-12-10T13:52:09+00:00"
+  }
  },
  {
   "id": "mutualise_fdj|wina|7004294|1222211",
@@ -136015,7 +136657,16 @@
   "detecte_le": "2026-12-07T14:28:51+00:00",
   "note": "P/Q=34.50x | Pin=5/7 | 32 grilles pub. | Garanti=12,500€ | H-29.5h",
   "bonnes_reponses": 2,
-  "regle_le": "2026-12-08T22:06:18+00:00"
+  "regle_le": "2026-12-08T22:06:18+00:00",
+  "resultat": {
+   "source": "Winamax (pool clôturé)",
+   "url": "https://www.winamax.fr/paris-sportifs",
+   "api": "winamax getPool 7004294",
+   "evenement": "Winamax Grille 7 n°4294",
+   "score": "2/7 bons pronostics",
+   "detail": "Résultats : N-1-2-N-N-1-N · Rangs payés : 6 bons : 257,87 €, 5 bons : 22,31 € · Aston Villa–Paris SG N ✗ · FC Barcelone–Manchester City 1 ✗ · Bayern Munich–Slavia Prague 2 ✓ · Manchester United–RB Leipzig N ✗ · AS Rome–Sporting Portugal N ✗ · Naples–Club Bruges 1 ✓ · AEK Athènes–Galatasaray N ✗",
+   "verifie_le": "2026-12-10T13:52:09+00:00"
+  }
  },
  {
   "id": "mutualise_fdj|wina|7004292|N121122",
@@ -136199,7 +136850,16 @@
   "detecte_le": "2026-12-07T14:14:16+00:00",
   "note": "P/Q=7.40x | Pin=5/7 | 15 grilles pub. | Garanti=2,000€ | H-3.3h",
   "bonnes_reponses": 3,
-  "regle_le": "2026-12-07T22:13:46+00:00"
+  "regle_le": "2026-12-07T22:13:46+00:00",
+  "resultat": {
+   "source": "Winamax (pool clôturé)",
+   "url": "https://www.winamax.fr/paris-sportifs",
+   "api": "winamax getPool 7004292",
+   "evenement": "Winamax Grille 7 n°4292",
+   "score": "3/7 bons pronostics",
+   "detail": "Résultats : 1-1-2-1-2-1-1 · Rangs payés : 7 bons : 18,32 €, 6 bons : 4,06 € · Venise–Sassuolo 1 ✗ · Cordoue–Las Palmas 1 ✓ · Rodez–Reims 2 ✓ · Fiorentina–Cagliari 1 ✓ · Hibernian FC–Glasgow Rangers 2 ✗ · FC Séville–Malaga 1 ✗ · Alverca FC–Moreirense 1 ✗",
+   "verifie_le": "2026-12-10T13:52:09+00:00"
+  }
  },
  {
   "id": "mutualise_pmu_turf|07122026|R3C7|3|SG",
@@ -136237,7 +136897,16 @@
   "detecte_le": "2026-12-07T14:14:16+00:00",
   "note": "Chute R3 7.6->4.6 (x1.65) | GrossePrise=False | T-10m | Harville Placé=45.2%",
   "cote_cloture": 5.3,
-  "regle_le": "2026-12-07T14:43:30+00:00"
+  "regle_le": "2026-12-07T14:43:30+00:00",
+  "resultat": {
+   "source": "PMU (rapports définitifs)",
+   "url": "https://www.pmu.fr/turf/07122026/R3/C7/",
+   "api": "https://online.turfinfo.api.pmu.fr/rest/client/61/programme/07122026/R3/C7/rapports-definitifs?specialisation=INTERNET",
+   "evenement": "R3C7 CAGNES/MER (FRA)",
+   "score": "n°3 OPTIMUS 1er",
+   "detail": "Arrivée officielle : 3-1-16-10-6 · Rapports Simple Gagnant (pour 1 €) : n°3 : 5,30 €",
+   "verifie_le": "2026-12-10T13:52:09+00:00"
+  }
  },
  {
   "id": "mutualise_pmu_place|07122026|R3C7|3|SP",
@@ -136277,7 +136946,16 @@
   "detecte_le": "2026-12-07T14:14:16+00:00",
   "note": "Chute Simple Placé R3 WIN 7.6->4.6 (x1.65) | Placé est ~1.86 | T-10m | Harville PMU=45.2%",
   "cote_cloture": 2.3,
-  "regle_le": "2026-12-07T14:43:30+00:00"
+  "regle_le": "2026-12-07T14:43:30+00:00",
+  "resultat": {
+   "source": "PMU (rapports définitifs)",
+   "url": "https://www.pmu.fr/turf/07122026/R3/C7/",
+   "api": "https://online.turfinfo.api.pmu.fr/rest/client/61/programme/07122026/R3/C7/rapports-definitifs?specialisation=INTERNET",
+   "evenement": "R3C7 CAGNES/MER (FRA)",
+   "score": "n°3 OPTIMUS 1er",
+   "detail": "Arrivée officielle : 3-1-16-10-6 · Rapports Simple Placé (pour 1 €) : n°3 : 2,30 €, n°1 : 3,00 €, n°16 : 7,00 €",
+   "verifie_le": "2026-12-10T13:52:09+00:00"
+  }
  },
  {
   "id": "mutualise_fdj|wina|7004292|11111N2",
@@ -136461,7 +137139,16 @@
   "detecte_le": "2026-12-07T13:59:41+00:00",
   "note": "P/Q=6.94x | Pin=5/7 | 16 grilles pub. | Garanti=2,000€ | H-3.5h",
   "bonnes_reponses": 3,
-  "regle_le": "2026-12-07T22:13:46+00:00"
+  "regle_le": "2026-12-07T22:13:46+00:00",
+  "resultat": {
+   "source": "Winamax (pool clôturé)",
+   "url": "https://www.winamax.fr/paris-sportifs",
+   "api": "winamax getPool 7004292",
+   "evenement": "Winamax Grille 7 n°4292",
+   "score": "3/7 bons pronostics",
+   "detail": "Résultats : 1-1-2-1-2-1-1 · Rangs payés : 7 bons : 18,32 €, 6 bons : 4,06 € · Venise–Sassuolo 1 ✓ · Cordoue–Las Palmas 1 ✓ · Rodez–Reims 2 ✗ · Fiorentina–Cagliari 1 ✓ · Hibernian FC–Glasgow Rangers 2 ✗ · FC Séville–Malaga 1 ✗ · Alverca FC–Moreirense 1 ✗",
+   "verifie_le": "2026-12-10T13:52:09+00:00"
+  }
  },
  {
   "id": "mutualise_fdj|wina|7004292|N1111N2",
@@ -136645,7 +137332,16 @@
   "detecte_le": "2026-12-07T13:59:41+00:00",
   "note": "P/Q=6.76x | Pin=5/7 | 16 grilles pub. | Garanti=2,000€ | H-3.5h",
   "bonnes_reponses": 2,
-  "regle_le": "2026-12-07T22:13:46+00:00"
+  "regle_le": "2026-12-07T22:13:46+00:00",
+  "resultat": {
+   "source": "Winamax (pool clôturé)",
+   "url": "https://www.winamax.fr/paris-sportifs",
+   "api": "winamax getPool 7004292",
+   "evenement": "Winamax Grille 7 n°4292",
+   "score": "2/7 bons pronostics",
+   "detail": "Résultats : 1-1-2-1-2-1-1 · Rangs payés : 7 bons : 18,32 €, 6 bons : 4,06 € · Venise–Sassuolo 1 ✗ · Cordoue–Las Palmas 1 ✓ · Rodez–Reims 2 ✗ · Fiorentina–Cagliari 1 ✓ · Hibernian FC–Glasgow Rangers 2 ✗ · FC Séville–Malaga 1 ✗ · Alverca FC–Moreirense 1 ✗",
+   "verifie_le": "2026-12-10T13:52:09+00:00"
+  }
  },
  {
   "id": "mutualise_fdj|Loto Foot 7|152|N21N112",
@@ -136828,7 +137524,16 @@
   "detecte_le": "2026-12-07T13:44:56+00:00",
   "note": "P/Q=48.35x | Couverture Pin=6/7 | Pactole=0€ | H-30.2h",
   "bonnes_reponses": 4,
-  "regle_le": "2026-12-08T22:25:00+00:00"
+  "regle_le": "2026-12-08T22:25:00+00:00",
+  "resultat": {
+   "source": "FDJ (résultats officiels)",
+   "url": "https://www.pointdevente.parionssport.fdj.fr/grilles/resultats",
+   "api": "https://www.pointdevente.parionssport.fdj.fr/grilles/resultats",
+   "evenement": "Loto Foot 7 n°152",
+   "score": "4/7 bons pronostics",
+   "detail": "Résultats : N-1-N-N-1-N-2 · Rangs payés : 7 bons : 15 393,00 €, 6 bons : 289,40 € · Aston Villa–Paris SG N ✓ · FC Barcelone–Man. City 1 ✗ · Man. United–RB Leipzig N ✗ · AS Rome–Sporting N ✓ · Naples–Club Bruges 1 ✓ · AEK Athènes–Galatasaray N ✗ · Bayern Munich–Slavia Prague 2 ✓",
+   "verifie_le": "2026-12-10T13:52:09+00:00"
+  }
  },
  {
   "id": "mutualise_fdj|wina|7004292|11221N2",
@@ -137012,7 +137717,16 @@
   "detecte_le": "2026-12-07T13:44:56+00:00",
   "note": "P/Q=16.63x | Pin=5/7 | 20 grilles pub. | Garanti=2,000€ | H-3.8h",
   "bonnes_reponses": 3,
-  "regle_le": "2026-12-07T22:13:46+00:00"
+  "regle_le": "2026-12-07T22:13:46+00:00",
+  "resultat": {
+   "source": "Winamax (pool clôturé)",
+   "url": "https://www.winamax.fr/paris-sportifs",
+   "api": "winamax getPool 7004292",
+   "evenement": "Winamax Grille 7 n°4292",
+   "score": "3/7 bons pronostics",
+   "detail": "Résultats : 1-1-2-1-2-1-1 · Rangs payés : 7 bons : 18,32 €, 6 bons : 4,06 € · Venise–Sassuolo 1 ✓ · Cordoue–Las Palmas 1 ✓ · Rodez–Reims 2 ✓ · Fiorentina–Cagliari 1 ✗ · Hibernian FC–Glasgow Rangers 2 ✗ · FC Séville–Malaga 1 ✗ · Alverca FC–Moreirense 1 ✗",
+   "verifie_le": "2026-12-10T13:52:09+00:00"
+  }
  },
  {
   "id": "mutualise_fdj|wina|7004292|111N1N2",
@@ -137196,7 +137910,16 @@
   "detecte_le": "2026-12-07T13:44:56+00:00",
   "note": "P/Q=16.41x | Pin=5/7 | 20 grilles pub. | Garanti=2,000€ | H-3.8h",
   "bonnes_reponses": 2,
-  "regle_le": "2026-12-07T22:13:46+00:00"
+  "regle_le": "2026-12-07T22:13:46+00:00",
+  "resultat": {
+   "source": "Winamax (pool clôturé)",
+   "url": "https://www.winamax.fr/paris-sportifs",
+   "api": "winamax getPool 7004292",
+   "evenement": "Winamax Grille 7 n°4292",
+   "score": "2/7 bons pronostics",
+   "detail": "Résultats : 1-1-2-1-2-1-1 · Rangs payés : 7 bons : 18,32 €, 6 bons : 4,06 € · Venise–Sassuolo 1 ✓ · Cordoue–Las Palmas 1 ✓ · Rodez–Reims 2 ✗ · Fiorentina–Cagliari 1 ✗ · Hibernian FC–Glasgow Rangers 2 ✗ · FC Séville–Malaga 1 ✗ · Alverca FC–Moreirense 1 ✗",
+   "verifie_le": "2026-12-10T13:52:09+00:00"
+  }
  },
  {
   "id": "mutualise_fdj|wina|7004294|1221221",
@@ -137380,7 +138103,16 @@
   "detecte_le": "2026-12-07T13:44:56+00:00",
   "note": "P/Q=45.73x | Pin=5/7 | 32 grilles pub. | Garanti=12,500€ | H-30.3h",
   "bonnes_reponses": 1,
-  "regle_le": "2026-12-08T22:06:18+00:00"
+  "regle_le": "2026-12-08T22:06:18+00:00",
+  "resultat": {
+   "source": "Winamax (pool clôturé)",
+   "url": "https://www.winamax.fr/paris-sportifs",
+   "api": "winamax getPool 7004294",
+   "evenement": "Winamax Grille 7 n°4294",
+   "score": "1/7 bons pronostics",
+   "detail": "Résultats : N-1-2-N-N-1-N · Rangs payés : 6 bons : 257,87 €, 5 bons : 22,31 € · Aston Villa–Paris SG N ✗ · FC Barcelone–Manchester City 1 ✗ · Bayern Munich–Slavia Prague 2 ✓ · Manchester United–RB Leipzig N ✗ · AS Rome–Sporting Portugal N ✗ · Naples–Club Bruges 1 ✗ · AEK Athènes–Galatasaray N ✗",
+   "verifie_le": "2026-12-10T13:52:09+00:00"
+  }
  },
  {
   "id": "mutualise_fdj|wina|7004294|122121N",
@@ -137564,7 +138296,16 @@
   "detecte_le": "2026-12-07T13:44:56+00:00",
   "note": "P/Q=34.67x | Pin=5/7 | 32 grilles pub. | Garanti=12,500€ | H-30.3h",
   "bonnes_reponses": 3,
-  "regle_le": "2026-12-08T22:06:18+00:00"
+  "regle_le": "2026-12-08T22:06:18+00:00",
+  "resultat": {
+   "source": "Winamax (pool clôturé)",
+   "url": "https://www.winamax.fr/paris-sportifs",
+   "api": "winamax getPool 7004294",
+   "evenement": "Winamax Grille 7 n°4294",
+   "score": "3/7 bons pronostics",
+   "detail": "Résultats : N-1-2-N-N-1-N · Rangs payés : 6 bons : 257,87 €, 5 bons : 22,31 € · Aston Villa–Paris SG N ✗ · FC Barcelone–Manchester City 1 ✗ · Bayern Munich–Slavia Prague 2 ✓ · Manchester United–RB Leipzig N ✗ · AS Rome–Sporting Portugal N ✗ · Naples–Club Bruges 1 ✓ · AEK Athènes–Galatasaray N ✓",
+   "verifie_le": "2026-12-10T13:52:09+00:00"
+  }
  },
  {
   "id": "mutualise_fdj|Loto Foot 7|152|1211112",
@@ -137747,7 +138488,16 @@
   "detecte_le": "2026-12-07T13:30:19+00:00",
   "note": "P/Q=37.40x | Couverture Pin=6/7 | Pactole=0€ | H-30.4h",
   "bonnes_reponses": 2,
-  "regle_le": "2026-12-08T22:25:00+00:00"
+  "regle_le": "2026-12-08T22:25:00+00:00",
+  "resultat": {
+   "source": "FDJ (résultats officiels)",
+   "url": "https://www.pointdevente.parionssport.fdj.fr/grilles/resultats",
+   "api": "https://www.pointdevente.parionssport.fdj.fr/grilles/resultats",
+   "evenement": "Loto Foot 7 n°152",
+   "score": "2/7 bons pronostics",
+   "detail": "Résultats : N-1-N-N-1-N-2 · Rangs payés : 7 bons : 15 393,00 €, 6 bons : 289,40 € · Aston Villa–Paris SG N ✗ · FC Barcelone–Man. City 1 ✗ · Man. United–RB Leipzig N ✗ · AS Rome–Sporting N ✗ · Naples–Club Bruges 1 ✓ · AEK Athènes–Galatasaray N ✗ · Bayern Munich–Slavia Prague 2 ✓",
+   "verifie_le": "2026-12-10T13:52:09+00:00"
+  }
  },
  {
   "id": "mutualise_fdj|wina|7004292|11121N1",
@@ -137931,7 +138681,16 @@
   "detecte_le": "2026-12-07T13:30:19+00:00",
   "note": "P/Q=19.13x | Pin=5/7 | 20 grilles pub. | Garanti=2,000€ | H-4.0h",
   "bonnes_reponses": 3,
-  "regle_le": "2026-12-07T22:13:46+00:00"
+  "regle_le": "2026-12-07T22:13:46+00:00",
+  "resultat": {
+   "source": "Winamax (pool clôturé)",
+   "url": "https://www.winamax.fr/paris-sportifs",
+   "api": "winamax getPool 7004292",
+   "evenement": "Winamax Grille 7 n°4292",
+   "score": "3/7 bons pronostics",
+   "detail": "Résultats : 1-1-2-1-2-1-1 · Rangs payés : 7 bons : 18,32 €, 6 bons : 4,06 € · Venise–Sassuolo 1 ✓ · Cordoue–Las Palmas 1 ✓ · Rodez–Reims 2 ✗ · Fiorentina–Cagliari 1 ✗ · Hibernian FC–Glasgow Rangers 2 ✗ · FC Séville–Malaga 1 ✗ · Alverca FC–Moreirense 1 ✓",
+   "verifie_le": "2026-12-10T13:52:09+00:00"
+  }
  },
  {
   "id": "mutualise_fdj|wina|7004292|1211121",
@@ -138115,7 +138874,16 @@
   "detecte_le": "2026-12-07T13:30:19+00:00",
   "note": "P/Q=17.04x | Pin=5/7 | 20 grilles pub. | Garanti=2,000€ | H-4.0h",
   "bonnes_reponses": 3,
-  "regle_le": "2026-12-07T22:13:46+00:00"
+  "regle_le": "2026-12-07T22:13:46+00:00",
+  "resultat": {
+   "source": "Winamax (pool clôturé)",
+   "url": "https://www.winamax.fr/paris-sportifs",
+   "api": "winamax getPool 7004292",
+   "evenement": "Winamax Grille 7 n°4292",
+   "score": "3/7 bons pronostics",
+   "detail": "Résultats : 1-1-2-1-2-1-1 · Rangs payés : 7 bons : 18,32 €, 6 bons : 4,06 € · Venise–Sassuolo 1 ✓ · Cordoue–Las Palmas 1 ✗ · Rodez–Reims 2 ✗ · Fiorentina–Cagliari 1 ✓ · Hibernian FC–Glasgow Rangers 2 ✗ · FC Séville–Malaga 1 ✗ · Alverca FC–Moreirense 1 ✓",
+   "verifie_le": "2026-12-10T13:52:09+00:00"
+  }
  },
  {
   "id": "mutualise_fdj|wina|7004292|12111N1",
@@ -138299,7 +139067,16 @@
   "detecte_le": "2026-12-07T13:30:19+00:00",
   "note": "P/Q=15.19x | Pin=5/7 | 20 grilles pub. | Garanti=2,000€ | H-4.0h",
   "bonnes_reponses": 3,
-  "regle_le": "2026-12-07T22:13:46+00:00"
+  "regle_le": "2026-12-07T22:13:46+00:00",
+  "resultat": {
+   "source": "Winamax (pool clôturé)",
+   "url": "https://www.winamax.fr/paris-sportifs",
+   "api": "winamax getPool 7004292",
+   "evenement": "Winamax Grille 7 n°4292",
+   "score": "3/7 bons pronostics",
+   "detail": "Résultats : 1-1-2-1-2-1-1 · Rangs payés : 7 bons : 18,32 €, 6 bons : 4,06 € · Venise–Sassuolo 1 ✓ · Cordoue–Las Palmas 1 ✗ · Rodez–Reims 2 ✗ · Fiorentina–Cagliari 1 ✓ · Hibernian FC–Glasgow Rangers 2 ✗ · FC Séville–Malaga 1 ✗ · Alverca FC–Moreirense 1 ✓",
+   "verifie_le": "2026-12-10T13:52:09+00:00"
+  }
  },
  {
   "id": "mutualise_fdj|Loto Foot 7|152|121NN12",
@@ -138482,7 +139259,16 @@
   "detecte_le": "2026-12-07T13:15:40+00:00",
   "note": "P/Q=42.83x | Couverture Pin=6/7 | Pactole=0€ | H-30.7h",
   "bonnes_reponses": 2,
-  "regle_le": "2026-12-08T22:25:00+00:00"
+  "regle_le": "2026-12-08T22:25:00+00:00",
+  "resultat": {
+   "source": "FDJ (résultats officiels)",
+   "url": "https://www.pointdevente.parionssport.fdj.fr/grilles/resultats",
+   "api": "https://www.pointdevente.parionssport.fdj.fr/grilles/resultats",
+   "evenement": "Loto Foot 7 n°152",
+   "score": "2/7 bons pronostics",
+   "detail": "Résultats : N-1-N-N-1-N-2 · Rangs payés : 7 bons : 15 393,00 €, 6 bons : 289,40 € · Aston Villa–Paris SG N ✗ · FC Barcelone–Man. City 1 ✗ · Man. United–RB Leipzig N ✗ · AS Rome–Sporting N ✓ · Naples–Club Bruges 1 ✗ · AEK Athènes–Galatasaray N ✗ · Bayern Munich–Slavia Prague 2 ✓",
+   "verifie_le": "2026-12-10T13:52:09+00:00"
+  }
  },
  {
   "id": "mutualise_fdj|Loto Foot 7|152|121N212",
@@ -138665,7 +139451,16 @@
   "detecte_le": "2026-12-07T13:15:40+00:00",
   "note": "P/Q=42.83x | Couverture Pin=6/7 | Pactole=0€ | H-30.7h",
   "bonnes_reponses": 2,
-  "regle_le": "2026-12-08T22:25:00+00:00"
+  "regle_le": "2026-12-08T22:25:00+00:00",
+  "resultat": {
+   "source": "FDJ (résultats officiels)",
+   "url": "https://www.pointdevente.parionssport.fdj.fr/grilles/resultats",
+   "api": "https://www.pointdevente.parionssport.fdj.fr/grilles/resultats",
+   "evenement": "Loto Foot 7 n°152",
+   "score": "2/7 bons pronostics",
+   "detail": "Résultats : N-1-N-N-1-N-2 · Rangs payés : 7 bons : 15 393,00 €, 6 bons : 289,40 € · Aston Villa–Paris SG N ✗ · FC Barcelone–Man. City 1 ✗ · Man. United–RB Leipzig N ✗ · AS Rome–Sporting N ✓ · Naples–Club Bruges 1 ✗ · AEK Athènes–Galatasaray N ✗ · Bayern Munich–Slavia Prague 2 ✓",
+   "verifie_le": "2026-12-10T13:52:09+00:00"
+  }
  },
  {
   "id": "mutualise_fdj|Loto Foot 7|152|N21NN12",
@@ -138848,7 +139643,16 @@
   "detecte_le": "2026-12-07T13:15:40+00:00",
   "note": "P/Q=39.43x | Couverture Pin=6/7 | Pactole=0€ | H-30.7h",
   "bonnes_reponses": 3,
-  "regle_le": "2026-12-08T22:25:00+00:00"
+  "regle_le": "2026-12-08T22:25:00+00:00",
+  "resultat": {
+   "source": "FDJ (résultats officiels)",
+   "url": "https://www.pointdevente.parionssport.fdj.fr/grilles/resultats",
+   "api": "https://www.pointdevente.parionssport.fdj.fr/grilles/resultats",
+   "evenement": "Loto Foot 7 n°152",
+   "score": "3/7 bons pronostics",
+   "detail": "Résultats : N-1-N-N-1-N-2 · Rangs payés : 7 bons : 15 393,00 €, 6 bons : 289,40 € · Aston Villa–Paris SG N ✓ · FC Barcelone–Man. City 1 ✗ · Man. United–RB Leipzig N ✗ · AS Rome–Sporting N ✓ · Naples–Club Bruges 1 ✗ · AEK Athènes–Galatasaray N ✗ · Bayern Munich–Slavia Prague 2 ✓",
+   "verifie_le": "2026-12-10T13:52:09+00:00"
+  }
  },
  {
   "id": "mutualise_fdj|wina|7004294|1221211",
