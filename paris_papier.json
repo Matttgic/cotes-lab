@@ -30,10 +30,11 @@
   "cote_juste": 4.14,
   "ev": 0.0633,
   "mise": 2.08,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -2.08,
   "detecte_le": "2026-12-10T11:55:42+00:00",
-  "note": "Chute R3 6.4->4.4 (x1.45) | GrossePrise=False | T-2m | Harville Placé=38.4%"
+  "note": "Chute R3 6.4->4.4 (x1.45) | GrossePrise=False | T-2m | Harville Placé=38.4%",
+  "regle_le": "2026-12-10T12:09:42+00:00"
  },
  {
   "id": "mutualise_pmu_turf|10122026|R2C5|4|SG",
@@ -106,10 +107,12 @@
   "cote_juste": 2.02,
   "ev": 0.0838,
   "mise": 4.66,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "gagne",
+  "profit": 7.92,
   "detecte_le": "2026-12-10T11:55:42+00:00",
-  "note": "Chute Simple Placé R3 WIN 6.4->4.4 (x1.45) | Placé est ~2.19 | T-2m | Harville PMU=38.4%"
+  "note": "Chute Simple Placé R3 WIN 6.4->4.4 (x1.45) | Placé est ~2.19 | T-2m | Harville PMU=38.4%",
+  "cote_cloture": 2.7,
+  "regle_le": "2026-12-10T12:09:42+00:00"
  },
  {
   "id": "mutualise_fdj|wina|7004298|N211221",
@@ -514,12 +517,13 @@
   "cote_juste": 3.2,
   "ev": 0.375,
   "mise": 12.34,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -12.34,
   "detecte_le": "2026-12-10T11:41:48+00:00",
   "note": "Betfair Exchange 3.20 (liq 654 €) vs PMU 4.4 | Harville Placé=38.3%",
   "betfair_cote": 3.2,
-  "betfair_matched": 655.0
+  "betfair_matched": 655.0,
+  "regle_le": "2026-12-10T12:09:42+00:00"
  },
  {
   "id": "mutualise_fdj|wina|7004298|221NN21",
