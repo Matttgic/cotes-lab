@@ -460,10 +460,24 @@
   "cote_juste": 1.366,
   "ev": 0.0979,
   "mise": 23.67,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -23.67,
   "detecte_le": "2026-12-10T20:39:39+00:00",
-  "note": "Markov Tennis (sA=0.515, sB=0.485)"
+  "note": "Markov Tennis (sA=0.515, sB=0.485)",
+  "resultat": {
+   "source": "ESPN",
+   "url": "https://www.espn.com/tennis/scoreboard/tournament/_/eventId/865-2026/competitionType/1",
+   "api": "https://site.api.espn.com/apis/site/v2/sports/tennis/atp/scoreboard?dates=20261210",
+   "competition": "Next Gen ATP Finals",
+   "evenement": "Martin Landaluce – Darwin Blanch",
+   "debut_source": "2026-12-10T20:40Z",
+   "statut_source": "STATUS_FINAL",
+   "inverse": false,
+   "score": "3-0 en sets",
+   "detail": "Jeux : 4-1 4-2 4-3(7-4) · 1 tie-break",
+   "verifie_le": "2026-12-10T21:59:16+00:00"
+  },
+  "regle_le": "2026-12-10T21:59:16+00:00"
  },
  {
   "id": "mutualise_fdj|wina|7004297|2N21NN1",
