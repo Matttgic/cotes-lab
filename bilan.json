@@ -1,11 +1,11 @@
 {
  "global": {
-  "nb_paris": 877,
-  "nb_regles": 690,
-  "nb_en_cours": 187,
-  "mises_totales": 2486.3,
-  "gain_net": -669.62,
-  "roi": -0.2693
+  "nb_paris": 879,
+  "nb_regles": 695,
+  "nb_en_cours": 184,
+  "mises_totales": 2513.95,
+  "gain_net": -697.27,
+  "roi": -0.2774
  },
  "strategies": [
   {
@@ -14,15 +14,15 @@
    "categorie": "Mutualisé",
    "description": "Grilles FDJ Loto Foot et Winamax (7/9/12) ciblées sur pactoles, reports et ratios contrariens Pinnacle vs public.",
    "limitation_anj": "Nulle (jeu mutualisé)",
-   "nb_paris": 648,
+   "nb_paris": 649,
    "nb_regles": 474,
    "nb_decides": 474,
-   "nb_en_cours": 174,
+   "nb_en_cours": 175,
    "mises_totales": 474.0,
    "gain_net": -451.69,
    "bankroll_actuelle": 548.31,
    "roi": -0.9529,
-   "ev_moyenne": 5.6998,
+   "ev_moyenne": 5.6919,
    "gagnes_reels": 1,
    "gagnes_attendus": 0.13,
    "brier_score": 0.0021,
@@ -2415,20 +2415,20 @@
    "categorie": "Mutualisé",
    "description": "Surcotes Betfair Exchange WIN (toutes réunions, ≥ 250 €) et chutes tardives R1–R5 (≤ 15 min avant départ).",
    "limitation_anj": "Nulle (jeu mutualisé)",
-   "nb_paris": 103,
-   "nb_regles": 97,
-   "nb_decides": 97,
-   "nb_en_cours": 6,
-   "mises_totales": 767.78,
-   "gain_net": 38.62,
-   "bankroll_actuelle": 1038.62,
-   "roi": 0.0503,
-   "ev_moyenne": 0.3096,
+   "nb_paris": 104,
+   "nb_regles": 100,
+   "nb_decides": 100,
+   "nb_en_cours": 4,
+   "mises_totales": 782.31,
+   "gain_net": 24.09,
+   "bankroll_actuelle": 1024.09,
+   "roi": 0.0308,
+   "ev_moyenne": 0.3076,
    "gagnes_reels": 27,
-   "gagnes_attendus": 31.4,
-   "brier_score": 0.2018,
-   "z_score": 0.25,
-   "p_value": 0.8032,
+   "gagnes_attendus": 32.23,
+   "brier_score": 0.1981,
+   "z_score": 0.15,
+   "p_value": 0.8771,
    "clv_moyenne": 0.0603,
    "nb_clv": 27,
    "statut": "Neutre",
@@ -2922,6 +2922,21 @@
      "t": "2026-12-10T13:38",
      "bankroll": 1038.62,
      "profit_cumule": 38.62
+    },
+    {
+     "t": "2026-12-10T14:10",
+     "bankroll": 1035.06,
+     "profit_cumule": 35.06
+    },
+    {
+     "t": "2026-12-10T14:10",
+     "bankroll": 1028.46,
+     "profit_cumule": 28.46
+    },
+    {
+     "t": "2026-12-10T14:10",
+     "bankroll": 1024.09,
+     "profit_cumule": 24.09
     }
    ]
   },
@@ -2932,19 +2947,19 @@
    "description": "Croisement Betfair Exchange PLACE + modèle Harville sur le Simple Placé PMU (zéro limitation, variance réduite).",
    "limitation_anj": "Nulle (jeu mutualisé)",
    "nb_paris": 65,
-   "nb_regles": 60,
-   "nb_decides": 60,
-   "nb_en_cours": 5,
-   "mises_totales": 469.1,
-   "gain_net": -145.25,
-   "bankroll_actuelle": 854.75,
-   "roi": -0.3096,
+   "nb_regles": 62,
+   "nb_decides": 62,
+   "nb_en_cours": 3,
+   "mises_totales": 482.22,
+   "gain_net": -158.37,
+   "bankroll_actuelle": 841.63,
+   "roi": -0.3284,
    "ev_moyenne": 0.2052,
    "gagnes_reels": 21,
-   "gagnes_attendus": 28.8,
-   "brier_score": 0.2636,
-   "z_score": -1.75,
-   "p_value": 0.0796,
+   "gagnes_attendus": 30.03,
+   "brier_score": 0.2673,
+   "z_score": -1.9,
+   "p_value": 0.0571,
    "clv_moyenne": 0.2186,
    "nb_clv": 21,
    "statut": "Sous-performant",
@@ -3253,6 +3268,16 @@
      "t": "2026-12-10T13:33",
      "bankroll": 854.75,
      "profit_cumule": -145.25
+    },
+    {
+     "t": "2026-12-10T14:10",
+     "bankroll": 848.68,
+     "profit_cumule": -151.32
+    },
+    {
+     "t": "2026-12-10T14:10",
+     "bankroll": 841.63,
+     "profit_cumule": -158.37
     }
    ]
   },
