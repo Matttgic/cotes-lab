@@ -142,10 +142,20 @@
   "cote_juste": 3.92,
   "ev": 0.0967,
   "mise": 2.99,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -2.99,
   "detecte_le": "2026-12-10T17:56:46+00:00",
-  "note": "Chute R4 6.3->4.3 (x1.47) | GrossePrise=False | T-1m | Harville Placé=55.3%"
+  "note": "Chute R4 6.3->4.3 (x1.47) | GrossePrise=False | T-1m | Harville Placé=55.3%",
+  "resultat": {
+   "source": "PMU (rapports définitifs)",
+   "url": "https://www.pmu.fr/turf/10122026/R4/C5/",
+   "api": "https://online.turfinfo.api.pmu.fr/rest/client/61/programme/10122026/R4/C5/rapports-definitifs?specialisation=INTERNET",
+   "evenement": "R4C5 GRAIGNES (FRA)",
+   "score": "n°10 NARLHEY DU RIB 6e",
+   "detail": "Arrivée officielle : 5-8-2-7-3 · Rapports Simple Gagnant (pour 1 €) : n°5 : 4,00 €",
+   "verifie_le": "2026-12-10T18:10:49+00:00"
+  },
+  "regle_le": "2026-12-10T18:10:49+00:00"
  },
  {
   "id": "mutualise_pmu_turf|10122026|R5C2|2|SG",
