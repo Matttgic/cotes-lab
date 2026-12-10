@@ -1,5 +1,415 @@
 [
  {
+  "id": "mutualise_pmu_place|10122026|R5C5|1|SP",
+  "strategie": "mutualise_pmu_place",
+  "sous_signal": "chute_pmu",
+  "type_pari": "pmu_turf",
+  "sport": "hippisme",
+  "ligue": "CONCEPCION (CHL)",
+  "match_nom": "R5C5 CONCEPCION - ZORRITO ESCAPE",
+  "domicile": "CONCEPCION",
+  "exterieur": "ZORRITO ESCAPE",
+  "debut": "2026-12-10T19:47:00+00:00",
+  "bookmaker": "PMU Turf",
+  "marche": "SIMPLE_PLACE",
+  "periode": "COURSE",
+  "ligne": null,
+  "issue": "1",
+  "selection": "#1 HERE I GO AGAIN (Simple Placé · Top 3)",
+  "date_pmu": "10122026",
+  "reunion": 5,
+  "course": 5,
+  "cheval_num": 1,
+  "places_payees": 3,
+  "cote": 2.39,
+  "cote_win_pmu": 7.4,
+  "cote_ref": 12.0,
+  "ratio_chute": 1.62,
+  "grosse_prise": false,
+  "minutes_avant_depart": 4.0,
+  "p_place_harville": 0.3514,
+  "proba_juste": 0.4607,
+  "cote_juste": 2.17,
+  "ev": 0.1011,
+  "mise": 5.07,
+  "statut": "en_cours",
+  "profit": null,
+  "detecte_le": "2026-12-10T19:43:59+00:00",
+  "note": "Chute Simple Placé R5 WIN 12.0->7.4 (x1.62) | Placé est ~2.39 | T-4m | Harville PMU=35.1%"
+ },
+ {
+  "id": "mutualise_fdj|wina|7004297|2N112NN",
+  "strategie": "mutualise_fdj",
+  "type_pari": "grille_winamax",
+  "operateur": "Winamax",
+  "sport": "football",
+  "ligue": "Winamax Grille 7",
+  "match_nom": "Winamax Grille 7 n°4297 (7 matchs)",
+  "domicile": "Winamax Grille 7",
+  "exterieur": "n°4297",
+  "debut": "2026-12-10T20:00:00+00:00",
+  "bookmaker": "Winamax Grilles",
+  "marche": "GRILLE_1N2",
+  "periode": "GRILLE",
+  "ligne": 7.0,
+  "issue": "2N112NN",
+  "selection": "Grille #1 : 2-N-1-1-2-N-N",
+  "produit": "Grille 7",
+  "grid_number": 4297,
+  "pool_id": 7004297,
+  "pronos": [
+   "2",
+   "N",
+   "1",
+   "1",
+   "2",
+   "N",
+   "N"
+  ],
+  "nb_matchs": 7,
+  "nb_pin": 6,
+  "pactole_eur": 3000.0,
+  "mises_nettes_eur": 3854.25,
+  "report_eur": 0.0,
+  "nb_grilles_pub": 18,
+  "source_tendance": "18 grilles collectives Winamax",
+  "ratio_pq": 11.04,
+  "heures_restantes": 0.3,
+  "events_detail": [
+   {
+    "num": 1,
+    "domicile": "Lyon",
+    "exterieur": "Union Saint-Gilloise",
+    "debut": "2026-12-10T20:00:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.388,
+     "2": 0.3356,
+     "N": 0.2764
+    },
+    "q_pub": {
+     "1": 0.4579,
+     "N": 0.2759,
+     "2": 0.2662
+    },
+    "choix": "2",
+    "ratio_choix": 1.26
+   },
+   {
+    "num": 2,
+    "domicile": "Brighton",
+    "exterieur": "Monaco",
+    "debut": "2026-12-10T20:00:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.6924,
+     "2": 0.1133,
+     "N": 0.1943
+    },
+    "q_pub": {
+     "1": 0.6835,
+     "N": 0.1486,
+     "2": 0.1679
+    },
+    "choix": "N",
+    "ratio_choix": 1.31
+   },
+   {
+    "num": 3,
+    "domicile": "Milan AC",
+    "exterieur": "Sunderland",
+    "debut": "2026-12-10T20:00:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.4965,
+     "2": 0.2314,
+     "N": 0.2721
+    },
+    "q_pub": {
+     "1": 0.468,
+     "N": 0.2944,
+     "2": 0.2376
+    },
+    "choix": "1",
+    "ratio_choix": 1.06
+   },
+   {
+    "num": 4,
+    "domicile": "Bayer Leverkusen",
+    "exterieur": "Besiktas",
+    "debut": "2026-12-10T20:00:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.7112,
+     "2": 0.1252,
+     "N": 0.1637
+    },
+    "q_pub": {
+     "1": 0.7488,
+     "N": 0.1424,
+     "2": 0.1088
+    },
+    "choix": "1",
+    "ratio_choix": 0.95
+   },
+   {
+    "num": 5,
+    "domicile": "Bournemouth",
+    "exterieur": "Viktoria Plzen",
+    "debut": "2026-12-10T20:00:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.7029,
+     "2": 0.12,
+     "N": 0.1771
+    },
+    "q_pub": {
+     "1": 0.7377,
+     "N": 0.1909,
+     "2": 0.0715
+    },
+    "choix": "2",
+    "ratio_choix": 1.68
+   },
+   {
+    "num": 6,
+    "domicile": "Benfica",
+    "exterieur": "OFI Crète",
+    "debut": "2026-12-10T20:00:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.9222,
+     "2": 0.0231,
+     "N": 0.0547
+    },
+    "q_pub": {
+     "1": 0.9706,
+     "N": 0.0147,
+     "2": 0.0147
+    },
+    "choix": "N",
+    "ratio_choix": 3.65
+   },
+   {
+    "num": 7,
+    "domicile": "Saint-Trond",
+    "exterieur": "Ajax Amsterdam",
+    "debut": "2026-12-10T20:00:00+00:00",
+    "handicap": 0,
+    "pin_trouve": false,
+    "p_pin": null,
+    "q_pub": {
+     "1": 0.3268,
+     "N": 0.2163,
+     "2": 0.4569
+    },
+    "choix": "N",
+    "ratio_choix": 1.0
+   }
+  ],
+  "cote": 25000.0,
+  "proba_juste": 3.549e-05,
+  "cote_juste": 28177.84,
+  "ev": 0.2724,
+  "mise": 1.0,
+  "statut": "en_cours",
+  "profit": null,
+  "detecte_le": "2026-12-10T19:43:58+00:00",
+  "note": "P/Q=11.04x | Pin=6/7 | 18 grilles pub. | Garanti=3,000€ | H-0.3h"
+ },
+ {
+  "id": "mutualise_fdj|wina|7004297|211N2N1",
+  "strategie": "mutualise_fdj",
+  "type_pari": "grille_winamax",
+  "operateur": "Winamax",
+  "sport": "football",
+  "ligue": "Winamax Grille 7",
+  "match_nom": "Winamax Grille 7 n°4297 (7 matchs)",
+  "domicile": "Winamax Grille 7",
+  "exterieur": "n°4297",
+  "debut": "2026-12-10T20:00:00+00:00",
+  "bookmaker": "Winamax Grilles",
+  "marche": "GRILLE_1N2",
+  "periode": "GRILLE",
+  "ligne": 7.0,
+  "issue": "211N2N1",
+  "selection": "Grille #4 : 2-1-1-N-2-N-1",
+  "produit": "Grille 7",
+  "grid_number": 4297,
+  "pool_id": 7004297,
+  "pronos": [
+   "2",
+   "1",
+   "1",
+   "N",
+   "2",
+   "N",
+   "1"
+  ],
+  "nb_matchs": 7,
+  "nb_pin": 6,
+  "pactole_eur": 3000.0,
+  "mises_nettes_eur": 3854.25,
+  "report_eur": 0.0,
+  "nb_grilles_pub": 18,
+  "source_tendance": "18 grilles collectives Winamax",
+  "ratio_pq": 10.12,
+  "heures_restantes": 0.3,
+  "events_detail": [
+   {
+    "num": 1,
+    "domicile": "Lyon",
+    "exterieur": "Union Saint-Gilloise",
+    "debut": "2026-12-10T20:00:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.388,
+     "2": 0.3356,
+     "N": 0.2764
+    },
+    "q_pub": {
+     "1": 0.4579,
+     "N": 0.2759,
+     "2": 0.2662
+    },
+    "choix": "2",
+    "ratio_choix": 1.26
+   },
+   {
+    "num": 2,
+    "domicile": "Brighton",
+    "exterieur": "Monaco",
+    "debut": "2026-12-10T20:00:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.6924,
+     "2": 0.1133,
+     "N": 0.1943
+    },
+    "q_pub": {
+     "1": 0.6835,
+     "N": 0.1486,
+     "2": 0.1679
+    },
+    "choix": "1",
+    "ratio_choix": 1.01
+   },
+   {
+    "num": 3,
+    "domicile": "Milan AC",
+    "exterieur": "Sunderland",
+    "debut": "2026-12-10T20:00:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.4965,
+     "2": 0.2314,
+     "N": 0.2721
+    },
+    "q_pub": {
+     "1": 0.468,
+     "N": 0.2944,
+     "2": 0.2376
+    },
+    "choix": "1",
+    "ratio_choix": 1.06
+   },
+   {
+    "num": 4,
+    "domicile": "Bayer Leverkusen",
+    "exterieur": "Besiktas",
+    "debut": "2026-12-10T20:00:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.7112,
+     "2": 0.1252,
+     "N": 0.1637
+    },
+    "q_pub": {
+     "1": 0.7488,
+     "N": 0.1424,
+     "2": 0.1088
+    },
+    "choix": "N",
+    "ratio_choix": 1.15
+   },
+   {
+    "num": 5,
+    "domicile": "Bournemouth",
+    "exterieur": "Viktoria Plzen",
+    "debut": "2026-12-10T20:00:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.7029,
+     "2": 0.12,
+     "N": 0.1771
+    },
+    "q_pub": {
+     "1": 0.7377,
+     "N": 0.1909,
+     "2": 0.0715
+    },
+    "choix": "2",
+    "ratio_choix": 1.68
+   },
+   {
+    "num": 6,
+    "domicile": "Benfica",
+    "exterieur": "OFI Crète",
+    "debut": "2026-12-10T20:00:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.9222,
+     "2": 0.0231,
+     "N": 0.0547
+    },
+    "q_pub": {
+     "1": 0.9706,
+     "N": 0.0147,
+     "2": 0.0147
+    },
+    "choix": "N",
+    "ratio_choix": 3.65
+   },
+   {
+    "num": 7,
+    "domicile": "Saint-Trond",
+    "exterieur": "Ajax Amsterdam",
+    "debut": "2026-12-10T20:00:00+00:00",
+    "handicap": 0,
+    "pin_trouve": false,
+    "p_pin": null,
+    "q_pub": {
+     "1": 0.3268,
+     "N": 0.2163,
+     "2": 0.4569
+    },
+    "choix": "1",
+    "ratio_choix": 1.0
+   }
+  ],
+  "cote": 25000.0,
+  "proba_juste": 4.303e-05,
+  "cote_juste": 23239.49,
+  "ev": 0.3116,
+  "mise": 1.0,
+  "statut": "en_cours",
+  "profit": null,
+  "detecte_le": "2026-12-10T19:43:58+00:00",
+  "note": "P/Q=10.12x | Pin=6/7 | 18 grilles pub. | Garanti=3,000€ | H-0.3h"
+ },
+ {
   "id": "mutualise_fdj|wina|7004298|N21N221",
   "strategie": "mutualise_fdj",
   "type_pari": "grille_winamax",
@@ -1766,10 +2176,24 @@
   "cote_juste": 2.79,
   "ev": 0.1469,
   "mise": 7.54,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "gagne",
+  "profit": 16.59,
   "detecte_le": "2026-12-10T18:38:41+00:00",
-  "note": "Pause=1ère mi-temps | Score=2-1 | vs Pinnacle Live"
+  "note": "Pause=1ère mi-temps | Score=2-1 | vs Pinnacle Live",
+  "resultat": {
+   "source": "ESPN",
+   "url": "https://www.espn.com/soccer/match/_/gameId/401915496/crystal-palace-jagiellonia-bialystok",
+   "api": "https://site.api.espn.com/apis/site/v2/sports/soccer/all/scoreboard?dates=20261210",
+   "competition": null,
+   "evenement": "Jagiellonia Bialystok – Crystal Palace",
+   "debut_source": "2026-12-10T17:45Z",
+   "statut_source": "STATUS_FULL_TIME",
+   "inverse": false,
+   "score": "2-2",
+   "detail": null,
+   "verifie_le": "2026-12-10T19:43:59+00:00"
+  },
+  "regle_le": "2026-12-10T19:43:59+00:00"
  },
  {
   "id": "mutualise_pmu_place|10122026|R5C3|11|SP",
@@ -3410,10 +3834,21 @@
   "cote_juste": 15041.12,
   "ev": 1.0002,
   "mise": 1.0,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -1.0,
   "detecte_le": "2026-12-10T17:33:40+00:00",
-  "note": "P/Q=8.80x | Pin=7/7 | 9 grilles pub. | Garanti=5,000€ | H-0.2h"
+  "note": "P/Q=8.80x | Pin=7/7 | 9 grilles pub. | Garanti=5,000€ | H-0.2h",
+  "bonnes_reponses": 3,
+  "resultat": {
+   "source": "Winamax (pool clôturé)",
+   "url": "https://www.winamax.fr/paris-sportifs",
+   "api": "winamax getPool 7004296",
+   "evenement": "Winamax Grille 7 n°4296",
+   "score": "3/7 bons pronostics",
+   "detail": "Résultats : N-1-2-2-N-2-1 · Rangs payés : 7 bons : 100,52 €, 6 bons : 10,18 € · Marseille–Celta Vigo N ✗ · Rennes–Dinamo Zagreb 1 ✓ · Hapoel Beer Sheva–Juventus Turin 2 ✗ · Riga FC–Atalanta Bergame 2 ✗ · Jagiellonia Białystok–Crystal Palace N ✓ · Anderlecht–TSG Hoffenheim 2 ✓ · AZ Alkmaar–Sturm Graz 1 ✗",
+   "verifie_le": "2026-12-10T19:43:59+00:00"
+  },
+  "regle_le": "2026-12-10T19:43:59+00:00"
  },
  {
   "id": "mutualise_fdj|wina|7004296|11N1N22",
@@ -3600,10 +4035,21 @@
   "cote_juste": 15329.87,
   "ev": 0.9101,
   "mise": 1.0,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -1.0,
   "detecte_le": "2026-12-10T17:33:40+00:00",
-  "note": "P/Q=8.29x | Pin=7/7 | 9 grilles pub. | Garanti=5,000€ | H-0.2h"
+  "note": "P/Q=8.29x | Pin=7/7 | 9 grilles pub. | Garanti=5,000€ | H-0.2h",
+  "bonnes_reponses": 3,
+  "resultat": {
+   "source": "Winamax (pool clôturé)",
+   "url": "https://www.winamax.fr/paris-sportifs",
+   "api": "winamax getPool 7004296",
+   "evenement": "Winamax Grille 7 n°4296",
+   "score": "3/7 bons pronostics",
+   "detail": "Résultats : N-1-2-2-N-2-1 · Rangs payés : 7 bons : 100,52 €, 6 bons : 10,18 € · Marseille–Celta Vigo N ✗ · Rennes–Dinamo Zagreb 1 ✓ · Hapoel Beer Sheva–Juventus Turin 2 ✗ · Riga FC–Atalanta Bergame 2 ✗ · Jagiellonia Białystok–Crystal Palace N ✓ · Anderlecht–TSG Hoffenheim 2 ✓ · AZ Alkmaar–Sturm Graz 1 ✗",
+   "verifie_le": "2026-12-10T19:43:59+00:00"
+  },
+  "regle_le": "2026-12-10T19:43:59+00:00"
  },
  {
   "id": "mutualise_pmu_turf|10122026|R5C1|12|SG",
@@ -3979,10 +4425,21 @@
   "cote_juste": 9115.19,
   "ev": 0.6299,
   "mise": 1.0,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -1.0,
   "detecte_le": "2026-12-10T17:19:30+00:00",
-  "note": "P/Q=5.91x | Pin=7/7 | 11 grilles pub. | Garanti=5,000€ | H-0.4h"
+  "note": "P/Q=5.91x | Pin=7/7 | 11 grilles pub. | Garanti=5,000€ | H-0.4h",
+  "bonnes_reponses": 3,
+  "resultat": {
+   "source": "Winamax (pool clôturé)",
+   "url": "https://www.winamax.fr/paris-sportifs",
+   "api": "winamax getPool 7004296",
+   "evenement": "Winamax Grille 7 n°4296",
+   "score": "3/7 bons pronostics",
+   "detail": "Résultats : N-1-2-2-N-2-1 · Rangs payés : 7 bons : 100,52 €, 6 bons : 10,18 € · Marseille–Celta Vigo N ✗ · Rennes–Dinamo Zagreb 1 ✗ · Hapoel Beer Sheva–Juventus Turin 2 ✗ · Riga FC–Atalanta Bergame 2 ✓ · Jagiellonia Białystok–Crystal Palace N ✓ · Anderlecht–TSG Hoffenheim 2 ✓ · AZ Alkmaar–Sturm Graz 1 ✗",
+   "verifie_le": "2026-12-10T19:43:59+00:00"
+  },
+  "regle_le": "2026-12-10T19:43:59+00:00"
  },
  {
   "id": "mutualise_pmu_turf|10122026|R4C4|3|SG",
@@ -5918,10 +6375,24 @@
   "cote_juste": 4.165,
   "ev": 0.1284,
   "mise": 3.48,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -3.48,
   "detecte_le": "2026-12-10T16:23:49+00:00",
-  "note": "Cote Winamax (1N2 · EP +2 inclus)=4.70 | P(victoire)=22.1% -> P(EP+2)=24.0% (+1.93 pts gratuits)"
+  "note": "Cote Winamax (1N2 · EP +2 inclus)=4.70 | P(victoire)=22.1% -> P(EP+2)=24.0% (+1.93 pts gratuits)",
+  "resultat": {
+   "source": "ESPN",
+   "url": "https://www.espn.com/soccer/match/_/gameId/401915735/cska-sofia-kups-kuopio",
+   "api": "https://site.api.espn.com/apis/site/v2/sports/soccer/all/scoreboard?dates=20261210",
+   "competition": null,
+   "evenement": "KuPS Kuopio – CSKA Sofia",
+   "debut_source": "2026-12-10T17:45Z",
+   "statut_source": "STATUS_FULL_TIME",
+   "inverse": false,
+   "score": "0-1",
+   "detail": "n'a jamais mené de 2 buts",
+   "verifie_le": "2026-12-10T19:43:59+00:00"
+  },
+  "regle_le": "2026-12-10T19:43:59+00:00"
  },
  {
   "id": "mutualise_fdj|wina|7004296|21N1212",
@@ -6108,10 +6579,21 @@
   "cote_juste": 10734.3,
   "ev": 0.875,
   "mise": 1.0,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -1.0,
   "detecte_le": "2026-12-10T16:19:04+00:00",
-  "note": "P/Q=7.19x | Pin=7/7 | 24 grilles pub. | Garanti=5,000€ | H-1.4h"
+  "note": "P/Q=7.19x | Pin=7/7 | 24 grilles pub. | Garanti=5,000€ | H-1.4h",
+  "bonnes_reponses": 1,
+  "resultat": {
+   "source": "Winamax (pool clôturé)",
+   "url": "https://www.winamax.fr/paris-sportifs",
+   "api": "winamax getPool 7004296",
+   "evenement": "Winamax Grille 7 n°4296",
+   "score": "1/7 bons pronostics",
+   "detail": "Résultats : N-1-2-2-N-2-1 · Rangs payés : 7 bons : 100,52 €, 6 bons : 10,18 € · Marseille–Celta Vigo N ✗ · Rennes–Dinamo Zagreb 1 ✓ · Hapoel Beer Sheva–Juventus Turin 2 ✗ · Riga FC–Atalanta Bergame 2 ✗ · Jagiellonia Białystok–Crystal Palace N ✗ · Anderlecht–TSG Hoffenheim 2 ✗ · AZ Alkmaar–Sturm Graz 1 ✗",
+   "verifie_le": "2026-12-10T19:43:59+00:00"
+  },
+  "regle_le": "2026-12-10T19:43:59+00:00"
  },
  {
   "id": "mutualise_fdj|wina|7004296|N1N1222",
@@ -6298,10 +6780,21 @@
   "cote_juste": 11446.67,
   "ev": 1.0267,
   "mise": 1.0,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -1.0,
   "detecte_le": "2026-12-10T16:14:25+00:00",
-  "note": "P/Q=8.34x | Pin=7/7 | 23 grilles pub. | Garanti=5,000€ | H-1.5h"
+  "note": "P/Q=8.34x | Pin=7/7 | 23 grilles pub. | Garanti=5,000€ | H-1.5h",
+  "bonnes_reponses": 3,
+  "resultat": {
+   "source": "Winamax (pool clôturé)",
+   "url": "https://www.winamax.fr/paris-sportifs",
+   "api": "winamax getPool 7004296",
+   "evenement": "Winamax Grille 7 n°4296",
+   "score": "3/7 bons pronostics",
+   "detail": "Résultats : N-1-2-2-N-2-1 · Rangs payés : 7 bons : 100,52 €, 6 bons : 10,18 € · Marseille–Celta Vigo N ✓ · Rennes–Dinamo Zagreb 1 ✓ · Hapoel Beer Sheva–Juventus Turin 2 ✗ · Riga FC–Atalanta Bergame 2 ✗ · Jagiellonia Białystok–Crystal Palace N ✗ · Anderlecht–TSG Hoffenheim 2 ✓ · AZ Alkmaar–Sturm Graz 1 ✗",
+   "verifie_le": "2026-12-10T19:43:59+00:00"
+  },
+  "regle_le": "2026-12-10T19:43:59+00:00"
  },
  {
   "id": "mutualise_fdj|wina|7004296|2111N21",
@@ -6488,10 +6981,21 @@
   "cote_juste": 9555.91,
   "ev": 0.8801,
   "mise": 1.0,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -1.0,
   "detecte_le": "2026-12-10T16:09:52+00:00",
-  "note": "P/Q=9.44x | Pin=7/7 | 22 grilles pub. | Garanti=5,000€ | H-1.6h"
+  "note": "P/Q=9.44x | Pin=7/7 | 22 grilles pub. | Garanti=5,000€ | H-1.6h",
+  "bonnes_reponses": 4,
+  "resultat": {
+   "source": "Winamax (pool clôturé)",
+   "url": "https://www.winamax.fr/paris-sportifs",
+   "api": "winamax getPool 7004296",
+   "evenement": "Winamax Grille 7 n°4296",
+   "score": "4/7 bons pronostics",
+   "detail": "Résultats : N-1-2-2-N-2-1 · Rangs payés : 7 bons : 100,52 €, 6 bons : 10,18 € · Marseille–Celta Vigo N ✗ · Rennes–Dinamo Zagreb 1 ✓ · Hapoel Beer Sheva–Juventus Turin 2 ✗ · Riga FC–Atalanta Bergame 2 ✗ · Jagiellonia Białystok–Crystal Palace N ✓ · Anderlecht–TSG Hoffenheim 2 ✓ · AZ Alkmaar–Sturm Graz 1 ✓",
+   "verifie_le": "2026-12-10T19:43:59+00:00"
+  },
+  "regle_le": "2026-12-10T19:43:59+00:00"
  },
  {
   "id": "mutualise_fdj|wina|7004296|11N1121",
@@ -6678,10 +7182,21 @@
   "cote_juste": 5048.95,
   "ev": 1.0776,
   "mise": 1.0,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -1.0,
   "detecte_le": "2026-12-10T16:05:05+00:00",
-  "note": "P/Q=9.12x | Pin=7/7 | 21 grilles pub. | Garanti=5,000€ | H-1.7h"
+  "note": "P/Q=9.12x | Pin=7/7 | 21 grilles pub. | Garanti=5,000€ | H-1.7h",
+  "bonnes_reponses": 3,
+  "resultat": {
+   "source": "Winamax (pool clôturé)",
+   "url": "https://www.winamax.fr/paris-sportifs",
+   "api": "winamax getPool 7004296",
+   "evenement": "Winamax Grille 7 n°4296",
+   "score": "3/7 bons pronostics",
+   "detail": "Résultats : N-1-2-2-N-2-1 · Rangs payés : 7 bons : 100,52 €, 6 bons : 10,18 € · Marseille–Celta Vigo N ✗ · Rennes–Dinamo Zagreb 1 ✓ · Hapoel Beer Sheva–Juventus Turin 2 ✗ · Riga FC–Atalanta Bergame 2 ✗ · Jagiellonia Białystok–Crystal Palace N ✗ · Anderlecht–TSG Hoffenheim 2 ✓ · AZ Alkmaar–Sturm Graz 1 ✓",
+   "verifie_le": "2026-12-10T19:43:59+00:00"
+  },
+  "regle_le": "2026-12-10T19:43:59+00:00"
  },
  {
   "id": "mutualise_fdj|Loto Foot 8|172|21N22N11",
@@ -7319,10 +7834,21 @@
   "cote_juste": 8424.15,
   "ev": 1.0686,
   "mise": 1.0,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -1.0,
   "detecte_le": "2026-12-10T15:43:59+00:00",
-  "note": "P/Q=10.60x | Pin=7/7 | 25 grilles pub. | Garanti=5,000€ | H-2.0h"
+  "note": "P/Q=10.60x | Pin=7/7 | 25 grilles pub. | Garanti=5,000€ | H-2.0h",
+  "bonnes_reponses": 2,
+  "resultat": {
+   "source": "Winamax (pool clôturé)",
+   "url": "https://www.winamax.fr/paris-sportifs",
+   "api": "winamax getPool 7004296",
+   "evenement": "Winamax Grille 7 n°4296",
+   "score": "2/7 bons pronostics",
+   "detail": "Résultats : N-1-2-2-N-2-1 · Rangs payés : 7 bons : 100,52 €, 6 bons : 10,18 € · Marseille–Celta Vigo N ✗ · Rennes–Dinamo Zagreb 1 ✓ · Hapoel Beer Sheva–Juventus Turin 2 ✗ · Riga FC–Atalanta Bergame 2 ✗ · Jagiellonia Białystok–Crystal Palace N ✗ · Anderlecht–TSG Hoffenheim 2 ✓ · AZ Alkmaar–Sturm Graz 1 ✗",
+   "verifie_le": "2026-12-10T19:43:59+00:00"
+  },
+  "regle_le": "2026-12-10T19:43:59+00:00"
  },
  {
   "id": "mutualise_fdj|wina|7004298|N21N111",
@@ -8863,10 +9389,21 @@
   "cote_juste": 8482.68,
   "ev": 1.2396,
   "mise": 1.0,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -1.0,
   "detecte_le": "2026-12-10T14:57:18+00:00",
-  "note": "P/Q=9.80x | Pin=7/7 | 22 grilles pub. | Garanti=5,000€ | H-2.8h"
+  "note": "P/Q=9.80x | Pin=7/7 | 22 grilles pub. | Garanti=5,000€ | H-2.8h",
+  "bonnes_reponses": 2,
+  "resultat": {
+   "source": "Winamax (pool clôturé)",
+   "url": "https://www.winamax.fr/paris-sportifs",
+   "api": "winamax getPool 7004296",
+   "evenement": "Winamax Grille 7 n°4296",
+   "score": "2/7 bons pronostics",
+   "detail": "Résultats : N-1-2-2-N-2-1 · Rangs payés : 7 bons : 100,52 €, 6 bons : 10,18 € · Marseille–Celta Vigo N ✗ · Rennes–Dinamo Zagreb 1 ✓ · Hapoel Beer Sheva–Juventus Turin 2 ✗ · Riga FC–Atalanta Bergame 2 ✗ · Jagiellonia Białystok–Crystal Palace N ✗ · Anderlecht–TSG Hoffenheim 2 ✓ · AZ Alkmaar–Sturm Graz 1 ✗",
+   "verifie_le": "2026-12-10T19:43:59+00:00"
+  },
+  "regle_le": "2026-12-10T19:43:59+00:00"
  },
  {
   "id": "mutualise_pmu_turf|10122026|R3C8|2|SG",
@@ -9516,10 +10053,21 @@
   "cote_juste": 5918.84,
   "ev": 1.6201,
   "mise": 1.0,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -1.0,
   "detecte_le": "2026-12-10T14:20:10+00:00",
-  "note": "P/Q=10.84x | Pin=7/7 | 23 grilles pub. | Garanti=5,000€ | H-3.4h"
+  "note": "P/Q=10.84x | Pin=7/7 | 23 grilles pub. | Garanti=5,000€ | H-3.4h",
+  "bonnes_reponses": 4,
+  "resultat": {
+   "source": "Winamax (pool clôturé)",
+   "url": "https://www.winamax.fr/paris-sportifs",
+   "api": "winamax getPool 7004296",
+   "evenement": "Winamax Grille 7 n°4296",
+   "score": "4/7 bons pronostics",
+   "detail": "Résultats : N-1-2-2-N-2-1 · Rangs payés : 7 bons : 100,52 €, 6 bons : 10,18 € · Marseille–Celta Vigo N ✗ · Rennes–Dinamo Zagreb 1 ✓ · Hapoel Beer Sheva–Juventus Turin 2 ✗ · Riga FC–Atalanta Bergame 2 ✗ · Jagiellonia Białystok–Crystal Palace N ✓ · Anderlecht–TSG Hoffenheim 2 ✓ · AZ Alkmaar–Sturm Graz 1 ✓",
+   "verifie_le": "2026-12-10T19:43:59+00:00"
+  },
+  "regle_le": "2026-12-10T19:43:59+00:00"
  },
  {
   "id": "mutualise_pmu_turf|10122026|R3C7|1|SG",
@@ -9850,10 +10398,21 @@
   "cote_juste": 7670.28,
   "ev": 1.3253,
   "mise": 1.0,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -1.0,
   "detecte_le": "2026-12-10T14:15:29+00:00",
-  "note": "P/Q=9.30x | Pin=7/7 | 22 grilles pub. | Garanti=5,000€ | H-3.5h"
+  "note": "P/Q=9.30x | Pin=7/7 | 22 grilles pub. | Garanti=5,000€ | H-3.5h",
+  "bonnes_reponses": 4,
+  "resultat": {
+   "source": "Winamax (pool clôturé)",
+   "url": "https://www.winamax.fr/paris-sportifs",
+   "api": "winamax getPool 7004296",
+   "evenement": "Winamax Grille 7 n°4296",
+   "score": "4/7 bons pronostics",
+   "detail": "Résultats : N-1-2-2-N-2-1 · Rangs payés : 7 bons : 100,52 €, 6 bons : 10,18 € · Marseille–Celta Vigo N ✓ · Rennes–Dinamo Zagreb 1 ✓ · Hapoel Beer Sheva–Juventus Turin 2 ✗ · Riga FC–Atalanta Bergame 2 ✗ · Jagiellonia Białystok–Crystal Palace N ✗ · Anderlecht–TSG Hoffenheim 2 ✓ · AZ Alkmaar–Sturm Graz 1 ✓",
+   "verifie_le": "2026-12-10T19:43:59+00:00"
+  },
+  "regle_le": "2026-12-10T19:43:59+00:00"
  },
  {
   "id": "mutualise_fdj|Loto Foot 12|108|1212N2122212",
@@ -11832,10 +12391,21 @@
   "cote_juste": 5731.45,
   "ev": 1.8919,
   "mise": 1.0,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -1.0,
   "detecte_le": "2026-12-10T12:46:58+00:00",
-  "note": "P/Q=9.27x | Pin=7/7 | 22 grilles pub. | Garanti=5,000€ | H-5.0h"
+  "note": "P/Q=9.27x | Pin=7/7 | 22 grilles pub. | Garanti=5,000€ | H-5.0h",
+  "bonnes_reponses": 2,
+  "resultat": {
+   "source": "Winamax (pool clôturé)",
+   "url": "https://www.winamax.fr/paris-sportifs",
+   "api": "winamax getPool 7004296",
+   "evenement": "Winamax Grille 7 n°4296",
+   "score": "2/7 bons pronostics",
+   "detail": "Résultats : N-1-2-2-N-2-1 · Rangs payés : 7 bons : 100,52 €, 6 bons : 10,18 € · Marseille–Celta Vigo N ✗ · Rennes–Dinamo Zagreb 1 ✗ · Hapoel Beer Sheva–Juventus Turin 2 ✗ · Riga FC–Atalanta Bergame 2 ✗ · Jagiellonia Białystok–Crystal Palace N ✗ · Anderlecht–TSG Hoffenheim 2 ✓ · AZ Alkmaar–Sturm Graz 1 ✓",
+   "verifie_le": "2026-12-10T19:43:59+00:00"
+  },
+  "regle_le": "2026-12-10T19:43:59+00:00"
  },
  {
   "id": "mutualise_fdj|wina|7004296|21N1221",
@@ -12022,10 +12592,21 @@
   "cote_juste": 2355.81,
   "ev": 2.3108,
   "mise": 1.0,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -1.0,
   "detecte_le": "2026-12-10T12:46:58+00:00",
-  "note": "P/Q=9.17x | Pin=7/7 | 22 grilles pub. | Garanti=5,000€ | H-5.0h"
+  "note": "P/Q=9.17x | Pin=7/7 | 22 grilles pub. | Garanti=5,000€ | H-5.0h",
+  "bonnes_reponses": 3,
+  "resultat": {
+   "source": "Winamax (pool clôturé)",
+   "url": "https://www.winamax.fr/paris-sportifs",
+   "api": "winamax getPool 7004296",
+   "evenement": "Winamax Grille 7 n°4296",
+   "score": "3/7 bons pronostics",
+   "detail": "Résultats : N-1-2-2-N-2-1 · Rangs payés : 7 bons : 100,52 €, 6 bons : 10,18 € · Marseille–Celta Vigo N ✗ · Rennes–Dinamo Zagreb 1 ✓ · Hapoel Beer Sheva–Juventus Turin 2 ✗ · Riga FC–Atalanta Bergame 2 ✗ · Jagiellonia Białystok–Crystal Palace N ✗ · Anderlecht–TSG Hoffenheim 2 ✓ · AZ Alkmaar–Sturm Graz 1 ✓",
+   "verifie_le": "2026-12-10T19:43:59+00:00"
+  },
+  "regle_le": "2026-12-10T19:43:59+00:00"
  },
  {
   "id": "mutualise_pmu_turf|10122026|R2C6|1|SG",
@@ -12794,10 +13375,21 @@
   "cote_juste": 9153.62,
   "ev": 1.6414,
   "mise": 1.0,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -1.0,
   "detecte_le": "2026-12-10T12:42:18+00:00",
-  "note": "P/Q=8.95x | Pin=7/7 | 24 grilles pub. | Garanti=5,000€ | H-5.0h"
+  "note": "P/Q=8.95x | Pin=7/7 | 24 grilles pub. | Garanti=5,000€ | H-5.0h",
+  "bonnes_reponses": 2,
+  "resultat": {
+   "source": "Winamax (pool clôturé)",
+   "url": "https://www.winamax.fr/paris-sportifs",
+   "api": "winamax getPool 7004296",
+   "evenement": "Winamax Grille 7 n°4296",
+   "score": "2/7 bons pronostics",
+   "detail": "Résultats : N-1-2-2-N-2-1 · Rangs payés : 7 bons : 100,52 €, 6 bons : 10,18 € · Marseille–Celta Vigo N ✗ · Rennes–Dinamo Zagreb 1 ✗ · Hapoel Beer Sheva–Juventus Turin 2 ✗ · Riga FC–Atalanta Bergame 2 ✗ · Jagiellonia Białystok–Crystal Palace N ✗ · Anderlecht–TSG Hoffenheim 2 ✓ · AZ Alkmaar–Sturm Graz 1 ✓",
+   "verifie_le": "2026-12-10T19:43:59+00:00"
+  },
+  "regle_le": "2026-12-10T19:43:59+00:00"
  },
  {
   "id": "mutualise_fdj|Loto Foot 7|153|2212221",
@@ -18484,10 +19076,21 @@
   "cote_juste": 4703.87,
   "ev": 0.9901,
   "mise": 1.0,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -1.0,
   "detecte_le": "2026-12-10T08:31:02+00:00",
-  "note": "P/Q=8.39x | Pin=7/7 | 18 grilles pub. | Garanti=5,000€ | H-9.2h"
+  "note": "P/Q=8.39x | Pin=7/7 | 18 grilles pub. | Garanti=5,000€ | H-9.2h",
+  "bonnes_reponses": 3,
+  "resultat": {
+   "source": "Winamax (pool clôturé)",
+   "url": "https://www.winamax.fr/paris-sportifs",
+   "api": "winamax getPool 7004296",
+   "evenement": "Winamax Grille 7 n°4296",
+   "score": "3/7 bons pronostics",
+   "detail": "Résultats : N-1-2-2-N-2-1 · Rangs payés : 7 bons : 100,52 €, 6 bons : 10,18 € · Marseille–Celta Vigo N ✗ · Rennes–Dinamo Zagreb 1 ✗ · Hapoel Beer Sheva–Juventus Turin 2 ✗ · Riga FC–Atalanta Bergame 2 ✓ · Jagiellonia Białystok–Crystal Palace N ✗ · Anderlecht–TSG Hoffenheim 2 ✓ · AZ Alkmaar–Sturm Graz 1 ✓",
+   "verifie_le": "2026-12-10T19:43:59+00:00"
+  },
+  "regle_le": "2026-12-10T19:43:59+00:00"
  },
  {
   "id": "mutualise_fdj|wina|7004297|N121NNN",
@@ -19232,10 +19835,21 @@
   "cote_juste": 9375.48,
   "ev": 0.8016,
   "mise": 1.0,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -1.0,
   "detecte_le": "2026-12-10T08:16:57+00:00",
-  "note": "P/Q=8.72x | Pin=7/7 | 19 grilles pub. | Garanti=5,000€ | H-9.5h"
+  "note": "P/Q=8.72x | Pin=7/7 | 19 grilles pub. | Garanti=5,000€ | H-9.5h",
+  "bonnes_reponses": 3,
+  "resultat": {
+   "source": "Winamax (pool clôturé)",
+   "url": "https://www.winamax.fr/paris-sportifs",
+   "api": "winamax getPool 7004296",
+   "evenement": "Winamax Grille 7 n°4296",
+   "score": "3/7 bons pronostics",
+   "detail": "Résultats : N-1-2-2-N-2-1 · Rangs payés : 7 bons : 100,52 €, 6 bons : 10,18 € · Marseille–Celta Vigo N ✗ · Rennes–Dinamo Zagreb 1 ✓ · Hapoel Beer Sheva–Juventus Turin 2 ✗ · Riga FC–Atalanta Bergame 2 ✓ · Jagiellonia Białystok–Crystal Palace N ✗ · Anderlecht–TSG Hoffenheim 2 ✓ · AZ Alkmaar–Sturm Graz 1 ✗",
+   "verifie_le": "2026-12-10T19:43:59+00:00"
+  },
+  "regle_le": "2026-12-10T19:43:59+00:00"
  },
  {
   "id": "mutualise_fdj|Loto Foot 8|172|2112NN2N",
@@ -20634,10 +21248,21 @@
   "cote_juste": 3258.32,
   "ev": 1.0571,
   "mise": 1.0,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -1.0,
   "detecte_le": "2026-12-10T06:52:25+00:00",
-  "note": "P/Q=8.57x | Pin=7/7 | 24 grilles pub. | Garanti=5,000€ | H-10.9h"
+  "note": "P/Q=8.57x | Pin=7/7 | 24 grilles pub. | Garanti=5,000€ | H-10.9h",
+  "bonnes_reponses": 3,
+  "resultat": {
+   "source": "Winamax (pool clôturé)",
+   "url": "https://www.winamax.fr/paris-sportifs",
+   "api": "winamax getPool 7004296",
+   "evenement": "Winamax Grille 7 n°4296",
+   "score": "3/7 bons pronostics",
+   "detail": "Résultats : N-1-2-2-N-2-1 · Rangs payés : 7 bons : 100,52 €, 6 bons : 10,18 € · Marseille–Celta Vigo N ✗ · Rennes–Dinamo Zagreb 1 ✓ · Hapoel Beer Sheva–Juventus Turin 2 ✗ · Riga FC–Atalanta Bergame 2 ✗ · Jagiellonia Białystok–Crystal Palace N ✗ · Anderlecht–TSG Hoffenheim 2 ✓ · AZ Alkmaar–Sturm Graz 1 ✓",
+   "verifie_le": "2026-12-10T19:43:59+00:00"
+  },
+  "regle_le": "2026-12-10T19:43:59+00:00"
  },
  {
   "id": "mutualise_fdj|Loto Foot 8|172|NN12112N",
@@ -25672,10 +26297,21 @@
   "cote_juste": 8805.02,
   "ev": 1.11,
   "mise": 1.0,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -1.0,
   "detecte_le": "2026-12-10T03:51:02+00:00",
-  "note": "P/Q=11.68x | Pin=7/7 | 24 grilles pub. | Garanti=5,000€ | H-13.9h"
+  "note": "P/Q=11.68x | Pin=7/7 | 24 grilles pub. | Garanti=5,000€ | H-13.9h",
+  "bonnes_reponses": 3,
+  "resultat": {
+   "source": "Winamax (pool clôturé)",
+   "url": "https://www.winamax.fr/paris-sportifs",
+   "api": "winamax getPool 7004296",
+   "evenement": "Winamax Grille 7 n°4296",
+   "score": "3/7 bons pronostics",
+   "detail": "Résultats : N-1-2-2-N-2-1 · Rangs payés : 7 bons : 100,52 €, 6 bons : 10,18 € · Marseille–Celta Vigo N ✓ · Rennes–Dinamo Zagreb 1 ✗ · Hapoel Beer Sheva–Juventus Turin 2 ✗ · Riga FC–Atalanta Bergame 2 ✗ · Jagiellonia Białystok–Crystal Palace N ✗ · Anderlecht–TSG Hoffenheim 2 ✓ · AZ Alkmaar–Sturm Graz 1 ✓",
+   "verifie_le": "2026-12-10T19:43:59+00:00"
+  },
+  "regle_le": "2026-12-10T19:43:59+00:00"
  },
  {
   "id": "live_pauses|pinnacle|1641583593|timeout|VAINQUEUR|None|EXT",
@@ -26834,10 +27470,21 @@
   "cote_juste": 5749.99,
   "ev": 1.2622,
   "mise": 1.0,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -1.0,
   "detecte_le": "2026-12-09T23:53:53+00:00",
-  "note": "P/Q=12.09x | Pin=7/7 | 22 grilles pub. | Garanti=5,000€ | H-17.9h"
+  "note": "P/Q=12.09x | Pin=7/7 | 22 grilles pub. | Garanti=5,000€ | H-17.9h",
+  "bonnes_reponses": 2,
+  "resultat": {
+   "source": "Winamax (pool clôturé)",
+   "url": "https://www.winamax.fr/paris-sportifs",
+   "api": "winamax getPool 7004296",
+   "evenement": "Winamax Grille 7 n°4296",
+   "score": "2/7 bons pronostics",
+   "detail": "Résultats : N-1-2-2-N-2-1 · Rangs payés : 7 bons : 100,52 €, 6 bons : 10,18 € · Marseille–Celta Vigo N ✗ · Rennes–Dinamo Zagreb 1 ✗ · Hapoel Beer Sheva–Juventus Turin 2 ✗ · Riga FC–Atalanta Bergame 2 ✗ · Jagiellonia Białystok–Crystal Palace N ✗ · Anderlecht–TSG Hoffenheim 2 ✓ · AZ Alkmaar–Sturm Graz 1 ✓",
+   "verifie_le": "2026-12-10T19:43:59+00:00"
+  },
+  "regle_le": "2026-12-10T19:43:59+00:00"
  },
  {
   "id": "mutualise_fdj|Loto Foot 8|172|21111122",
@@ -27832,10 +28479,21 @@
   "cote_juste": 8473.14,
   "ev": 1.7425,
   "mise": 1.0,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -1.0,
   "detecte_le": "2026-12-09T23:02:28+00:00",
-  "note": "P/Q=15.21x | Pin=7/7 | 23 grilles pub. | Garanti=5,000€ | H-18.7h"
+  "note": "P/Q=15.21x | Pin=7/7 | 23 grilles pub. | Garanti=5,000€ | H-18.7h",
+  "bonnes_reponses": 2,
+  "resultat": {
+   "source": "Winamax (pool clôturé)",
+   "url": "https://www.winamax.fr/paris-sportifs",
+   "api": "winamax getPool 7004296",
+   "evenement": "Winamax Grille 7 n°4296",
+   "score": "2/7 bons pronostics",
+   "detail": "Résultats : N-1-2-2-N-2-1 · Rangs payés : 7 bons : 100,52 €, 6 bons : 10,18 € · Marseille–Celta Vigo N ✗ · Rennes–Dinamo Zagreb 1 ✓ · Hapoel Beer Sheva–Juventus Turin 2 ✗ · Riga FC–Atalanta Bergame 2 ✗ · Jagiellonia Białystok–Crystal Palace N ✗ · Anderlecht–TSG Hoffenheim 2 ✓ · AZ Alkmaar–Sturm Graz 1 ✗",
+   "verifie_le": "2026-12-10T19:43:59+00:00"
+  },
+  "regle_le": "2026-12-10T19:43:59+00:00"
  },
  {
   "id": "mutualise_fdj|wina|7004296|21112N2",
@@ -28022,10 +28680,21 @@
   "cote_juste": 18975.58,
   "ev": 1.137,
   "mise": 1.0,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -1.0,
   "detecte_le": "2026-12-09T22:43:41+00:00",
-  "note": "P/Q=17.57x | Pin=7/7 | 23 grilles pub. | Garanti=5,000€ | H-19.0h"
+  "note": "P/Q=17.57x | Pin=7/7 | 23 grilles pub. | Garanti=5,000€ | H-19.0h",
+  "bonnes_reponses": 1,
+  "resultat": {
+   "source": "Winamax (pool clôturé)",
+   "url": "https://www.winamax.fr/paris-sportifs",
+   "api": "winamax getPool 7004296",
+   "evenement": "Winamax Grille 7 n°4296",
+   "score": "1/7 bons pronostics",
+   "detail": "Résultats : N-1-2-2-N-2-1 · Rangs payés : 7 bons : 100,52 €, 6 bons : 10,18 € · Marseille–Celta Vigo N ✗ · Rennes–Dinamo Zagreb 1 ✓ · Hapoel Beer Sheva–Juventus Turin 2 ✗ · Riga FC–Atalanta Bergame 2 ✗ · Jagiellonia Białystok–Crystal Palace N ✗ · Anderlecht–TSG Hoffenheim 2 ✗ · AZ Alkmaar–Sturm Graz 1 ✗",
+   "verifie_le": "2026-12-10T19:43:59+00:00"
+  },
+  "regle_le": "2026-12-10T19:43:59+00:00"
  },
  {
   "id": "mutualise_fdj|wina|7004297|21211N1",
@@ -28584,10 +29253,21 @@
   "cote_juste": 12098.44,
   "ev": 1.6665,
   "mise": 1.0,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -1.0,
   "detecte_le": "2026-12-09T22:29:49+00:00",
-  "note": "P/Q=19.04x | Pin=7/7 | 22 grilles pub. | Garanti=5,000€ | H-19.3h"
+  "note": "P/Q=19.04x | Pin=7/7 | 22 grilles pub. | Garanti=5,000€ | H-19.3h",
+  "bonnes_reponses": 2,
+  "resultat": {
+   "source": "Winamax (pool clôturé)",
+   "url": "https://www.winamax.fr/paris-sportifs",
+   "api": "winamax getPool 7004296",
+   "evenement": "Winamax Grille 7 n°4296",
+   "score": "2/7 bons pronostics",
+   "detail": "Résultats : N-1-2-2-N-2-1 · Rangs payés : 7 bons : 100,52 €, 6 bons : 10,18 € · Marseille–Celta Vigo N ✗ · Rennes–Dinamo Zagreb 1 ✓ · Hapoel Beer Sheva–Juventus Turin 2 ✗ · Riga FC–Atalanta Bergame 2 ✗ · Jagiellonia Białystok–Crystal Palace N ✗ · Anderlecht–TSG Hoffenheim 2 ✓ · AZ Alkmaar–Sturm Graz 1 ✗",
+   "verifie_le": "2026-12-10T19:43:59+00:00"
+  },
+  "regle_le": "2026-12-10T19:43:59+00:00"
  },
  {
   "id": "mutualise_fdj|wina|7004296|2111212",
@@ -28774,10 +29454,21 @@
   "cote_juste": 12642.91,
   "ev": 1.3475,
   "mise": 1.0,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -1.0,
   "detecte_le": "2026-12-09T22:29:49+00:00",
-  "note": "P/Q=15.81x | Pin=7/7 | 22 grilles pub. | Garanti=5,000€ | H-19.3h"
+  "note": "P/Q=15.81x | Pin=7/7 | 22 grilles pub. | Garanti=5,000€ | H-19.3h",
+  "bonnes_reponses": 1,
+  "resultat": {
+   "source": "Winamax (pool clôturé)",
+   "url": "https://www.winamax.fr/paris-sportifs",
+   "api": "winamax getPool 7004296",
+   "evenement": "Winamax Grille 7 n°4296",
+   "score": "1/7 bons pronostics",
+   "detail": "Résultats : N-1-2-2-N-2-1 · Rangs payés : 7 bons : 100,52 €, 6 bons : 10,18 € · Marseille–Celta Vigo N ✗ · Rennes–Dinamo Zagreb 1 ✓ · Hapoel Beer Sheva–Juventus Turin 2 ✗ · Riga FC–Atalanta Bergame 2 ✗ · Jagiellonia Białystok–Crystal Palace N ✗ · Anderlecht–TSG Hoffenheim 2 ✗ · AZ Alkmaar–Sturm Graz 1 ✗",
+   "verifie_le": "2026-12-10T19:43:59+00:00"
+  },
+  "regle_le": "2026-12-10T19:43:59+00:00"
  },
  {
   "id": "mutualise_fdj|wina|7004296|N111222",
@@ -28964,10 +29655,21 @@
   "cote_juste": 15251.64,
   "ev": 1.1925,
   "mise": 1.0,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -1.0,
   "detecte_le": "2026-12-09T22:29:49+00:00",
-  "note": "P/Q=15.35x | Pin=7/7 | 22 grilles pub. | Garanti=5,000€ | H-19.3h"
+  "note": "P/Q=15.35x | Pin=7/7 | 22 grilles pub. | Garanti=5,000€ | H-19.3h",
+  "bonnes_reponses": 3,
+  "resultat": {
+   "source": "Winamax (pool clôturé)",
+   "url": "https://www.winamax.fr/paris-sportifs",
+   "api": "winamax getPool 7004296",
+   "evenement": "Winamax Grille 7 n°4296",
+   "score": "3/7 bons pronostics",
+   "detail": "Résultats : N-1-2-2-N-2-1 · Rangs payés : 7 bons : 100,52 €, 6 bons : 10,18 € · Marseille–Celta Vigo N ✓ · Rennes–Dinamo Zagreb 1 ✓ · Hapoel Beer Sheva–Juventus Turin 2 ✗ · Riga FC–Atalanta Bergame 2 ✗ · Jagiellonia Białystok–Crystal Palace N ✗ · Anderlecht–TSG Hoffenheim 2 ✓ · AZ Alkmaar–Sturm Graz 1 ✗",
+   "verifie_le": "2026-12-10T19:43:59+00:00"
+  },
+  "regle_le": "2026-12-10T19:43:59+00:00"
  },
  {
   "id": "mutualise_fdj|wina|7004296|1111222",
@@ -29154,10 +29856,21 @@
   "cote_juste": 10208.5,
   "ev": 1.3851,
   "mise": 1.0,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -1.0,
   "detecte_le": "2026-12-09T22:29:49+00:00",
-  "note": "P/Q=15.03x | Pin=7/7 | 22 grilles pub. | Garanti=5,000€ | H-19.3h"
+  "note": "P/Q=15.03x | Pin=7/7 | 22 grilles pub. | Garanti=5,000€ | H-19.3h",
+  "bonnes_reponses": 2,
+  "resultat": {
+   "source": "Winamax (pool clôturé)",
+   "url": "https://www.winamax.fr/paris-sportifs",
+   "api": "winamax getPool 7004296",
+   "evenement": "Winamax Grille 7 n°4296",
+   "score": "2/7 bons pronostics",
+   "detail": "Résultats : N-1-2-2-N-2-1 · Rangs payés : 7 bons : 100,52 €, 6 bons : 10,18 € · Marseille–Celta Vigo N ✗ · Rennes–Dinamo Zagreb 1 ✓ · Hapoel Beer Sheva–Juventus Turin 2 ✗ · Riga FC–Atalanta Bergame 2 ✗ · Jagiellonia Białystok–Crystal Palace N ✗ · Anderlecht–TSG Hoffenheim 2 ✓ · AZ Alkmaar–Sturm Graz 1 ✗",
+   "verifie_le": "2026-12-10T19:43:59+00:00"
+  },
+  "regle_le": "2026-12-10T19:43:59+00:00"
  },
  {
   "id": "mutualise_fdj|wina|7004297|2121NN1",
@@ -30460,10 +31173,21 @@
   "cote_juste": 5932.07,
   "ev": 1.9749,
   "mise": 1.0,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -1.0,
   "detecte_le": "2026-12-09T22:01:55+00:00",
-  "note": "P/Q=17.02x | Pin=7/7 | 21 grilles pub. | Garanti=5,000€ | H-19.7h"
+  "note": "P/Q=17.02x | Pin=7/7 | 21 grilles pub. | Garanti=5,000€ | H-19.7h",
+  "bonnes_reponses": 2,
+  "resultat": {
+   "source": "Winamax (pool clôturé)",
+   "url": "https://www.winamax.fr/paris-sportifs",
+   "api": "winamax getPool 7004296",
+   "evenement": "Winamax Grille 7 n°4296",
+   "score": "2/7 bons pronostics",
+   "detail": "Résultats : N-1-2-2-N-2-1 · Rangs payés : 7 bons : 100,52 €, 6 bons : 10,18 € · Marseille–Celta Vigo N ✗ · Rennes–Dinamo Zagreb 1 ✗ · Hapoel Beer Sheva–Juventus Turin 2 ✗ · Riga FC–Atalanta Bergame 2 ✗ · Jagiellonia Białystok–Crystal Palace N ✗ · Anderlecht–TSG Hoffenheim 2 ✓ · AZ Alkmaar–Sturm Graz 1 ✓",
+   "verifie_le": "2026-12-10T19:43:59+00:00"
+  },
+  "regle_le": "2026-12-10T19:43:59+00:00"
  },
  {
   "id": "mutualise_fdj|wina|7004296|2211211",
@@ -30650,10 +31374,21 @@
   "cote_juste": 6199.03,
   "ev": 1.6208,
   "mise": 1.0,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -1.0,
   "detecte_le": "2026-12-09T22:01:55+00:00",
-  "note": "P/Q=14.52x | Pin=7/7 | 21 grilles pub. | Garanti=5,000€ | H-19.7h"
+  "note": "P/Q=14.52x | Pin=7/7 | 21 grilles pub. | Garanti=5,000€ | H-19.7h",
+  "bonnes_reponses": 1,
+  "resultat": {
+   "source": "Winamax (pool clôturé)",
+   "url": "https://www.winamax.fr/paris-sportifs",
+   "api": "winamax getPool 7004296",
+   "evenement": "Winamax Grille 7 n°4296",
+   "score": "1/7 bons pronostics",
+   "detail": "Résultats : N-1-2-2-N-2-1 · Rangs payés : 7 bons : 100,52 €, 6 bons : 10,18 € · Marseille–Celta Vigo N ✗ · Rennes–Dinamo Zagreb 1 ✗ · Hapoel Beer Sheva–Juventus Turin 2 ✗ · Riga FC–Atalanta Bergame 2 ✗ · Jagiellonia Białystok–Crystal Palace N ✗ · Anderlecht–TSG Hoffenheim 2 ✗ · AZ Alkmaar–Sturm Graz 1 ✓",
+   "verifie_le": "2026-12-10T19:43:59+00:00"
+  },
+  "regle_le": "2026-12-10T19:43:59+00:00"
  },
  {
   "id": "mutualise_fdj|wina|7004296|21N1121",
@@ -30840,10 +31575,21 @@
   "cote_juste": 4303.75,
   "ev": 2.3573,
   "mise": 1.0,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -1.0,
   "detecte_le": "2026-12-09T21:57:22+00:00",
-  "note": "P/Q=15.35x | Pin=7/7 | 18 grilles pub. | Garanti=5,000€ | H-19.8h"
+  "note": "P/Q=15.35x | Pin=7/7 | 18 grilles pub. | Garanti=5,000€ | H-19.8h",
+  "bonnes_reponses": 3,
+  "resultat": {
+   "source": "Winamax (pool clôturé)",
+   "url": "https://www.winamax.fr/paris-sportifs",
+   "api": "winamax getPool 7004296",
+   "evenement": "Winamax Grille 7 n°4296",
+   "score": "3/7 bons pronostics",
+   "detail": "Résultats : N-1-2-2-N-2-1 · Rangs payés : 7 bons : 100,52 €, 6 bons : 10,18 € · Marseille–Celta Vigo N ✗ · Rennes–Dinamo Zagreb 1 ✓ · Hapoel Beer Sheva–Juventus Turin 2 ✗ · Riga FC–Atalanta Bergame 2 ✗ · Jagiellonia Białystok–Crystal Palace N ✗ · Anderlecht–TSG Hoffenheim 2 ✓ · AZ Alkmaar–Sturm Graz 1 ✓",
+   "verifie_le": "2026-12-10T19:43:59+00:00"
+  },
+  "regle_le": "2026-12-10T19:43:59+00:00"
  },
  {
   "id": "mutualise_fdj|wina|7004296|12N1121",
@@ -31030,10 +31776,21 @@
   "cote_juste": 9624.18,
   "ev": 1.5614,
   "mise": 1.0,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -1.0,
   "detecte_le": "2026-12-09T21:57:22+00:00",
-  "note": "P/Q=13.18x | Pin=7/7 | 18 grilles pub. | Garanti=5,000€ | H-19.8h"
+  "note": "P/Q=13.18x | Pin=7/7 | 18 grilles pub. | Garanti=5,000€ | H-19.8h",
+  "bonnes_reponses": 2,
+  "resultat": {
+   "source": "Winamax (pool clôturé)",
+   "url": "https://www.winamax.fr/paris-sportifs",
+   "api": "winamax getPool 7004296",
+   "evenement": "Winamax Grille 7 n°4296",
+   "score": "2/7 bons pronostics",
+   "detail": "Résultats : N-1-2-2-N-2-1 · Rangs payés : 7 bons : 100,52 €, 6 bons : 10,18 € · Marseille–Celta Vigo N ✗ · Rennes–Dinamo Zagreb 1 ✗ · Hapoel Beer Sheva–Juventus Turin 2 ✗ · Riga FC–Atalanta Bergame 2 ✗ · Jagiellonia Białystok–Crystal Palace N ✗ · Anderlecht–TSG Hoffenheim 2 ✓ · AZ Alkmaar–Sturm Graz 1 ✓",
+   "verifie_le": "2026-12-10T19:43:59+00:00"
+  },
+  "regle_le": "2026-12-10T19:43:59+00:00"
  },
  {
   "id": "live_pauses|pinnacle|1641136601|1ère mi-temps|TOTAL|3.5|PLUS",
@@ -33837,10 +34594,21 @@
   "cote_juste": 8266.45,
   "ev": 1.86,
   "mise": 1.0,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -1.0,
   "detecte_le": "2026-12-09T17:43:47+00:00",
-  "note": "P/Q=20.92x | Pin=7/7 | 16 grilles pub. | Garanti=5,000€ | H-24.0h"
+  "note": "P/Q=20.92x | Pin=7/7 | 16 grilles pub. | Garanti=5,000€ | H-24.0h",
+  "bonnes_reponses": 4,
+  "resultat": {
+   "source": "Winamax (pool clôturé)",
+   "url": "https://www.winamax.fr/paris-sportifs",
+   "api": "winamax getPool 7004296",
+   "evenement": "Winamax Grille 7 n°4296",
+   "score": "4/7 bons pronostics",
+   "detail": "Résultats : N-1-2-2-N-2-1 · Rangs payés : 7 bons : 100,52 €, 6 bons : 10,18 € · Marseille–Celta Vigo N ✓ · Rennes–Dinamo Zagreb 1 ✓ · Hapoel Beer Sheva–Juventus Turin 2 ✗ · Riga FC–Atalanta Bergame 2 ✗ · Jagiellonia Białystok–Crystal Palace N ✗ · Anderlecht–TSG Hoffenheim 2 ✓ · AZ Alkmaar–Sturm Graz 1 ✓",
+   "verifie_le": "2026-12-10T19:43:59+00:00"
+  },
+  "regle_le": "2026-12-10T19:43:59+00:00"
  },
  {
   "id": "mutualise_pmu_place|09122026|R4C5|11|SP",
@@ -34534,10 +35302,21 @@
   "cote_juste": 5048.61,
   "ev": 2.0079,
   "mise": 1.0,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -1.0,
   "detecte_le": "2026-12-09T17:25:14+00:00",
-  "note": "P/Q=19.73x | Pin=7/7 | 15 grilles pub. | Garanti=5,000€ | H-24.3h"
+  "note": "P/Q=19.73x | Pin=7/7 | 15 grilles pub. | Garanti=5,000€ | H-24.3h",
+  "bonnes_reponses": 3,
+  "resultat": {
+   "source": "Winamax (pool clôturé)",
+   "url": "https://www.winamax.fr/paris-sportifs",
+   "api": "winamax getPool 7004296",
+   "evenement": "Winamax Grille 7 n°4296",
+   "score": "3/7 bons pronostics",
+   "detail": "Résultats : N-1-2-2-N-2-1 · Rangs payés : 7 bons : 100,52 €, 6 bons : 10,18 € · Marseille–Celta Vigo N ✗ · Rennes–Dinamo Zagreb 1 ✓ · Hapoel Beer Sheva–Juventus Turin 2 ✗ · Riga FC–Atalanta Bergame 2 ✗ · Jagiellonia Białystok–Crystal Palace N ✗ · Anderlecht–TSG Hoffenheim 2 ✓ · AZ Alkmaar–Sturm Graz 1 ✓",
+   "verifie_le": "2026-12-10T19:43:59+00:00"
+  },
+  "regle_le": "2026-12-10T19:43:59+00:00"
  },
  {
   "id": "mutualise_pmu_turf|09122026|R5C4|4|SG",
@@ -35598,10 +36377,21 @@
   "cote_juste": 12470.42,
   "ev": 2.024,
   "mise": 1.0,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -1.0,
   "detecte_le": "2026-12-09T16:20:06+00:00",
-  "note": "P/Q=22.52x | Pin=7/7 | 14 grilles pub. | Garanti=5,000€ | H-25.4h"
+  "note": "P/Q=22.52x | Pin=7/7 | 14 grilles pub. | Garanti=5,000€ | H-25.4h",
+  "bonnes_reponses": 2,
+  "resultat": {
+   "source": "Winamax (pool clôturé)",
+   "url": "https://www.winamax.fr/paris-sportifs",
+   "api": "winamax getPool 7004296",
+   "evenement": "Winamax Grille 7 n°4296",
+   "score": "2/7 bons pronostics",
+   "detail": "Résultats : N-1-2-2-N-2-1 · Rangs payés : 7 bons : 100,52 €, 6 bons : 10,18 € · Marseille–Celta Vigo N ✗ · Rennes–Dinamo Zagreb 1 ✗ · Hapoel Beer Sheva–Juventus Turin 2 ✗ · Riga FC–Atalanta Bergame 2 ✗ · Jagiellonia Białystok–Crystal Palace N ✗ · Anderlecht–TSG Hoffenheim 2 ✓ · AZ Alkmaar–Sturm Graz 1 ✓",
+   "verifie_le": "2026-12-10T19:43:59+00:00"
+  },
+  "regle_le": "2026-12-10T19:43:59+00:00"
  },
  {
   "id": "mutualise_fdj|wina|7004297|11122N1",
@@ -39260,10 +40050,21 @@
   "cote_juste": 10259.98,
   "ev": 2.1001,
   "mise": 1.0,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -1.0,
   "detecte_le": "2026-12-09T11:45:15+00:00",
-  "note": "P/Q=24.47x | Pin=7/7 | 14 grilles pub. | Garanti=5,000€ | H-30.0h"
+  "note": "P/Q=24.47x | Pin=7/7 | 14 grilles pub. | Garanti=5,000€ | H-30.0h",
+  "bonnes_reponses": 2,
+  "resultat": {
+   "source": "Winamax (pool clôturé)",
+   "url": "https://www.winamax.fr/paris-sportifs",
+   "api": "winamax getPool 7004296",
+   "evenement": "Winamax Grille 7 n°4296",
+   "score": "2/7 bons pronostics",
+   "detail": "Résultats : N-1-2-2-N-2-1 · Rangs payés : 7 bons : 100,52 €, 6 bons : 10,18 € · Marseille–Celta Vigo N ✗ · Rennes–Dinamo Zagreb 1 ✓ · Hapoel Beer Sheva–Juventus Turin 2 ✗ · Riga FC–Atalanta Bergame 2 ✗ · Jagiellonia Białystok–Crystal Palace N ✗ · Anderlecht–TSG Hoffenheim 2 ✗ · AZ Alkmaar–Sturm Graz 1 ✓",
+   "verifie_le": "2026-12-10T19:43:59+00:00"
+  },
+  "regle_le": "2026-12-10T19:43:59+00:00"
  },
  {
   "id": "mutualise_fdj|Loto Foot 8|171|22N11221",
@@ -43852,10 +44653,21 @@
   "cote_juste": 13247.36,
   "ev": 1.6995,
   "mise": 1.0,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -1.0,
   "detecte_le": "2026-12-09T08:48:23+00:00",
-  "note": "P/Q=21.28x | Pin=7/7 | 12 grilles pub. | Garanti=5,000€ | H-32.9h"
+  "note": "P/Q=21.28x | Pin=7/7 | 12 grilles pub. | Garanti=5,000€ | H-32.9h",
+  "bonnes_reponses": 1,
+  "resultat": {
+   "source": "Winamax (pool clôturé)",
+   "url": "https://www.winamax.fr/paris-sportifs",
+   "api": "winamax getPool 7004296",
+   "evenement": "Winamax Grille 7 n°4296",
+   "score": "1/7 bons pronostics",
+   "detail": "Résultats : N-1-2-2-N-2-1 · Rangs payés : 7 bons : 100,52 €, 6 bons : 10,18 € · Marseille–Celta Vigo N ✗ · Rennes–Dinamo Zagreb 1 ✗ · Hapoel Beer Sheva–Juventus Turin 2 ✗ · Riga FC–Atalanta Bergame 2 ✗ · Jagiellonia Białystok–Crystal Palace N ✗ · Anderlecht–TSG Hoffenheim 2 ✗ · AZ Alkmaar–Sturm Graz 1 ✓",
+   "verifie_le": "2026-12-10T19:43:59+00:00"
+  },
+  "regle_le": "2026-12-10T19:43:59+00:00"
  },
  {
   "id": "mutualise_fdj|Loto Foot 7|153|22N2N21",
@@ -44871,10 +45683,21 @@
   "cote_juste": 12667.59,
   "ev": 1.5548,
   "mise": 1.0,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -1.0,
   "detecte_le": "2026-12-09T08:20:33+00:00",
-  "note": "P/Q=17.57x | Pin=7/7 | 10 grilles pub. | Garanti=5,000€ | H-33.4h"
+  "note": "P/Q=17.57x | Pin=7/7 | 10 grilles pub. | Garanti=5,000€ | H-33.4h",
+  "bonnes_reponses": 2,
+  "resultat": {
+   "source": "Winamax (pool clôturé)",
+   "url": "https://www.winamax.fr/paris-sportifs",
+   "api": "winamax getPool 7004296",
+   "evenement": "Winamax Grille 7 n°4296",
+   "score": "2/7 bons pronostics",
+   "detail": "Résultats : N-1-2-2-N-2-1 · Rangs payés : 7 bons : 100,52 €, 6 bons : 10,18 € · Marseille–Celta Vigo N ✗ · Rennes–Dinamo Zagreb 1 ✗ · Hapoel Beer Sheva–Juventus Turin 2 ✗ · Riga FC–Atalanta Bergame 2 ✗ · Jagiellonia Białystok–Crystal Palace N ✗ · Anderlecht–TSG Hoffenheim 2 ✓ · AZ Alkmaar–Sturm Graz 1 ✓",
+   "verifie_le": "2026-12-10T19:43:59+00:00"
+  },
+  "regle_le": "2026-12-10T19:43:59+00:00"
  },
  {
   "id": "mutualise_fdj|Loto Foot 7|153|22N2221",
@@ -54086,10 +54909,21 @@
   "cote_juste": 6507.85,
   "ev": 0.8189,
   "mise": 1.0,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -1.0,
   "detecte_le": "2026-12-08T23:29:46+00:00",
-  "note": "P/Q=7.77x | Pin=7/7 | 5 grilles pub. | Garanti=5,000€ | H-42.3h"
+  "note": "P/Q=7.77x | Pin=7/7 | 5 grilles pub. | Garanti=5,000€ | H-42.3h",
+  "bonnes_reponses": 3,
+  "resultat": {
+   "source": "Winamax (pool clôturé)",
+   "url": "https://www.winamax.fr/paris-sportifs",
+   "api": "winamax getPool 7004296",
+   "evenement": "Winamax Grille 7 n°4296",
+   "score": "3/7 bons pronostics",
+   "detail": "Résultats : N-1-2-2-N-2-1 · Rangs payés : 7 bons : 100,52 €, 6 bons : 10,18 € · Marseille–Celta Vigo N ✗ · Rennes–Dinamo Zagreb 1 ✓ · Hapoel Beer Sheva–Juventus Turin 2 ✗ · Riga FC–Atalanta Bergame 2 ✗ · Jagiellonia Białystok–Crystal Palace N ✗ · Anderlecht–TSG Hoffenheim 2 ✓ · AZ Alkmaar–Sturm Graz 1 ✓",
+   "verifie_le": "2026-12-10T19:43:59+00:00"
+  },
+  "regle_le": "2026-12-10T19:43:59+00:00"
  },
  {
   "id": "mutualise_fdj|wina|7004296|2111111",
@@ -54276,10 +55110,21 @@
   "cote_juste": 6804.47,
   "ev": 0.7793,
   "mise": 1.0,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -1.0,
   "detecte_le": "2026-12-08T23:29:46+00:00",
-  "note": "P/Q=7.61x | Pin=7/7 | 5 grilles pub. | Garanti=5,000€ | H-42.3h"
+  "note": "P/Q=7.61x | Pin=7/7 | 5 grilles pub. | Garanti=5,000€ | H-42.3h",
+  "bonnes_reponses": 2,
+  "resultat": {
+   "source": "Winamax (pool clôturé)",
+   "url": "https://www.winamax.fr/paris-sportifs",
+   "api": "winamax getPool 7004296",
+   "evenement": "Winamax Grille 7 n°4296",
+   "score": "2/7 bons pronostics",
+   "detail": "Résultats : N-1-2-2-N-2-1 · Rangs payés : 7 bons : 100,52 €, 6 bons : 10,18 € · Marseille–Celta Vigo N ✗ · Rennes–Dinamo Zagreb 1 ✓ · Hapoel Beer Sheva–Juventus Turin 2 ✗ · Riga FC–Atalanta Bergame 2 ✗ · Jagiellonia Białystok–Crystal Palace N ✗ · Anderlecht–TSG Hoffenheim 2 ✗ · AZ Alkmaar–Sturm Graz 1 ✓",
+   "verifie_le": "2026-12-10T19:43:59+00:00"
+  },
+  "regle_le": "2026-12-10T19:43:59+00:00"
  },
  {
   "id": "mutualise_fdj|wina|7004296|121N121",
@@ -54466,10 +55311,21 @@
   "cote_juste": 10511.15,
   "ev": 0.5562,
   "mise": 1.0,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -1.0,
   "detecte_le": "2026-12-08T23:29:46+00:00",
-  "note": "P/Q=6.84x | Pin=7/7 | 5 grilles pub. | Garanti=5,000€ | H-42.3h"
+  "note": "P/Q=6.84x | Pin=7/7 | 5 grilles pub. | Garanti=5,000€ | H-42.3h",
+  "bonnes_reponses": 2,
+  "resultat": {
+   "source": "Winamax (pool clôturé)",
+   "url": "https://www.winamax.fr/paris-sportifs",
+   "api": "winamax getPool 7004296",
+   "evenement": "Winamax Grille 7 n°4296",
+   "score": "2/7 bons pronostics",
+   "detail": "Résultats : N-1-2-2-N-2-1 · Rangs payés : 7 bons : 100,52 €, 6 bons : 10,18 € · Marseille–Celta Vigo N ✗ · Rennes–Dinamo Zagreb 1 ✗ · Hapoel Beer Sheva–Juventus Turin 2 ✗ · Riga FC–Atalanta Bergame 2 ✗ · Jagiellonia Białystok–Crystal Palace N ✗ · Anderlecht–TSG Hoffenheim 2 ✓ · AZ Alkmaar–Sturm Graz 1 ✓",
+   "verifie_le": "2026-12-10T19:43:59+00:00"
+  },
+  "regle_le": "2026-12-10T19:43:59+00:00"
  },
  {
   "id": "mutualise_fdj|wina|7004296|211N121",
@@ -54656,10 +55512,21 @@
   "cote_juste": 5304.58,
   "ev": 0.7177,
   "mise": 1.0,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -1.0,
   "detecte_le": "2026-12-08T23:29:46+00:00",
-  "note": "P/Q=6.78x | Pin=7/7 | 5 grilles pub. | Garanti=5,000€ | H-42.3h"
+  "note": "P/Q=6.78x | Pin=7/7 | 5 grilles pub. | Garanti=5,000€ | H-42.3h",
+  "bonnes_reponses": 3,
+  "resultat": {
+   "source": "Winamax (pool clôturé)",
+   "url": "https://www.winamax.fr/paris-sportifs",
+   "api": "winamax getPool 7004296",
+   "evenement": "Winamax Grille 7 n°4296",
+   "score": "3/7 bons pronostics",
+   "detail": "Résultats : N-1-2-2-N-2-1 · Rangs payés : 7 bons : 100,52 €, 6 bons : 10,18 € · Marseille–Celta Vigo N ✗ · Rennes–Dinamo Zagreb 1 ✓ · Hapoel Beer Sheva–Juventus Turin 2 ✗ · Riga FC–Atalanta Bergame 2 ✗ · Jagiellonia Białystok–Crystal Palace N ✗ · Anderlecht–TSG Hoffenheim 2 ✓ · AZ Alkmaar–Sturm Graz 1 ✓",
+   "verifie_le": "2026-12-10T19:43:59+00:00"
+  },
+  "regle_le": "2026-12-10T19:43:59+00:00"
  },
  {
   "id": "mutualise_fdj|Loto Foot 8|171|1NNN1221",
