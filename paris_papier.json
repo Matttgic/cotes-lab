@@ -216,10 +216,20 @@
   "cote_juste": 4.24,
   "ev": 0.1546,
   "mise": 4.02,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -4.02,
   "detecte_le": "2026-12-10T15:02:03+00:00",
-  "note": "Chute R3 7.5->4.9 (x1.53) | GrossePrise=False | T-0m | Harville Placé=44.2%"
+  "note": "Chute R3 7.5->4.9 (x1.53) | GrossePrise=False | T-0m | Harville Placé=44.2%",
+  "resultat": {
+   "source": "PMU (rapports définitifs)",
+   "url": "https://www.pmu.fr/turf/10122026/R3/C8/",
+   "api": "https://online.turfinfo.api.pmu.fr/rest/client/61/programme/10122026/R3/C8/rapports-definitifs?specialisation=INTERNET",
+   "evenement": "R3C8 CHANTILLY (FRA)",
+   "score": "n°13 MELANIES JOY 4e",
+   "detail": "Arrivée officielle : 5-4-7-13-14 · Rapports Simple Gagnant (pour 1 €) : n°5 : 8,50 €",
+   "verifie_le": "2026-12-10T15:16:03+00:00"
+  },
+  "regle_le": "2026-12-10T15:16:03+00:00"
  },
  {
   "id": "mutualise_pmu_place|10122026|R3C8|1|SP",
@@ -254,10 +264,20 @@
   "cote_juste": 2.02,
   "ev": 0.1057,
   "mise": 5.87,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -5.87,
   "detecte_le": "2026-12-10T15:02:03+00:00",
-  "note": "Chute Simple Placé R3 WIN 9.2->6.1 (x1.51) | Placé est ~2.23 | T-0m | Harville PMU=37.7%"
+  "note": "Chute Simple Placé R3 WIN 9.2->6.1 (x1.51) | Placé est ~2.23 | T-0m | Harville PMU=37.7%",
+  "resultat": {
+   "source": "PMU (rapports définitifs)",
+   "url": "https://www.pmu.fr/turf/10122026/R3/C8/",
+   "api": "https://online.turfinfo.api.pmu.fr/rest/client/61/programme/10122026/R3/C8/rapports-definitifs?specialisation=INTERNET",
+   "evenement": "R3C8 CHANTILLY (FRA)",
+   "score": "n°1 ALATEMAGICBABY 9e",
+   "detail": "Arrivée officielle : 5-4-7-13-14 · Rapports Simple Placé (pour 1 €) : n°5 : 2,90 €, n°7 : 3,30 €, n°4 : 5,60 €",
+   "verifie_le": "2026-12-10T15:16:03+00:00"
+  },
+  "regle_le": "2026-12-10T15:16:03+00:00"
  },
  {
   "id": "mutualise_fdj|wina|7004297|1N212N1",
@@ -478,12 +498,22 @@
   "cote_juste": 2.51,
   "ev": 0.115,
   "mise": 4.37,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -4.37,
   "detecte_le": "2026-12-10T14:57:19+00:00",
   "note": "Betfair WIN->Harville Placé 2.51 (liq 1 382 €) (WIN BF 6.60 vs PMU 8.10) | Harville PMU=30.0%",
   "betfair_cote": 2.51,
-  "betfair_matched": 1382.0
+  "betfair_matched": 1382.0,
+  "resultat": {
+   "source": "PMU (rapports définitifs)",
+   "url": "https://www.pmu.fr/turf/10122026/R3/C8/",
+   "api": "https://online.turfinfo.api.pmu.fr/rest/client/61/programme/10122026/R3/C8/rapports-definitifs?specialisation=INTERNET",
+   "evenement": "R3C8 CHANTILLY (FRA)",
+   "score": "n°2 LONDONPOLO 14e",
+   "detail": "Arrivée officielle : 5-4-7-13-14 · Rapports Simple Placé (pour 1 €) : n°5 : 2,90 €, n°7 : 3,30 €, n°4 : 5,60 €",
+   "verifie_le": "2026-12-10T15:16:03+00:00"
+  },
+  "regle_le": "2026-12-10T15:16:03+00:00"
  },
  {
   "id": "mutualise_pmu_place|10122026|R3C8|5|SP",
@@ -518,12 +548,23 @@
   "cote_juste": 2.3,
   "ev": 0.1333,
   "mise": 5.66,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "gagne",
+  "profit": 10.75,
   "detecte_le": "2026-12-10T14:57:19+00:00",
   "note": "Betfair WIN->Harville Placé 2.30 (liq 1 382 €) (WIN BF 5.80 vs PMU 7.40) | Harville PMU=32.2%",
   "betfair_cote": 2.3,
-  "betfair_matched": 1382.0
+  "betfair_matched": 1382.0,
+  "cote_cloture": 2.9,
+  "resultat": {
+   "source": "PMU (rapports définitifs)",
+   "url": "https://www.pmu.fr/turf/10122026/R3/C8/",
+   "api": "https://online.turfinfo.api.pmu.fr/rest/client/61/programme/10122026/R3/C8/rapports-definitifs?specialisation=INTERNET",
+   "evenement": "R3C8 CHANTILLY (FRA)",
+   "score": "n°5 MARQUES 1er",
+   "detail": "Arrivée officielle : 5-4-7-13-14 · Rapports Simple Placé (pour 1 €) : n°5 : 2,90 €, n°7 : 3,30 €, n°4 : 5,60 €",
+   "verifie_le": "2026-12-10T15:16:03+00:00"
+  },
+  "regle_le": "2026-12-10T15:16:03+00:00"
  },
  {
   "id": "mutualise_pmu_place|10122026|R3C8|13|SP",
@@ -558,10 +599,20 @@
   "cote_juste": 1.88,
   "ev": 0.0654,
   "mise": 4.47,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -4.47,
   "detecte_le": "2026-12-10T14:57:19+00:00",
-  "note": "Chute Simple Placé R3 WIN 7.5->5.2 (x1.44) | Placé est ~2.00 | T-5m | Harville PMU=41.9%"
+  "note": "Chute Simple Placé R3 WIN 7.5->5.2 (x1.44) | Placé est ~2.00 | T-5m | Harville PMU=41.9%",
+  "resultat": {
+   "source": "PMU (rapports définitifs)",
+   "url": "https://www.pmu.fr/turf/10122026/R3/C8/",
+   "api": "https://online.turfinfo.api.pmu.fr/rest/client/61/programme/10122026/R3/C8/rapports-definitifs?specialisation=INTERNET",
+   "evenement": "R3C8 CHANTILLY (FRA)",
+   "score": "n°13 MELANIES JOY 4e",
+   "detail": "Arrivée officielle : 5-4-7-13-14 · Rapports Simple Placé (pour 1 €) : n°5 : 2,90 €, n°7 : 3,30 €, n°4 : 5,60 €",
+   "verifie_le": "2026-12-10T15:16:03+00:00"
+  },
+  "regle_le": "2026-12-10T15:16:03+00:00"
  },
  {
   "id": "mutualise_fdj|wina|7004296|11N1222",
@@ -784,12 +835,22 @@
   "cote_juste": 6.6,
   "ev": 0.2273,
   "mise": 2.27,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -2.27,
   "detecte_le": "2026-12-10T14:57:18+00:00",
   "note": "Betfair Exchange 6.60 (liq 1 382 €) vs PMU 8.1 | Harville Placé=30.0%",
   "betfair_cote": 6.6,
-  "betfair_matched": 1382.0
+  "betfair_matched": 1382.0,
+  "resultat": {
+   "source": "PMU (rapports définitifs)",
+   "url": "https://www.pmu.fr/turf/10122026/R3/C8/",
+   "api": "https://online.turfinfo.api.pmu.fr/rest/client/61/programme/10122026/R3/C8/rapports-definitifs?specialisation=INTERNET",
+   "evenement": "R3C8 CHANTILLY (FRA)",
+   "score": "n°2 LONDONPOLO 14e",
+   "detail": "Arrivée officielle : 5-4-7-13-14 · Rapports Simple Gagnant (pour 1 €) : n°5 : 8,50 €",
+   "verifie_le": "2026-12-10T15:16:03+00:00"
+  },
+  "regle_le": "2026-12-10T15:16:03+00:00"
  },
  {
   "id": "mutualise_pmu_turf|10122026|R3C8|5|SG",
@@ -822,12 +883,23 @@
   "cote_juste": 5.8,
   "ev": 0.2758,
   "mise": 3.06,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "gagne",
+  "profit": 22.95,
   "detecte_le": "2026-12-10T14:57:18+00:00",
   "note": "Betfair Exchange 5.80 (liq 1 382 €) vs PMU 7.4 | Harville Placé=32.2%",
   "betfair_cote": 5.8,
-  "betfair_matched": 1382.0
+  "betfair_matched": 1382.0,
+  "cote_cloture": 8.5,
+  "resultat": {
+   "source": "PMU (rapports définitifs)",
+   "url": "https://www.pmu.fr/turf/10122026/R3/C8/",
+   "api": "https://online.turfinfo.api.pmu.fr/rest/client/61/programme/10122026/R3/C8/rapports-definitifs?specialisation=INTERNET",
+   "evenement": "R3C8 CHANTILLY (FRA)",
+   "score": "n°5 MARQUES 1er",
+   "detail": "Arrivée officielle : 5-4-7-13-14 · Rapports Simple Gagnant (pour 1 €) : n°5 : 8,50 €",
+   "verifie_le": "2026-12-10T15:16:03+00:00"
+  },
+  "regle_le": "2026-12-10T15:16:03+00:00"
  },
  {
   "id": "mutualise_pmu_place|10122026|R1C4|12|SP",
@@ -909,12 +981,22 @@
   "cote_juste": 7.4,
   "ev": 0.2568,
   "mise": 2.17,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -2.17,
   "detecte_le": "2026-12-10T14:38:43+00:00",
   "note": "Betfair Exchange 7.40 (liq 426 €) vs PMU 9.3 | Harville Placé=26.6%",
   "betfair_cote": 7.4,
-  "betfair_matched": 427.0
+  "betfair_matched": 427.0,
+  "resultat": {
+   "source": "PMU (rapports définitifs)",
+   "url": "https://www.pmu.fr/turf/10122026/R3/C8/",
+   "api": "https://online.turfinfo.api.pmu.fr/rest/client/61/programme/10122026/R3/C8/rapports-definitifs?specialisation=INTERNET",
+   "evenement": "R3C8 CHANTILLY (FRA)",
+   "score": "n°1 ALATEMAGICBABY 9e",
+   "detail": "Arrivée officielle : 5-4-7-13-14 · Rapports Simple Gagnant (pour 1 €) : n°5 : 8,50 €",
+   "verifie_le": "2026-12-10T15:16:03+00:00"
+  },
+  "regle_le": "2026-12-10T15:16:03+00:00"
  },
  {
   "id": "derives_modeles|pinnacle|1641974884|TENNIS_TIEBREAK|MATCH|None|NO",
