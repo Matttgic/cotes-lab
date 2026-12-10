@@ -1,6 +1,6 @@
 [
  {
-  "id": "mutualise_fdj|Loto Foot 7|153|2N22N11",
+  "id": "mutualise_fdj|Loto Foot 7|153|2N22NN1",
   "strategie": "mutualise_fdj",
   "type_pari": "grille_fdj",
   "operateur": "FDJ",
@@ -14,8 +14,8 @@
   "marche": "GRILLE_1N2",
   "periode": "GRILLE",
   "ligne": 7.0,
-  "issue": "2N22N11",
-  "selection": "Grille #1 : 2-N-2-2-N-1-1",
+  "issue": "2N22NN1",
+  "selection": "Grille #1 : 2-N-2-2-N-N-1",
   "produit": "Loto Foot 7",
   "grid_number": 153,
   "pronos": [
@@ -24,14 +24,14 @@
    "2",
    "2",
    "N",
-   "1",
+   "N",
    "1"
   ],
   "nb_matchs": 7,
   "nb_pin": 6,
   "pactole_eur": 0.0,
-  "ratio_pq": 7.92,
-  "heures_restantes": 18.3,
+  "ratio_pq": 7.89,
+  "heures_restantes": 18.2,
   "events_detail": [
    {
     "num": 1,
@@ -61,9 +61,190 @@
     "handicap": 0,
     "pin_trouve": true,
     "p_pin": {
-     "1": 0.5444,
-     "2": 0.2063,
-     "N": 0.2493
+     "1": 0.5446,
+     "2": 0.206,
+     "N": 0.2495
+    },
+    "q_pub": {
+     "1": 0.75,
+     "N": 0.13,
+     "2": 0.12
+    },
+    "choix": "N",
+    "ratio_choix": 1.92
+   },
+   {
+    "num": 3,
+    "domicile": "Leverkusen",
+    "exterieur": "Besiktas",
+    "debut": "2026-12-10T20:00:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.6691,
+     "2": 0.147,
+     "N": 0.1839
+    },
+    "q_pub": {
+     "1": 0.7,
+     "N": 0.19,
+     "2": 0.11
+    },
+    "choix": "2",
+    "ratio_choix": 1.34
+   },
+   {
+    "num": 4,
+    "domicile": "Salzbourg",
+    "exterieur": "Sparta Prague",
+    "debut": "2026-12-10T20:00:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.4855,
+     "2": 0.2776,
+     "N": 0.2369
+    },
+    "q_pub": {
+     "1": 0.55,
+     "N": 0.25,
+     "2": 0.2
+    },
+    "choix": "2",
+    "ratio_choix": 1.39
+   },
+   {
+    "num": 5,
+    "domicile": "Levski Sofia",
+    "exterieur": "Lillestrøm",
+    "debut": "2026-12-10T20:00:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.5561,
+     "2": 0.1959,
+     "N": 0.248
+    },
+    "q_pub": {
+     "1": 0.6,
+     "N": 0.22,
+     "2": 0.18
+    },
+    "choix": "N",
+    "ratio_choix": 1.13
+   },
+   {
+    "num": 6,
+    "domicile": "St Trond",
+    "exterieur": "Ajax",
+    "debut": "2026-12-10T20:00:00+00:00",
+    "handicap": 0,
+    "pin_trouve": false,
+    "p_pin": null,
+    "q_pub": {
+     "1": 0.18,
+     "N": 0.21,
+     "2": 0.61
+    },
+    "choix": "N",
+    "ratio_choix": 1.0
+   },
+   {
+    "num": 7,
+    "domicile": "Brighton Hove",
+    "exterieur": "Monaco",
+    "debut": "2026-12-10T20:00:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.6554,
+     "2": 0.1425,
+     "N": 0.2022
+    },
+    "q_pub": {
+     "1": 0.48,
+     "N": 0.24,
+     "2": 0.28
+    },
+    "choix": "1",
+    "ratio_choix": 1.37
+   }
+  ],
+  "cote": 16524.16,
+  "proba_juste": 0.00011504,
+  "cote_juste": 8692.87,
+  "ev": 0.9009,
+  "mise": 1.0,
+  "statut": "en_cours",
+  "profit": null,
+  "detecte_le": "2026-12-10T01:40:56+00:00",
+  "note": "P/Q=7.89x | Couverture Pin=6/7 | Pactole=0€ | H-18.2h"
+ },
+ {
+  "id": "mutualise_fdj|Loto Foot 7|153|2N22N11",
+  "strategie": "mutualise_fdj",
+  "type_pari": "grille_fdj",
+  "operateur": "FDJ",
+  "sport": "football",
+  "ligue": "Loto Foot 7",
+  "match_nom": "Loto Foot 7 #153 (7 matchs)",
+  "domicile": "Loto Foot 7",
+  "exterieur": "Grille #153",
+  "debut": "2026-12-10T19:55:00+00:00",
+  "bookmaker": "FDJ Point de Vente",
+  "marche": "GRILLE_1N2",
+  "periode": "GRILLE",
+  "ligne": 7.0,
+  "issue": "2N22N11",
+  "selection": "Grille #2 : 2-N-2-2-N-1-1",
+  "produit": "Loto Foot 7",
+  "grid_number": 153,
+  "pronos": [
+   "2",
+   "N",
+   "2",
+   "2",
+   "N",
+   "1",
+   "1"
+  ],
+  "nb_matchs": 7,
+  "nb_pin": 6,
+  "pactole_eur": 0.0,
+  "ratio_pq": 7.89,
+  "heures_restantes": 18.2,
+  "events_detail": [
+   {
+    "num": 1,
+    "domicile": "Lyon",
+    "exterieur": "Saint-Gilloise",
+    "debut": "2026-12-10T20:00:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.3991,
+     "2": 0.3312,
+     "N": 0.2697
+    },
+    "q_pub": {
+     "1": 0.55,
+     "N": 0.22,
+     "2": 0.23
+    },
+    "choix": "2",
+    "ratio_choix": 1.44
+   },
+   {
+    "num": 2,
+    "domicile": "Milan AC",
+    "exterieur": "Sunderland",
+    "debut": "2026-12-10T20:00:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.5446,
+     "2": 0.206,
+     "N": 0.2495
     },
     "q_pub": {
      "1": 0.75,
@@ -157,9 +338,9 @@
     "handicap": 0,
     "pin_trouve": true,
     "p_pin": {
-     "1": 0.6585,
-     "2": 0.1404,
-     "N": 0.201
+     "1": 0.6554,
+     "2": 0.1425,
+     "N": 0.2022
     },
     "q_pub": {
      "1": 0.48,
@@ -171,14 +352,14 @@
    }
   ],
   "cote": 17697.33,
-  "proba_juste": 9.902e-05,
-  "cote_juste": 10099.19,
-  "ev": 0.7524,
+  "proba_juste": 9.86e-05,
+  "cote_juste": 10141.68,
+  "ev": 0.745,
   "mise": 1.0,
   "statut": "en_cours",
   "profit": null,
-  "detecte_le": "2026-12-10T01:36:26+00:00",
-  "note": "P/Q=7.92x | Couverture Pin=6/7 | Pactole=0€ | H-18.3h"
+  "detecte_le": "2026-12-10T01:40:56+00:00",
+  "note": "P/Q=7.89x | Couverture Pin=6/7 | Pactole=0€ | H-18.2h"
  },
  {
   "id": "mutualise_fdj|Loto Foot 7|153|2N22N21",
@@ -196,7 +377,7 @@
   "periode": "GRILLE",
   "ligne": 7.0,
   "issue": "2N22N21",
-  "selection": "Grille #2 : 2-N-2-2-N-2-1",
+  "selection": "Grille #3 : 2-N-2-2-N-2-1",
   "produit": "Loto Foot 7",
   "grid_number": 153,
   "pronos": [
@@ -211,8 +392,8 @@
   "nb_matchs": 7,
   "nb_pin": 6,
   "pactole_eur": 0.0,
-  "ratio_pq": 7.92,
-  "heures_restantes": 18.3,
+  "ratio_pq": 7.89,
+  "heures_restantes": 18.2,
   "events_detail": [
    {
     "num": 1,
@@ -242,9 +423,9 @@
     "handicap": 0,
     "pin_trouve": true,
     "p_pin": {
-     "1": 0.5444,
-     "2": 0.2063,
-     "N": 0.2493
+     "1": 0.5446,
+     "2": 0.206,
+     "N": 0.2495
     },
     "q_pub": {
      "1": 0.75,
@@ -338,9 +519,9 @@
     "handicap": 0,
     "pin_trouve": true,
     "p_pin": {
-     "1": 0.6585,
-     "2": 0.1404,
-     "N": 0.201
+     "1": 0.6554,
+     "2": 0.1425,
+     "N": 0.2022
     },
     "q_pub": {
      "1": 0.48,
@@ -352,17 +533,17 @@
    }
   ],
   "cote": 7981.53,
-  "proba_juste": 0.00033556,
-  "cote_juste": 2980.09,
-  "ev": 1.6783,
+  "proba_juste": 0.00033415,
+  "cote_juste": 2992.63,
+  "ev": 1.6671,
   "mise": 1.0,
   "statut": "en_cours",
   "profit": null,
-  "detecte_le": "2026-12-10T01:36:26+00:00",
-  "note": "P/Q=7.92x | Couverture Pin=6/7 | Pactole=0€ | H-18.3h"
+  "detecte_le": "2026-12-10T01:40:56+00:00",
+  "note": "P/Q=7.89x | Couverture Pin=6/7 | Pactole=0€ | H-18.2h"
  },
  {
-  "id": "mutualise_fdj|Loto Foot 7|153|2N22NN1",
+  "id": "mutualise_fdj|Loto Foot 7|153|2N222N1",
   "strategie": "mutualise_fdj",
   "type_pari": "grille_fdj",
   "operateur": "FDJ",
@@ -376,8 +557,8 @@
   "marche": "GRILLE_1N2",
   "periode": "GRILLE",
   "ligne": 7.0,
-  "issue": "2N22NN1",
-  "selection": "Grille #3 : 2-N-2-2-N-N-1",
+  "issue": "2N222N1",
+  "selection": "Grille #4 : 2-N-2-2-2-N-1",
   "produit": "Loto Foot 7",
   "grid_number": 153,
   "pronos": [
@@ -385,15 +566,15 @@
    "N",
    "2",
    "2",
-   "N",
+   "2",
    "N",
    "1"
   ],
   "nb_matchs": 7,
   "nb_pin": 6,
   "pactole_eur": 0.0,
-  "ratio_pq": 7.92,
-  "heures_restantes": 18.3,
+  "ratio_pq": 7.62,
+  "heures_restantes": 18.2,
   "events_detail": [
    {
     "num": 1,
@@ -423,190 +604,9 @@
     "handicap": 0,
     "pin_trouve": true,
     "p_pin": {
-     "1": 0.5444,
-     "2": 0.2063,
-     "N": 0.2493
-    },
-    "q_pub": {
-     "1": 0.75,
-     "N": 0.13,
-     "2": 0.12
-    },
-    "choix": "N",
-    "ratio_choix": 1.92
-   },
-   {
-    "num": 3,
-    "domicile": "Leverkusen",
-    "exterieur": "Besiktas",
-    "debut": "2026-12-10T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.6691,
-     "2": 0.147,
-     "N": 0.1839
-    },
-    "q_pub": {
-     "1": 0.7,
-     "N": 0.19,
-     "2": 0.11
-    },
-    "choix": "2",
-    "ratio_choix": 1.34
-   },
-   {
-    "num": 4,
-    "domicile": "Salzbourg",
-    "exterieur": "Sparta Prague",
-    "debut": "2026-12-10T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.4855,
-     "2": 0.2776,
-     "N": 0.2369
-    },
-    "q_pub": {
-     "1": 0.55,
-     "N": 0.25,
-     "2": 0.2
-    },
-    "choix": "2",
-    "ratio_choix": 1.39
-   },
-   {
-    "num": 5,
-    "domicile": "Levski Sofia",
-    "exterieur": "Lillestrøm",
-    "debut": "2026-12-10T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.5561,
-     "2": 0.1959,
-     "N": 0.248
-    },
-    "q_pub": {
-     "1": 0.6,
-     "N": 0.22,
-     "2": 0.18
-    },
-    "choix": "N",
-    "ratio_choix": 1.13
-   },
-   {
-    "num": 6,
-    "domicile": "St Trond",
-    "exterieur": "Ajax",
-    "debut": "2026-12-10T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": false,
-    "p_pin": null,
-    "q_pub": {
-     "1": 0.18,
-     "N": 0.21,
-     "2": 0.61
-    },
-    "choix": "N",
-    "ratio_choix": 1.0
-   },
-   {
-    "num": 7,
-    "domicile": "Brighton Hove",
-    "exterieur": "Monaco",
-    "debut": "2026-12-10T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.6585,
-     "2": 0.1404,
-     "N": 0.201
-    },
-    "q_pub": {
-     "1": 0.48,
-     "N": 0.24,
-     "2": 0.28
-    },
-    "choix": "1",
-    "ratio_choix": 1.37
-   }
-  ],
-  "cote": 16524.16,
-  "proba_juste": 0.00011552,
-  "cote_juste": 8656.45,
-  "ev": 0.9089,
-  "mise": 1.0,
-  "statut": "en_cours",
-  "profit": null,
-  "detecte_le": "2026-12-10T01:36:26+00:00",
-  "note": "P/Q=7.92x | Couverture Pin=6/7 | Pactole=0€ | H-18.3h"
- },
- {
-  "id": "mutualise_fdj|Loto Foot 7|153|2N22221",
-  "strategie": "mutualise_fdj",
-  "type_pari": "grille_fdj",
-  "operateur": "FDJ",
-  "sport": "football",
-  "ligue": "Loto Foot 7",
-  "match_nom": "Loto Foot 7 #153 (7 matchs)",
-  "domicile": "Loto Foot 7",
-  "exterieur": "Grille #153",
-  "debut": "2026-12-10T19:55:00+00:00",
-  "bookmaker": "FDJ Point de Vente",
-  "marche": "GRILLE_1N2",
-  "periode": "GRILLE",
-  "ligne": 7.0,
-  "issue": "2N22221",
-  "selection": "Grille #4 : 2-N-2-2-2-2-1",
-  "produit": "Loto Foot 7",
-  "grid_number": 153,
-  "pronos": [
-   "2",
-   "N",
-   "2",
-   "2",
-   "2",
-   "2",
-   "1"
-  ],
-  "nb_matchs": 7,
-  "nb_pin": 6,
-  "pactole_eur": 0.0,
-  "ratio_pq": 7.65,
-  "heures_restantes": 18.3,
-  "events_detail": [
-   {
-    "num": 1,
-    "domicile": "Lyon",
-    "exterieur": "Saint-Gilloise",
-    "debut": "2026-12-10T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.3991,
-     "2": 0.3312,
-     "N": 0.2697
-    },
-    "q_pub": {
-     "1": 0.55,
-     "N": 0.22,
-     "2": 0.23
-    },
-    "choix": "2",
-    "ratio_choix": 1.44
-   },
-   {
-    "num": 2,
-    "domicile": "Milan AC",
-    "exterieur": "Sunderland",
-    "debut": "2026-12-10T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.5444,
-     "2": 0.2063,
-     "N": 0.2493
+     "1": 0.5446,
+     "2": 0.206,
+     "N": 0.2495
     },
     "q_pub": {
      "1": 0.75,
@@ -689,7 +689,7 @@
      "N": 0.21,
      "2": 0.61
     },
-    "choix": "2",
+    "choix": "N",
     "ratio_choix": 1.0
    },
    {
@@ -700,9 +700,9 @@
     "handicap": 0,
     "pin_trouve": true,
     "p_pin": {
-     "1": 0.6585,
-     "2": 0.1404,
-     "N": 0.201
+     "1": 0.6554,
+     "2": 0.1425,
+     "N": 0.2022
     },
     "q_pub": {
      "1": 0.48,
@@ -713,15 +713,15 @@
     "ratio_choix": 1.37
    }
   ],
-  "cote": 9465.16,
-  "proba_juste": 0.00026517,
-  "cote_juste": 3771.23,
-  "ev": 1.5098,
+  "cote": 18038.37,
+  "proba_juste": 9.09e-05,
+  "cote_juste": 11000.61,
+  "ev": 0.6398,
   "mise": 1.0,
   "statut": "en_cours",
   "profit": null,
-  "detecte_le": "2026-12-10T01:36:26+00:00",
-  "note": "P/Q=7.65x | Couverture Pin=6/7 | Pactole=0€ | H-18.3h"
+  "detecte_le": "2026-12-10T01:40:56+00:00",
+  "note": "P/Q=7.62x | Couverture Pin=6/7 | Pactole=0€ | H-18.2h"
  },
  {
   "id": "mutualise_fdj|Loto Foot 8|172|21111122",
@@ -756,7 +756,7 @@
   "nb_pin": 7,
   "pactole_eur": 150000.0,
   "ratio_pq": 173686304.02,
-  "heures_restantes": 41.3,
+  "heures_restantes": 41.2,
   "events_detail": [
    {
     "num": 1,
@@ -922,8 +922,8 @@
   "mise": 1.0,
   "statut": "en_cours",
   "profit": null,
-  "detecte_le": "2026-12-10T01:36:26+00:00",
-  "note": "P/Q=173686304.02x | Couverture Pin=7/8 | Pactole=150,000€ | H-41.3h"
+  "detecte_le": "2026-12-10T01:40:56+00:00",
+  "note": "P/Q=173686304.02x | Couverture Pin=7/8 | Pactole=150,000€ | H-41.2h"
  },
  {
   "id": "mutualise_fdj|Loto Foot 8|172|21N11122",
@@ -958,7 +958,7 @@
   "nb_pin": 7,
   "pactole_eur": 150000.0,
   "ratio_pq": 173686304.02,
-  "heures_restantes": 41.3,
+  "heures_restantes": 41.2,
   "events_detail": [
    {
     "num": 1,
@@ -1124,8 +1124,8 @@
   "mise": 1.0,
   "statut": "en_cours",
   "profit": null,
-  "detecte_le": "2026-12-10T01:36:26+00:00",
-  "note": "P/Q=173686304.02x | Couverture Pin=7/8 | Pactole=150,000€ | H-41.3h"
+  "detecte_le": "2026-12-10T01:40:56+00:00",
+  "note": "P/Q=173686304.02x | Couverture Pin=7/8 | Pactole=150,000€ | H-41.2h"
  },
  {
   "id": "mutualise_fdj|Loto Foot 8|172|21211122",
@@ -1160,7 +1160,7 @@
   "nb_pin": 7,
   "pactole_eur": 150000.0,
   "ratio_pq": 173686304.02,
-  "heures_restantes": 41.3,
+  "heures_restantes": 41.2,
   "events_detail": [
    {
     "num": 1,
@@ -1326,8 +1326,8 @@
   "mise": 1.0,
   "statut": "en_cours",
   "profit": null,
-  "detecte_le": "2026-12-10T01:36:26+00:00",
-  "note": "P/Q=173686304.02x | Couverture Pin=7/8 | Pactole=150,000€ | H-41.3h"
+  "detecte_le": "2026-12-10T01:40:56+00:00",
+  "note": "P/Q=173686304.02x | Couverture Pin=7/8 | Pactole=150,000€ | H-41.2h"
  },
  {
   "id": "mutualise_fdj|Loto Foot 8|172|21112122",
@@ -1362,7 +1362,7 @@
   "nb_pin": 7,
   "pactole_eur": 150000.0,
   "ratio_pq": 123389432.22,
-  "heures_restantes": 41.3,
+  "heures_restantes": 41.2,
   "events_detail": [
    {
     "num": 1,
@@ -1528,198 +1528,8 @@
   "mise": 1.0,
   "statut": "en_cours",
   "profit": null,
-  "detecte_le": "2026-12-10T01:36:26+00:00",
-  "note": "P/Q=123389432.22x | Couverture Pin=7/8 | Pactole=150,000€ | H-41.3h"
- },
- {
-  "id": "mutualise_fdj|wina|7004296|2111222",
-  "strategie": "mutualise_fdj",
-  "type_pari": "grille_winamax",
-  "operateur": "Winamax",
-  "sport": "football",
-  "ligue": "Winamax Grille 7",
-  "match_nom": "Winamax Grille 7 n°4296 (7 matchs)",
-  "domicile": "Winamax Grille 7",
-  "exterieur": "n°4296",
-  "debut": "2026-12-10T17:45:00+00:00",
-  "bookmaker": "Winamax Grilles",
-  "marche": "GRILLE_1N2",
-  "periode": "GRILLE",
-  "ligne": 7.0,
-  "issue": "2111222",
-  "selection": "Grille #1 : 2-1-1-1-2-2-2",
-  "produit": "Grille 7",
-  "grid_number": 4296,
-  "pool_id": 7004296,
-  "pronos": [
-   "2",
-   "1",
-   "1",
-   "1",
-   "2",
-   "2",
-   "2"
-  ],
-  "nb_matchs": 7,
-  "nb_pin": 7,
-  "pactole_eur": 5000.0,
-  "mises_nettes_eur": 1113.0,
-  "report_eur": 0.0,
-  "nb_grilles_pub": 22,
-  "source_tendance": "22 grilles collectives Winamax",
-  "ratio_pq": 13.98,
-  "heures_restantes": 16.1,
-  "events_detail": [
-   {
-    "num": 1,
-    "domicile": "Marseille",
-    "exterieur": "Celta Vigo",
-    "debut": "2026-12-10T17:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.4061,
-     "2": 0.3295,
-     "N": 0.2645
-    },
-    "q_pub": {
-     "1": 0.4013,
-     "N": 0.3016,
-     "2": 0.2971
-    },
-    "choix": "2",
-    "ratio_choix": 1.11
-   },
-   {
-    "num": 2,
-    "domicile": "Rennes",
-    "exterieur": "Dinamo Zagreb",
-    "debut": "2026-12-10T17:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.5486,
-     "2": 0.2178,
-     "N": 0.2335
-    },
-    "q_pub": {
-     "1": 0.5594,
-     "N": 0.2976,
-     "2": 0.1431
-    },
-    "choix": "1",
-    "ratio_choix": 0.98
-   },
-   {
-    "num": 3,
-    "domicile": "Hapoel Beer Sheva",
-    "exterieur": "Juventus Turin",
-    "debut": "2026-12-10T17:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.0883,
-     "2": 0.7817,
-     "N": 0.1299
-    },
-    "q_pub": {
-     "1": 0.0287,
-     "N": 0.0592,
-     "2": 0.9121
-    },
-    "choix": "1",
-    "ratio_choix": 3.08
-   },
-   {
-    "num": 4,
-    "domicile": "Riga FC",
-    "exterieur": "Atalanta Bergame",
-    "debut": "2026-12-10T17:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.1514,
-     "2": 0.6395,
-     "N": 0.2092
-    },
-    "q_pub": {
-     "1": 0.069,
-     "N": 0.2263,
-     "2": 0.7048
-    },
-    "choix": "1",
-    "ratio_choix": 2.19
-   },
-   {
-    "num": 5,
-    "domicile": "Jagiellonia Białystok",
-    "exterieur": "Crystal Palace",
-    "debut": "2026-12-10T17:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.2051,
-     "2": 0.5705,
-     "N": 0.2244
-    },
-    "q_pub": {
-     "1": 0.2179,
-     "N": 0.2685,
-     "2": 0.5136
-    },
-    "choix": "2",
-    "ratio_choix": 1.11
-   },
-   {
-    "num": 6,
-    "domicile": "Anderlecht",
-    "exterieur": "TSG Hoffenheim",
-    "debut": "2026-12-10T17:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.3678,
-     "2": 0.3829,
-     "N": 0.2493
-    },
-    "q_pub": {
-     "1": 0.3927,
-     "N": 0.2712,
-     "2": 0.3361
-    },
-    "choix": "2",
-    "ratio_choix": 1.14
-   },
-   {
-    "num": 7,
-    "domicile": "AZ Alkmaar",
-    "exterieur": "Sturm Graz",
-    "debut": "2026-12-10T17:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.6834,
-     "2": 0.1341,
-     "N": 0.1825
-    },
-    "q_pub": {
-     "1": 0.7159,
-     "N": 0.195,
-     "2": 0.0891
-    },
-    "choix": "2",
-    "ratio_choix": 1.51
-   }
-  ],
-  "cote": 25000.0,
-  "proba_juste": 7.079e-05,
-  "cote_juste": 14126.44,
-  "ev": 1.1835,
-  "mise": 1.0,
-  "statut": "en_cours",
-  "profit": null,
-  "detecte_le": "2026-12-10T01:36:26+00:00",
-  "note": "P/Q=13.98x | Pin=7/7 | 22 grilles pub. | Garanti=5,000€ | H-16.1h"
+  "detecte_le": "2026-12-10T01:40:56+00:00",
+  "note": "P/Q=123389432.22x | Couverture Pin=7/8 | Pactole=150,000€ | H-41.2h"
  },
  {
   "id": "mutualise_fdj|wina|7004296|2211221",
@@ -1737,7 +1547,7 @@
   "periode": "GRILLE",
   "ligne": 7.0,
   "issue": "2211221",
-  "selection": "Grille #2 : 2-2-1-1-2-2-1",
+  "selection": "Grille #1 : 2-2-1-1-2-2-1",
   "produit": "Grille 7",
   "grid_number": 4296,
   "pool_id": 7004296,
@@ -1753,11 +1563,11 @@
   "nb_matchs": 7,
   "nb_pin": 7,
   "pactole_eur": 5000.0,
-  "mises_nettes_eur": 1113.0,
+  "mises_nettes_eur": 1115.25,
   "report_eur": 0.0,
   "nb_grilles_pub": 22,
   "source_tendance": "22 grilles collectives Winamax",
-  "ratio_pq": 13.77,
+  "ratio_pq": 13.51,
   "heures_restantes": 16.1,
   "events_detail": [
    {
@@ -1828,9 +1638,9 @@
     "handicap": 0,
     "pin_trouve": true,
     "p_pin": {
-     "1": 0.1514,
-     "2": 0.6395,
-     "N": 0.2092
+     "1": 0.1485,
+     "2": 0.6441,
+     "N": 0.2074
     },
     "q_pub": {
      "1": 0.069,
@@ -1838,7 +1648,7 @@
      "2": 0.7048
     },
     "choix": "1",
-    "ratio_choix": 2.19
+    "ratio_choix": 2.15
    },
    {
     "num": 5,
@@ -1901,15 +1711,15 @@
     "ratio_choix": 0.95
    }
   ],
-  "cote": 17059.49,
-  "proba_juste": 0.00014323,
-  "cote_juste": 6981.81,
-  "ev": 1.4434,
+  "cote": 17135.84,
+  "proba_juste": 0.00014053,
+  "cote_juste": 7116.14,
+  "ev": 1.408,
   "mise": 1.0,
   "statut": "en_cours",
   "profit": null,
-  "detecte_le": "2026-12-10T01:36:26+00:00",
-  "note": "P/Q=13.77x | Pin=7/7 | 22 grilles pub. | Garanti=5,000€ | H-16.1h"
+  "detecte_le": "2026-12-10T01:40:56+00:00",
+  "note": "P/Q=13.51x | Pin=7/7 | 22 grilles pub. | Garanti=5,000€ | H-16.1h"
  },
  {
   "id": "mutualise_fdj|wina|7004296|1111222",
@@ -1927,7 +1737,7 @@
   "periode": "GRILLE",
   "ligne": 7.0,
   "issue": "1111222",
-  "selection": "Grille #3 : 1-1-1-1-2-2-2",
+  "selection": "Grille #2 : 1-1-1-1-2-2-2",
   "produit": "Grille 7",
   "grid_number": 4296,
   "pool_id": 7004296,
@@ -1943,11 +1753,11 @@
   "nb_matchs": 7,
   "nb_pin": 7,
   "pactole_eur": 5000.0,
-  "mises_nettes_eur": 1113.0,
+  "mises_nettes_eur": 1115.25,
   "report_eur": 0.0,
   "nb_grilles_pub": 22,
   "source_tendance": "22 grilles collectives Winamax",
-  "ratio_pq": 12.76,
+  "ratio_pq": 12.52,
   "heures_restantes": 16.1,
   "events_detail": [
    {
@@ -2018,9 +1828,9 @@
     "handicap": 0,
     "pin_trouve": true,
     "p_pin": {
-     "1": 0.1514,
-     "2": 0.6395,
-     "N": 0.2092
+     "1": 0.1485,
+     "2": 0.6441,
+     "N": 0.2074
     },
     "q_pub": {
      "1": 0.069,
@@ -2028,7 +1838,7 @@
      "2": 0.7048
     },
     "choix": "1",
-    "ratio_choix": 2.19
+    "ratio_choix": 2.15
    },
    {
     "num": 5,
@@ -2091,15 +1901,15 @@
     "ratio_choix": 1.51
    }
   ],
-  "cote": 24717.81,
-  "proba_juste": 8.724e-05,
-  "cote_juste": 11462.99,
-  "ev": 1.1563,
+  "cote": 24822.53,
+  "proba_juste": 8.559e-05,
+  "cote_juste": 11683.53,
+  "ev": 1.1246,
   "mise": 1.0,
   "statut": "en_cours",
   "profit": null,
-  "detecte_le": "2026-12-10T01:36:26+00:00",
-  "note": "P/Q=12.76x | Pin=7/7 | 22 grilles pub. | Garanti=5,000€ | H-16.1h"
+  "detecte_le": "2026-12-10T01:40:56+00:00",
+  "note": "P/Q=12.52x | Pin=7/7 | 22 grilles pub. | Garanti=5,000€ | H-16.1h"
  },
  {
   "id": "mutualise_fdj|wina|7004296|1211221",
@@ -2117,7 +1927,7 @@
   "periode": "GRILLE",
   "ligne": 7.0,
   "issue": "1211221",
-  "selection": "Grille #4 : 1-2-1-1-2-2-1",
+  "selection": "Grille #3 : 1-2-1-1-2-2-1",
   "produit": "Grille 7",
   "grid_number": 4296,
   "pool_id": 7004296,
@@ -2133,11 +1943,11 @@
   "nb_matchs": 7,
   "nb_pin": 7,
   "pactole_eur": 5000.0,
-  "mises_nettes_eur": 1113.0,
+  "mises_nettes_eur": 1115.25,
   "report_eur": 0.0,
   "nb_grilles_pub": 22,
   "source_tendance": "22 grilles collectives Winamax",
-  "ratio_pq": 12.56,
+  "ratio_pq": 12.32,
   "heures_restantes": 16.1,
   "events_detail": [
    {
@@ -2208,9 +2018,9 @@
     "handicap": 0,
     "pin_trouve": true,
     "p_pin": {
-     "1": 0.1514,
-     "2": 0.6395,
-     "N": 0.2092
+     "1": 0.1485,
+     "2": 0.6441,
+     "N": 0.2074
     },
     "q_pub": {
      "1": 0.069,
@@ -2218,7 +2028,7 @@
      "2": 0.7048
     },
     "choix": "1",
-    "ratio_choix": 2.19
+    "ratio_choix": 2.15
    },
    {
     "num": 5,
@@ -2281,15 +2091,205 @@
     "ratio_choix": 0.95
    }
   ],
-  "cote": 13268.22,
-  "proba_juste": 0.00017651,
-  "cote_juste": 5665.44,
-  "ev": 1.342,
+  "cote": 13326.32,
+  "proba_juste": 0.00017318,
+  "cote_juste": 5774.44,
+  "ev": 1.3078,
   "mise": 1.0,
   "statut": "en_cours",
   "profit": null,
-  "detecte_le": "2026-12-10T01:36:26+00:00",
-  "note": "P/Q=12.56x | Pin=7/7 | 22 grilles pub. | Garanti=5,000€ | H-16.1h"
+  "detecte_le": "2026-12-10T01:40:56+00:00",
+  "note": "P/Q=12.32x | Pin=7/7 | 22 grilles pub. | Garanti=5,000€ | H-16.1h"
+ },
+ {
+  "id": "mutualise_fdj|wina|7004296|2211211",
+  "strategie": "mutualise_fdj",
+  "type_pari": "grille_winamax",
+  "operateur": "Winamax",
+  "sport": "football",
+  "ligue": "Winamax Grille 7",
+  "match_nom": "Winamax Grille 7 n°4296 (7 matchs)",
+  "domicile": "Winamax Grille 7",
+  "exterieur": "n°4296",
+  "debut": "2026-12-10T17:45:00+00:00",
+  "bookmaker": "Winamax Grilles",
+  "marche": "GRILLE_1N2",
+  "periode": "GRILLE",
+  "ligne": 7.0,
+  "issue": "2211211",
+  "selection": "Grille #4 : 2-2-1-1-2-1-1",
+  "produit": "Grille 7",
+  "grid_number": 4296,
+  "pool_id": 7004296,
+  "pronos": [
+   "2",
+   "2",
+   "1",
+   "1",
+   "2",
+   "1",
+   "1"
+  ],
+  "nb_matchs": 7,
+  "nb_pin": 7,
+  "pactole_eur": 5000.0,
+  "mises_nettes_eur": 1115.25,
+  "report_eur": 0.0,
+  "nb_grilles_pub": 22,
+  "source_tendance": "22 grilles collectives Winamax",
+  "ratio_pq": 11.11,
+  "heures_restantes": 16.1,
+  "events_detail": [
+   {
+    "num": 1,
+    "domicile": "Marseille",
+    "exterieur": "Celta Vigo",
+    "debut": "2026-12-10T17:45:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.4061,
+     "2": 0.3295,
+     "N": 0.2645
+    },
+    "q_pub": {
+     "1": 0.4013,
+     "N": 0.3016,
+     "2": 0.2971
+    },
+    "choix": "2",
+    "ratio_choix": 1.11
+   },
+   {
+    "num": 2,
+    "domicile": "Rennes",
+    "exterieur": "Dinamo Zagreb",
+    "debut": "2026-12-10T17:45:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.5486,
+     "2": 0.2178,
+     "N": 0.2335
+    },
+    "q_pub": {
+     "1": 0.5594,
+     "N": 0.2976,
+     "2": 0.1431
+    },
+    "choix": "2",
+    "ratio_choix": 1.52
+   },
+   {
+    "num": 3,
+    "domicile": "Hapoel Beer Sheva",
+    "exterieur": "Juventus Turin",
+    "debut": "2026-12-10T17:45:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.0883,
+     "2": 0.7817,
+     "N": 0.1299
+    },
+    "q_pub": {
+     "1": 0.0287,
+     "N": 0.0592,
+     "2": 0.9121
+    },
+    "choix": "1",
+    "ratio_choix": 3.08
+   },
+   {
+    "num": 4,
+    "domicile": "Riga FC",
+    "exterieur": "Atalanta Bergame",
+    "debut": "2026-12-10T17:45:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.1485,
+     "2": 0.6441,
+     "N": 0.2074
+    },
+    "q_pub": {
+     "1": 0.069,
+     "N": 0.2263,
+     "2": 0.7048
+    },
+    "choix": "1",
+    "ratio_choix": 2.15
+   },
+   {
+    "num": 5,
+    "domicile": "Jagiellonia Białystok",
+    "exterieur": "Crystal Palace",
+    "debut": "2026-12-10T17:45:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.2051,
+     "2": 0.5705,
+     "N": 0.2244
+    },
+    "q_pub": {
+     "1": 0.2179,
+     "N": 0.2685,
+     "2": 0.5136
+    },
+    "choix": "2",
+    "ratio_choix": 1.11
+   },
+   {
+    "num": 6,
+    "domicile": "Anderlecht",
+    "exterieur": "TSG Hoffenheim",
+    "debut": "2026-12-10T17:45:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.3678,
+     "2": 0.3829,
+     "N": 0.2493
+    },
+    "q_pub": {
+     "1": 0.3927,
+     "N": 0.2712,
+     "2": 0.3361
+    },
+    "choix": "1",
+    "ratio_choix": 0.94
+   },
+   {
+    "num": 7,
+    "domicile": "AZ Alkmaar",
+    "exterieur": "Sturm Graz",
+    "debut": "2026-12-10T17:45:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.6834,
+     "2": 0.1341,
+     "N": 0.1825
+    },
+    "q_pub": {
+     "1": 0.7159,
+     "N": 0.195,
+     "2": 0.0891
+    },
+    "choix": "1",
+    "ratio_choix": 0.95
+   }
+  ],
+  "cote": 15251.73,
+  "proba_juste": 0.000135,
+  "cote_juste": 7407.26,
+  "ev": 1.059,
+  "mise": 1.0,
+  "statut": "en_cours",
+  "profit": null,
+  "detecte_le": "2026-12-10T01:40:56+00:00",
+  "note": "P/Q=11.11x | Pin=7/7 | 22 grilles pub. | Garanti=5,000€ | H-16.1h"
  },
  {
   "id": "mutualise_fdj|wina|7004297|21211N1",
@@ -2327,8 +2327,8 @@
   "report_eur": 0.0,
   "nb_grilles_pub": 15,
   "source_tendance": "15 grilles collectives Winamax",
-  "ratio_pq": 15.0,
-  "heures_restantes": 18.4,
+  "ratio_pq": 14.91,
+  "heures_restantes": 18.3,
   "events_detail": [
    {
     "num": 1,
@@ -2358,9 +2358,9 @@
     "handicap": 0,
     "pin_trouve": true,
     "p_pin": {
-     "1": 0.6585,
-     "2": 0.1404,
-     "N": 0.201
+     "1": 0.6554,
+     "2": 0.1425,
+     "N": 0.2022
     },
     "q_pub": {
      "1": 0.5668,
@@ -2378,9 +2378,9 @@
     "handicap": 0,
     "pin_trouve": true,
     "p_pin": {
-     "1": 0.5444,
-     "2": 0.2063,
-     "N": 0.2493
+     "1": 0.5446,
+     "2": 0.206,
+     "N": 0.2495
     },
     "q_pub": {
      "1": 0.6576,
@@ -2388,7 +2388,7 @@
      "2": 0.1407
     },
     "choix": "2",
-    "ratio_choix": 1.47
+    "ratio_choix": 1.46
    },
    {
     "num": 4,
@@ -2467,15 +2467,15 @@
     "ratio_choix": 1.0
    }
   ],
-  "cote": 4313.43,
-  "proba_juste": 0.00054341,
-  "cote_juste": 1840.21,
-  "ev": 1.344,
+  "cote": 4315.52,
+  "proba_juste": 0.00053997,
+  "cote_juste": 1851.95,
+  "ev": 1.3303,
   "mise": 1.0,
   "statut": "en_cours",
   "profit": null,
-  "detecte_le": "2026-12-10T01:36:26+00:00",
-  "note": "P/Q=15.00x | Pin=6/7 | 15 grilles pub. | Garanti=3,000€ | H-18.4h"
+  "detecte_le": "2026-12-10T01:40:56+00:00",
+  "note": "P/Q=14.91x | Pin=6/7 | 15 grilles pub. | Garanti=3,000€ | H-18.3h"
  },
  {
   "id": "mutualise_fdj|wina|7004297|N1211N1",
@@ -2513,8 +2513,8 @@
   "report_eur": 0.0,
   "nb_grilles_pub": 15,
   "source_tendance": "15 grilles collectives Winamax",
-  "ratio_pq": 14.53,
-  "heures_restantes": 18.4,
+  "ratio_pq": 14.44,
+  "heures_restantes": 18.3,
   "events_detail": [
    {
     "num": 1,
@@ -2544,9 +2544,9 @@
     "handicap": 0,
     "pin_trouve": true,
     "p_pin": {
-     "1": 0.6585,
-     "2": 0.1404,
-     "N": 0.201
+     "1": 0.6554,
+     "2": 0.1425,
+     "N": 0.2022
     },
     "q_pub": {
      "1": 0.5668,
@@ -2564,9 +2564,9 @@
     "handicap": 0,
     "pin_trouve": true,
     "p_pin": {
-     "1": 0.5444,
-     "2": 0.2063,
-     "N": 0.2493
+     "1": 0.5446,
+     "2": 0.206,
+     "N": 0.2495
     },
     "q_pub": {
      "1": 0.6576,
@@ -2574,7 +2574,7 @@
      "2": 0.1407
     },
     "choix": "2",
-    "ratio_choix": 1.47
+    "ratio_choix": 1.46
    },
    {
     "num": 4,
@@ -2653,15 +2653,15 @@
     "ratio_choix": 1.0
    }
   ],
-  "cote": 4967.32,
-  "proba_juste": 0.00044241,
-  "cote_juste": 2260.37,
-  "ev": 1.1976,
+  "cote": 4969.79,
+  "proba_juste": 0.0004396,
+  "cote_juste": 2274.79,
+  "ev": 1.1847,
   "mise": 1.0,
   "statut": "en_cours",
   "profit": null,
-  "detecte_le": "2026-12-10T01:36:26+00:00",
-  "note": "P/Q=14.53x | Pin=6/7 | 15 grilles pub. | Garanti=3,000€ | H-18.4h"
+  "detecte_le": "2026-12-10T01:40:56+00:00",
+  "note": "P/Q=14.44x | Pin=6/7 | 15 grilles pub. | Garanti=3,000€ | H-18.3h"
  },
  {
   "id": "mutualise_fdj|wina|7004297|2121NN1",
@@ -2699,8 +2699,8 @@
   "report_eur": 0.0,
   "nb_grilles_pub": 15,
   "source_tendance": "15 grilles collectives Winamax",
-  "ratio_pq": 13.8,
-  "heures_restantes": 18.4,
+  "ratio_pq": 13.71,
+  "heures_restantes": 18.3,
   "events_detail": [
    {
     "num": 1,
@@ -2730,9 +2730,9 @@
     "handicap": 0,
     "pin_trouve": true,
     "p_pin": {
-     "1": 0.6585,
-     "2": 0.1404,
-     "N": 0.201
+     "1": 0.6554,
+     "2": 0.1425,
+     "N": 0.2022
     },
     "q_pub": {
      "1": 0.5668,
@@ -2750,9 +2750,9 @@
     "handicap": 0,
     "pin_trouve": true,
     "p_pin": {
-     "1": 0.5444,
-     "2": 0.2063,
-     "N": 0.2493
+     "1": 0.5446,
+     "2": 0.206,
+     "N": 0.2495
     },
     "q_pub": {
      "1": 0.6576,
@@ -2760,7 +2760,7 @@
      "2": 0.1407
     },
     "choix": "2",
-    "ratio_choix": 1.47
+    "ratio_choix": 1.46
    },
    {
     "num": 4,
@@ -2839,15 +2839,15 @@
     "ratio_choix": 1.0
    }
   ],
-  "cote": 17983.13,
-  "proba_juste": 9.375e-05,
-  "cote_juste": 10666.39,
-  "ev": 0.686,
+  "cote": 17992.23,
+  "proba_juste": 9.316e-05,
+  "cote_juste": 10734.43,
+  "ev": 0.6761,
   "mise": 1.0,
   "statut": "en_cours",
   "profit": null,
-  "detecte_le": "2026-12-10T01:36:26+00:00",
-  "note": "P/Q=13.80x | Pin=6/7 | 15 grilles pub. | Garanti=3,000€ | H-18.4h"
+  "detecte_le": "2026-12-10T01:40:56+00:00",
+  "note": "P/Q=13.71x | Pin=6/7 | 15 grilles pub. | Garanti=3,000€ | H-18.3h"
  },
  {
   "id": "mutualise_fdj|wina|7004297|N121NN1",
@@ -2885,8 +2885,8 @@
   "report_eur": 0.0,
   "nb_grilles_pub": 15,
   "source_tendance": "15 grilles collectives Winamax",
-  "ratio_pq": 13.36,
-  "heures_restantes": 18.4,
+  "ratio_pq": 13.28,
+  "heures_restantes": 18.3,
   "events_detail": [
    {
     "num": 1,
@@ -2916,9 +2916,9 @@
     "handicap": 0,
     "pin_trouve": true,
     "p_pin": {
-     "1": 0.6585,
-     "2": 0.1404,
-     "N": 0.201
+     "1": 0.6554,
+     "2": 0.1425,
+     "N": 0.2022
     },
     "q_pub": {
      "1": 0.5668,
@@ -2936,9 +2936,9 @@
     "handicap": 0,
     "pin_trouve": true,
     "p_pin": {
-     "1": 0.5444,
-     "2": 0.2063,
-     "N": 0.2493
+     "1": 0.5446,
+     "2": 0.206,
+     "N": 0.2495
     },
     "q_pub": {
      "1": 0.6576,
@@ -2946,7 +2946,7 @@
      "2": 0.1407
     },
     "choix": "2",
-    "ratio_choix": 1.47
+    "ratio_choix": 1.46
    },
    {
     "num": 4,
@@ -3025,14 +3025,14 @@
     "ratio_choix": 1.0
    }
   ],
-  "cote": 20434.52,
-  "proba_juste": 7.633e-05,
-  "cote_juste": 13101.7,
-  "ev": 0.5597,
+  "cote": 20444.71,
+  "proba_juste": 7.584e-05,
+  "cote_juste": 13185.29,
+  "ev": 0.5506,
   "mise": 1.0,
   "statut": "en_cours",
   "profit": null,
-  "detecte_le": "2026-12-10T01:36:26+00:00",
-  "note": "P/Q=13.36x | Pin=6/7 | 15 grilles pub. | Garanti=3,000€ | H-18.4h"
+  "detecte_le": "2026-12-10T01:40:56+00:00",
+  "note": "P/Q=13.28x | Pin=6/7 | 15 grilles pub. | Garanti=3,000€ | H-18.3h"
  }
 ]
