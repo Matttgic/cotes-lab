@@ -1,5 +1,265 @@
 [
  {
+  "id": "mutualise_pmu_turf|10122026|R3C8|13|SG",
+  "strategie": "mutualise_pmu_turf",
+  "sous_signal": "chute_pmu",
+  "type_pari": "pmu_turf",
+  "sport": "hippisme",
+  "ligue": "CHANTILLY (FRA)",
+  "match_nom": "R3C8 CHANTILLY - CAB. CLOUET",
+  "domicile": "CHANTILLY",
+  "exterieur": "CAB. CLOUET",
+  "debut": "2026-12-10T15:02:00+00:00",
+  "bookmaker": "PMU Turf",
+  "marche": "SIMPLE_GAGNANT",
+  "periode": "COURSE",
+  "ligne": null,
+  "issue": "13",
+  "selection": "#13 MELANIES JOY (Simple Gagnant)",
+  "date_pmu": "10122026",
+  "reunion": 3,
+  "course": 8,
+  "cheval_num": 13,
+  "cote": 4.9,
+  "cote_ref": 7.5,
+  "ratio_chute": 1.53,
+  "grosse_prise": false,
+  "minutes_avant_depart": 0.0,
+  "p_place_harville": 0.4419,
+  "proba_juste": 0.23564,
+  "cote_juste": 4.24,
+  "ev": 0.1546,
+  "mise": 4.02,
+  "statut": "en_cours",
+  "profit": null,
+  "detecte_le": "2026-12-10T15:02:03+00:00",
+  "note": "Chute R3 7.5->4.9 (x1.53) | GrossePrise=False | T-0m | Harville Placé=44.2%"
+ },
+ {
+  "id": "mutualise_pmu_place|10122026|R3C8|1|SP",
+  "strategie": "mutualise_pmu_place",
+  "sous_signal": "chute_pmu",
+  "type_pari": "pmu_turf",
+  "sport": "hippisme",
+  "ligue": "CHANTILLY (FRA)",
+  "match_nom": "R3C8 CHANTILLY - CAB. CLOUET",
+  "domicile": "CHANTILLY",
+  "exterieur": "CAB. CLOUET",
+  "debut": "2026-12-10T15:02:00+00:00",
+  "bookmaker": "PMU Turf",
+  "marche": "SIMPLE_PLACE",
+  "periode": "COURSE",
+  "ligne": null,
+  "issue": "1",
+  "selection": "#1 ALATEMAGICBABY (Simple Placé · Top 3)",
+  "date_pmu": "10122026",
+  "reunion": 3,
+  "course": 8,
+  "cheval_num": 1,
+  "places_payees": 3,
+  "cote": 2.23,
+  "cote_win_pmu": 6.1,
+  "cote_ref": 9.2,
+  "ratio_chute": 1.51,
+  "grosse_prise": false,
+  "minutes_avant_depart": 0.0,
+  "p_place_harville": 0.3774,
+  "proba_juste": 0.49584,
+  "cote_juste": 2.02,
+  "ev": 0.1057,
+  "mise": 5.87,
+  "statut": "en_cours",
+  "profit": null,
+  "detecte_le": "2026-12-10T15:02:03+00:00",
+  "note": "Chute Simple Placé R3 WIN 9.2->6.1 (x1.51) | Placé est ~2.23 | T-0m | Harville PMU=37.7%"
+ },
+ {
+  "id": "mutualise_fdj|wina|7004297|1N212N1",
+  "strategie": "mutualise_fdj",
+  "type_pari": "grille_winamax",
+  "operateur": "Winamax",
+  "sport": "football",
+  "ligue": "Winamax Grille 7",
+  "match_nom": "Winamax Grille 7 n°4297 (7 matchs)",
+  "domicile": "Winamax Grille 7",
+  "exterieur": "n°4297",
+  "debut": "2026-12-10T20:00:00+00:00",
+  "bookmaker": "Winamax Grilles",
+  "marche": "GRILLE_1N2",
+  "periode": "GRILLE",
+  "ligne": 7.0,
+  "issue": "1N212N1",
+  "selection": "Grille #4 : 1-N-2-1-2-N-1",
+  "produit": "Grille 7",
+  "grid_number": 4297,
+  "pool_id": 7004297,
+  "pronos": [
+   "1",
+   "N",
+   "2",
+   "1",
+   "2",
+   "N",
+   "1"
+  ],
+  "nb_matchs": 7,
+  "nb_pin": 6,
+  "pactole_eur": 3000.0,
+  "mises_nettes_eur": 759.75,
+  "report_eur": 0.0,
+  "nb_grilles_pub": 20,
+  "source_tendance": "20 grilles collectives Winamax",
+  "ratio_pq": 25.23,
+  "heures_restantes": 5.0,
+  "events_detail": [
+   {
+    "num": 1,
+    "domicile": "Lyon",
+    "exterieur": "Union Saint-Gilloise",
+    "debut": "2026-12-10T20:00:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.41,
+     "2": 0.3166,
+     "N": 0.2734
+    },
+    "q_pub": {
+     "1": 0.465,
+     "N": 0.2992,
+     "2": 0.2358
+    },
+    "choix": "1",
+    "ratio_choix": 0.88
+   },
+   {
+    "num": 2,
+    "domicile": "Brighton",
+    "exterieur": "Monaco",
+    "debut": "2026-12-10T20:00:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.6484,
+     "2": 0.1338,
+     "N": 0.2178
+    },
+    "q_pub": {
+     "1": 0.5853,
+     "N": 0.2105,
+     "2": 0.2042
+    },
+    "choix": "N",
+    "ratio_choix": 1.03
+   },
+   {
+    "num": 3,
+    "domicile": "Milan AC",
+    "exterieur": "Sunderland",
+    "debut": "2026-12-10T20:00:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.5244,
+     "2": 0.2184,
+     "N": 0.2572
+    },
+    "q_pub": {
+     "1": 0.5832,
+     "N": 0.2785,
+     "2": 0.1383
+    },
+    "choix": "2",
+    "ratio_choix": 1.58
+   },
+   {
+    "num": 4,
+    "domicile": "Bayer Leverkusen",
+    "exterieur": "Besiktas",
+    "debut": "2026-12-10T20:00:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.6979,
+     "2": 0.1365,
+     "N": 0.1656
+    },
+    "q_pub": {
+     "1": 0.6435,
+     "N": 0.2369,
+     "2": 0.1196
+    },
+    "choix": "1",
+    "ratio_choix": 1.08
+   },
+   {
+    "num": 5,
+    "domicile": "Bournemouth",
+    "exterieur": "Viktoria Plzen",
+    "debut": "2026-12-10T20:00:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.7501,
+     "2": 0.0937,
+     "N": 0.1563
+    },
+    "q_pub": {
+     "1": 0.7928,
+     "N": 0.1577,
+     "2": 0.0495
+    },
+    "choix": "2",
+    "ratio_choix": 1.89
+   },
+   {
+    "num": 6,
+    "domicile": "Benfica",
+    "exterieur": "OFI Crète",
+    "debut": "2026-12-10T20:00:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.8964,
+     "2": 0.0337,
+     "N": 0.0699
+    },
+    "q_pub": {
+     "1": 0.9704,
+     "N": 0.0148,
+     "2": 0.0148
+    },
+    "choix": "N",
+    "ratio_choix": 4.66
+   },
+   {
+    "num": 7,
+    "domicile": "Saint-Trond",
+    "exterieur": "Ajax Amsterdam",
+    "debut": "2026-12-10T20:00:00+00:00",
+    "handicap": 0,
+    "pin_trouve": false,
+    "p_pin": null,
+    "q_pub": {
+     "1": 0.1562,
+     "N": 0.2403,
+     "2": 0.6036
+    },
+    "choix": "1",
+    "ratio_choix": 1.0
+   }
+  ],
+  "cote": 25000.0,
+  "proba_juste": 2.549e-05,
+  "cote_juste": 39235.99,
+  "ev": 0.199,
+  "mise": 1.0,
+  "statut": "en_cours",
+  "profit": null,
+  "detecte_le": "2026-12-10T15:02:02+00:00",
+  "note": "P/Q=25.23x | Pin=6/7 | 20 grilles pub. | Garanti=3,000€ | H-5.0h"
+ },
+ {
   "id": "mutualise_pmu_place|10122026|R3C8|2|SP",
   "strategie": "mutualise_pmu_place",
   "sous_signal": "betfair_exchange",
@@ -416,10 +676,21 @@
   "cote_juste": 2.16,
   "ev": 0.0614,
   "mise": 3.25,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "gagne",
+  "profit": 6.83,
   "detecte_le": "2026-12-10T14:48:02+00:00",
-  "note": "Chute Simple Placé R1 WIN 10.0->7.0 (x1.43) | Placé est ~2.29 | T--2m | Harville PMU=36.7%"
+  "note": "Chute Simple Placé R1 WIN 10.0->7.0 (x1.43) | Placé est ~2.29 | T--2m | Harville PMU=36.7%",
+  "cote_cloture": 3.1,
+  "resultat": {
+   "source": "PMU (rapports définitifs)",
+   "url": "https://www.pmu.fr/turf/10122026/R1/C4/",
+   "api": "https://online.turfinfo.api.pmu.fr/rest/client/61/programme/10122026/R1/C4/rapports-definitifs?specialisation=INTERNET",
+   "evenement": "R1C4 VINCENNES (FRA)",
+   "score": "n°12 NINO DU CHOQUEL 1er",
+   "detail": "Arrivée officielle : 12-9-3-14-6 · Rapports Simple Placé (pour 1 €) : n°3 : 1,60 €, n°12 : 3,10 €, n°9 : 4,30 €",
+   "verifie_le": "2026-12-10T15:02:03+00:00"
+  },
+  "regle_le": "2026-12-10T15:02:03+00:00"
  },
  {
   "id": "mutualise_pmu_turf|10122026|R3C8|1|SG",
