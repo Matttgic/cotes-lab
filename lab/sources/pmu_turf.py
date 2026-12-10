@@ -160,37 +160,85 @@ def parser_bymarket_betfair_turf(
     return out
 
 
+def url_course_pmu(date_pmu: str, num_reunion: int, num_course: int) -> str:
+    """Page publique PMU de la course (programme, arrivée et rapports officiels)."""
+    return f"https://www.pmu.fr/turf/{date_pmu}/R{num_reunion}/C{num_course}/"
+
+
 def lire_rapports_definitifs(
     http: HttpClient,
     date_pmu: str,
     num_reunion: int,
     num_course: int,
 ) -> dict | None:
-    """Lit les rapports définitifs officiels d'une course terminée."""
+    """Lit les rapports définitifs officiels d'une course terminée.
+
+    ``rembourse`` ne concerne que les paris simples (gagnant / placé) : un remboursement
+    d'un autre type de pari (Quinté, Multi…) ne doit pas annuler un Simple.
+    """
     url = f"{BASE}/programme/{date_pmu}/R{num_reunion}/C{num_course}/rapports-definitifs"
     code, doc, _h, err = http.get_json(url, params={"specialisation": "INTERNET"}, timeout=8.0)
     if err or code != 200 or not isinstance(doc, list):
         return None
     gagnant: dict[str, float] = {}
     place: dict[str, float] = {}
-    rembourse = False
+    rembourse_sg = rembourse_sp = False
     for bloc in doc:
         if not isinstance(bloc, dict):
             continue
         tp = str(bloc.get("typePari") or "")
+        est_sg = tp in ("E_SIMPLE_GAGNANT", "SIMPLE_GAGNANT")
+        est_sp = tp in ("E_SIMPLE_PLACE", "SIMPLE_PLACE")
         if bloc.get("rembourse"):
-            rembourse = True
+            rembourse_sg = rembourse_sg or est_sg
+            rembourse_sp = rembourse_sp or est_sp
         for r in bloc.get("rapports") or []:
             comb = str(r.get("combinaison") or "").strip()
             div = r.get("dividendePourUnEuro") or r.get("dividende")
             if not comb or isinstance(div, bool) or not isinstance(div, (int, float)):
                 continue
             cote = round(float(div) / 100.0, 2)
-            if tp in ("E_SIMPLE_GAGNANT", "SIMPLE_GAGNANT"):
+            if est_sg:
                 gagnant[comb] = cote
-            elif tp in ("E_SIMPLE_PLACE", "SIMPLE_PLACE"):
+            elif est_sp:
                 place[comb] = cote
-    return {"simple_gagnant": gagnant, "simple_place": place, "rembourse": rembourse}
+    return {
+        "simple_gagnant": gagnant,
+        "simple_place": place,
+        "rembourse": rembourse_sg and rembourse_sp,
+        "rembourse_sg": rembourse_sg,
+        "rembourse_sp": rembourse_sp,
+        "api": f"{url}?specialisation=INTERNET",
+        "url": url_course_pmu(date_pmu, num_reunion, num_course),
+    }
+
+
+def lire_participants(
+    http: HttpClient,
+    date_pmu: str,
+    num_reunion: int,
+    num_course: int,
+) -> dict[str, dict] | None:
+    """Partants officiels : ``{"4": {"nom": "MAXIMILIEN", "statut": "PARTANT", "ordre": 2}}``.
+
+    Sert à rembourser un non-partant (règle PMU) et à afficher l'arrivée officielle.
+    """
+    url = f"{BASE}/programme/{date_pmu}/R{num_reunion}/C{num_course}/participants"
+    code, doc, _h, err = http.get_json(url, params={"specialisation": "INTERNET"}, timeout=8.0)
+    if err or code != 200 or not isinstance(doc, dict):
+        return None
+    out: dict[str, dict] = {}
+    for x in doc.get("participants") or []:
+        if not isinstance(x, dict) or x.get("numPmu") is None:
+            continue
+        ordre = x.get("ordreArrivee")
+        out[str(x.get("numPmu"))] = {
+            "nom": _nettoyer_nom_cheval(x.get("nom")),
+            "statut": str(x.get("statut") or "").upper(),
+            "ordre": int(ordre) if isinstance(ordre, (int, float)) and not isinstance(ordre, bool) else None,
+            "incident": x.get("incident"),
+        }
+    return out or None
 
 
 def _appel_betfair_relais(

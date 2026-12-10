@@ -156,6 +156,87 @@
     return `<span class="tag">${esc(st || "—")}</span>`;
   }
 
+  // ---------- Libellés lisibles & résultat vérifié (source officielle) ----------
+  const STATUT_FR = { gagne: "gagné", perdu: "perdu", rembourse: "remboursé", en_cours: "en cours" };
+
+  function titrePari(p) {
+    return p.evenement || p.match_nom || "—";
+  }
+
+  function libellePari(p) {
+    return p.libelle || p.selection || "";
+  }
+
+  function safeUrl(u) {
+    return /^https?:\/\//i.test(String(u || "")) ? String(u) : "";
+  }
+
+  function lienSource(r) {
+    const url = safeUrl(r.url);
+    const api = safeUrl(r.api);
+    const src = esc(r.source || "Source");
+    const main = url ? `<a href="${esc(url)}" target="_blank" rel="noopener">${src} ↗</a>` : src;
+    const brut = api && api !== url ? ` <a class="muted" href="${esc(api)}" target="_blank" rel="noopener">(données)</a>` : "";
+    return main + brut;
+  }
+
+  function correctionHtml(p) {
+    const c = p.correction;
+    if (!c) return "";
+    const av = STATUT_FR[c.ancien_statut] || c.ancien_statut;
+    const ap = STATUT_FR[c.nouveau_statut] || c.nouveau_statut;
+    const tip = `Ancien profit ${fmtEur(c.ancien_profit)} → ${fmtEur(c.nouveau_profit)} · ${c.motif || ""}`;
+    return `<span class="tag tag-ochre res-corr" title="${esc(tip)}">Corrigé : ${esc(av)} → ${esc(ap)}</span>`;
+  }
+
+  function jambesHtml(p) {
+    const legs = p.jambes || [];
+    if (!legs.length) return "";
+    return `<ul class="res-legs">${legs.map((j) => {
+      const st = j.statut ? `<span class="res-leg-st st-${esc(j.statut)}">${esc(STATUT_FR[j.statut] || j.statut)}</span>` : "";
+      const sc = j.score ? ` · <strong>${esc(j.score)}</strong>` : "";
+      const src = j.source ? ` · ${lienSource(j)}` : "";
+      return `<li>${st} ${esc(j.evenement)} — ${esc(j.libelle)}${j.cote ? ` @${fmtCote(j.cote)}` : ""}${sc}${src}</li>`;
+    }).join("")}</ul>`;
+  }
+
+  function resultatHtml(p) {
+    const r = p.resultat;
+    const legs = jambesHtml(p);
+    if (!r || typeof r !== "object") {
+      if (p.statut && p.statut !== "en_cours") {
+        return `<div class="res-line small muted">Résultat : en attente de vérification par une source officielle.${legs}</div>`;
+      }
+      return legs ? `<div class="res-line small">${legs}</div>` : "";
+    }
+    const score = r.score ? `<strong>${esc(r.score)}</strong>` : "";
+    const detail = r.detail && !(p.jambes || []).length ? ` · ${esc(r.detail)}` : "";
+    const comp = r.competition ? ` · ${esc(r.competition)}` : "";
+    return `
+      <div class="res-line small">
+        <span class="res-label">Résultat</span> ${score}${detail}${comp}
+        <span class="res-src">· Source : ${lienSource(r)}</span>
+        ${correctionHtml(p)}
+        ${legs}
+      </div>`;
+  }
+
+  function selectionBookHtml(p) {
+    if (!p.libelle || !p.selection || p.libelle === p.selection) return "";
+    if (p.type_pari === "pmu_turf" || String(p.type_pari || "").startsWith("grille")) return grilleDetailHtml(p);
+    return `<div class="small muted">Libellé bookmaker : ${esc(p.selection)}</div>`;
+  }
+
+  function grilleDetailHtml(p) {
+    const g = p.grille_detail || [];
+    if (!g.length) return "";
+    return `
+      <details class="small res-grille">
+        <summary>Voir les ${g.length} pronostics</summary>
+        <ol>${g.map((m) => `<li>${esc(m.match)} : <strong>${esc(m.choix)}</strong> <span class="muted">(${esc(m.sens)})</span></li>`).join("")}</ol>
+      </details>`;
+  }
+
   function oppsCountFor(stratId) {
     return OPPS.filter((o) => o.strategie === stratId).length;
   }
@@ -329,8 +410,10 @@
           ${tagStatutHtml(p.statut)}
         </div>
         <div>
-          <div style="font-weight:700;font-size:14.5px;line-height:1.3">${esc(p.match_nom || "—")}</div>
-          <div class="small" style="margin-top:2px"><strong>${esc(p.selection || "")}</strong></div>
+          <div style="font-weight:700;font-size:14.5px;line-height:1.3">${esc(titrePari(p))}</div>
+          <div class="small" style="margin-top:2px"><strong>${esc(libellePari(p))}</strong></div>
+          ${selectionBookHtml(p)}
+          ${resultatHtml(p)}
           ${p.explication_simple || p.note ? `<div class="small soft" style="margin-top:3px">${esc(p.explication_simple || p.note)}</div>` : ""}
           <div class="small muted mono" style="margin-top:3px">Détecté ${fmtDateParis(p.detecte_le)}${p.debut ? ` · Départ ${fmtDateParis(p.debut)}` : ""}</div>
         </div>
@@ -420,13 +503,14 @@
               ${zeroLimit ? `<span class="tag tag-turf">0 lim.</span>` : ""}
               <span class="tag">${esc(o.bookmaker)}</span>
             </div>
-            <div class="opp-match">${esc(o.match_nom)}</div>
+            <div class="opp-match">${esc(titrePari(o))}</div>
             <div class="small muted">${esc(o.ligue || o.sport || "")} · ${fmtDateParis(o.debut)}</div>
           </div>
           <div class="opp-ev-pill">EV ${fmtPct(o.ev)}</div>
         </div>
 
-        <div class="opp-selection">${esc(o.selection)}</div>
+        <div class="opp-selection">${esc(libellePari(o))}</div>
+        ${selectionBookHtml(o)}
 
         <div class="opp-numbers">
           <div><div class="mini-stat-label">Cote FR</div><div class="mini-stat-val">${fmtCote(o.cote)}</div></div>
@@ -760,8 +844,9 @@
         <span class="mono muted">#${item.idx + 1}/${totalCount}</span>
         <span class="mono muted">${esc(item.dateTxt)}</span>
         <span class="tag">${esc(item.stratNom)}</span>
-        <strong>${esc(p.match_nom || "—")}</strong>
-        <span class="soft small">${esc(p.selection || "")}</span>
+        <strong>${esc(titrePari(p))}</strong>
+        <span class="soft small">${esc(libellePari(p))}</span>
+        ${p.resultat && p.resultat.score ? `<span class="small">→ <strong>${esc(p.resultat.score)}</strong> (${lienSource(p.resultat)})</span>` : ""}
       </div>
       <div class="insp-right mono">
         <span class="muted small">@${fmtCote(p.cote)} · ${fmtEur(p.mise, false)}</span>
@@ -910,7 +995,7 @@
       const cls = st === "gagne" ? "is-win" : (st === "perdu" ? "is-loss" : "is-void");
       const lettre = st === "gagne" ? "G" : (st === "perdu" ? "P" : "R");
       const active = it.idx === activeIdx ? " is-active" : "";
-      const tip = `#${it.idx + 1} · ${it.pari.match_nom || ""} · ${fmtEur(it.delta)} (cumul ${fmtEur(it.cumul)})`;
+      const tip = `#${it.idx + 1} · ${titrePari(it.pari)} · ${libellePari(it.pari)} · ${fmtEur(it.delta)} (cumul ${fmtEur(it.cumul)})`;
       return `<button type="button" class="momentum-chip ${cls}${active}" data-ribbon-idx="${it.idx}" title="${esc(tip)}">${lettre}</button>`;
     }).join("");
     return `
@@ -950,9 +1035,13 @@
               </div>
               <div class="settled-main">
                 <div class="settled-title">
-                  <strong>${esc(p.match_nom || "—")}</strong>
-                  <span class="soft">· ${esc(p.selection || "")}</span>
+                  <strong>${esc(titrePari(p))}</strong>
+                  <span class="soft">· ${esc(libellePari(p))}</span>
+                  ${correctionHtml(p)}
                 </div>
+                ${p.resultat && p.resultat.score
+                  ? `<div class="small">Résultat <strong>${esc(p.resultat.score)}</strong>${p.resultat.detail && !(p.jambes || []).length ? ` · ${esc(p.resultat.detail)}` : ""} · ${lienSource(p.resultat)}</div>`
+                  : ""}
                 <div class="settled-meta small muted">
                   <a href="#/strategie/${esc(p.strategie)}" class="settled-strat-link">${esc(it.stratNom)}</a>
                   <span>· ${esc(p.bookmaker || "—")}</span>
@@ -1126,7 +1215,7 @@
 
     const lastMove = allSeries.length ? allSeries[allSeries.length - 1] : null;
     const lastMoveHtml = lastMove
-      ? `<span class="cockpit-last-move mono ${lastMove.delta >= 0 ? "pos" : "neg"}">Dernier : ${lastMove.delta >= 0 ? "▲" : "▼"} ${fmtEur(lastMove.delta)} · ${esc((lastMove.pari.selection || lastMove.pari.match_nom || "").slice(0, 30))}</span>`
+      ? `<span class="cockpit-last-move mono ${lastMove.delta >= 0 ? "pos" : "neg"}">Dernier : ${lastMove.delta >= 0 ? "▲" : "▼"} ${fmtEur(lastMove.delta)} · ${esc((libellePari(lastMove.pari) || titrePari(lastMove.pari)).slice(0, 40))}</span>`
       : `<span class="cockpit-last-move muted mono">En attente du 1er règlement</span>`;
 
     const stratsAvecVerdicts = STRATS.filter((s) => (s.nb_decides || 0) > 0);
@@ -1331,8 +1420,8 @@
       return `
         <tr>
           <td class="mono small muted">${fmtDateParis(p.detecte_le)}</td>
-          <td><strong>${esc(p.match_nom)}</strong><div class="small muted">${fmtDateParis(p.debut)}</div></td>
-          <td>${esc(p.selection)}<div class="small soft">${esc(p.explication_simple || "")}</div></td>
+          <td><strong>${esc(titrePari(p))}</strong><div class="small muted">${fmtDateParis(p.debut)}</div></td>
+          <td>${esc(libellePari(p))}${resultatHtml(p)}<div class="small soft">${esc(p.explication_simple || "")}</div></td>
           <td class="num">${fmtCote(p.cote)}</td>
           <td class="num">${fmtPct(p.ev)}</td>
           <td class="num">${fmtEur(p.mise, false)}</td>
@@ -1454,7 +1543,7 @@
       if (Number(o.ev || 0) * 100 < state.oppsMinEv) return false;
       if (state.oppsZeroLimit && o.strategie !== "mutualise_fdj" && o.strategie !== "mutualise_pmu_turf" && o.strategie !== "mutualise_pmu_place") return false;
       if (q) {
-        const hay = `${o.match_nom} ${o.selection} ${o.bookmaker} ${o.ligue} ${o.sport} ${o.note} ${o.explication_simple || ""}`.toLowerCase();
+        const hay = `${o.match_nom} ${o.evenement || ""} ${o.libelle || ""} ${o.selection} ${o.bookmaker} ${o.ligue} ${o.sport} ${o.note} ${o.explication_simple || ""}`.toLowerCase();
         if (!hay.includes(q)) return false;
       }
       return true;
@@ -1678,7 +1767,7 @@
       if (state.journalStrat && p.strategie !== state.journalStrat) return false;
       if (state.journalStatus && p.statut !== state.journalStatus) return false;
       if (q) {
-        const hay = `${p.match_nom} ${p.selection} ${p.bookmaker} ${p.note} ${p.explication_simple || ""}`.toLowerCase();
+        const hay = `${p.match_nom} ${p.evenement || ""} ${p.libelle || ""} ${p.resultat_txt || ""} ${p.selection} ${p.bookmaker} ${p.note} ${p.explication_simple || ""}`.toLowerCase();
         if (!hay.includes(q)) return false;
       }
       return true;
@@ -1687,10 +1776,23 @@
 
   function exportJournalCsv() {
     const rows = getFilteredParis();
-    const cols = ["detecte_le", "strategie", "match_nom", "selection", "bookmaker", "cote", "ev", "mise", "statut", "profit", "explication_simple"];
+    const cols = ["detecte_le", "strategie", "evenement", "libelle", "selection", "bookmaker", "cote", "ev", "mise", "statut", "profit",
+      "resultat_txt", "source_resultat", "url_resultat", "correction", "explication_simple"];
     const escCsv = (val) => `"${String(val == null ? "" : val).replace(/"/g, '""')}"`;
+    const valeur = (r, c) => {
+      const res = r.resultat || {};
+      if (c === "evenement") return titrePari(r);
+      if (c === "libelle") return libellePari(r);
+      if (c === "source_resultat") return res.source || "";
+      if (c === "url_resultat") return res.url || "";
+      if (c === "correction") {
+        const k = r.correction;
+        return k ? `${k.ancien_statut} (${k.ancien_profit}) -> ${k.nouveau_statut} (${k.nouveau_profit})` : "";
+      }
+      return r[c];
+    };
     const lines = [cols.join(";")].concat(
-      rows.map((r) => cols.map((c) => escCsv(r[c])).join(";"))
+      rows.map((r) => cols.map((c) => escCsv(valeur(r, c))).join(";"))
     );
     const blob = new Blob(["\ufeff" + lines.join("\n")], { type: "text/csv;charset=utf-8;" });
     const url = URL.createObjectURL(blob);
@@ -1743,7 +1845,7 @@
 
       <div class="toolbar">
         <div class="toolbar-top">
-          <input id="journal-q" type="search" value="${esc(state.journalQ)}" placeholder="Rechercher match, sélection, bookmaker…" style="min-width:190px;flex:1" />
+          <input id="journal-q" type="search" value="${esc(state.journalQ)}" placeholder="Rechercher équipe, pari, résultat, bookmaker…" style="min-width:190px;flex:1" />
           <select id="journal-strat"><option value="">Toutes stratégies</option>${stratOpts}</select>
           <select id="journal-status">
             <option value="" ${state.journalStatus === "" ? "selected" : ""}>Tous statuts</option>
@@ -1759,7 +1861,7 @@
         <table class="data-table">
           <thead>
             <tr>
-              <th>Détecté</th><th>Stratégie</th><th>Match / Événement</th><th>Sélection &amp; Raison</th>
+              <th>Détecté</th><th>Stratégie</th><th>Événement</th><th>Pari, résultat &amp; source</th>
               <th>Bookmaker</th><th class="num">Cote</th><th class="num">EV</th><th class="num">Mise</th><th>Statut</th><th class="num">Profit</th>
             </tr>
           </thead>
@@ -1771,9 +1873,11 @@
                 <tr>
                   <td class="mono small muted">${fmtDateParis(p.detecte_le)}</td>
                   <td><a class="tag tag-plan" href="#/strategie/${esc(p.strategie)}">${esc(fiche.titre_court || p.strategie)}</a></td>
-                  <td><strong>${esc(p.match_nom)}</strong><div class="small muted">${fmtDateParis(p.debut)}</div></td>
+                  <td><strong>${esc(titrePari(p))}</strong><div class="small muted">${fmtDateParis(p.debut)}</div></td>
                   <td>
-                    <div><strong>${esc(p.selection)}</strong></div>
+                    <div><strong>${esc(libellePari(p))}</strong></div>
+                    ${selectionBookHtml(p)}
+                    ${resultatHtml(p)}
                     <div class="small soft">${esc(p.explication_simple || p.note || "")}</div>
                   </td>
                   <td class="small">${esc(p.bookmaker)}</td>
@@ -1826,6 +1930,8 @@
 
       <div class="sources-grid">${cards || `<div class="empty-state small">Aucun diagnostic de source disponible.</div>`}</div>
 
+      ${renderControleResultats()}
+
       <details class="paper-box" style="margin-top:18px">
         <summary style="cursor:pointer;font-weight:700">Configuration GitHub Actions, Betfair Exchange &amp; Alertes Pushover</summary>
         <div style="margin-top:10px">
@@ -1836,6 +1942,43 @@
           </ol>
         </div>
       </details>`;
+  }
+
+  // ---------- Contrôle des résultats (sources officielles + corrections) ----------
+  function renderControleResultats() {
+    const regles = PARIS.filter((p) => p.statut && p.statut !== "en_cours");
+    const prouves = regles.filter((p) => p.resultat && p.resultat.source);
+    const parSource = {};
+    prouves.forEach((p) => {
+      const k = String(p.resultat.source).split(" (")[0];
+      parSource[k] = (parSource[k] || 0) + 1;
+    });
+    const rev = sante.reverification || {};
+    const corrs = (DATA.corrections || []).slice(0, 30);
+    const sourcesTxt = Object.entries(parSource).sort((a, b) => b[1] - a[1])
+      .map(([k, v]) => `<span class="tag">${esc(k)} · ${v}</span>`).join(" ");
+    const lignes = corrs.map((c) => `
+      <tr>
+        <td class="mono small muted">${fmtDateParis(c.corrige_le)}</td>
+        <td><strong>${esc(c.evenement || "")}</strong><div class="small muted">${esc(c.libelle || c.selection || "")}</div></td>
+        <td class="mono">${esc(c.score || "")}</td>
+        <td>${esc(STATUT_FR[c.ancien_statut] || c.ancien_statut || "")} <span class="mono muted">(${fmtEur(c.ancien_profit)})</span> → <strong>${esc(STATUT_FR[c.nouveau_statut] || c.nouveau_statut || "")}</strong> <span class="mono">(${fmtEur(c.nouveau_profit)})</span></td>
+        <td class="small">${c.url && safeUrl(c.url) ? `<a href="${esc(c.url)}" target="_blank" rel="noopener">${esc(c.source || "Source")} ↗</a>` : esc(c.source || "")}</td>
+      </tr>`).join("");
+    return `
+      <section class="paper-box" style="margin-top:18px">
+        <div class="section-kicker">Contrôle des résultats</div>
+        <h3 style="margin:2px 0 8px;font-family:var(--font-serif)">${prouves.length}/${regles.length} paris réglés avec preuve officielle</h3>
+        <div class="small" style="display:flex;gap:6px;flex-wrap:wrap">${sourcesTxt || `<span class="muted">Aucune preuve enregistrée pour l'instant.</span>`}</div>
+        ${rev.verifies != null ? `<div class="small soft" style="margin-top:8px">Dernière re-vérification : ${rev.verifies} paris relus, ${rev.confirmes || 0} confirmés, <strong>${rev.corriges || 0} corrigés</strong>, ${rev.introuvables || 0} sans source exploitable.</div>` : ""}
+        ${lignes ? `
+          <div class="table-scroll" style="margin-top:10px">
+            <table class="data-table">
+              <thead><tr><th>Corrigé le</th><th>Pari</th><th>Score</th><th>Statut</th><th>Source</th></tr></thead>
+              <tbody>${lignes}</tbody>
+            </table>
+          </div>` : ""}
+      </section>`;
   }
 
   // ---------- Routeur Principal ----------

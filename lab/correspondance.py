@@ -10,7 +10,7 @@ from functools import lru_cache
 
 _STOP_EQUIPES = {
     "fc", "cf", "ac", "as", "sc", "rc", "us", "og", "olympique", "sporting",
-    "club", "athletic", "atletico", "real", "inter", "united", "city", "town",
+    "club", "athletic", "atletico", "real",
     "saint", "st", "de", "la", "le", "les", "du", "des", "el", "al", "los",
     "las", "bk", "fk", "if", "sk", "ik", "sv", "vfb", "vfl", "tsg", "rb", "ssc",
     "ss", "calcio", "cf", "bc", "hc", "basket", "hockey", "womens", "women",
@@ -77,7 +77,27 @@ _ALIAS_EQUIPES = {
     "gs warriors": "golden state warriors",
     "sa spurs": "san antonio spurs",
     "utah hockey club": "utah",
+    "inter": "inter milan",
+    "inter milano": "inter milan",
+    "fc internazionale": "inter milan",
+    "milan ac": "milan",
+    "atl madrid": "atletico",
+    "atl de madrid": "atletico",
+    "atletico de madrid": "atletico",
+    "ath bilbao": "bilbao",
+    "man city": "manchester city",
+    "man utd": "manchester united",
+    "manchester utd": "manchester united",
+    "man united": "manchester united",
+    "sheffield utd": "sheffield united",
+    "newcastle utd": "newcastle",
+    "west ham utd": "west ham",
+    "leeds utd": "leeds",
 }
+
+# Mots qui identifient un club parmi ceux d'une même ville : « Paris FC » ≠ « Paris Saint-Germain »,
+# « Inter » ≠ « Milan », « Lazio Rome » ≠ « AS Rome ». Ils bloquent les raccourcis d'inclusion.
+_MOTS_IDENTITE = {"inter", "germain", "lazio", "atl", "ath", "cercle", "wednesday", "rovers", "wanderers"}
 
 
 def sans_accents(texte: str | None) -> str:
@@ -87,12 +107,19 @@ def sans_accents(texte: str | None) -> str:
 
 @lru_cache(maxsize=8192)
 def normaliser_nom(texte: str | None) -> str:
-    s = sans_accents(texte).lower()
+    s = sans_accents(_developper_abreviation_us(texte)).lower()
     s = s.replace("’", "'").replace("`", "'")
     s = re.sub(r"\([^)]*\)", " ", s)
     s = re.sub(r"[^a-z0-9]+", " ", s).strip()
     s = _ALIAS_EQUIPES.get(s, s)
     return s
+
+
+def _developper_abreviation_us(texte: str | None) -> str | None:
+    mots = str(texte or "").split()
+    if len(mots) >= 2 and mots[0].isupper() and mots[0].isalpha() and mots[0] in _VILLES_US:
+        return " ".join([_VILLES_US[mots[0]], *mots[1:]])
+    return texte
 
 
 @lru_cache(maxsize=8192)
@@ -102,11 +129,41 @@ def tokens_equipe(nom: str | None) -> tuple[str, ...]:
     return tuple(mots or norm.split())
 
 
+_RE_JEUNES = re.compile(r"\b(?:u|under|sub)[\s\-]?(1[5-9]|2[0-3])\b|\b(1[5-9]|2[0-3])\s?(?:ans|y)\b|\byouth\b|\bjuniors?\b|\bprimavera\b|\bespoirs?\b")
+_RE_FEMININ = re.compile(r"\b(?:women|womens|woman|ladies|feminin|feminine|femenino|femmes|frauen|damen|fem|wfc)\b|\(\s*w\s*\)|\s+w$|\(\s*f\s*\)")
+_RE_RESERVE = re.compile(r"(?:\s+(?:ii|b|reserves?|res|amateurs?)$)|\bjong\b|\bcastilla\b|\(\s*(?:ii|b|res|reserves?)\s*\)")
+
+
+@lru_cache(maxsize=8192)
+def categorie_equipe(nom: str | None) -> tuple[str, ...]:
+    """Catégorie d'une équipe : jeunes (U17-U23), féminine ou réserve.
+
+    Calculée sur le nom brut (avant suppression des parenthèses) pour qu'un « Arsenal (W) »,
+    un « Lille U19 » ou un « Barcelona B » ne soient jamais confondus avec l'équipe première.
+    """
+    s = sans_accents(nom).lower().strip()
+    if not s:
+        return ()
+    cats: list[str] = []
+    m = _RE_JEUNES.search(s)
+    if m:
+        age = m.group(1) or m.group(2)
+        cats.append(f"u{age}" if age else "jeunes")
+    if _RE_FEMININ.search(s):
+        cats.append("feminin")
+    if _RE_RESERVE.search(s):
+        cats.append("reserve")
+    return tuple(cats)
+
+
 @lru_cache(maxsize=16384)
 def ressemblance_equipe(a: str | None, b: str | None) -> float:
     na, nb = normaliser_nom(a), normaliser_nom(b)
     if not na or not nb:
         return 0.0
+    if categorie_equipe(a) != categorie_equipe(b):
+        # « VfB Stuttgart » ≠ « VfB Stuttgart U19 » : jamais au-dessus d'un seuil d'appariement.
+        return min(0.5, SequenceMatcher(None, na, nb).ratio())
     if na == nb:
         return 1.0
     nums_a = {int(x) for x in re.findall(r"\d+", na) if int(x) >= 100}
@@ -114,19 +171,34 @@ def ressemblance_equipe(a: str | None, b: str | None) -> float:
     if nums_a != nums_b:
         return min(0.55, SequenceMatcher(None, na, nb).ratio())
     ta, tb = tokens_equipe(na), tokens_equipe(nb)
+    plafond = 1.0
     if ta and tb:
         sa, sb = set(ta), set(tb)
         if sa == sb:
             return 0.98
-        if len(sa) == 1 and sa.issubset(sb) or len(sb) == 1 and sb.issubset(sa):
-            return 0.92
+        petit, grand = (sa, sb) if len(sa) <= len(sb) else (sb, sa)
+        if petit.issubset(grand) and not ((grand - petit) & _MOTS_IDENTITE):
+            if len(petit) == 1:
+                return 0.92
+            # « UJAP Quimper » ⊂ « Beliers de Kemper Ujap Quimper » (nom commercial complet)
+            return 0.9
+        priv_a, priv_b = sa - sb, sb - sa
+        if priv_a and priv_b and (sa & sb):
+            # Même ville, club différent : « Manchester United » / « Manchester City »,
+            # « Slovan Bratislava » / « Inter Bratislava », « Sparta Prague » / « Slavia Prague ».
+            j_a, j_b = " ".join(sorted(priv_a)), " ".join(sorted(priv_b))
+            abreviation = any(x.startswith(y) or y.startswith(x) for x in priv_a for y in priv_b)
+            if not abreviation and SequenceMatcher(None, j_a, j_b).ratio() < 0.7:
+                plafond = 0.6
+        elif (grand - petit) & _MOTS_IDENTITE:
+            plafond = 0.6
     r1 = SequenceMatcher(None, na, nb).ratio()
     r2 = SequenceMatcher(None, " ".join(ta), " ".join(tb)).ratio() if (ta and tb) else 0.0
     # Règle stricte pour abréviations US courtes : "MIL Bucks" vs "Milwaukee Bucks"
     if ta and tb and len(ta[-1]) >= 4 and ta[-1] == tb[-1]:
         if (len(ta) == 2 and len(ta[0]) <= 3) or (len(tb) == 2 and len(tb[0]) <= 3):
-            return max(r1, r2, 0.88)
-    return max(r1, r2)
+            return min(plafond, max(r1, r2, 0.88))
+    return min(plafond, max(r1, r2))
 
 
 def cle_joueur(nom: str | None) -> str:
@@ -193,3 +265,39 @@ def memes_matchs(
     if inverse >= seuil:
         return True, True
     return False, False
+
+
+# Préfixes abrégés utilisés par FDJ / Kambi / Unibet pour les franchises US (« CHI Bulls », « NO Pelicans »).
+_VILLES_US = {
+    "ATL": "Atlanta", "BOS": "Boston", "BKN": "Brooklyn", "CHA": "Charlotte", "CHI": "Chicago",
+    "CLE": "Cleveland", "DAL": "Dallas", "DEN": "Denver", "DET": "Detroit", "GS": "Golden State",
+    "GSW": "Golden State", "HOU": "Houston", "IND": "Indiana", "LA": "Los Angeles", "LAC": "Los Angeles",
+    "LAL": "Los Angeles", "LAK": "Los Angeles", "MEM": "Memphis", "MIA": "Miami", "MIL": "Milwaukee",
+    "MIN": "Minnesota", "NO": "New Orleans", "NOP": "New Orleans", "NY": "New York", "NYK": "New York",
+    "NYR": "New York", "NYI": "New York", "OKC": "Oklahoma City", "ORL": "Orlando", "PHI": "Philadelphia",
+    "PHX": "Phoenix", "POR": "Portland", "SAC": "Sacramento", "SA": "San Antonio", "SAS": "San Antonio",
+    "TOR": "Toronto", "UTA": "Utah", "WAS": "Washington", "WSH": "Washington", "ANA": "Anaheim",
+    "BUF": "Buffalo", "CGY": "Calgary", "CAR": "Carolina", "CBJ": "Columbus", "COL": "Colorado",
+    "EDM": "Edmonton", "FLA": "Florida", "MTL": "Montréal", "NSH": "Nashville", "NJ": "New Jersey",
+    "NJD": "New Jersey", "OTT": "Ottawa", "PIT": "Pittsburgh", "SJ": "San Jose", "SJS": "San Jose",
+    "SEA": "Seattle", "STL": "St. Louis", "TB": "Tampa Bay", "TBL": "Tampa Bay", "VAN": "Vancouver",
+    "VGK": "Vegas", "WPG": "Winnipeg",
+}
+_SURNOMS_US = {"tblazers": "Trail Blazers", "twolves": "Timberwolves", "blazers": "Trail Blazers"}
+
+
+def nom_affichage_equipe(nom: str | None) -> str:
+    """Nom lisible pour l'affichage : « CHI Bulls » → « Chicago Bulls », entités FDJ décodées."""
+    brut = str(nom or "").strip()
+    if not brut:
+        return ""
+    brut = (
+        brut.replace("&s;", "'").replace("&q;", '"').replace("&a;", "&")
+        .replace("&l;", "<").replace("&g;", ">").replace("&#39;", "'").replace("&amp;", "&")
+    )
+    mots = brut.split()
+    if len(mots) >= 2 and mots[0].isupper() and mots[0].isalpha() and mots[0] in _VILLES_US:
+        surnom = " ".join(mots[1:])
+        surnom = _SURNOMS_US.get(surnom.lower(), surnom)
+        return f"{_VILLES_US[mots[0]]} {surnom}"
+    return brut

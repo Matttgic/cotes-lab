@@ -29,6 +29,8 @@ def construire_site(dossier_donnees: Path, dossier_sortie: Path) -> Path:
         {"dernier_cycle": None, "duree_s": 0, "sources": []},
     )
 
+    corrections: list[dict] = lire_json(dossier_donnees / "corrections.json", [])
+
     opportunites = [enrichir_pari(o) for o in opportunites_raw[:400]]
     paris = [enrichir_pari(p) for p in paris_raw[:1500]]
 
@@ -39,6 +41,7 @@ def construire_site(dossier_donnees: Path, dossier_sortie: Path) -> Path:
         "paris": paris,
         "grilles_fdj": grilles_fdj,
         "grilles_winamax": grilles_winamax,
+        "corrections": corrections[:100],
         "fiches": FICHES_STRATEGIES,
         "guide_france": GUIDE_FRANCE_ANJ,
     }

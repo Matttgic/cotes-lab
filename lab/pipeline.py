@@ -12,7 +12,7 @@ from __future__ import annotations
 import logging
 import time
 from concurrent.futures import ThreadPoolExecutor
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
 
@@ -81,6 +81,40 @@ def _maj_clotures(paris: list[dict], pinnacle_prematch: list[dict]) -> int:
     return maj
 
 
+def _pools_winamax_a_lire(paris: list[dict]) -> list[int]:
+    """Pools Winamax à relire : grilles en cours, puis grilles réglées sans preuve de résultat."""
+    en_cours = [
+        int(p["pool_id"])
+        for p in paris
+        if p.get("statut") == "en_cours" and p.get("type_pari") == "grille_winamax" and p.get("pool_id")
+    ]
+    limite = datetime.now(timezone.utc) - timedelta(days=resultats.FENETRE_REVERIF_JOURS)
+    sans_preuve = [
+        int(p["pool_id"])
+        for p in paris
+        if p.get("type_pari") == "grille_winamax" and p.get("pool_id")
+        and p.get("statut") in ("gagne", "perdu", "rembourse")
+        and not (p.get("resultat") or {}).get("source")
+        and int(p.get("reverif_tentatives") or 0) < resultats.MAX_TENTATIVES_REVERIF
+        and (instant_utc(p.get("regle_le")) or limite) >= limite
+    ]
+    return list(dict.fromkeys(en_cours + sans_preuve))
+
+
+def _journaliser_corrections(dossier_donnees: Path, rapport: dict[str, Any], horodatage: str) -> None:
+    """Historique des corrections de règlement (``corrections.json``), le plus récent en premier."""
+    if not rapport.get("corrections"):
+        return
+    chemin = dossier_donnees / "corrections.json"
+    historique: list[dict] = lire_json(chemin, [])
+    nouvelles = [{**c, "corrige_le": horodatage} for c in rapport["corrections"]]
+    ecrire_json(chemin, (nouvelles + historique)[:500])
+
+
+def _resume_reverif(rapport: dict[str, Any]) -> dict[str, Any]:
+    return {k: rapport.get(k, 0) for k in ("verifies", "confirmes", "corriges", "introuvables")}
+
+
 def executer_cycle(dossier_donnees: Path, *, envoyer_pushover: bool = True) -> dict[str, Any]:
     t0 = time.monotonic()
     dossier_donnees.mkdir(parents=True, exist_ok=True)
@@ -89,11 +123,7 @@ def executer_cycle(dossier_donnees: Path, *, envoyer_pushover: bool = True) -> d
     # Lit les paris existants dès le début pour identifier les grilles Winamax à régler
     chemin_paris = dossier_donnees / "paris_papier.json"
     existants: list[dict] = lire_json(chemin_paris, [])
-    pool_ids_wina = [
-        int(p["pool_id"])
-        for p in existants
-        if p.get("statut") == "en_cours" and p.get("type_pari") == "grille_winamax" and p.get("pool_id")
-    ]
+    pool_ids_wina = _pools_winamax_a_lire(existants)
 
     # 1. Collecte parallèle de toutes les sources (chacune avec son propre client HTTP thread-safe)
     taches = {
@@ -177,6 +207,15 @@ def executer_cycle(dossier_donnees: Path, *, envoyer_pushover: bool = True) -> d
         http=HttpClient(timeout=10.0),
     )
 
+    # 5b. Re-vérification des paris réglés sans preuve (ancien moteur) : preuve + correction tracée
+    tous_paris, rapport_reverif = resultats.reverifier_paris(
+        tous_paris,
+        fdj_terminees=(contexte.get("fdj") or {}).get("terminees") or [],
+        winamax_terminees=(contexte.get("winamax") or {}).get("grilles_terminees") or [],
+        http=HttpClient(timeout=10.0),
+    )
+    _journaliser_corrections(dossier_donnees, rapport_reverif, maintenant_iso)
+
     # 6. Bilans statistiques & persistance
     bilan = calculer_bilans(tous_paris)
     duree_tot = round(time.monotonic() - t0, 2)
@@ -192,6 +231,7 @@ def executer_cycle(dossier_donnees: Path, *, envoyer_pushover: bool = True) -> d
         "nb_opportunites_cycle": len(opportunites_cycle),
         "nb_nouveaux_paris": nb_nouveaux,
         "nb_paris_regles": nb_regles,
+        "reverification": _resume_reverif(rapport_reverif),
         "alertes": alertes_stats,
         "sources": sante_sources,
     }
@@ -215,19 +255,50 @@ def executer_reglement_seul(dossier_donnees: Path) -> dict[str, Any]:
     chemin_paris = dossier_donnees / "paris_papier.json"
     existants: list[dict] = lire_json(chemin_paris, [])
     fdj = fdj_grilles.collecter(HttpClient(timeout=12.0))
-    pool_ids_wina = [
-        int(p["pool_id"])
-        for p in existants
-        if p.get("statut") == "en_cours" and p.get("type_pari") == "grille_winamax" and p.get("pool_id")
-    ]
-    wina_terminees = winamax.lire_grilles_terminees(pool_ids_wina)
+    wina_terminees = winamax.lire_grilles_terminees(_pools_winamax_a_lire(existants))
     tous_paris, nb_regles = resultats.regler_paris(
         existants,
         fdj_terminees=fdj.get("terminees") or [],
         winamax_terminees=wina_terminees,
         http=HttpClient(timeout=10.0),
     )
+    tous_paris, rapport_reverif = resultats.reverifier_paris(
+        tous_paris,
+        fdj_terminees=fdj.get("terminees") or [],
+        winamax_terminees=wina_terminees,
+        http=HttpClient(timeout=10.0),
+    )
+    _journaliser_corrections(dossier_donnees, rapport_reverif, datetime.now(timezone.utc).isoformat(timespec="seconds"))
     bilan = calculer_bilans(tous_paris)
     ecrire_json(chemin_paris, tous_paris)
     ecrire_json(dossier_donnees / "bilan.json", bilan)
-    return {"nb_regles": nb_regles, "bilan": bilan}
+    return {"nb_regles": nb_regles, "reverification": rapport_reverif, "bilan": bilan}
+
+
+def verifier_resultats(dossier_donnees: Path, *, corriger: bool = False, jours: float = 30.0) -> dict[str, Any]:
+    """Audit complet : revérifie TOUS les paris réglés contre les sources officielles.
+
+    Sans ``corriger`` : rapport seulement (aucune écriture). Avec : applique preuves et corrections.
+    """
+    chemin_paris = dossier_donnees / "paris_papier.json"
+    existants: list[dict] = lire_json(chemin_paris, [])
+    fdj = fdj_grilles.collecter(HttpClient(timeout=12.0))
+    pools = [int(p["pool_id"]) for p in existants if p.get("type_pari") == "grille_winamax" and p.get("pool_id")]
+    try:
+        wina_terminees = winamax.lire_grilles_terminees(list(dict.fromkeys(pools))[-12:])
+    except Exception:  # noqa: BLE001
+        wina_terminees = []
+    tous_paris, rapport = resultats.reverifier_paris(
+        existants,
+        fdj_terminees=fdj.get("terminees") or [],
+        winamax_terminees=wina_terminees,
+        http=HttpClient(timeout=12.0),
+        fenetre_jours=jours,
+        max_paris=100000,
+        forcer=True,
+    )
+    if corriger:
+        _journaliser_corrections(dossier_donnees, rapport, datetime.now(timezone.utc).isoformat(timespec="seconds"))
+        ecrire_json(chemin_paris, tous_paris)
+        ecrire_json(dossier_donnees / "bilan.json", calculer_bilans(tous_paris))
+    return rapport

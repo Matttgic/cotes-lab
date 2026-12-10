@@ -38,12 +38,34 @@ python -m lab cycle --donnees donnees --sans-pushover
 # Régler uniquement les paris papier en cours
 python -m lab regler --donnees donnees
 
+# Auditer tous les paris réglés contre les sources officielles (rapport seul)
+python -m lab verifier --donnees donnees
+# … puis appliquer preuves et corrections (journalisées dans donnees/corrections.json)
+python -m lab verifier --donnees donnees --corriger
+
 # Construire le tableau de bord statique GitHub Pages
 python -m lab site --donnees donnees --sortie site
 
 # Afficher le bilan JSON
 python -m lab bilan --donnees donnees
 ```
+
+---
+
+## Vérification des résultats
+
+Chaque pari réglé garde sa **preuve** (`resultat`) : source, lien, score, détail.
+
+| Type de pari | Source |
+|---|---|
+| Grilles Loto Foot | FDJ (résultats officiels) |
+| Grilles Winamax | Winamax (bonnes réponses + rangs payés) |
+| Turf | PMU (rapports définitifs + arrivée et partants) |
+| Football, basket, hockey, tennis, props NBA | ESPN, puis LiveScore en secours |
+
+Garde-fous : un match n'est réglé que **terminé** (prolongation en cours exclue) ; équipes de jeunes (U19…), féminines et réserves jamais confondues avec l'équipe première ; homonymes de ville (Manchester United/City, Inter/AC Milan, Paris SG/Paris FC…) rejetés ; non-partant PMU remboursé.
+
+À chaque cycle, les paris réglés sans preuve (10 derniers jours) sont relus. Un écart corrige le pari et laisse une trace `correction` (ancien → nouveau statut), visible dans le Journal et la page Collecteurs.
 
 ---
 
