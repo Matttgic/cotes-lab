@@ -5,6 +5,8 @@ déploiement GitHub Pages (``site.yml``) sans installer ``requests`` ni ``curl_c
 """
 from __future__ import annotations
 
+from .libelles import enrichir_libelles
+
 from typing import Any
 
 
@@ -750,6 +752,11 @@ def enrichir_pari(pari: dict) -> dict:
             f"Opportunité d'ingénierie (Combo Booster / Freebet haute cote / Outright Polymarket) estimée à {ev_txt} d'EV."
         )
         p["comment_jouer"] = f"Reproduire l'assemblage {p.get('selection')} sur {bk} en vérifiant les paliers de bonus."
+
+    try:
+        enrichir_libelles(p)
+    except Exception:  # noqa: BLE001 - un libellé raté ne doit jamais casser le site
+        pass
 
     comp = p.get("comparaison_books") or []
     if isinstance(comp, list) and len(comp) >= 2 and p.get("comment_jouer"):

@@ -1,4 +1,4 @@
-"""Point d'entrée CLI : ``python -m lab cycle|regler|site|bilan``."""
+"""Point d'entrée CLI : ``python -m lab cycle|regler|verifier|site|bilan``."""
 from __future__ import annotations
 
 import argparse
@@ -23,6 +23,11 @@ def main(argv: list[str] | None = None) -> int:
     p_reg = sub.add_parser("regler", help="Règle uniquement les paris papier en cours")
     p_reg.add_argument("--donnees", default="donnees", help="Dossier de stockage JSON")
 
+    p_verif = sub.add_parser("verifier", help="Audite tous les paris réglés contre les sources officielles")
+    p_verif.add_argument("--donnees", default="donnees", help="Dossier de stockage JSON")
+    p_verif.add_argument("--jours", type=float, default=30.0, help="Fenêtre d'audit en jours (défaut 30)")
+    p_verif.add_argument("--corriger", action="store_true", help="Écrit les preuves et corrige les règlements erronés")
+
     p_site = sub.add_parser("site", help="Génère le tableau de bord HTML statique")
     p_site.add_argument("--donnees", default="donnees", help="Dossier de données")
     p_site.add_argument("--sortie", default="site", help="Dossier de sortie GitHub Pages")
@@ -46,6 +51,18 @@ def main(argv: list[str] | None = None) -> int:
         from .pipeline import executer_reglement_seul
         res = executer_reglement_seul(Path(args.donnees))
         print(f"Règlement terminé : {res['nb_regles']} paris réglés.")
+        return 0
+    if args.cmd == "verifier":
+        from .pipeline import verifier_resultats
+        rap = verifier_resultats(Path(args.donnees), corriger=args.corriger, jours=args.jours)
+        print(
+            f"Audit : {rap['verifies']} paris vérifiés, {rap['confirmes']} confirmés, "
+            f"{rap['corriges']} erronés, {rap['introuvables']} sans source exploitable."
+        )
+        for c in rap["corrections"]:
+            print(f"  ✗ {c['evenement']} ({c['score']}) · {c['libelle']} : {c['avant']} → {c['apres']} · {c.get('url') or c.get('source')}")
+        if rap["corrections"] and not args.corriger:
+            print("Relancer avec --corriger pour appliquer les corrections.")
         return 0
     if args.cmd == "site":
         out = construire_site(Path(args.donnees), Path(args.sortie))

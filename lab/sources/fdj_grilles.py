@@ -28,7 +28,11 @@ def extraire_grilles_html(page_html: str) -> list[dict[str, Any]]:
     m = _RE_STATE.search(page_html or "")
     if not m:
         return []
-    brut = html.unescape(m.group(1).replace("&q;", '"'))
+    # Encodage « TransferState » Angular : &q; " · &s; ' · &l; < · &g; > · &a; & (en dernier)
+    brut = (
+        m.group(1).replace("&q;", '"').replace("&s;", "'").replace("&l;", "<").replace("&g;", ">").replace("&a;", "&")
+    )
+    brut = html.unescape(brut)
     try:
         doc = json.loads(brut)
     except ValueError:
