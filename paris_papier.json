@@ -402,10 +402,20 @@
   "cote_juste": 3.28,
   "ev": 0.1569,
   "mise": 5.76,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -5.76,
   "detecte_le": "2026-12-10T15:20:43+00:00",
-  "note": "Chute R1 7.6->3.8 (x2.00) | GrossePrise=False | T--1m | Harville Placé=56.9%"
+  "note": "Chute R1 7.6->3.8 (x2.00) | GrossePrise=False | T--1m | Harville Placé=56.9%",
+  "resultat": {
+   "source": "PMU (rapports définitifs)",
+   "url": "https://www.pmu.fr/turf/10122026/R1/C5/",
+   "api": "https://online.turfinfo.api.pmu.fr/rest/client/61/programme/10122026/R1/C5/rapports-definitifs?specialisation=INTERNET",
+   "evenement": "R1C5 VINCENNES (FRA)",
+   "detail": "Arrivée officielle : 14-2-15-4-7 · Rapports Simple Gagnant (pour 1 €) : n°14 : 29,90 €",
+   "score": "n°11 MOJI DE VANDEL non classé",
+   "verifie_le": "2026-12-10T15:30:04+00:00"
+  },
+  "regle_le": "2026-12-10T15:30:04+00:00"
  },
  {
   "id": "mutualise_fdj|wina|7004298|2211211",
