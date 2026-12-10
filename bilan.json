@@ -1,11 +1,11 @@
 {
  "global": {
-  "nb_paris": 864,
+  "nb_paris": 866,
   "nb_regles": 688,
-  "nb_en_cours": 176,
+  "nb_en_cours": 178,
   "mises_totales": 2470.79,
-  "gain_net": -625.19,
-  "roi": -0.253
+  "gain_net": -650.34,
+  "roi": -0.2632
  },
  "strategies": [
   {
@@ -2415,15 +2415,15 @@
    "categorie": "Mutualisé",
    "description": "Surcotes Betfair Exchange WIN (toutes réunions, ≥ 250 €) et chutes tardives R1–R5 (≤ 15 min avant départ).",
    "limitation_anj": "Nulle (jeu mutualisé)",
-   "nb_paris": 96,
+   "nb_paris": 97,
    "nb_regles": 96,
    "nb_decides": 96,
-   "nb_en_cours": 0,
+   "nb_en_cours": 1,
    "mises_totales": 763.95,
    "gain_net": 42.45,
    "bankroll_actuelle": 1042.45,
    "roi": 0.0556,
-   "ev_moyenne": 0.307,
+   "ev_moyenne": 0.3176,
    "gagnes_reels": 27,
    "gagnes_attendus": 31.17,
    "brier_score": 0.2034,
@@ -2926,15 +2926,15 @@
    "categorie": "Mutualisé",
    "description": "Croisement Betfair Exchange PLACE + modèle Harville sur le Simple Placé PMU (zéro limitation, variance réduite).",
    "limitation_anj": "Nulle (jeu mutualisé)",
-   "nb_paris": 59,
+   "nb_paris": 60,
    "nb_regles": 59,
    "nb_decides": 59,
-   "nb_en_cours": 0,
+   "nb_en_cours": 1,
    "mises_totales": 457.42,
    "gain_net": -162.77,
    "bankroll_actuelle": 837.23,
    "roi": -0.3558,
-   "ev_moyenne": 0.2045,
+   "ev_moyenne": 0.2054,
    "gagnes_reels": 20,
    "gagnes_attendus": 28.3,
    "brier_score": 0.2639,
@@ -3257,15 +3257,15 @@
    "nb_decides": 4,
    "nb_en_cours": 0,
    "mises_totales": 73.85,
-   "gain_net": -23.5,
-   "bankroll_actuelle": 976.5,
-   "roi": -0.3182,
+   "gain_net": -48.65,
+   "bankroll_actuelle": 951.35,
+   "roi": -0.6588,
    "ev_moyenne": 0.0872,
-   "gagnes_reels": 2,
+   "gagnes_reels": 1,
    "gagnes_attendus": 2.76,
-   "brier_score": 0.2616,
-   "z_score": -0.82,
-   "p_value": 0.4113,
+   "brier_score": 0.3869,
+   "z_score": -1.7,
+   "p_value": 0.089,
    "clv_moyenne": null,
    "nb_clv": 0,
    "statut": "En collecte",
@@ -3277,23 +3277,23 @@
     },
     {
      "t": "2026-12-09T15:28",
-     "bankroll": 1007.31,
-     "profit_cumule": 7.31
+     "bankroll": 982.16,
+     "profit_cumule": -17.84
     },
     {
      "t": "2026-12-09T16:38",
-     "bankroll": 987.5,
-     "profit_cumule": -12.5
+     "bankroll": 962.35,
+     "profit_cumule": -37.65
     },
     {
      "t": "2026-12-09T20:24",
-     "bankroll": 967.25,
-     "profit_cumule": -32.75
+     "bankroll": 942.1,
+     "profit_cumule": -57.9
     },
     {
      "t": "2026-12-09T21:52",
-     "bankroll": 976.5,
-     "profit_cumule": -23.5
+     "bankroll": 951.35,
+     "profit_cumule": -48.65
     }
    ]
   },

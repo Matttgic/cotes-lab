@@ -1,5 +1,83 @@
 [
  {
+  "id": "mutualise_pmu_place|10122026|R3C5|6|SP",
+  "strategie": "mutualise_pmu_place",
+  "sous_signal": "betfair_exchange",
+  "type_pari": "pmu_turf",
+  "sport": "hippisme",
+  "ligue": "CHANTILLY (FRA)",
+  "match_nom": "R3C5 CHANTILLY - GALLERIE CERFS",
+  "domicile": "CHANTILLY",
+  "exterieur": "GALLERIE CERFS",
+  "debut": "2026-12-10T13:21:00+00:00",
+  "bookmaker": "PMU Turf",
+  "marche": "SIMPLE_PLACE",
+  "periode": "COURSE",
+  "ligne": null,
+  "issue": "6",
+  "selection": "#6 KARKHOV (Simple Placé · Top 3)",
+  "date_pmu": "10122026",
+  "reunion": 3,
+  "course": 5,
+  "cheval_num": 6,
+  "places_payees": 3,
+  "cote": 2.5,
+  "cote_win_pmu": 11.0,
+  "cote_ref": 15.0,
+  "ratio_chute": 1.36,
+  "grosse_prise": false,
+  "minutes_avant_depart": 6.0,
+  "p_place_harville": 0.3354,
+  "proba_juste": 0.50463,
+  "cote_juste": 1.98,
+  "ev": 0.2616,
+  "mise": 11.68,
+  "statut": "en_cours",
+  "profit": null,
+  "detecte_le": "2026-12-10T13:15:01+00:00",
+  "note": "Betfair WIN->Harville Placé 1.98 (liq 3 408 €) (WIN BF 6.50 vs PMU 11.00) | Harville PMU=33.5%",
+  "betfair_cote": 1.98,
+  "betfair_matched": 3408.0
+ },
+ {
+  "id": "mutualise_pmu_turf|10122026|R3C6|4|SG",
+  "strategie": "mutualise_pmu_turf",
+  "sous_signal": "betfair_exchange",
+  "type_pari": "pmu_turf",
+  "sport": "hippisme",
+  "ligue": "CHANTILLY (FRA)",
+  "match_nom": "R3C6 CHANTILLY - GALLERIE PSYCHE",
+  "domicile": "CHANTILLY",
+  "exterieur": "GALLERIE PSYCHE",
+  "debut": "2026-12-10T13:47:00+00:00",
+  "bookmaker": "PMU Turf",
+  "marche": "SIMPLE_GAGNANT",
+  "periode": "COURSE",
+  "ligne": null,
+  "issue": "4",
+  "selection": "#4 OLAF (Simple Gagnant)",
+  "date_pmu": "10122026",
+  "reunion": 3,
+  "course": 6,
+  "cheval_num": 4,
+  "cote": 8.7,
+  "cote_ref": 9.7,
+  "ratio_chute": 1.11,
+  "grosse_prise": false,
+  "minutes_avant_depart": 32.0,
+  "p_place_harville": 0.2793,
+  "proba_juste": 0.26846,
+  "cote_juste": 3.72,
+  "ev": 1.3356,
+  "mise": 12.66,
+  "statut": "en_cours",
+  "profit": null,
+  "detecte_le": "2026-12-10T13:15:00+00:00",
+  "note": "Betfair Exchange 3.72 (liq 402 €) vs PMU 8.7 | Harville Placé=27.9%",
+  "betfair_cote": 3.72,
+  "betfair_matched": 402.0
+ },
+ {
   "id": "mutualise_fdj|Loto Foot 7|153|22122N1",
   "strategie": "mutualise_fdj",
   "type_pari": "grille_fdj",
@@ -23066,7 +23144,16 @@
   "detecte_le": "2026-12-09T17:43:47+00:00",
   "note": "Chute Simple Placé R4 WIN 13.0->8.0 (x1.62) | Placé est ~2.58 | T-4m | Harville PMU=32.6%",
   "cote_cloture": 3.5,
-  "regle_le": "2026-12-09T18:07:00+00:00"
+  "regle_le": "2026-12-09T18:07:00+00:00",
+  "resultat": {
+   "source": "PMU (rapports définitifs)",
+   "url": "https://www.pmu.fr/turf/09122026/R4/C5/",
+   "api": "https://online.turfinfo.api.pmu.fr/rest/client/61/programme/09122026/R4/C5/rapports-definitifs?specialisation=INTERNET",
+   "evenement": "R4C5 LYON LA SOIE (FRA)",
+   "score": "n°11 KARTER LEWIS 3e",
+   "detail": "Arrivée officielle : 8-9-11-10-3 · Rapports Simple Placé (pour 1 €) : n°9 : 2,80 €, n°11 : 3,50 €, n°8 : 5,50 €",
+   "verifie_le": "2026-12-10T13:15:01+00:00"
+  }
  },
  {
   "id": "mutualise_fdj|Loto Foot 8|171|122122N1",
@@ -23266,7 +23353,16 @@
   "detecte_le": "2026-12-09T17:34:32+00:00",
   "note": "P/Q=3.43x | Couverture Pin=6/8 | Pactole=150,000€ | H-0.1h",
   "bonnes_reponses": 5,
-  "regle_le": "2026-12-09T22:15:56+00:00"
+  "regle_le": "2026-12-09T22:15:56+00:00",
+  "resultat": {
+   "source": "FDJ (résultats officiels)",
+   "url": "https://www.pointdevente.parionssport.fdj.fr/grilles/resultats",
+   "api": "https://www.pointdevente.parionssport.fdj.fr/grilles/resultats",
+   "evenement": "Loto Foot 8 n°171",
+   "score": "5/8 bons pronostics",
+   "detail": "Résultats : 1-2-2-N-2-1-N-2 · Rangs payés : 8 bons : 5 599,00 €, 7 bons : 362,70 € · Lens–Bodø/Glimt 1 ✓ · Stuttgart–Lille 2 ✓ · Liverpool–FC Porto 2 ✓ · Betis Séville–Como 1907 N ✗ · Slo.Bratislava–Shakht.Donetsk 2 ✓ · Dortmund–Inter Milan 1 ✗ · PSV Eindhoven–Atl. Madrid N ✓ · Arsenal–Real Madrid 2 ✗",
+   "verifie_le": "2026-12-10T13:15:01+00:00"
+  }
  },
  {
   "id": "mutualise_pmu_turf|09122026|R5C3|4|SG",
@@ -23305,7 +23401,16 @@
   "note": "Betfair Exchange 6.33 (liq 124 702 €) vs PMU 8.6 | Harville Placé=30.7%",
   "betfair_cote": 6.33,
   "betfair_matched": 124703.0,
-  "regle_le": "2026-12-09T17:48:31+00:00"
+  "regle_le": "2026-12-09T17:48:31+00:00",
+  "resultat": {
+   "source": "PMU (rapports définitifs)",
+   "url": "https://www.pmu.fr/turf/09122026/R5/C3/",
+   "api": "https://online.turfinfo.api.pmu.fr/rest/client/61/programme/09122026/R5/C3/rapports-definitifs?specialisation=INTERNET",
+   "evenement": "R5C3 KEMPTON PARK (GBR)",
+   "score": "n°4 DOUBLE TIME 3e",
+   "detail": "Arrivée officielle : 10-5-4-8-9 · Rapports Simple Gagnant (pour 1 €) : n°10 : 22,10 €",
+   "verifie_le": "2026-12-10T13:15:01+00:00"
+  }
  },
  {
   "id": "mutualise_fdj|wina|7004295|1222N12",
@@ -23497,7 +23602,16 @@
   "detecte_le": "2026-12-09T17:25:14+00:00",
   "note": "P/Q=12.93x | Pin=7/7 | 79 grilles pub. | Garanti=12,500€ | H-2.6h",
   "bonnes_reponses": 4,
-  "regle_le": "2026-12-09T22:01:55+00:00"
+  "regle_le": "2026-12-09T22:01:55+00:00",
+  "resultat": {
+   "source": "Winamax (pool clôturé)",
+   "url": "https://www.winamax.fr/paris-sportifs",
+   "api": "winamax getPool 7004295",
+   "evenement": "Winamax Grille 7 n°4295",
+   "score": "4/7 bons pronostics",
+   "detail": "Résultats : 2-1-2-2-N-1-N · Rangs payés : 7 bons : 8 503,50 €, 6 bons : 202,46 € · Arsenal–Real Madrid 2 ✗ · Borussia Dortmund–Inter Milan 1 ✗ · Liverpool–FC Porto 2 ✓ · VfB Stuttgart–Lille 2 ✓ · PSV Eindhoven–Atletico Madrid N ✓ · Lens–Bodø/Glimt 1 ✓ · LASK–Fenerbahce N ✗",
+   "verifie_le": "2026-12-10T13:15:01+00:00"
+  }
  },
  {
   "id": "mutualise_fdj|wina|7004296|1111121",
@@ -23726,7 +23840,16 @@
   "note": "Betfair Exchange 5.54 (liq 9 602 €) vs PMU 9.3 | Harville Placé=34.7%",
   "betfair_cote": 5.54,
   "betfair_matched": 9603.0,
-  "regle_le": "2026-12-09T18:16:23+00:00"
+  "regle_le": "2026-12-09T18:16:23+00:00",
+  "resultat": {
+   "source": "PMU (rapports définitifs)",
+   "url": "https://www.pmu.fr/turf/09122026/R5/C4/",
+   "api": "https://online.turfinfo.api.pmu.fr/rest/client/61/programme/09122026/R5/C4/rapports-definitifs?specialisation=INTERNET",
+   "evenement": "R5C4 KEMPTON PARK (GBR)",
+   "score": "n°4 DEFENCEOFTHEREALM 6e",
+   "detail": "Arrivée officielle : 2-9-3-6-8 · Rapports Simple Gagnant (pour 1 €) : n°2 : 2,70 €",
+   "verifie_le": "2026-12-10T13:15:01+00:00"
+  }
  },
  {
   "id": "mutualise_pmu_turf|09122026|R4C4|5|SG",
@@ -23763,7 +23886,16 @@
   "profit": -2.47,
   "detecte_le": "2026-12-09T17:15:52+00:00",
   "note": "Chute R4 8.7->5.2 (x1.67) | GrossePrise=False | T-1m | Harville Placé=45.8%",
-  "regle_le": "2026-12-09T17:34:33+00:00"
+  "regle_le": "2026-12-09T17:34:33+00:00",
+  "resultat": {
+   "source": "PMU (rapports définitifs)",
+   "url": "https://www.pmu.fr/turf/09122026/R4/C4/",
+   "api": "https://online.turfinfo.api.pmu.fr/rest/client/61/programme/09122026/R4/C4/rapports-definitifs?specialisation=INTERNET",
+   "evenement": "R4C4 LYON LA SOIE (FRA)",
+   "score": "n°5 IN THE SUMMERTIME 7e",
+   "detail": "Arrivée officielle : 8-6-10-3-16 · Rapports Simple Gagnant (pour 1 €) : n°8 : 14,90 €",
+   "verifie_le": "2026-12-10T13:15:01+00:00"
+  }
  },
  {
   "id": "mutualise_pmu_turf|09122026|R5C3|7|SG",
@@ -23800,7 +23932,16 @@
   "profit": -6.38,
   "detecte_le": "2026-12-09T17:15:52+00:00",
   "note": "Chute R5 23.0->3.8 (x6.05) | GrossePrise=False | T-14m | Harville Placé=54.2%",
-  "regle_le": "2026-12-09T17:48:31+00:00"
+  "regle_le": "2026-12-09T17:48:31+00:00",
+  "resultat": {
+   "source": "PMU (rapports définitifs)",
+   "url": "https://www.pmu.fr/turf/09122026/R5/C3/",
+   "api": "https://online.turfinfo.api.pmu.fr/rest/client/61/programme/09122026/R5/C3/rapports-definitifs?specialisation=INTERNET",
+   "evenement": "R5C3 KEMPTON PARK (GBR)",
+   "detail": "Arrivée officielle : 10-5-4-8-9 · Rapports Simple Gagnant (pour 1 €) : n°10 : 22,10 €",
+   "score": "n°7 MISS CHESTER non classé",
+   "verifie_le": "2026-12-10T13:15:01+00:00"
+  }
  },
  {
   "id": "mutualise_pmu_turf|09122026|R5C4|9|SG",
@@ -23839,7 +23980,16 @@
   "note": "Betfair Exchange 3.82 (liq 9 370 €) vs PMU 4.7 | Harville Placé=58.7%",
   "betfair_cote": 3.82,
   "betfair_matched": 9370.0,
-  "regle_le": "2026-12-09T18:16:23+00:00"
+  "regle_le": "2026-12-09T18:16:23+00:00",
+  "resultat": {
+   "source": "PMU (rapports définitifs)",
+   "url": "https://www.pmu.fr/turf/09122026/R5/C4/",
+   "api": "https://online.turfinfo.api.pmu.fr/rest/client/61/programme/09122026/R5/C4/rapports-definitifs?specialisation=INTERNET",
+   "evenement": "R5C4 KEMPTON PARK (GBR)",
+   "score": "n°9 QUORUM 2e",
+   "detail": "Arrivée officielle : 2-9-3-6-8 · Rapports Simple Gagnant (pour 1 €) : n°2 : 2,70 €",
+   "verifie_le": "2026-12-10T13:15:01+00:00"
+  }
  },
  {
   "id": "mutualise_pmu_place|09122026|R4C4|5|SP",
@@ -23878,7 +24028,16 @@
   "profit": -6.86,
   "detecte_le": "2026-12-09T17:15:52+00:00",
   "note": "Chute Simple Placé R4 WIN 8.7->5.2 (x1.67) | Placé est ~1.84 | T-1m | Harville PMU=45.8%",
-  "regle_le": "2026-12-09T17:34:33+00:00"
+  "regle_le": "2026-12-09T17:34:33+00:00",
+  "resultat": {
+   "source": "PMU (rapports définitifs)",
+   "url": "https://www.pmu.fr/turf/09122026/R4/C4/",
+   "api": "https://online.turfinfo.api.pmu.fr/rest/client/61/programme/09122026/R4/C4/rapports-definitifs?specialisation=INTERNET",
+   "evenement": "R4C4 LYON LA SOIE (FRA)",
+   "score": "n°5 IN THE SUMMERTIME 7e",
+   "detail": "Arrivée officielle : 8-6-10-3-16 · Rapports Simple Placé (pour 1 €) : n°6 : 2,90 €, n°8 : 4,20 €, n°10 : 8,80 €",
+   "verifie_le": "2026-12-10T13:15:01+00:00"
+  }
  },
  {
   "id": "mutualise_pmu_place|09122026|R5C3|7|SP",
@@ -23917,7 +24076,16 @@
   "profit": -8.66,
   "detecte_le": "2026-12-09T17:15:52+00:00",
   "note": "Chute Simple Placé R5 WIN 23.0->3.8 (x6.05) | Placé est ~1.55 | T-14m | Harville PMU=54.2%",
-  "regle_le": "2026-12-09T17:48:31+00:00"
+  "regle_le": "2026-12-09T17:48:31+00:00",
+  "resultat": {
+   "source": "PMU (rapports définitifs)",
+   "url": "https://www.pmu.fr/turf/09122026/R5/C3/",
+   "api": "https://online.turfinfo.api.pmu.fr/rest/client/61/programme/09122026/R5/C3/rapports-definitifs?specialisation=INTERNET",
+   "evenement": "R5C3 KEMPTON PARK (GBR)",
+   "detail": "Arrivée officielle : 10-5-4-8-9 · Rapports Simple Placé (pour 1 €) : n°4 : 1,90 €, n°5 : 3,00 €, n°10 : 5,80 €",
+   "score": "n°7 MISS CHESTER non classé",
+   "verifie_le": "2026-12-10T13:15:01+00:00"
+  }
  },
  {
   "id": "mutualise_pmu_place|09122026|R5C4|3|SP",
@@ -23959,7 +24127,16 @@
   "betfair_cote": 3.99,
   "betfair_matched": 806.0,
   "cote_cloture": 2.7,
-  "regle_le": "2026-12-09T18:16:23+00:00"
+  "regle_le": "2026-12-09T18:16:23+00:00",
+  "resultat": {
+   "source": "PMU (rapports définitifs)",
+   "url": "https://www.pmu.fr/turf/09122026/R5/C4/",
+   "api": "https://online.turfinfo.api.pmu.fr/rest/client/61/programme/09122026/R5/C4/rapports-definitifs?specialisation=INTERNET",
+   "evenement": "R5C4 KEMPTON PARK (GBR)",
+   "score": "n°3 DANCING GOLD 3e",
+   "detail": "Arrivée officielle : 2-9-3-6-8 · Rapports Simple Placé (pour 1 €) : n°2 : 1,20 €, n°9 : 1,30 €, n°3 : 2,70 €",
+   "verifie_le": "2026-12-10T13:15:01+00:00"
+  }
  },
  {
   "id": "mutualise_pmu_place|09122026|R5C4|4|SP",
@@ -24000,7 +24177,16 @@
   "note": "Betfair PLACE 1.76 (liq 806 €) vs PMU Placé ~2.67 | Harville PMU=31.4%",
   "betfair_cote": 1.76,
   "betfair_matched": 806.0,
-  "regle_le": "2026-12-09T18:16:23+00:00"
+  "regle_le": "2026-12-09T18:16:23+00:00",
+  "resultat": {
+   "source": "PMU (rapports définitifs)",
+   "url": "https://www.pmu.fr/turf/09122026/R5/C4/",
+   "api": "https://online.turfinfo.api.pmu.fr/rest/client/61/programme/09122026/R5/C4/rapports-definitifs?specialisation=INTERNET",
+   "evenement": "R5C4 KEMPTON PARK (GBR)",
+   "score": "n°4 DEFENCEOFTHEREALM 6e",
+   "detail": "Arrivée officielle : 2-9-3-6-8 · Rapports Simple Placé (pour 1 €) : n°2 : 1,20 €, n°9 : 1,30 €, n°3 : 2,70 €",
+   "verifie_le": "2026-12-10T13:15:01+00:00"
+  }
  },
  {
   "id": "mutualise_pmu_place|09122026|R5C4|6|SP",
@@ -24041,7 +24227,16 @@
   "note": "Betfair PLACE 3.42 (liq 806 €) vs PMU Placé ~4.28 | Harville PMU=19.6%",
   "betfair_cote": 3.42,
   "betfair_matched": 806.0,
-  "regle_le": "2026-12-09T18:16:23+00:00"
+  "regle_le": "2026-12-09T18:16:23+00:00",
+  "resultat": {
+   "source": "PMU (rapports définitifs)",
+   "url": "https://www.pmu.fr/turf/09122026/R5/C4/",
+   "api": "https://online.turfinfo.api.pmu.fr/rest/client/61/programme/09122026/R5/C4/rapports-definitifs?specialisation=INTERNET",
+   "evenement": "R5C4 KEMPTON PARK (GBR)",
+   "score": "n°6 KOMNENOS 4e",
+   "detail": "Arrivée officielle : 2-9-3-6-8 · Rapports Simple Placé (pour 1 €) : n°2 : 1,20 €, n°9 : 1,30 €, n°3 : 2,70 €",
+   "verifie_le": "2026-12-10T13:15:01+00:00"
+  }
  },
  {
   "id": "mutualise_pmu_turf|09122026|R4C4|7|SG",
@@ -24078,7 +24273,16 @@
   "profit": -9.36,
   "detecte_le": "2026-12-09T17:11:10+00:00",
   "note": "Chute R4 3.5->2.5 (x1.40) | GrossePrise=False | T-6m | Harville Placé=70.8%",
-  "regle_le": "2026-12-09T17:34:33+00:00"
+  "regle_le": "2026-12-09T17:34:33+00:00",
+  "resultat": {
+   "source": "PMU (rapports définitifs)",
+   "url": "https://www.pmu.fr/turf/09122026/R4/C4/",
+   "api": "https://online.turfinfo.api.pmu.fr/rest/client/61/programme/09122026/R4/C4/rapports-definitifs?specialisation=INTERNET",
+   "evenement": "R4C4 LYON LA SOIE (FRA)",
+   "detail": "Arrivée officielle : 8-6-10-3-16 · Rapports Simple Gagnant (pour 1 €) : n°8 : 14,90 €",
+   "score": "n°7 INDY PIQUENARD non classé",
+   "verifie_le": "2026-12-10T13:15:01+00:00"
+  }
  },
  {
   "id": "mutualise_pmu_place|09122026|R5C3|1|SP",
@@ -24119,7 +24323,16 @@
   "note": "Betfair PLACE 2.00 (liq 1 166 €) vs PMU Placé ~2.53 | Harville PMU=33.1%",
   "betfair_cote": 2.0,
   "betfair_matched": 1167.0,
-  "regle_le": "2026-12-09T17:48:31+00:00"
+  "regle_le": "2026-12-09T17:48:31+00:00",
+  "resultat": {
+   "source": "PMU (rapports définitifs)",
+   "url": "https://www.pmu.fr/turf/09122026/R5/C3/",
+   "api": "https://online.turfinfo.api.pmu.fr/rest/client/61/programme/09122026/R5/C3/rapports-definitifs?specialisation=INTERNET",
+   "evenement": "R5C3 KEMPTON PARK (GBR)",
+   "score": "n°1 SUPERSTORM 7e",
+   "detail": "Arrivée officielle : 10-5-4-8-9 · Rapports Simple Placé (pour 1 €) : n°4 : 1,90 €, n°5 : 3,00 €, n°10 : 5,80 €",
+   "verifie_le": "2026-12-10T13:15:01+00:00"
+  }
  },
  {
   "id": "mutualise_pmu_place|09122026|R5C3|8|SP",
@@ -24160,7 +24373,16 @@
   "note": "Betfair PLACE 3.43 (liq 1 166 €) vs PMU Placé ~3.93 | Harville PMU=21.4%",
   "betfair_cote": 3.43,
   "betfair_matched": 1167.0,
-  "regle_le": "2026-12-09T17:48:31+00:00"
+  "regle_le": "2026-12-09T17:48:31+00:00",
+  "resultat": {
+   "source": "PMU (rapports définitifs)",
+   "url": "https://www.pmu.fr/turf/09122026/R5/C3/",
+   "api": "https://online.turfinfo.api.pmu.fr/rest/client/61/programme/09122026/R5/C3/rapports-definitifs?specialisation=INTERNET",
+   "evenement": "R5C3 KEMPTON PARK (GBR)",
+   "score": "n°8 LOVELY JUBLY 4e",
+   "detail": "Arrivée officielle : 10-5-4-8-9 · Rapports Simple Placé (pour 1 €) : n°4 : 1,90 €, n°5 : 3,00 €, n°10 : 5,80 €",
+   "verifie_le": "2026-12-10T13:15:01+00:00"
+  }
  },
  {
   "id": "mutualise_pmu_place|09122026|R5C3|9|SP",
@@ -24201,7 +24423,16 @@
   "note": "Betfair PLACE 2.00 (liq 1 166 €) vs PMU Placé ~2.56 | Harville PMU=32.8%",
   "betfair_cote": 2.0,
   "betfair_matched": 1167.0,
-  "regle_le": "2026-12-09T17:48:31+00:00"
+  "regle_le": "2026-12-09T17:48:31+00:00",
+  "resultat": {
+   "source": "PMU (rapports définitifs)",
+   "url": "https://www.pmu.fr/turf/09122026/R5/C3/",
+   "api": "https://online.turfinfo.api.pmu.fr/rest/client/61/programme/09122026/R5/C3/rapports-definitifs?specialisation=INTERNET",
+   "evenement": "R5C3 KEMPTON PARK (GBR)",
+   "score": "n°9 MBAPPE 5e",
+   "detail": "Arrivée officielle : 10-5-4-8-9 · Rapports Simple Placé (pour 1 €) : n°4 : 1,90 €, n°5 : 3,00 €, n°10 : 5,80 €",
+   "verifie_le": "2026-12-10T13:15:01+00:00"
+  }
  },
  {
   "id": "mutualise_pmu_turf|09122026|R5C3|1|SG",
@@ -24240,7 +24471,16 @@
   "note": "Betfair Exchange 4.24 (liq 17 562 €) vs PMU 6.2 | Harville Placé=38.1%",
   "betfair_cote": 4.24,
   "betfair_matched": 17562.0,
-  "regle_le": "2026-12-09T17:48:31+00:00"
+  "regle_le": "2026-12-09T17:48:31+00:00",
+  "resultat": {
+   "source": "PMU (rapports définitifs)",
+   "url": "https://www.pmu.fr/turf/09122026/R5/C3/",
+   "api": "https://online.turfinfo.api.pmu.fr/rest/client/61/programme/09122026/R5/C3/rapports-definitifs?specialisation=INTERNET",
+   "evenement": "R5C3 KEMPTON PARK (GBR)",
+   "score": "n°1 SUPERSTORM 7e",
+   "detail": "Arrivée officielle : 10-5-4-8-9 · Rapports Simple Gagnant (pour 1 €) : n°10 : 22,10 €",
+   "verifie_le": "2026-12-10T13:15:01+00:00"
+  }
  },
  {
   "id": "mutualise_pmu_turf|09122026|R5C3|9|SG",
@@ -24279,7 +24519,16 @@
   "note": "Betfair Exchange 4.84 (liq 17 562 €) vs PMU 6.6 | Harville Placé=36.4%",
   "betfair_cote": 4.84,
   "betfair_matched": 17562.0,
-  "regle_le": "2026-12-09T17:48:31+00:00"
+  "regle_le": "2026-12-09T17:48:31+00:00",
+  "resultat": {
+   "source": "PMU (rapports définitifs)",
+   "url": "https://www.pmu.fr/turf/09122026/R5/C3/",
+   "api": "https://online.turfinfo.api.pmu.fr/rest/client/61/programme/09122026/R5/C3/rapports-definitifs?specialisation=INTERNET",
+   "evenement": "R5C3 KEMPTON PARK (GBR)",
+   "score": "n°9 MBAPPE 5e",
+   "detail": "Arrivée officielle : 10-5-4-8-9 · Rapports Simple Gagnant (pour 1 €) : n°10 : 22,10 €",
+   "verifie_le": "2026-12-10T13:15:01+00:00"
+  }
  },
  {
   "id": "mutualise_pmu_place|09122026|R5C3|4|SP",
@@ -24321,7 +24570,16 @@
   "betfair_cote": 2.95,
   "betfair_matched": 594.0,
   "cote_cloture": 1.9,
-  "regle_le": "2026-12-09T17:48:31+00:00"
+  "regle_le": "2026-12-09T17:48:31+00:00",
+  "resultat": {
+   "source": "PMU (rapports définitifs)",
+   "url": "https://www.pmu.fr/turf/09122026/R5/C3/",
+   "api": "https://online.turfinfo.api.pmu.fr/rest/client/61/programme/09122026/R5/C3/rapports-definitifs?specialisation=INTERNET",
+   "evenement": "R5C3 KEMPTON PARK (GBR)",
+   "score": "n°4 DOUBLE TIME 3e",
+   "detail": "Arrivée officielle : 10-5-4-8-9 · Rapports Simple Placé (pour 1 €) : n°4 : 1,90 €, n°5 : 3,00 €, n°10 : 5,80 €",
+   "verifie_le": "2026-12-10T13:15:01+00:00"
+  }
  },
  {
   "id": "mutualise_pmu_place|09122026|R5C3|12|SP",
@@ -24362,7 +24620,16 @@
   "note": "Betfair PLACE 3.50 (liq 594 €) vs PMU Placé ~4.50 | Harville PMU=18.7%",
   "betfair_cote": 3.5,
   "betfair_matched": 594.0,
-  "regle_le": "2026-12-09T17:48:31+00:00"
+  "regle_le": "2026-12-09T17:48:31+00:00",
+  "resultat": {
+   "source": "PMU (rapports définitifs)",
+   "url": "https://www.pmu.fr/turf/09122026/R5/C3/",
+   "api": "https://online.turfinfo.api.pmu.fr/rest/client/61/programme/09122026/R5/C3/rapports-definitifs?specialisation=INTERNET",
+   "evenement": "R5C3 KEMPTON PARK (GBR)",
+   "score": "n°12 MOORETOWN LAD 6e",
+   "detail": "Arrivée officielle : 10-5-4-8-9 · Rapports Simple Placé (pour 1 €) : n°4 : 1,90 €, n°5 : 3,00 €, n°10 : 5,80 €",
+   "verifie_le": "2026-12-10T13:15:01+00:00"
+  }
  },
  {
   "id": "mutualise_pmu_turf|09122026|R4C3|7|SG",
@@ -24399,7 +24666,16 @@
   "profit": -7.87,
   "detecte_le": "2026-12-09T16:43:09+00:00",
   "note": "Chute R4 4.8->3.2 (x1.50) | GrossePrise=False | T-0m | Harville Placé=61.7%",
-  "regle_le": "2026-12-09T17:01:53+00:00"
+  "regle_le": "2026-12-09T17:01:53+00:00",
+  "resultat": {
+   "source": "PMU (rapports définitifs)",
+   "url": "https://www.pmu.fr/turf/09122026/R4/C3/",
+   "api": "https://online.turfinfo.api.pmu.fr/rest/client/61/programme/09122026/R4/C3/rapports-definitifs?specialisation=INTERNET",
+   "evenement": "R4C3 LYON LA SOIE (FRA)",
+   "score": "n°7 JACO LE GRAND 2e",
+   "detail": "Arrivée officielle : 3-7-2-1-5 · Rapports Simple Gagnant (pour 1 €) : n°3 : 5,30 €",
+   "verifie_le": "2026-12-10T13:15:01+00:00"
+  }
  },
  {
   "id": "mutualise_fdj|wina|7004296|22N1121",
@@ -24812,7 +25088,16 @@
   "profit": -4.72,
   "detecte_le": "2026-12-09T15:56:47+00:00",
   "note": "Chute R4 3.2->2.5 (x1.28) | GrossePrise=False | T-12m | Harville Placé=70.5%",
-  "regle_le": "2026-12-09T16:20:07+00:00"
+  "regle_le": "2026-12-09T16:20:07+00:00",
+  "resultat": {
+   "source": "PMU (rapports définitifs)",
+   "url": "https://www.pmu.fr/turf/09122026/R4/C2/",
+   "api": "https://online.turfinfo.api.pmu.fr/rest/client/61/programme/09122026/R4/C2/rapports-definitifs?specialisation=INTERNET",
+   "evenement": "R4C2 LYON LA SOIE (FRA)",
+   "detail": "Arrivée officielle : 1-3-9-7-8 · Rapports Simple Gagnant (pour 1 €) : n°1 : 9,40 €",
+   "score": "n°6 MALCKO DE MARSAC non classé",
+   "verifie_le": "2026-12-10T13:15:01+00:00"
+  }
  },
  {
   "id": "mutualise_pmu_turf|09122026|R1C6|2|SG",
@@ -24849,7 +25134,16 @@
   "profit": -2.8,
   "detecte_le": "2026-12-09T15:47:20+00:00",
   "note": "Chute R1 7.4->4.3 (x1.72) | GrossePrise=False | T-5m | Harville Placé=62.5%",
-  "regle_le": "2026-12-09T16:06:06+00:00"
+  "regle_le": "2026-12-09T16:06:06+00:00",
+  "resultat": {
+   "source": "PMU (rapports définitifs)",
+   "url": "https://www.pmu.fr/turf/09122026/R1/C6/",
+   "api": "https://online.turfinfo.api.pmu.fr/rest/client/61/programme/09122026/R1/C6/rapports-definitifs?specialisation=INTERNET",
+   "evenement": "R1C6 VINCENNES (FRA)",
+   "score": "n°2 KEPHYR D'ESTE 2e",
+   "detail": "Arrivée officielle : 6-2-8-3-4 · Rapports Simple Gagnant (pour 1 €) : n°6 : 1,80 €",
+   "verifie_le": "2026-12-10T13:15:01+00:00"
+  }
  },
  {
   "id": "derives_modeles|pinnacle|1641916486|TENNIS_TIEBREAK|MATCH|None|YES",
@@ -24876,7 +25170,20 @@
   "profit": -19.81,
   "detecte_le": "2026-12-09T15:47:20+00:00",
   "note": "Markov Tennis (sA=0.699, sB=0.677)",
-  "regle_le": "2026-12-09T16:38:35+00:00"
+  "regle_le": "2026-12-09T16:38:35+00:00",
+  "resultat": {
+   "source": "ESPN",
+   "url": "https://www.espn.com/tennis/scoreboard/tournament/_/eventId/865-2026/competitionType/1",
+   "api": "https://site.api.espn.com/apis/site/v2/sports/tennis/atp/scoreboard?dates=20261209",
+   "competition": "Next Gen ATP Finals",
+   "evenement": "Rei Sakamoto – Jan Kumstat",
+   "debut_source": "2026-12-09T15:45Z",
+   "statut_source": "STATUS_FINAL",
+   "inverse": false,
+   "score": "0-3 en sets",
+   "detail": "Jeux : 1-4 1-4 1-4 · aucun tie-break",
+   "verifie_le": "2026-12-10T13:15:01+00:00"
+  }
  },
  {
   "id": "mutualise_pmu_place|09122026|R2C8|11|SP",
@@ -24915,7 +25222,16 @@
   "profit": -6.17,
   "detecte_le": "2026-12-09T14:55:53+00:00",
   "note": "Chute Simple Placé R2 WIN 9.1->5.9 (x1.54) | Placé est ~2.09 | T-1m | Harville PMU=40.2%",
-  "regle_le": "2026-12-09T15:19:32+00:00"
+  "regle_le": "2026-12-09T15:19:32+00:00",
+  "resultat": {
+   "source": "PMU (rapports définitifs)",
+   "url": "https://www.pmu.fr/turf/09122026/R2/C8/",
+   "api": "https://online.turfinfo.api.pmu.fr/rest/client/61/programme/09122026/R2/C8/rapports-definitifs?specialisation=INTERNET",
+   "evenement": "R2C8 PAU (FRA)",
+   "score": "n°11 PACHA DES BEAUX 11e",
+   "detail": "Arrivée officielle : 3-6-4-10-2 · Rapports Simple Placé (pour 1 €) : n°3 : 1,70 €, n°6 : 2,20 €, n°4 : 2,60 €",
+   "verifie_le": "2026-12-10T13:15:01+00:00"
+  }
  },
  {
   "id": "mutualise_fdj|Loto Foot 8|171|1221N2N1",
@@ -25115,7 +25431,16 @@
   "detecte_le": "2026-12-09T14:51:13+00:00",
   "note": "P/Q=13.58x | Couverture Pin=6/8 | Pactole=150,000€ | H-2.8h",
   "bonnes_reponses": 4,
-  "regle_le": "2026-12-09T22:15:56+00:00"
+  "regle_le": "2026-12-09T22:15:56+00:00",
+  "resultat": {
+   "source": "FDJ (résultats officiels)",
+   "url": "https://www.pointdevente.parionssport.fdj.fr/grilles/resultats",
+   "api": "https://www.pointdevente.parionssport.fdj.fr/grilles/resultats",
+   "evenement": "Loto Foot 8 n°171",
+   "score": "4/8 bons pronostics",
+   "detail": "Résultats : 1-2-2-N-2-1-N-2 · Rangs payés : 8 bons : 5 599,00 €, 7 bons : 362,70 € · Lens–Bodø/Glimt 1 ✓ · Stuttgart–Lille 2 ✓ · Liverpool–FC Porto 2 ✓ · Betis Séville–Como 1907 N ✗ · Slo.Bratislava–Shakht.Donetsk 2 ✗ · Dortmund–Inter Milan 1 ✗ · PSV Eindhoven–Atl. Madrid N ✓ · Arsenal–Real Madrid 2 ✗",
+   "verifie_le": "2026-12-10T13:15:01+00:00"
+  }
  },
  {
   "id": "mutualise_pmu_turf|09122026|R2C8|3|SG",
@@ -25153,7 +25478,16 @@
   "detecte_le": "2026-12-09T14:51:13+00:00",
   "note": "Chute R2 5.2->3.8 (x1.37) | GrossePrise=False | T-6m | Harville Placé=54.7%",
   "cote_cloture": 4.2,
-  "regle_le": "2026-12-09T15:19:32+00:00"
+  "regle_le": "2026-12-09T15:19:32+00:00",
+  "resultat": {
+   "source": "PMU (rapports définitifs)",
+   "url": "https://www.pmu.fr/turf/09122026/R2/C8/",
+   "api": "https://online.turfinfo.api.pmu.fr/rest/client/61/programme/09122026/R2/C8/rapports-definitifs?specialisation=INTERNET",
+   "evenement": "R2C8 PAU (FRA)",
+   "score": "n°3 EH MAN 1er",
+   "detail": "Arrivée officielle : 3-6-4-10-2 · Rapports Simple Gagnant (pour 1 €) : n°3 : 4,20 €",
+   "verifie_le": "2026-12-10T13:15:01+00:00"
+  }
  },
  {
   "id": "mutualise_pmu_place|09122026|R1C4|10|SP",
@@ -25192,7 +25526,16 @@
   "profit": -5.18,
   "detecte_le": "2026-12-09T14:41:53+00:00",
   "note": "Chute Simple Placé R1 WIN 13.0->7.4 (x1.76) | Placé est ~2.30 | T--2m | Harville PMU=36.5%",
-  "regle_le": "2026-12-09T14:51:14+00:00"
+  "regle_le": "2026-12-09T14:51:14+00:00",
+  "resultat": {
+   "source": "PMU (rapports définitifs)",
+   "url": "https://www.pmu.fr/turf/09122026/R1/C4/",
+   "api": "https://online.turfinfo.api.pmu.fr/rest/client/61/programme/09122026/R1/C4/rapports-definitifs?specialisation=INTERNET",
+   "evenement": "R1C4 VINCENNES (FRA)",
+   "detail": "Arrivée officielle : 7-13-6-11-8 · Rapports Simple Placé (pour 1 €) : n°7 : 1,70 €, n°13 : 2,50 €, n°6 : 2,90 €",
+   "score": "n°10 NASH DE VANDEL non classé",
+   "verifie_le": "2026-12-10T13:15:01+00:00"
+  }
  },
  {
   "id": "mutualise_fdj|Loto Foot 7|153|2N222N1",
@@ -25410,7 +25753,16 @@
   "profit": -3.79,
   "detecte_le": "2026-12-09T14:32:40+00:00",
   "note": "Chute R1 5.2->3.7 (x1.41) | GrossePrise=False | T-8m | Harville Placé=58.8%",
-  "regle_le": "2026-12-09T14:51:14+00:00"
+  "regle_le": "2026-12-09T14:51:14+00:00",
+  "resultat": {
+   "source": "PMU (rapports définitifs)",
+   "url": "https://www.pmu.fr/turf/09122026/R1/C4/",
+   "api": "https://online.turfinfo.api.pmu.fr/rest/client/61/programme/09122026/R1/C4/rapports-definitifs?specialisation=INTERNET",
+   "evenement": "R1C4 VINCENNES (FRA)",
+   "detail": "Arrivée officielle : 7-13-6-11-8 · Rapports Simple Gagnant (pour 1 €) : n°7 : 3,50 €",
+   "score": "n°3 NOPUS ONE non classé",
+   "verifie_le": "2026-12-10T13:15:01+00:00"
+  }
  },
  {
   "id": "mutualise_fdj|wina|7004295|1222N11",
@@ -25602,7 +25954,16 @@
   "detecte_le": "2026-12-09T14:28:03+00:00",
   "note": "P/Q=14.33x | Pin=7/7 | 64 grilles pub. | Garanti=12,500€ | H-5.5h",
   "bonnes_reponses": 4,
-  "regle_le": "2026-12-09T22:01:55+00:00"
+  "regle_le": "2026-12-09T22:01:55+00:00",
+  "resultat": {
+   "source": "Winamax (pool clôturé)",
+   "url": "https://www.winamax.fr/paris-sportifs",
+   "api": "winamax getPool 7004295",
+   "evenement": "Winamax Grille 7 n°4295",
+   "score": "4/7 bons pronostics",
+   "detail": "Résultats : 2-1-2-2-N-1-N · Rangs payés : 7 bons : 8 503,50 €, 6 bons : 202,46 € · Arsenal–Real Madrid 2 ✗ · Borussia Dortmund–Inter Milan 1 ✗ · Liverpool–FC Porto 2 ✓ · VfB Stuttgart–Lille 2 ✓ · PSV Eindhoven–Atletico Madrid N ✓ · Lens–Bodø/Glimt 1 ✓ · LASK–Fenerbahce N ✗",
+   "verifie_le": "2026-12-10T13:15:01+00:00"
+  }
  },
  {
   "id": "mutualise_pmu_turf|09122026|R2C7|5|SG",
@@ -25641,7 +26002,16 @@
   "note": "Betfair Exchange 2.36 (liq 583 €) vs PMU 3.1 | Harville Placé=68.5%",
   "betfair_cote": 2.36,
   "betfair_matched": 583.0,
-  "regle_le": "2026-12-09T14:41:54+00:00"
+  "regle_le": "2026-12-09T14:41:54+00:00",
+  "resultat": {
+   "source": "PMU (rapports définitifs)",
+   "url": "https://www.pmu.fr/turf/09122026/R2/C7/",
+   "api": "https://online.turfinfo.api.pmu.fr/rest/client/61/programme/09122026/R2/C7/rapports-definitifs?specialisation=INTERNET",
+   "evenement": "R2C7 PAU (FRA)",
+   "score": "n°5 LEOPARD DU BERLAIS 8e",
+   "detail": "Arrivée officielle : 1-9-7-3-6 · Rapports Simple Gagnant (pour 1 €) : n°1 : 5,60 €",
+   "verifie_le": "2026-12-10T13:15:01+00:00"
+  }
  },
  {
   "id": "mutualise_fdj|wina|7004295|1222212",
@@ -25833,7 +26203,16 @@
   "detecte_le": "2026-12-09T14:14:03+00:00",
   "note": "P/Q=11.77x | Pin=7/7 | 63 grilles pub. | Garanti=12,500€ | H-5.8h",
   "bonnes_reponses": 3,
-  "regle_le": "2026-12-09T22:01:55+00:00"
+  "regle_le": "2026-12-09T22:01:55+00:00",
+  "resultat": {
+   "source": "Winamax (pool clôturé)",
+   "url": "https://www.winamax.fr/paris-sportifs",
+   "api": "winamax getPool 7004295",
+   "evenement": "Winamax Grille 7 n°4295",
+   "score": "3/7 bons pronostics",
+   "detail": "Résultats : 2-1-2-2-N-1-N · Rangs payés : 7 bons : 8 503,50 €, 6 bons : 202,46 € · Arsenal–Real Madrid 2 ✗ · Borussia Dortmund–Inter Milan 1 ✗ · Liverpool–FC Porto 2 ✓ · VfB Stuttgart–Lille 2 ✓ · PSV Eindhoven–Atletico Madrid N ✗ · Lens–Bodø/Glimt 1 ✓ · LASK–Fenerbahce N ✗",
+   "verifie_le": "2026-12-10T13:15:01+00:00"
+  }
  },
  {
   "id": "mutualise_fdj|wina|7004295|122221N",
@@ -26025,7 +26404,16 @@
   "detecte_le": "2026-12-09T14:14:03+00:00",
   "note": "P/Q=11.00x | Pin=7/7 | 63 grilles pub. | Garanti=12,500€ | H-5.8h",
   "bonnes_reponses": 4,
-  "regle_le": "2026-12-09T22:01:55+00:00"
+  "regle_le": "2026-12-09T22:01:55+00:00",
+  "resultat": {
+   "source": "Winamax (pool clôturé)",
+   "url": "https://www.winamax.fr/paris-sportifs",
+   "api": "winamax getPool 7004295",
+   "evenement": "Winamax Grille 7 n°4295",
+   "score": "4/7 bons pronostics",
+   "detail": "Résultats : 2-1-2-2-N-1-N · Rangs payés : 7 bons : 8 503,50 €, 6 bons : 202,46 € · Arsenal–Real Madrid 2 ✗ · Borussia Dortmund–Inter Milan 1 ✗ · Liverpool–FC Porto 2 ✓ · VfB Stuttgart–Lille 2 ✓ · PSV Eindhoven–Atletico Madrid N ✗ · Lens–Bodø/Glimt 1 ✓ · LASK–Fenerbahce N ✓",
+   "verifie_le": "2026-12-10T13:15:01+00:00"
+  }
  },
  {
   "id": "mutualise_pmu_place|09122026|R2C6|4|SP",
@@ -26064,7 +26452,16 @@
   "profit": -3.66,
   "detecte_le": "2026-12-09T13:41:34+00:00",
   "note": "Chute Simple Placé R2 WIN 10.0->6.8 (x1.47) | Placé est ~3.14 | T-6m | Harville PMU=26.8%",
-  "regle_le": "2026-12-09T14:04:44+00:00"
+  "regle_le": "2026-12-09T14:04:44+00:00",
+  "resultat": {
+   "source": "PMU (rapports définitifs)",
+   "url": "https://www.pmu.fr/turf/09122026/R2/C6/",
+   "api": "https://online.turfinfo.api.pmu.fr/rest/client/61/programme/09122026/R2/C6/rapports-definitifs?specialisation=INTERNET",
+   "evenement": "R2C6 PAU (FRA)",
+   "score": "n°4 KINGS DECREE 4e",
+   "detail": "Arrivée officielle : 7-3-2-4-6 · Rapports Simple Placé (pour 1 €) : n°3 : 2,30 €, n°7 : 6,60 €",
+   "verifie_le": "2026-12-10T13:15:01+00:00"
+  }
  },
  {
   "id": "mutualise_pmu_turf|09122026|R2C6|2|SG",
@@ -26103,7 +26500,16 @@
   "note": "Betfair Exchange 3.78 (liq 379 €) vs PMU 5.0 | Harville Placé=34.7%",
   "betfair_cote": 3.78,
   "betfair_matched": 380.0,
-  "regle_le": "2026-12-09T14:04:44+00:00"
+  "regle_le": "2026-12-09T14:04:44+00:00",
+  "resultat": {
+   "source": "PMU (rapports définitifs)",
+   "url": "https://www.pmu.fr/turf/09122026/R2/C6/",
+   "api": "https://online.turfinfo.api.pmu.fr/rest/client/61/programme/09122026/R2/C6/rapports-definitifs?specialisation=INTERNET",
+   "evenement": "R2C6 PAU (FRA)",
+   "score": "n°2 MUSTANG DE JADE 3e",
+   "detail": "Arrivée officielle : 7-3-2-4-6 · Rapports Simple Gagnant (pour 1 €) : n°7 : 22,60 €",
+   "verifie_le": "2026-12-10T13:15:01+00:00"
+  }
  },
  {
   "id": "mutualise_fdj|Loto Foot 8|171|1222N221",
@@ -26303,7 +26709,16 @@
   "detecte_le": "2026-12-09T13:27:40+00:00",
   "note": "P/Q=10.56x | Couverture Pin=6/8 | Pactole=150,000€ | H-4.2h",
   "bonnes_reponses": 3,
-  "regle_le": "2026-12-09T22:15:56+00:00"
+  "regle_le": "2026-12-09T22:15:56+00:00",
+  "resultat": {
+   "source": "FDJ (résultats officiels)",
+   "url": "https://www.pointdevente.parionssport.fdj.fr/grilles/resultats",
+   "api": "https://www.pointdevente.parionssport.fdj.fr/grilles/resultats",
+   "evenement": "Loto Foot 8 n°171",
+   "score": "3/8 bons pronostics",
+   "detail": "Résultats : 1-2-2-N-2-1-N-2 · Rangs payés : 8 bons : 5 599,00 €, 7 bons : 362,70 € · Lens–Bodø/Glimt 1 ✓ · Stuttgart–Lille 2 ✓ · Liverpool–FC Porto 2 ✓ · Betis Séville–Como 1907 N ✗ · Slo.Bratislava–Shakht.Donetsk 2 ✗ · Dortmund–Inter Milan 1 ✗ · PSV Eindhoven–Atl. Madrid N ✗ · Arsenal–Real Madrid 2 ✗",
+   "verifie_le": "2026-12-10T13:15:01+00:00"
+  }
  },
  {
   "id": "mutualise_fdj|Loto Foot 8|171|122NN221",
@@ -26503,7 +26918,16 @@
   "detecte_le": "2026-12-09T13:27:40+00:00",
   "note": "P/Q=10.56x | Couverture Pin=6/8 | Pactole=150,000€ | H-4.2h",
   "bonnes_reponses": 4,
-  "regle_le": "2026-12-09T22:15:56+00:00"
+  "regle_le": "2026-12-09T22:15:56+00:00",
+  "resultat": {
+   "source": "FDJ (résultats officiels)",
+   "url": "https://www.pointdevente.parionssport.fdj.fr/grilles/resultats",
+   "api": "https://www.pointdevente.parionssport.fdj.fr/grilles/resultats",
+   "evenement": "Loto Foot 8 n°171",
+   "score": "4/8 bons pronostics",
+   "detail": "Résultats : 1-2-2-N-2-1-N-2 · Rangs payés : 8 bons : 5 599,00 €, 7 bons : 362,70 € · Lens–Bodø/Glimt 1 ✓ · Stuttgart–Lille 2 ✓ · Liverpool–FC Porto 2 ✓ · Betis Séville–Como 1907 N ✓ · Slo.Bratislava–Shakht.Donetsk 2 ✗ · Dortmund–Inter Milan 1 ✗ · PSV Eindhoven–Atl. Madrid N ✗ · Arsenal–Real Madrid 2 ✗",
+   "verifie_le": "2026-12-10T13:15:01+00:00"
+  }
  },
  {
   "id": "mutualise_pmu_turf|09122026|R2C5|5|SG",
@@ -26543,7 +26967,16 @@
   "betfair_cote": 2.62,
   "betfair_matched": 404.0,
   "cote_cloture": 2.9,
-  "regle_le": "2026-12-09T13:32:09+00:00"
+  "regle_le": "2026-12-09T13:32:09+00:00",
+  "resultat": {
+   "source": "PMU (rapports définitifs)",
+   "url": "https://www.pmu.fr/turf/09122026/R2/C5/",
+   "api": "https://online.turfinfo.api.pmu.fr/rest/client/61/programme/09122026/R2/C5/rapports-definitifs?specialisation=INTERNET",
+   "evenement": "R2C5 PAU (FRA)",
+   "score": "n°5 KANDY PARK 1er",
+   "detail": "Arrivée officielle : 5-3-7-8-1 · Rapports Simple Gagnant (pour 1 €) : n°5 : 2,90 €",
+   "verifie_le": "2026-12-10T13:15:01+00:00"
+  }
  },
  {
   "id": "derives_modeles|pinnacle|1641916487|TENNIS_TIEBREAK|MATCH|None|NO",
@@ -26566,11 +26999,32 @@
   "cote_juste": 1.332,
   "ev": 0.0585,
   "mise": 17.84,
-  "statut": "gagne",
-  "profit": 7.31,
+  "statut": "perdu",
+  "profit": -17.84,
   "detecte_le": "2026-12-09T13:09:07+00:00",
   "note": "Markov Tennis (sA=0.581, sB=0.514)",
-  "regle_le": "2026-12-09T15:28:42+00:00"
+  "regle_le": "2026-12-09T15:28:42+00:00",
+  "resultat": {
+   "source": "ESPN",
+   "url": "https://www.espn.com/tennis/scoreboard/tournament/_/eventId/865-2026/competitionType/1",
+   "api": "https://site.api.espn.com/apis/site/v2/sports/tennis/atp/scoreboard?dates=20261209",
+   "competition": "Next Gen ATP Finals",
+   "evenement": "Moise Kouame – Pierluigi Basile",
+   "debut_source": "2026-12-09T13:10Z",
+   "statut_source": "STATUS_FINAL",
+   "inverse": false,
+   "score": "3-2 en sets",
+   "detail": "Jeux : 2-4 2-4 4-1 4-3(11-9) 4-3(9-7) · 2 tie-breaks",
+   "verifie_le": "2026-12-10T13:15:01+00:00"
+  },
+  "correction": {
+   "ancien_statut": "gagne",
+   "ancien_profit": 7.31,
+   "nouveau_statut": "perdu",
+   "nouveau_profit": -17.84,
+   "corrige_le": "2026-12-10T13:15:01+00:00",
+   "motif": "Re-vérification multi-sources : ESPN"
+  }
  },
  {
   "id": "mutualise_pmu_turf|09122026|R2C5|4|SG",
@@ -26607,7 +27061,16 @@
   "profit": -6.97,
   "detecte_le": "2026-12-09T13:04:23+00:00",
   "note": "Chute R2 4.9->3.2 (x1.53) | GrossePrise=False | T-8m | Harville Placé=68.2%",
-  "regle_le": "2026-12-09T13:32:09+00:00"
+  "regle_le": "2026-12-09T13:32:09+00:00",
+  "resultat": {
+   "source": "PMU (rapports définitifs)",
+   "url": "https://www.pmu.fr/turf/09122026/R2/C5/",
+   "api": "https://online.turfinfo.api.pmu.fr/rest/client/61/programme/09122026/R2/C5/rapports-definitifs?specialisation=INTERNET",
+   "evenement": "R2C5 PAU (FRA)",
+   "score": "n°4 JOJO LAPIN 6e",
+   "detail": "Arrivée officielle : 5-3-7-8-1 · Rapports Simple Gagnant (pour 1 €) : n°5 : 2,90 €",
+   "verifie_le": "2026-12-10T13:15:01+00:00"
+  }
  },
  {
   "id": "mutualise_fdj|Loto Foot 8|171|N2222221",
@@ -26807,7 +27270,16 @@
   "detecte_le": "2026-12-09T12:27:13+00:00",
   "note": "P/Q=3.05x | Couverture Pin=6/8 | Pactole=150,000€ | H-5.2h",
   "bonnes_reponses": 3,
-  "regle_le": "2026-12-09T22:15:56+00:00"
+  "regle_le": "2026-12-09T22:15:56+00:00",
+  "resultat": {
+   "source": "FDJ (résultats officiels)",
+   "url": "https://www.pointdevente.parionssport.fdj.fr/grilles/resultats",
+   "api": "https://www.pointdevente.parionssport.fdj.fr/grilles/resultats",
+   "evenement": "Loto Foot 8 n°171",
+   "score": "3/8 bons pronostics",
+   "detail": "Résultats : 1-2-2-N-2-1-N-2 · Rangs payés : 8 bons : 5 599,00 €, 7 bons : 362,70 € · Lens–Bodø/Glimt 1 ✗ · Stuttgart–Lille 2 ✓ · Liverpool–FC Porto 2 ✓ · Betis Séville–Como 1907 N ✗ · Slo.Bratislava–Shakht.Donetsk 2 ✓ · Dortmund–Inter Milan 1 ✗ · PSV Eindhoven–Atl. Madrid N ✗ · Arsenal–Real Madrid 2 ✗",
+   "verifie_le": "2026-12-10T13:15:01+00:00"
+  }
  },
  {
   "id": "mutualise_pmu_place|09122026|R2C4|9|SP",
@@ -26847,7 +27319,16 @@
   "detecte_le": "2026-12-09T12:22:42+00:00",
   "note": "Chute Simple Placé R2 WIN 20.0->7.1 (x2.82) | Placé est ~2.07 | T-7m | Harville PMU=40.6%",
   "cote_cloture": 2.0,
-  "regle_le": "2026-12-09T12:50:25+00:00"
+  "regle_le": "2026-12-09T12:50:25+00:00",
+  "resultat": {
+   "source": "PMU (rapports définitifs)",
+   "url": "https://www.pmu.fr/turf/09122026/R2/C4/",
+   "api": "https://online.turfinfo.api.pmu.fr/rest/client/61/programme/09122026/R2/C4/rapports-definitifs?specialisation=INTERNET",
+   "evenement": "R2C4 PAU (FRA)",
+   "score": "n°9 ISI DORA 2e",
+   "detail": "Arrivée officielle : 3-9-6-5 · Rapports Simple Placé (pour 1 €) : n°3 : 1,70 €, n°9 : 2,00 €, n°6 : 2,30 €",
+   "verifie_le": "2026-12-10T13:15:01+00:00"
+  }
  },
  {
   "id": "mutualise_fdj|Loto Foot 7|153|2N22221",
@@ -27228,7 +27709,16 @@
   "detecte_le": "2026-12-09T12:13:11+00:00",
   "note": "P/Q=10.17x | Couverture Pin=6/8 | Pactole=150,000€ | H-5.4h",
   "bonnes_reponses": 2,
-  "regle_le": "2026-12-09T22:15:56+00:00"
+  "regle_le": "2026-12-09T22:15:56+00:00",
+  "resultat": {
+   "source": "FDJ (résultats officiels)",
+   "url": "https://www.pointdevente.parionssport.fdj.fr/grilles/resultats",
+   "api": "https://www.pointdevente.parionssport.fdj.fr/grilles/resultats",
+   "evenement": "Loto Foot 8 n°171",
+   "score": "2/8 bons pronostics",
+   "detail": "Résultats : 1-2-2-N-2-1-N-2 · Rangs payés : 8 bons : 5 599,00 €, 7 bons : 362,70 € · Lens–Bodø/Glimt 1 ✗ · Stuttgart–Lille 2 ✓ · Liverpool–FC Porto 2 ✓ · Betis Séville–Como 1907 N ✗ · Slo.Bratislava–Shakht.Donetsk 2 ✗ · Dortmund–Inter Milan 1 ✗ · PSV Eindhoven–Atl. Madrid N ✗ · Arsenal–Real Madrid 2 ✗",
+   "verifie_le": "2026-12-10T13:15:01+00:00"
+  }
  },
  {
   "id": "mutualise_fdj|Loto Foot 8|171|N221N221",
@@ -27428,7 +27918,16 @@
   "detecte_le": "2026-12-09T12:13:11+00:00",
   "note": "P/Q=10.17x | Couverture Pin=6/8 | Pactole=150,000€ | H-5.4h",
   "bonnes_reponses": 2,
-  "regle_le": "2026-12-09T22:15:56+00:00"
+  "regle_le": "2026-12-09T22:15:56+00:00",
+  "resultat": {
+   "source": "FDJ (résultats officiels)",
+   "url": "https://www.pointdevente.parionssport.fdj.fr/grilles/resultats",
+   "api": "https://www.pointdevente.parionssport.fdj.fr/grilles/resultats",
+   "evenement": "Loto Foot 8 n°171",
+   "score": "2/8 bons pronostics",
+   "detail": "Résultats : 1-2-2-N-2-1-N-2 · Rangs payés : 8 bons : 5 599,00 €, 7 bons : 362,70 € · Lens–Bodø/Glimt 1 ✗ · Stuttgart–Lille 2 ✓ · Liverpool–FC Porto 2 ✓ · Betis Séville–Como 1907 N ✗ · Slo.Bratislava–Shakht.Donetsk 2 ✗ · Dortmund–Inter Milan 1 ✗ · PSV Eindhoven–Atl. Madrid N ✗ · Arsenal–Real Madrid 2 ✗",
+   "verifie_le": "2026-12-10T13:15:01+00:00"
+  }
  },
  {
   "id": "mutualise_fdj|wina|7004295|12222N1",
@@ -27620,7 +28119,16 @@
   "detecte_le": "2026-12-09T11:54:43+00:00",
   "note": "P/Q=8.10x | Pin=7/7 | 45 grilles pub. | Garanti=12,500€ | H-8.1h",
   "bonnes_reponses": 2,
-  "regle_le": "2026-12-09T22:01:55+00:00"
+  "regle_le": "2026-12-09T22:01:55+00:00",
+  "resultat": {
+   "source": "Winamax (pool clôturé)",
+   "url": "https://www.winamax.fr/paris-sportifs",
+   "api": "winamax getPool 7004295",
+   "evenement": "Winamax Grille 7 n°4295",
+   "score": "2/7 bons pronostics",
+   "detail": "Résultats : 2-1-2-2-N-1-N · Rangs payés : 7 bons : 8 503,50 €, 6 bons : 202,46 € · Arsenal–Real Madrid 2 ✗ · Borussia Dortmund–Inter Milan 1 ✗ · Liverpool–FC Porto 2 ✓ · VfB Stuttgart–Lille 2 ✓ · PSV Eindhoven–Atletico Madrid N ✗ · Lens–Bodø/Glimt 1 ✗ · LASK–Fenerbahce N ✗",
+   "verifie_le": "2026-12-10T13:15:01+00:00"
+  }
  },
  {
   "id": "mutualise_fdj|Loto Foot 8|171|N21N1221",
@@ -27820,7 +28328,16 @@
   "detecte_le": "2026-12-09T11:45:15+00:00",
   "note": "P/Q=3.39x | Couverture Pin=6/8 | Pactole=150,000€ | H-5.9h",
   "bonnes_reponses": 2,
-  "regle_le": "2026-12-09T22:15:56+00:00"
+  "regle_le": "2026-12-09T22:15:56+00:00",
+  "resultat": {
+   "source": "FDJ (résultats officiels)",
+   "url": "https://www.pointdevente.parionssport.fdj.fr/grilles/resultats",
+   "api": "https://www.pointdevente.parionssport.fdj.fr/grilles/resultats",
+   "evenement": "Loto Foot 8 n°171",
+   "score": "2/8 bons pronostics",
+   "detail": "Résultats : 1-2-2-N-2-1-N-2 · Rangs payés : 8 bons : 5 599,00 €, 7 bons : 362,70 € · Lens–Bodø/Glimt 1 ✗ · Stuttgart–Lille 2 ✓ · Liverpool–FC Porto 2 ✗ · Betis Séville–Como 1907 N ✓ · Slo.Bratislava–Shakht.Donetsk 2 ✗ · Dortmund–Inter Milan 1 ✗ · PSV Eindhoven–Atl. Madrid N ✗ · Arsenal–Real Madrid 2 ✗",
+   "verifie_le": "2026-12-10T13:15:01+00:00"
+  }
  },
  {
   "id": "mutualise_fdj|wina|7004296|21111N1",
@@ -28210,7 +28727,16 @@
   "detecte_le": "2026-12-09T11:40:26+00:00",
   "note": "P/Q=3.16x | Couverture Pin=6/8 | Pactole=150,000€ | H-6.0h",
   "bonnes_reponses": 1,
-  "regle_le": "2026-12-09T22:15:56+00:00"
+  "regle_le": "2026-12-09T22:15:56+00:00",
+  "resultat": {
+   "source": "FDJ (résultats officiels)",
+   "url": "https://www.pointdevente.parionssport.fdj.fr/grilles/resultats",
+   "api": "https://www.pointdevente.parionssport.fdj.fr/grilles/resultats",
+   "evenement": "Loto Foot 8 n°171",
+   "score": "1/8 bons pronostics",
+   "detail": "Résultats : 1-2-2-N-2-1-N-2 · Rangs payés : 8 bons : 5 599,00 €, 7 bons : 362,70 € · Lens–Bodø/Glimt 1 ✗ · Stuttgart–Lille 2 ✓ · Liverpool–FC Porto 2 ✗ · Betis Séville–Como 1907 N ✗ · Slo.Bratislava–Shakht.Donetsk 2 ✗ · Dortmund–Inter Milan 1 ✗ · PSV Eindhoven–Atl. Madrid N ✗ · Arsenal–Real Madrid 2 ✗",
+   "verifie_le": "2026-12-10T13:15:01+00:00"
+  }
  },
  {
   "id": "mutualise_fdj|Loto Foot 8|171|12111211",
@@ -28410,7 +28936,16 @@
   "detecte_le": "2026-12-09T11:40:26+00:00",
   "note": "P/Q=3.16x | Couverture Pin=6/8 | Pactole=150,000€ | H-6.0h",
   "bonnes_reponses": 2,
-  "regle_le": "2026-12-09T22:15:56+00:00"
+  "regle_le": "2026-12-09T22:15:56+00:00",
+  "resultat": {
+   "source": "FDJ (résultats officiels)",
+   "url": "https://www.pointdevente.parionssport.fdj.fr/grilles/resultats",
+   "api": "https://www.pointdevente.parionssport.fdj.fr/grilles/resultats",
+   "evenement": "Loto Foot 8 n°171",
+   "score": "2/8 bons pronostics",
+   "detail": "Résultats : 1-2-2-N-2-1-N-2 · Rangs payés : 8 bons : 5 599,00 €, 7 bons : 362,70 € · Lens–Bodø/Glimt 1 ✓ · Stuttgart–Lille 2 ✓ · Liverpool–FC Porto 2 ✗ · Betis Séville–Como 1907 N ✗ · Slo.Bratislava–Shakht.Donetsk 2 ✗ · Dortmund–Inter Milan 1 ✗ · PSV Eindhoven–Atl. Madrid N ✗ · Arsenal–Real Madrid 2 ✗",
+   "verifie_le": "2026-12-10T13:15:01+00:00"
+  }
  },
  {
   "id": "mutualise_pmu_turf|09122026|R2C3|2|SG",
@@ -28447,7 +28982,16 @@
   "profit": -3.42,
   "detecte_le": "2026-12-09T11:35:59+00:00",
   "note": "Chute R2 4.0->3.0 (x1.33) | GrossePrise=False | T-13m | Harville Placé=67.1%",
-  "regle_le": "2026-12-09T12:13:12+00:00"
+  "regle_le": "2026-12-09T12:13:12+00:00",
+  "resultat": {
+   "source": "PMU (rapports définitifs)",
+   "url": "https://www.pmu.fr/turf/09122026/R2/C3/",
+   "api": "https://online.turfinfo.api.pmu.fr/rest/client/61/programme/09122026/R2/C3/rapports-definitifs?specialisation=INTERNET",
+   "evenement": "R2C3 PAU (FRA)",
+   "score": "n°2 RISKMAN 7e",
+   "detail": "Arrivée officielle : 6-3-5-9-8 · Rapports Simple Gagnant (pour 1 €) : n°6 : 8,30 €",
+   "verifie_le": "2026-12-10T13:15:01+00:00"
+  }
  },
  {
   "id": "mutualise_fdj|Loto Foot 12|108|111112121111",
@@ -29219,7 +29763,16 @@
   "detecte_le": "2026-12-09T11:31:16+00:00",
   "note": "P/Q=8.98x | Couverture Pin=6/8 | Pactole=150,000€ | H-6.1h",
   "bonnes_reponses": 3,
-  "regle_le": "2026-12-09T22:15:56+00:00"
+  "regle_le": "2026-12-09T22:15:56+00:00",
+  "resultat": {
+   "source": "FDJ (résultats officiels)",
+   "url": "https://www.pointdevente.parionssport.fdj.fr/grilles/resultats",
+   "api": "https://www.pointdevente.parionssport.fdj.fr/grilles/resultats",
+   "evenement": "Loto Foot 8 n°171",
+   "score": "3/8 bons pronostics",
+   "detail": "Résultats : 1-2-2-N-2-1-N-2 · Rangs payés : 8 bons : 5 599,00 €, 7 bons : 362,70 € · Lens–Bodø/Glimt 1 ✓ · Stuttgart–Lille 2 ✓ · Liverpool–FC Porto 2 ✓ · Betis Séville–Como 1907 N ✗ · Slo.Bratislava–Shakht.Donetsk 2 ✗ · Dortmund–Inter Milan 1 ✗ · PSV Eindhoven–Atl. Madrid N ✗ · Arsenal–Real Madrid 2 ✗",
+   "verifie_le": "2026-12-10T13:15:01+00:00"
+  }
  },
  {
   "id": "mutualise_fdj|wina|7004297|21122N1",
@@ -29911,7 +30464,16 @@
   "note": "Betfair Exchange 5.05 (liq 758 €) vs PMU 5.7 | Harville Placé=49.2%",
   "betfair_cote": 5.05,
   "betfair_matched": 758.0,
-  "regle_le": "2026-12-09T11:03:19+00:00"
+  "regle_le": "2026-12-09T11:03:19+00:00",
+  "resultat": {
+   "source": "PMU (rapports définitifs)",
+   "url": "https://www.pmu.fr/turf/09122026/R2/C1/",
+   "api": "https://online.turfinfo.api.pmu.fr/rest/client/61/programme/09122026/R2/C1/rapports-definitifs?specialisation=INTERNET",
+   "evenement": "R2C1 PAU (FRA)",
+   "score": "n°1 NINJA D'AUBRELLE 2e",
+   "detail": "Arrivée officielle : 3-1-8-6-5 · Rapports Simple Gagnant (pour 1 €) : n°3 : 6,90 €",
+   "verifie_le": "2026-12-10T13:15:01+00:00"
+  }
  },
  {
   "id": "mutualise_fdj|Loto Foot 7|153|22222N1",
@@ -30570,7 +31132,16 @@
   "detecte_le": "2026-12-09T09:53:25+00:00",
   "note": "P/Q=22.85x | Pin=7/7 | 40 grilles pub. | Garanti=12,500€ | H-10.1h",
   "bonnes_reponses": 1,
-  "regle_le": "2026-12-09T22:01:55+00:00"
+  "regle_le": "2026-12-09T22:01:55+00:00",
+  "resultat": {
+   "source": "Winamax (pool clôturé)",
+   "url": "https://www.winamax.fr/paris-sportifs",
+   "api": "winamax getPool 7004295",
+   "evenement": "Winamax Grille 7 n°4295",
+   "score": "1/7 bons pronostics",
+   "detail": "Résultats : 2-1-2-2-N-1-N · Rangs payés : 7 bons : 8 503,50 €, 6 bons : 202,46 € · Arsenal–Real Madrid 2 ✗ · Borussia Dortmund–Inter Milan 1 ✗ · Liverpool–FC Porto 2 ✓ · VfB Stuttgart–Lille 2 ✗ · PSV Eindhoven–Atletico Madrid N ✗ · Lens–Bodø/Glimt 1 ✗ · LASK–Fenerbahce N ✗",
+   "verifie_le": "2026-12-10T13:15:01+00:00"
+  }
  },
  {
   "id": "mutualise_fdj|Loto Foot 12|108|NN1212122212",
@@ -34483,7 +35054,16 @@
   "detecte_le": "2026-12-09T08:06:41+00:00",
   "note": "P/Q=11.81x | Pin=7/7 | 39 grilles pub. | Garanti=12,500€ | H-11.9h",
   "bonnes_reponses": 3,
-  "regle_le": "2026-12-09T22:01:55+00:00"
+  "regle_le": "2026-12-09T22:01:55+00:00",
+  "resultat": {
+   "source": "Winamax (pool clôturé)",
+   "url": "https://www.winamax.fr/paris-sportifs",
+   "api": "winamax getPool 7004295",
+   "evenement": "Winamax Grille 7 n°4295",
+   "score": "3/7 bons pronostics",
+   "detail": "Résultats : 2-1-2-2-N-1-N · Rangs payés : 7 bons : 8 503,50 €, 6 bons : 202,46 € · Arsenal–Real Madrid 2 ✗ · Borussia Dortmund–Inter Milan 1 ✓ · Liverpool–FC Porto 2 ✓ · VfB Stuttgart–Lille 2 ✓ · PSV Eindhoven–Atletico Madrid N ✗ · Lens–Bodø/Glimt 1 ✗ · LASK–Fenerbahce N ✗",
+   "verifie_le": "2026-12-10T13:15:01+00:00"
+  }
  },
  {
   "id": "mutualise_fdj|Loto Foot 7|153|2222N21",
@@ -35407,7 +35987,16 @@
   "detecte_le": "2026-12-09T07:38:40+00:00",
   "note": "P/Q=3.79x | Couverture Pin=6/8 | Pactole=150,000€ | H-10.0h",
   "bonnes_reponses": 1,
-  "regle_le": "2026-12-09T22:15:56+00:00"
+  "regle_le": "2026-12-09T22:15:56+00:00",
+  "resultat": {
+   "source": "FDJ (résultats officiels)",
+   "url": "https://www.pointdevente.parionssport.fdj.fr/grilles/resultats",
+   "api": "https://www.pointdevente.parionssport.fdj.fr/grilles/resultats",
+   "evenement": "Loto Foot 8 n°171",
+   "score": "1/8 bons pronostics",
+   "detail": "Résultats : 1-2-2-N-2-1-N-2 · Rangs payés : 8 bons : 5 599,00 €, 7 bons : 362,70 € · Lens–Bodø/Glimt 1 ✓ · Stuttgart–Lille 2 ✗ · Liverpool–FC Porto 2 ✗ · Betis Séville–Como 1907 N ✗ · Slo.Bratislava–Shakht.Donetsk 2 ✗ · Dortmund–Inter Milan 1 ✗ · PSV Eindhoven–Atl. Madrid N ✗ · Arsenal–Real Madrid 2 ✗",
+   "verifie_le": "2026-12-10T13:15:01+00:00"
+  }
  },
  {
   "id": "mutualise_fdj|wina|7004295|1221121",
@@ -35599,7 +36188,16 @@
   "detecte_le": "2026-12-09T07:38:40+00:00",
   "note": "P/Q=13.80x | Pin=7/7 | 38 grilles pub. | Garanti=12,500€ | H-12.4h",
   "bonnes_reponses": 1,
-  "regle_le": "2026-12-09T22:01:55+00:00"
+  "regle_le": "2026-12-09T22:01:55+00:00",
+  "resultat": {
+   "source": "Winamax (pool clôturé)",
+   "url": "https://www.winamax.fr/paris-sportifs",
+   "api": "winamax getPool 7004295",
+   "evenement": "Winamax Grille 7 n°4295",
+   "score": "1/7 bons pronostics",
+   "detail": "Résultats : 2-1-2-2-N-1-N · Rangs payés : 7 bons : 8 503,50 €, 6 bons : 202,46 € · Arsenal–Real Madrid 2 ✗ · Borussia Dortmund–Inter Milan 1 ✗ · Liverpool–FC Porto 2 ✓ · VfB Stuttgart–Lille 2 ✗ · PSV Eindhoven–Atletico Madrid N ✗ · Lens–Bodø/Glimt 1 ✗ · LASK–Fenerbahce N ✗",
+   "verifie_le": "2026-12-10T13:15:01+00:00"
+  }
  },
  {
   "id": "mutualise_fdj|wina|7004297|21212N1",
@@ -37440,7 +38038,16 @@
   "detecte_le": "2026-12-09T05:47:16+00:00",
   "note": "P/Q=26.95x | Pin=7/7 | 33 grilles pub. | Garanti=12,500€ | H-14.2h",
   "bonnes_reponses": 3,
-  "regle_le": "2026-12-09T22:01:55+00:00"
+  "regle_le": "2026-12-09T22:01:55+00:00",
+  "resultat": {
+   "source": "Winamax (pool clôturé)",
+   "url": "https://www.winamax.fr/paris-sportifs",
+   "api": "winamax getPool 7004295",
+   "evenement": "Winamax Grille 7 n°4295",
+   "score": "3/7 bons pronostics",
+   "detail": "Résultats : 2-1-2-2-N-1-N · Rangs payés : 7 bons : 8 503,50 €, 6 bons : 202,46 € · Arsenal–Real Madrid 2 ✓ · Borussia Dortmund–Inter Milan 1 ✗ · Liverpool–FC Porto 2 ✓ · VfB Stuttgart–Lille 2 ✓ · PSV Eindhoven–Atletico Madrid N ✗ · Lens–Bodø/Glimt 1 ✗ · LASK–Fenerbahce N ✗",
+   "verifie_le": "2026-12-10T13:15:01+00:00"
+  }
  },
  {
   "id": "mutualise_fdj|Loto Foot 7|153|NN22NN1",
@@ -40098,7 +40705,16 @@
   "detecte_le": "2026-12-09T05:00:49+00:00",
   "note": "P/Q=3.30x | Couverture Pin=6/8 | Pactole=150,000€ | H-12.7h",
   "bonnes_reponses": 2,
-  "regle_le": "2026-12-09T22:15:56+00:00"
+  "regle_le": "2026-12-09T22:15:56+00:00",
+  "resultat": {
+   "source": "FDJ (résultats officiels)",
+   "url": "https://www.pointdevente.parionssport.fdj.fr/grilles/resultats",
+   "api": "https://www.pointdevente.parionssport.fdj.fr/grilles/resultats",
+   "evenement": "Loto Foot 8 n°171",
+   "score": "2/8 bons pronostics",
+   "detail": "Résultats : 1-2-2-N-2-1-N-2 · Rangs payés : 8 bons : 5 599,00 €, 7 bons : 362,70 € · Lens–Bodø/Glimt 1 ✓ · Stuttgart–Lille 2 ✓ · Liverpool–FC Porto 2 ✗ · Betis Séville–Como 1907 N ✗ · Slo.Bratislava–Shakht.Donetsk 2 ✗ · Dortmund–Inter Milan 1 ✗ · PSV Eindhoven–Atl. Madrid N ✗ · Arsenal–Real Madrid 2 ✗",
+   "verifie_le": "2026-12-10T13:15:01+00:00"
+  }
  },
  {
   "id": "mutualise_fdj|Loto Foot 12|108|2211121N2212",
@@ -40576,7 +41192,16 @@
   "detecte_le": "2026-12-09T02:49:28+00:00",
   "note": "P/Q=10.55x | Pin=7/7 | 32 grilles pub. | Garanti=12,500€ | H-17.2h",
   "bonnes_reponses": 3,
-  "regle_le": "2026-12-09T22:01:55+00:00"
+  "regle_le": "2026-12-09T22:01:55+00:00",
+  "resultat": {
+   "source": "Winamax (pool clôturé)",
+   "url": "https://www.winamax.fr/paris-sportifs",
+   "api": "winamax getPool 7004295",
+   "evenement": "Winamax Grille 7 n°4295",
+   "score": "3/7 bons pronostics",
+   "detail": "Résultats : 2-1-2-2-N-1-N · Rangs payés : 7 bons : 8 503,50 €, 6 bons : 202,46 € · Arsenal–Real Madrid 2 ✗ · Borussia Dortmund–Inter Milan 1 ✗ · Liverpool–FC Porto 2 ✓ · VfB Stuttgart–Lille 2 ✓ · PSV Eindhoven–Atletico Madrid N ✗ · Lens–Bodø/Glimt 1 ✓ · LASK–Fenerbahce N ✗",
+   "verifie_le": "2026-12-10T13:15:01+00:00"
+  }
  },
  {
   "id": "mutualise_fdj|Loto Foot 7|153|1N22NN1",
@@ -40784,7 +41409,20 @@
   "profit": -13.16,
   "detecte_le": "2026-12-09T02:12:18+00:00",
   "note": "Pause=1ère mi-temps | Score=0-1 | vs Pinnacle Live",
-  "regle_le": "2026-12-09T03:17:21+00:00"
+  "regle_le": "2026-12-09T03:17:21+00:00",
+  "resultat": {
+   "source": "ESPN",
+   "url": "https://www.espn.com/soccer/match/_/gameId/401937811/atletico-bucaramanga-america-de-cali",
+   "api": "https://site.api.espn.com/apis/site/v2/sports/soccer/all/scoreboard?dates=20261208",
+   "competition": null,
+   "evenement": "América de Cali – Atlético Bucaramanga",
+   "debut_source": "2026-12-09T01:15Z",
+   "statut_source": "STATUS_FULL_TIME",
+   "inverse": false,
+   "score": "1-2",
+   "detail": null,
+   "verifie_le": "2026-12-10T13:15:01+00:00"
+  }
  },
  {
   "id": "mutualise_fdj|Loto Foot 8|171|NN2NN221",
