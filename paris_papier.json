@@ -1841,10 +1841,24 @@
   "cote_juste": 1.649,
   "ev": 0.0492,
   "mise": 7.61,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -7.61,
   "detecte_le": "2026-12-10T18:34:00+00:00",
-  "note": "Pause=1ère mi-temps | Score=2-1 | vs Pinnacle Live"
+  "note": "Pause=1ère mi-temps | Score=2-1 | vs Pinnacle Live",
+  "resultat": {
+   "source": "ESPN",
+   "url": "https://www.espn.com/soccer/match/_/gameId/401915498/celtic-omonia-nicosia",
+   "api": "https://site.api.espn.com/apis/site/v2/sports/soccer/all/scoreboard?dates=20261210",
+   "competition": null,
+   "evenement": "Omonia Nicosia – Celtic",
+   "debut_source": "2026-12-10T17:45Z",
+   "statut_source": "STATUS_FULL_TIME",
+   "inverse": false,
+   "score": "2-3",
+   "detail": null,
+   "verifie_le": "2026-12-10T19:39:03+00:00"
+  },
+  "regle_le": "2026-12-10T19:39:03+00:00"
  },
  {
   "id": "live_pauses|pinnacle|1641197428|1ère mi-temps|HANDICAP|-0.5|EXT",
@@ -1867,10 +1881,24 @@
   "cote_juste": 1.43,
   "ev": 0.2584,
   "mise": 27.1,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "gagne",
+  "profit": 21.68,
   "detecte_le": "2026-12-10T18:34:00+00:00",
-  "note": "Pause=1ère mi-temps | Score=2-1 | vs Pinnacle Live"
+  "note": "Pause=1ère mi-temps | Score=2-1 | vs Pinnacle Live",
+  "resultat": {
+   "source": "ESPN",
+   "url": "https://www.espn.com/soccer/match/_/gameId/401915498/celtic-omonia-nicosia",
+   "api": "https://site.api.espn.com/apis/site/v2/sports/soccer/all/scoreboard?dates=20261210",
+   "competition": null,
+   "evenement": "Omonia Nicosia – Celtic",
+   "debut_source": "2026-12-10T17:45Z",
+   "statut_source": "STATUS_FULL_TIME",
+   "inverse": false,
+   "score": "2-3",
+   "detail": null,
+   "verifie_le": "2026-12-10T19:39:03+00:00"
+  },
+  "regle_le": "2026-12-10T19:39:03+00:00"
  },
  {
   "id": "props_us|basket|shamet|l||Rebounds|4.5|MOINS",
@@ -2991,7 +3019,20 @@
     "issue": "MOINS",
     "cote": 1.3,
     "proba_juste": 0.850894,
-    "ev_simple": 0.10616219999999998
+    "ev_simple": 0.10616219999999998,
+    "statut": "gagne",
+    "resultat": {
+     "source": "LiveScore",
+     "url": "https://www.livescore.com/en/football/conference-league/league-stage/fc-copenhagen-vs-lugano/1883624/",
+     "api": "https://prod-public-api.livescore.com/v1/api/app/date/soccer/20261210/0?locale=en",
+     "competition": "Conference League · League Stage",
+     "evenement": "FC Copenhagen – Lugano",
+     "debut_source": "2026-12-10T17:45:00+00:00",
+     "statut_source": "FT",
+     "inverse": false,
+     "score": "1-1",
+     "detail": "Mi-temps 1-1"
+    }
    },
    {
     "sport": "football",
@@ -3007,7 +3048,20 @@
     "issue": "PLUS",
     "cote": 2.45,
     "proba_juste": 0.426942,
-    "ev_simple": 0.04600789999999999
+    "ev_simple": 0.04600789999999999,
+    "statut": "perdu",
+    "resultat": {
+     "source": "ESPN",
+     "url": "https://www.espn.com/soccer/match/_/gameId/401915797/braga-sk-brann",
+     "api": "https://site.api.espn.com/apis/site/v2/sports/soccer/all/scoreboard?dates=20261210",
+     "competition": null,
+     "evenement": "SK Brann – Braga",
+     "debut_source": "2026-12-10T17:45Z",
+     "statut_source": "STATUS_FULL_TIME",
+     "inverse": false,
+     "score": "1-0",
+     "detail": null
+    }
    },
    {
     "sport": "football",
@@ -3039,7 +3093,20 @@
     "issue": "EXT",
     "cote": 2.28,
     "proba_juste": 0.437871,
-    "ev_simple": -0.0016541200000000922
+    "ev_simple": -0.0016541200000000922,
+    "statut": "gagne",
+    "resultat": {
+     "source": "ESPN",
+     "url": "https://www.espn.com/soccer/match/_/gameId/401915498/celtic-omonia-nicosia",
+     "api": "https://site.api.espn.com/apis/site/v2/sports/soccer/all/scoreboard?dates=20261210",
+     "competition": null,
+     "evenement": "Omonia Nicosia – Celtic",
+     "debut_source": "2026-12-10T17:45Z",
+     "statut_source": "STATUS_FULL_TIME",
+     "inverse": false,
+     "score": "2-3",
+     "detail": null
+    }
    }
   ],
   "bonus_pct": 0.1,
@@ -3049,10 +3116,19 @@
   "cote_juste": 9.86,
   "ev": 0.2699,
   "mise": 2.22,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -2.22,
   "detecte_le": "2026-12-10T17:52:11+00:00",
-  "note": "Cote brute 11.47 -> 12.52 (+10% cash)"
+  "note": "Cote brute 11.47 -> 12.52 (+10% cash)",
+  "resultat": {
+   "source": "Multi-sources (voir chaque sélection)",
+   "url": null,
+   "evenement": "Combiné 4 sélections",
+   "score": "2 gagnée(s) / 4",
+   "detail": "FC Copenhague–Lugano : gagne (1-1) · Brann–S.C. Braga : perdu (1-0) · Ballymena United–Limavady United : en attente · Omonia Nicosia–Celtic : gagne (2-3)",
+   "verifie_le": "2026-12-10T19:39:03+00:00"
+  },
+  "regle_le": "2026-12-10T19:39:03+00:00"
  },
  {
   "id": "mutualise_pmu_turf|10122026|R5C1|1|SG",
@@ -5740,8 +5816,8 @@
   "cote_juste": 2.337,
   "ev": 0.0485,
   "mise": 3.36,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -3.36,
   "detecte_le": "2026-12-10T16:37:44+00:00",
   "note": "Cote Winamax (1N2 · EP +2 inclus)=2.45 | P(victoire)=41.3% -> P(EP+2)=42.8% (+1.53 pts gratuits)",
   "comparaison_books": [
@@ -5755,7 +5831,21 @@
     "cote": 2.4,
     "ev": 0.0271
    }
-  ]
+  ],
+  "resultat": {
+   "source": "ESPN",
+   "url": "https://www.espn.com/soccer/match/_/gameId/401915495/celta-vigo-marseille",
+   "api": "https://site.api.espn.com/apis/site/v2/sports/soccer/all/scoreboard?dates=20261210",
+   "competition": null,
+   "evenement": "Marseille – Celta Vigo",
+   "debut_source": "2026-12-10T17:45Z",
+   "statut_source": "STATUS_FULL_TIME",
+   "inverse": false,
+   "score": "1-1",
+   "detail": "n'a jamais mené de 2 buts",
+   "verifie_le": "2026-12-10T19:39:03+00:00"
+  },
+  "regle_le": "2026-12-10T19:39:03+00:00"
  },
  {
   "id": "mutualise_pmu_turf|10122026|R4C3|7|SG",
