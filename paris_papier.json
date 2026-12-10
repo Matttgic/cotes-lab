@@ -1,5 +1,81 @@
 [
  {
+  "id": "live_pauses|pinnacle|1641577065|timeout|RESULTAT_1N2|None|EXT",
+  "strategie": "live_pauses",
+  "type_pari": "simple",
+  "sport": "hockey",
+  "ligue": "",
+  "match_nom": "Marlies de Toronto - Cleveland Monsters",
+  "domicile": "Marlies de Toronto",
+  "exterieur": "Cleveland Monsters",
+  "debut": "2026-12-10T00:00:00+00:00",
+  "bookmaker": "OlyBet Live",
+  "marche": "RESULTAT_1N2",
+  "periode": "TEMPS_REG",
+  "ligne": null,
+  "issue": "EXT",
+  "selection": "[PAUSE: timeout] RESULTAT_1N2 EXT ()",
+  "cote": 1.8,
+  "proba_juste": 0.69558,
+  "cote_juste": 1.438,
+  "ev": 0.252,
+  "mise": 33.29,
+  "statut": "en_cours",
+  "profit": null,
+  "detecte_le": "2026-12-10T00:45:22+00:00",
+  "note": "Pause=timeout | Score=1-2 | vs Pinnacle Live",
+  "comparaison_books": [
+   {
+    "bookmaker": "OlyBet Live",
+    "cote": 1.8,
+    "ev": 0.252
+   },
+   {
+    "bookmaker": "Vbet Live",
+    "cote": 1.73,
+    "ev": 0.2034
+   }
+  ]
+ },
+ {
+  "id": "live_pauses|pinnacle|1641577065|timeout|VAINQUEUR|None|EXT",
+  "strategie": "live_pauses",
+  "type_pari": "simple",
+  "sport": "hockey",
+  "ligue": "",
+  "match_nom": "Marlies de Toronto - Cleveland Monsters",
+  "domicile": "Marlies de Toronto",
+  "exterieur": "Cleveland Monsters",
+  "debut": "2026-12-10T00:00:00+00:00",
+  "bookmaker": "OlyBet Live",
+  "marche": "VAINQUEUR",
+  "periode": "MATCH",
+  "ligne": null,
+  "issue": "EXT",
+  "selection": "[PAUSE: timeout] VAINQUEUR EXT ()",
+  "cote": 1.47,
+  "proba_juste": 0.78235,
+  "cote_juste": 1.278,
+  "ev": 0.1501,
+  "mise": 33.29,
+  "statut": "en_cours",
+  "profit": null,
+  "detecte_le": "2026-12-10T00:45:22+00:00",
+  "note": "Pause=timeout | Score=1-2 | vs Pinnacle Live",
+  "comparaison_books": [
+   {
+    "bookmaker": "OlyBet Live",
+    "cote": 1.47,
+    "ev": 0.1501
+   },
+   {
+    "bookmaker": "Vbet Live",
+    "cote": 1.4,
+    "ev": 0.0953
+   }
+  ]
+ },
+ {
   "id": "mutualise_fdj|wina|7004296|1211221",
   "strategie": "mutualise_fdj",
   "type_pari": "grille_winamax",
