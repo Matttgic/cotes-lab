@@ -1,5 +1,43 @@
 [
  {
+  "id": "mutualise_pmu_turf|10122026|R2C7|1|SG",
+  "strategie": "mutualise_pmu_turf",
+  "sous_signal": "betfair_exchange",
+  "type_pari": "pmu_turf",
+  "sport": "hippisme",
+  "ligue": "MOULINS (FRA)",
+  "match_nom": "R2C7 MOULINS - NINCK",
+  "domicile": "MOULINS",
+  "exterieur": "NINCK",
+  "debut": "2026-12-10T13:21:00+00:00",
+  "bookmaker": "PMU Turf",
+  "marche": "SIMPLE_GAGNANT",
+  "periode": "COURSE",
+  "ligne": null,
+  "issue": "1",
+  "selection": "#1 SPES FULLKAM (Simple Gagnant)",
+  "date_pmu": "10122026",
+  "reunion": 2,
+  "course": 7,
+  "cheval_num": 1,
+  "cote": 5.5,
+  "cote_ref": 5.9,
+  "ratio_chute": 1.07,
+  "grosse_prise": false,
+  "minutes_avant_depart": 2.0,
+  "p_place_harville": 0.5199,
+  "proba_juste": 0.22472,
+  "cote_juste": 4.45,
+  "ev": 0.236,
+  "mise": 3.83,
+  "statut": "en_cours",
+  "profit": null,
+  "detecte_le": "2026-12-10T13:19:35+00:00",
+  "note": "Betfair Exchange 4.45 (liq 536 €) vs PMU 5.5 | Harville Placé=52.0%",
+  "betfair_cote": 4.45,
+  "betfair_matched": 537.0
+ },
+ {
   "id": "mutualise_pmu_place|10122026|R3C5|6|SP",
   "strategie": "mutualise_pmu_place",
   "sous_signal": "betfair_exchange",
@@ -41622,7 +41660,16 @@
   "detecte_le": "2026-12-09T02:02:58+00:00",
   "note": "P/Q=13.25x | Couverture Pin=6/8 | Pactole=150,000€ | H-15.6h",
   "bonnes_reponses": 2,
-  "regle_le": "2026-12-09T22:15:56+00:00"
+  "regle_le": "2026-12-09T22:15:56+00:00",
+  "resultat": {
+   "source": "FDJ (résultats officiels)",
+   "url": "https://www.pointdevente.parionssport.fdj.fr/grilles/resultats",
+   "api": "https://www.pointdevente.parionssport.fdj.fr/grilles/resultats",
+   "evenement": "Loto Foot 8 n°171",
+   "score": "2/8 bons pronostics",
+   "detail": "Résultats : 1-2-2-N-2-1-N-2 · Rangs payés : 8 bons : 5 599,00 €, 7 bons : 362,70 € · Lens–Bodø/Glimt 1 ✗ · Stuttgart–Lille 2 ✗ · Liverpool–FC Porto 2 ✓ · Betis Séville–Como 1907 N ✓ · Slo.Bratislava–Shakht.Donetsk 2 ✗ · Dortmund–Inter Milan 1 ✗ · PSV Eindhoven–Atl. Madrid N ✗ · Arsenal–Real Madrid 2 ✗",
+   "verifie_le": "2026-12-10T13:19:35+00:00"
+  }
  },
  {
   "id": "mutualise_fdj|Loto Foot 7|153|1NN2N11",
@@ -42385,7 +42432,20 @@
     "ev": -0.0424
    }
   ],
-  "regle_le": "2026-12-09T02:49:29+00:00"
+  "regle_le": "2026-12-09T02:49:29+00:00",
+  "resultat": {
+   "source": "ESPN",
+   "url": "https://www.espn.com/nhl/game/_/gameId/401892881/golden-knights-canadiens",
+   "api": "https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/scoreboard?dates=20261208",
+   "competition": null,
+   "evenement": "Montreal Canadiens – Vegas Golden Knights",
+   "debut_source": "2026-12-09T00:00Z",
+   "statut_source": "STATUS_FINAL",
+   "inverse": false,
+   "score": "3-5",
+   "detail": null,
+   "verifie_le": "2026-12-10T13:19:35+00:00"
+  }
  },
  {
   "id": "live_pauses|pinnacle|1641507651|timeout|VAINQUEUR|None|DOM",
@@ -42424,7 +42484,20 @@
     "ev": 0.1295
    }
   ],
-  "regle_le": "2026-12-09T02:35:30+00:00"
+  "regle_le": "2026-12-09T02:35:30+00:00",
+  "resultat": {
+   "source": "ESPN",
+   "url": "https://www.espn.com/nhl/game/_/gameId/401892887/flyers-jets",
+   "api": "https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/scoreboard?dates=20261208",
+   "competition": null,
+   "evenement": "Winnipeg Jets – Philadelphia Flyers",
+   "debut_source": "2026-12-09T00:00Z",
+   "statut_source": "STATUS_FINAL",
+   "inverse": false,
+   "score": "4-3",
+   "detail": null,
+   "verifie_le": "2026-12-10T13:19:35+00:00"
+  }
  },
  {
   "id": "mutualise_fdj|Loto Foot 8|171|N2N11221",
@@ -42624,7 +42697,16 @@
   "detecte_le": "2026-12-09T00:44:01+00:00",
   "note": "P/Q=5.91x | Couverture Pin=6/8 | Pactole=150,000€ | H-16.9h",
   "bonnes_reponses": 1,
-  "regle_le": "2026-12-09T22:15:56+00:00"
+  "regle_le": "2026-12-09T22:15:56+00:00",
+  "resultat": {
+   "source": "FDJ (résultats officiels)",
+   "url": "https://www.pointdevente.parionssport.fdj.fr/grilles/resultats",
+   "api": "https://www.pointdevente.parionssport.fdj.fr/grilles/resultats",
+   "evenement": "Loto Foot 8 n°171",
+   "score": "1/8 bons pronostics",
+   "detail": "Résultats : 1-2-2-N-2-1-N-2 · Rangs payés : 8 bons : 5 599,00 €, 7 bons : 362,70 € · Lens–Bodø/Glimt 1 ✗ · Stuttgart–Lille 2 ✓ · Liverpool–FC Porto 2 ✗ · Betis Séville–Como 1907 N ✗ · Slo.Bratislava–Shakht.Donetsk 2 ✗ · Dortmund–Inter Milan 1 ✗ · PSV Eindhoven–Atl. Madrid N ✗ · Arsenal–Real Madrid 2 ✗",
+   "verifie_le": "2026-12-10T13:19:35+00:00"
+  }
  },
  {
   "id": "mutualise_fdj|Loto Foot 8|171|NN22N221",
@@ -42824,7 +42906,16 @@
   "detecte_le": "2026-12-09T00:30:11+00:00",
   "note": "P/Q=13.21x | Couverture Pin=6/8 | Pactole=150,000€ | H-17.2h",
   "bonnes_reponses": 1,
-  "regle_le": "2026-12-09T22:15:56+00:00"
+  "regle_le": "2026-12-09T22:15:56+00:00",
+  "resultat": {
+   "source": "FDJ (résultats officiels)",
+   "url": "https://www.pointdevente.parionssport.fdj.fr/grilles/resultats",
+   "api": "https://www.pointdevente.parionssport.fdj.fr/grilles/resultats",
+   "evenement": "Loto Foot 8 n°171",
+   "score": "1/8 bons pronostics",
+   "detail": "Résultats : 1-2-2-N-2-1-N-2 · Rangs payés : 8 bons : 5 599,00 €, 7 bons : 362,70 € · Lens–Bodø/Glimt 1 ✗ · Stuttgart–Lille 2 ✗ · Liverpool–FC Porto 2 ✓ · Betis Séville–Como 1907 N ✗ · Slo.Bratislava–Shakht.Donetsk 2 ✗ · Dortmund–Inter Milan 1 ✗ · PSV Eindhoven–Atl. Madrid N ✗ · Arsenal–Real Madrid 2 ✗",
+   "verifie_le": "2026-12-10T13:19:35+00:00"
+  }
  },
  {
   "id": "mutualise_fdj|Loto Foot 12|108|N211121N2212",
@@ -44070,7 +44161,16 @@
   "detecte_le": "2026-12-08T23:25:08+00:00",
   "note": "P/Q=5.86x | Couverture Pin=6/8 | Pactole=150,000€ | H-18.2h",
   "bonnes_reponses": 2,
-  "regle_le": "2026-12-09T22:15:56+00:00"
+  "regle_le": "2026-12-09T22:15:56+00:00",
+  "resultat": {
+   "source": "FDJ (résultats officiels)",
+   "url": "https://www.pointdevente.parionssport.fdj.fr/grilles/resultats",
+   "api": "https://www.pointdevente.parionssport.fdj.fr/grilles/resultats",
+   "evenement": "Loto Foot 8 n°171",
+   "score": "2/8 bons pronostics",
+   "detail": "Résultats : 1-2-2-N-2-1-N-2 · Rangs payés : 8 bons : 5 599,00 €, 7 bons : 362,70 € · Lens–Bodø/Glimt 1 ✓ · Stuttgart–Lille 2 ✗ · Liverpool–FC Porto 2 ✗ · Betis Séville–Como 1907 N ✓ · Slo.Bratislava–Shakht.Donetsk 2 ✗ · Dortmund–Inter Milan 1 ✗ · PSV Eindhoven–Atl. Madrid N ✗ · Arsenal–Real Madrid 2 ✗",
+   "verifie_le": "2026-12-10T13:19:35+00:00"
+  }
  },
  {
   "id": "mutualise_fdj|Loto Foot 7|153|1111111",
@@ -44994,7 +45094,16 @@
   "detecte_le": "2026-12-08T23:11:15+00:00",
   "note": "P/Q=6.31x | Couverture Pin=6/8 | Pactole=150,000€ | H-18.5h",
   "bonnes_reponses": 0,
-  "regle_le": "2026-12-09T22:15:56+00:00"
+  "regle_le": "2026-12-09T22:15:56+00:00",
+  "resultat": {
+   "source": "FDJ (résultats officiels)",
+   "url": "https://www.pointdevente.parionssport.fdj.fr/grilles/resultats",
+   "api": "https://www.pointdevente.parionssport.fdj.fr/grilles/resultats",
+   "evenement": "Loto Foot 8 n°171",
+   "score": "0/8 bons pronostics",
+   "detail": "Résultats : 1-2-2-N-2-1-N-2 · Rangs payés : 8 bons : 5 599,00 €, 7 bons : 362,70 € · Lens–Bodø/Glimt 1 ✗ · Stuttgart–Lille 2 ✗ · Liverpool–FC Porto 2 ✗ · Betis Séville–Como 1907 N ✗ · Slo.Bratislava–Shakht.Donetsk 2 ✗ · Dortmund–Inter Milan 1 ✗ · PSV Eindhoven–Atl. Madrid N ✗ · Arsenal–Real Madrid 2 ✗",
+   "verifie_le": "2026-12-10T13:19:35+00:00"
+  }
  },
  {
   "id": "mutualise_fdj|Loto Foot 8|171|1NN11221",
@@ -45194,7 +45303,16 @@
   "detecte_le": "2026-12-08T23:11:15+00:00",
   "note": "P/Q=6.02x | Couverture Pin=6/8 | Pactole=150,000€ | H-18.5h",
   "bonnes_reponses": 1,
-  "regle_le": "2026-12-09T22:15:56+00:00"
+  "regle_le": "2026-12-09T22:15:56+00:00",
+  "resultat": {
+   "source": "FDJ (résultats officiels)",
+   "url": "https://www.pointdevente.parionssport.fdj.fr/grilles/resultats",
+   "api": "https://www.pointdevente.parionssport.fdj.fr/grilles/resultats",
+   "evenement": "Loto Foot 8 n°171",
+   "score": "1/8 bons pronostics",
+   "detail": "Résultats : 1-2-2-N-2-1-N-2 · Rangs payés : 8 bons : 5 599,00 €, 7 bons : 362,70 € · Lens–Bodø/Glimt 1 ✓ · Stuttgart–Lille 2 ✗ · Liverpool–FC Porto 2 ✗ · Betis Séville–Como 1907 N ✗ · Slo.Bratislava–Shakht.Donetsk 2 ✗ · Dortmund–Inter Milan 1 ✗ · PSV Eindhoven–Atl. Madrid N ✗ · Arsenal–Real Madrid 2 ✗",
+   "verifie_le": "2026-12-10T13:19:35+00:00"
+  }
  },
  {
   "id": "mutualise_fdj|Loto Foot 8|171|1NN21221",
@@ -45394,7 +45512,16 @@
   "detecte_le": "2026-12-08T23:11:15+00:00",
   "note": "P/Q=6.02x | Couverture Pin=6/8 | Pactole=150,000€ | H-18.5h",
   "bonnes_reponses": 1,
-  "regle_le": "2026-12-09T22:15:56+00:00"
+  "regle_le": "2026-12-09T22:15:56+00:00",
+  "resultat": {
+   "source": "FDJ (résultats officiels)",
+   "url": "https://www.pointdevente.parionssport.fdj.fr/grilles/resultats",
+   "api": "https://www.pointdevente.parionssport.fdj.fr/grilles/resultats",
+   "evenement": "Loto Foot 8 n°171",
+   "score": "1/8 bons pronostics",
+   "detail": "Résultats : 1-2-2-N-2-1-N-2 · Rangs payés : 8 bons : 5 599,00 €, 7 bons : 362,70 € · Lens–Bodø/Glimt 1 ✓ · Stuttgart–Lille 2 ✗ · Liverpool–FC Porto 2 ✗ · Betis Séville–Como 1907 N ✗ · Slo.Bratislava–Shakht.Donetsk 2 ✗ · Dortmund–Inter Milan 1 ✗ · PSV Eindhoven–Atl. Madrid N ✗ · Arsenal–Real Madrid 2 ✗",
+   "verifie_le": "2026-12-10T13:19:35+00:00"
+  }
  },
  {
   "id": "mutualise_fdj|wina|7004295|1221111",
@@ -45586,7 +45713,16 @@
   "detecte_le": "2026-12-08T23:11:15+00:00",
   "note": "P/Q=11.68x | Pin=7/7 | 29 grilles pub. | Garanti=12,500€ | H-20.8h",
   "bonnes_reponses": 2,
-  "regle_le": "2026-12-09T22:01:55+00:00"
+  "regle_le": "2026-12-09T22:01:55+00:00",
+  "resultat": {
+   "source": "Winamax (pool clôturé)",
+   "url": "https://www.winamax.fr/paris-sportifs",
+   "api": "winamax getPool 7004295",
+   "evenement": "Winamax Grille 7 n°4295",
+   "score": "2/7 bons pronostics",
+   "detail": "Résultats : 2-1-2-2-N-1-N · Rangs payés : 7 bons : 8 503,50 €, 6 bons : 202,46 € · Arsenal–Real Madrid 2 ✗ · Borussia Dortmund–Inter Milan 1 ✗ · Liverpool–FC Porto 2 ✓ · VfB Stuttgart–Lille 2 ✗ · PSV Eindhoven–Atletico Madrid N ✗ · Lens–Bodø/Glimt 1 ✓ · LASK–Fenerbahce N ✗",
+   "verifie_le": "2026-12-10T13:19:35+00:00"
+  }
  },
  {
   "id": "mutualise_fdj|wina|7004295|222N111",
@@ -45778,7 +45914,16 @@
   "detecte_le": "2026-12-08T23:11:15+00:00",
   "note": "P/Q=11.23x | Pin=7/7 | 29 grilles pub. | Garanti=12,500€ | H-20.8h",
   "bonnes_reponses": 3,
-  "regle_le": "2026-12-09T22:01:55+00:00"
+  "regle_le": "2026-12-09T22:01:55+00:00",
+  "resultat": {
+   "source": "Winamax (pool clôturé)",
+   "url": "https://www.winamax.fr/paris-sportifs",
+   "api": "winamax getPool 7004295",
+   "evenement": "Winamax Grille 7 n°4295",
+   "score": "3/7 bons pronostics",
+   "detail": "Résultats : 2-1-2-2-N-1-N · Rangs payés : 7 bons : 8 503,50 €, 6 bons : 202,46 € · Arsenal–Real Madrid 2 ✓ · Borussia Dortmund–Inter Milan 1 ✗ · Liverpool–FC Porto 2 ✓ · VfB Stuttgart–Lille 2 ✗ · PSV Eindhoven–Atletico Madrid N ✗ · Lens–Bodø/Glimt 1 ✓ · LASK–Fenerbahce N ✗",
+   "verifie_le": "2026-12-10T13:19:35+00:00"
+  }
  },
  {
   "id": "mutualise_fdj|wina|7004295|1222112",
@@ -45970,7 +46115,16 @@
   "detecte_le": "2026-12-08T23:02:02+00:00",
   "note": "P/Q=41.48x | Pin=7/7 | 28 grilles pub. | Garanti=12,500€ | H-21.0h",
   "bonnes_reponses": 3,
-  "regle_le": "2026-12-09T22:01:55+00:00"
+  "regle_le": "2026-12-09T22:01:55+00:00",
+  "resultat": {
+   "source": "Winamax (pool clôturé)",
+   "url": "https://www.winamax.fr/paris-sportifs",
+   "api": "winamax getPool 7004295",
+   "evenement": "Winamax Grille 7 n°4295",
+   "score": "3/7 bons pronostics",
+   "detail": "Résultats : 2-1-2-2-N-1-N · Rangs payés : 7 bons : 8 503,50 €, 6 bons : 202,46 € · Arsenal–Real Madrid 2 ✗ · Borussia Dortmund–Inter Milan 1 ✗ · Liverpool–FC Porto 2 ✓ · VfB Stuttgart–Lille 2 ✓ · PSV Eindhoven–Atletico Madrid N ✗ · Lens–Bodø/Glimt 1 ✓ · LASK–Fenerbahce N ✗",
+   "verifie_le": "2026-12-10T13:19:35+00:00"
+  }
  },
  {
   "id": "mutualise_fdj|wina|7004295|2122111",
@@ -46162,7 +46316,16 @@
   "detecte_le": "2026-12-08T22:34:09+00:00",
   "note": "P/Q=14.22x | Pin=7/7 | 25 grilles pub. | Garanti=12,500€ | H-21.4h",
   "bonnes_reponses": 5,
-  "regle_le": "2026-12-09T22:01:55+00:00"
+  "regle_le": "2026-12-09T22:01:55+00:00",
+  "resultat": {
+   "source": "Winamax (pool clôturé)",
+   "url": "https://www.winamax.fr/paris-sportifs",
+   "api": "winamax getPool 7004295",
+   "evenement": "Winamax Grille 7 n°4295",
+   "score": "5/7 bons pronostics",
+   "detail": "Résultats : 2-1-2-2-N-1-N · Rangs payés : 7 bons : 8 503,50 €, 6 bons : 202,46 € · Arsenal–Real Madrid 2 ✓ · Borussia Dortmund–Inter Milan 1 ✓ · Liverpool–FC Porto 2 ✓ · VfB Stuttgart–Lille 2 ✓ · PSV Eindhoven–Atletico Madrid N ✗ · Lens–Bodø/Glimt 1 ✓ · LASK–Fenerbahce N ✗",
+   "verifie_le": "2026-12-10T13:19:35+00:00"
+  }
  },
  {
   "id": "mutualise_fdj|wina|7004295|2222111",
@@ -46354,7 +46517,16 @@
   "detecte_le": "2026-12-08T22:29:36+00:00",
   "note": "P/Q=16.29x | Pin=7/7 | 22 grilles pub. | Garanti=12,500€ | H-21.5h",
   "bonnes_reponses": 4,
-  "regle_le": "2026-12-09T22:01:55+00:00"
+  "regle_le": "2026-12-09T22:01:55+00:00",
+  "resultat": {
+   "source": "Winamax (pool clôturé)",
+   "url": "https://www.winamax.fr/paris-sportifs",
+   "api": "winamax getPool 7004295",
+   "evenement": "Winamax Grille 7 n°4295",
+   "score": "4/7 bons pronostics",
+   "detail": "Résultats : 2-1-2-2-N-1-N · Rangs payés : 7 bons : 8 503,50 €, 6 bons : 202,46 € · Arsenal–Real Madrid 2 ✓ · Borussia Dortmund–Inter Milan 1 ✗ · Liverpool–FC Porto 2 ✓ · VfB Stuttgart–Lille 2 ✓ · PSV Eindhoven–Atletico Madrid N ✗ · Lens–Bodø/Glimt 1 ✓ · LASK–Fenerbahce N ✗",
+   "verifie_le": "2026-12-10T13:19:35+00:00"
+  }
  },
  {
   "id": "mutualise_fdj|wina|7004295|1222121",
@@ -46546,7 +46718,16 @@
   "detecte_le": "2026-12-08T22:29:36+00:00",
   "note": "P/Q=13.36x | Pin=7/7 | 22 grilles pub. | Garanti=12,500€ | H-21.5h",
   "bonnes_reponses": 2,
-  "regle_le": "2026-12-09T22:01:55+00:00"
+  "regle_le": "2026-12-09T22:01:55+00:00",
+  "resultat": {
+   "source": "Winamax (pool clôturé)",
+   "url": "https://www.winamax.fr/paris-sportifs",
+   "api": "winamax getPool 7004295",
+   "evenement": "Winamax Grille 7 n°4295",
+   "score": "2/7 bons pronostics",
+   "detail": "Résultats : 2-1-2-2-N-1-N · Rangs payés : 7 bons : 8 503,50 €, 6 bons : 202,46 € · Arsenal–Real Madrid 2 ✗ · Borussia Dortmund–Inter Milan 1 ✗ · Liverpool–FC Porto 2 ✓ · VfB Stuttgart–Lille 2 ✓ · PSV Eindhoven–Atletico Madrid N ✗ · Lens–Bodø/Glimt 1 ✗ · LASK–Fenerbahce N ✗",
+   "verifie_le": "2026-12-10T13:19:35+00:00"
+  }
  },
  {
   "id": "mutualise_fdj|wina|7004295|22N2111",
@@ -46738,7 +46919,16 @@
   "detecte_le": "2026-12-08T22:11:01+00:00",
   "note": "P/Q=7.55x | Pin=7/7 | 14 grilles pub. | Garanti=12,500€ | H-21.8h",
   "bonnes_reponses": 3,
-  "regle_le": "2026-12-09T22:01:55+00:00"
+  "regle_le": "2026-12-09T22:01:55+00:00",
+  "resultat": {
+   "source": "Winamax (pool clôturé)",
+   "url": "https://www.winamax.fr/paris-sportifs",
+   "api": "winamax getPool 7004295",
+   "evenement": "Winamax Grille 7 n°4295",
+   "score": "3/7 bons pronostics",
+   "detail": "Résultats : 2-1-2-2-N-1-N · Rangs payés : 7 bons : 8 503,50 €, 6 bons : 202,46 € · Arsenal–Real Madrid 2 ✓ · Borussia Dortmund–Inter Milan 1 ✗ · Liverpool–FC Porto 2 ✗ · VfB Stuttgart–Lille 2 ✓ · PSV Eindhoven–Atletico Madrid N ✗ · Lens–Bodø/Glimt 1 ✓ · LASK–Fenerbahce N ✗",
+   "verifie_le": "2026-12-10T13:19:35+00:00"
+  }
  },
  {
   "id": "props_us|basket|wiggins|a||Rebounds|5.5|MOINS",
@@ -46766,7 +46956,21 @@
   "profit": 10.84,
   "detecte_le": "2026-12-08T22:01:55+00:00",
   "note": "Interpolé NegBin (fanduel@3.5,draftkings@3.5)",
-  "regle_le": "2026-12-09T02:30:53+00:00"
+  "regle_le": "2026-12-09T02:30:53+00:00",
+  "resultat": {
+   "source": "ESPN",
+   "url": "https://www.espn.com/nba/game/_/gameId/401937079/celtics-hawks",
+   "api": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261208",
+   "competition": null,
+   "evenement": "Atlanta Hawks – Boston Celtics",
+   "debut_source": "2026-12-09T00:00Z",
+   "statut_source": "STATUS_FINAL",
+   "inverse": false,
+   "score": "97-111",
+   "detail": "Aaron Wiggins (Atlanta Hawks) : 0 rebond en 34 min",
+   "stat_joueur": 0.0,
+   "verifie_le": "2026-12-10T13:19:35+00:00"
+  }
  },
  {
   "id": "mutualise_fdj|wina|7004295|122211N",
@@ -46958,7 +47162,16 @@
   "detecte_le": "2026-12-08T21:57:00+00:00",
   "note": "P/Q=20.68x | Pin=7/7 | 13 grilles pub. | Garanti=12,500€ | H-22.0h",
   "bonnes_reponses": 4,
-  "regle_le": "2026-12-09T22:01:55+00:00"
+  "regle_le": "2026-12-09T22:01:55+00:00",
+  "resultat": {
+   "source": "Winamax (pool clôturé)",
+   "url": "https://www.winamax.fr/paris-sportifs",
+   "api": "winamax getPool 7004295",
+   "evenement": "Winamax Grille 7 n°4295",
+   "score": "4/7 bons pronostics",
+   "detail": "Résultats : 2-1-2-2-N-1-N · Rangs payés : 7 bons : 8 503,50 €, 6 bons : 202,46 € · Arsenal–Real Madrid 2 ✗ · Borussia Dortmund–Inter Milan 1 ✗ · Liverpool–FC Porto 2 ✓ · VfB Stuttgart–Lille 2 ✓ · PSV Eindhoven–Atletico Madrid N ✗ · Lens–Bodø/Glimt 1 ✓ · LASK–Fenerbahce N ✓",
+   "verifie_le": "2026-12-10T13:19:35+00:00"
+  }
  },
  {
   "id": "mutualise_fdj|wina|7004295|12N21N1",
@@ -47150,7 +47363,16 @@
   "detecte_le": "2026-12-08T21:24:34+00:00",
   "note": "P/Q=5.14x | Pin=7/7 | 10 grilles pub. | Garanti=12,500€ | H-22.6h",
   "bonnes_reponses": 1,
-  "regle_le": "2026-12-09T22:01:55+00:00"
+  "regle_le": "2026-12-09T22:01:55+00:00",
+  "resultat": {
+   "source": "Winamax (pool clôturé)",
+   "url": "https://www.winamax.fr/paris-sportifs",
+   "api": "winamax getPool 7004295",
+   "evenement": "Winamax Grille 7 n°4295",
+   "score": "1/7 bons pronostics",
+   "detail": "Résultats : 2-1-2-2-N-1-N · Rangs payés : 7 bons : 8 503,50 €, 6 bons : 202,46 € · Arsenal–Real Madrid 2 ✗ · Borussia Dortmund–Inter Milan 1 ✗ · Liverpool–FC Porto 2 ✗ · VfB Stuttgart–Lille 2 ✓ · PSV Eindhoven–Atletico Madrid N ✗ · Lens–Bodø/Glimt 1 ✗ · LASK–Fenerbahce N ✗",
+   "verifie_le": "2026-12-10T13:19:35+00:00"
+  }
  },
  {
   "id": "mutualise_fdj|wina|7004295|12N2121",
@@ -47342,7 +47564,16 @@
   "detecte_le": "2026-12-08T21:24:34+00:00",
   "note": "P/Q=4.87x | Pin=7/7 | 10 grilles pub. | Garanti=12,500€ | H-22.6h",
   "bonnes_reponses": 1,
-  "regle_le": "2026-12-09T22:01:55+00:00"
+  "regle_le": "2026-12-09T22:01:55+00:00",
+  "resultat": {
+   "source": "Winamax (pool clôturé)",
+   "url": "https://www.winamax.fr/paris-sportifs",
+   "api": "winamax getPool 7004295",
+   "evenement": "Winamax Grille 7 n°4295",
+   "score": "1/7 bons pronostics",
+   "detail": "Résultats : 2-1-2-2-N-1-N · Rangs payés : 7 bons : 8 503,50 €, 6 bons : 202,46 € · Arsenal–Real Madrid 2 ✗ · Borussia Dortmund–Inter Milan 1 ✗ · Liverpool–FC Porto 2 ✗ · VfB Stuttgart–Lille 2 ✓ · PSV Eindhoven–Atletico Madrid N ✗ · Lens–Bodø/Glimt 1 ✗ · LASK–Fenerbahce N ✗",
+   "verifie_le": "2026-12-10T13:19:35+00:00"
+  }
  },
  {
   "id": "mutualise_fdj|wina|7004295|12NN1N1",
@@ -47534,7 +47765,16 @@
   "detecte_le": "2026-12-08T21:15:15+00:00",
   "note": "P/Q=3.91x | Pin=7/7 | 10 grilles pub. | Garanti=12,500€ | H-22.7h",
   "bonnes_reponses": 0,
-  "regle_le": "2026-12-09T22:01:55+00:00"
+  "regle_le": "2026-12-09T22:01:55+00:00",
+  "resultat": {
+   "source": "Winamax (pool clôturé)",
+   "url": "https://www.winamax.fr/paris-sportifs",
+   "api": "winamax getPool 7004295",
+   "evenement": "Winamax Grille 7 n°4295",
+   "score": "0/7 bons pronostics",
+   "detail": "Résultats : 2-1-2-2-N-1-N · Rangs payés : 7 bons : 8 503,50 €, 6 bons : 202,46 € · Arsenal–Real Madrid 2 ✗ · Borussia Dortmund–Inter Milan 1 ✗ · Liverpool–FC Porto 2 ✗ · VfB Stuttgart–Lille 2 ✗ · PSV Eindhoven–Atletico Madrid N ✗ · Lens–Bodø/Glimt 1 ✗ · LASK–Fenerbahce N ✗",
+   "verifie_le": "2026-12-10T13:19:35+00:00"
+  }
  },
  {
   "id": "mutualise_fdj|wina|7004295|N222121",
@@ -47726,7 +47966,16 @@
   "detecte_le": "2026-12-08T21:01:18+00:00",
   "note": "P/Q=15.63x | Pin=7/7 | 10 grilles pub. | Garanti=12,500€ | H-23.0h",
   "bonnes_reponses": 2,
-  "regle_le": "2026-12-09T22:01:55+00:00"
+  "regle_le": "2026-12-09T22:01:55+00:00",
+  "resultat": {
+   "source": "Winamax (pool clôturé)",
+   "url": "https://www.winamax.fr/paris-sportifs",
+   "api": "winamax getPool 7004295",
+   "evenement": "Winamax Grille 7 n°4295",
+   "score": "2/7 bons pronostics",
+   "detail": "Résultats : 2-1-2-2-N-1-N · Rangs payés : 7 bons : 8 503,50 €, 6 bons : 202,46 € · Arsenal–Real Madrid 2 ✗ · Borussia Dortmund–Inter Milan 1 ✗ · Liverpool–FC Porto 2 ✓ · VfB Stuttgart–Lille 2 ✓ · PSV Eindhoven–Atletico Madrid N ✗ · Lens–Bodø/Glimt 1 ✗ · LASK–Fenerbahce N ✗",
+   "verifie_le": "2026-12-10T13:19:35+00:00"
+  }
  },
  {
   "id": "mutualise_fdj|Loto Foot 8|171|N22N1221",
@@ -47926,7 +48175,16 @@
   "detecte_le": "2026-12-08T20:56:44+00:00",
   "note": "P/Q=24.08x | Couverture Pin=6/8 | Pactole=150,000€ | H-20.7h",
   "bonnes_reponses": 3,
-  "regle_le": "2026-12-09T22:15:56+00:00"
+  "regle_le": "2026-12-09T22:15:56+00:00",
+  "resultat": {
+   "source": "FDJ (résultats officiels)",
+   "url": "https://www.pointdevente.parionssport.fdj.fr/grilles/resultats",
+   "api": "https://www.pointdevente.parionssport.fdj.fr/grilles/resultats",
+   "evenement": "Loto Foot 8 n°171",
+   "score": "3/8 bons pronostics",
+   "detail": "Résultats : 1-2-2-N-2-1-N-2 · Rangs payés : 8 bons : 5 599,00 €, 7 bons : 362,70 € · Lens–Bodø/Glimt 1 ✗ · Stuttgart–Lille 2 ✓ · Liverpool–FC Porto 2 ✓ · Betis Séville–Como 1907 N ✓ · Slo.Bratislava–Shakht.Donetsk 2 ✗ · Dortmund–Inter Milan 1 ✗ · PSV Eindhoven–Atl. Madrid N ✗ · Arsenal–Real Madrid 2 ✗",
+   "verifie_le": "2026-12-10T13:19:35+00:00"
+  }
  },
  {
   "id": "mutualise_fdj|Loto Foot 8|171|N2211221",
@@ -48126,7 +48384,16 @@
   "detecte_le": "2026-12-08T20:56:44+00:00",
   "note": "P/Q=24.08x | Couverture Pin=6/8 | Pactole=150,000€ | H-20.7h",
   "bonnes_reponses": 2,
-  "regle_le": "2026-12-09T22:15:56+00:00"
+  "regle_le": "2026-12-09T22:15:56+00:00",
+  "resultat": {
+   "source": "FDJ (résultats officiels)",
+   "url": "https://www.pointdevente.parionssport.fdj.fr/grilles/resultats",
+   "api": "https://www.pointdevente.parionssport.fdj.fr/grilles/resultats",
+   "evenement": "Loto Foot 8 n°171",
+   "score": "2/8 bons pronostics",
+   "detail": "Résultats : 1-2-2-N-2-1-N-2 · Rangs payés : 8 bons : 5 599,00 €, 7 bons : 362,70 € · Lens–Bodø/Glimt 1 ✗ · Stuttgart–Lille 2 ✓ · Liverpool–FC Porto 2 ✓ · Betis Séville–Como 1907 N ✗ · Slo.Bratislava–Shakht.Donetsk 2 ✗ · Dortmund–Inter Milan 1 ✗ · PSV Eindhoven–Atl. Madrid N ✗ · Arsenal–Real Madrid 2 ✗",
+   "verifie_le": "2026-12-10T13:19:35+00:00"
+  }
  },
  {
   "id": "mutualise_fdj|Loto Foot 8|171|N2221221",
@@ -48326,7 +48593,16 @@
   "detecte_le": "2026-12-08T20:56:44+00:00",
   "note": "P/Q=24.08x | Couverture Pin=6/8 | Pactole=150,000€ | H-20.7h",
   "bonnes_reponses": 2,
-  "regle_le": "2026-12-09T22:15:56+00:00"
+  "regle_le": "2026-12-09T22:15:56+00:00",
+  "resultat": {
+   "source": "FDJ (résultats officiels)",
+   "url": "https://www.pointdevente.parionssport.fdj.fr/grilles/resultats",
+   "api": "https://www.pointdevente.parionssport.fdj.fr/grilles/resultats",
+   "evenement": "Loto Foot 8 n°171",
+   "score": "2/8 bons pronostics",
+   "detail": "Résultats : 1-2-2-N-2-1-N-2 · Rangs payés : 8 bons : 5 599,00 €, 7 bons : 362,70 € · Lens–Bodø/Glimt 1 ✗ · Stuttgart–Lille 2 ✓ · Liverpool–FC Porto 2 ✓ · Betis Séville–Como 1907 N ✗ · Slo.Bratislava–Shakht.Donetsk 2 ✗ · Dortmund–Inter Milan 1 ✗ · PSV Eindhoven–Atl. Madrid N ✗ · Arsenal–Real Madrid 2 ✗",
+   "verifie_le": "2026-12-10T13:19:35+00:00"
+  }
  },
  {
   "id": "mutualise_fdj|wina|7004295|N1221N1",
@@ -48518,7 +48794,16 @@
   "detecte_le": "2026-12-08T20:56:44+00:00",
   "note": "P/Q=16.57x | Pin=7/7 | 11 grilles pub. | Garanti=12,500€ | H-23.1h",
   "bonnes_reponses": 3,
-  "regle_le": "2026-12-09T22:01:55+00:00"
+  "regle_le": "2026-12-09T22:01:55+00:00",
+  "resultat": {
+   "source": "Winamax (pool clôturé)",
+   "url": "https://www.winamax.fr/paris-sportifs",
+   "api": "winamax getPool 7004295",
+   "evenement": "Winamax Grille 7 n°4295",
+   "score": "3/7 bons pronostics",
+   "detail": "Résultats : 2-1-2-2-N-1-N · Rangs payés : 7 bons : 8 503,50 €, 6 bons : 202,46 € · Arsenal–Real Madrid 2 ✗ · Borussia Dortmund–Inter Milan 1 ✓ · Liverpool–FC Porto 2 ✓ · VfB Stuttgart–Lille 2 ✓ · PSV Eindhoven–Atletico Madrid N ✗ · Lens–Bodø/Glimt 1 ✗ · LASK–Fenerbahce N ✗",
+   "verifie_le": "2026-12-10T13:19:35+00:00"
+  }
  },
  {
   "id": "live_pauses|pinnacle|1641136613|1ère mi-temps|TOTAL|3.5|PLUS",
@@ -48541,11 +48826,32 @@
   "cote_juste": 2.282,
   "ev": 0.0869,
   "mise": 7.24,
-  "statut": "gagne",
-  "profit": 10.72,
+  "statut": "perdu",
+  "profit": -7.24,
   "detecte_le": "2026-12-08T20:47:23+00:00",
   "note": "Pause=1ère mi-temps | Score=1-0 | vs Pinnacle Live",
-  "regle_le": "2026-12-08T21:01:18+00:00"
+  "regle_le": "2026-12-08T21:01:18+00:00",
+  "resultat": {
+   "source": "ESPN",
+   "url": "https://www.espn.com/soccer/match/_/gameId/401915371/rb-leipzig-manchester-united",
+   "api": "https://site.api.espn.com/apis/site/v2/sports/soccer/all/scoreboard?dates=20261208",
+   "competition": null,
+   "evenement": "Manchester United – RB Leipzig",
+   "debut_source": "2026-12-08T20:00Z",
+   "statut_source": "STATUS_FULL_TIME",
+   "inverse": false,
+   "score": "1-1",
+   "detail": null,
+   "verifie_le": "2026-12-10T13:19:35+00:00"
+  },
+  "correction": {
+   "ancien_statut": "gagne",
+   "ancien_profit": 10.72,
+   "nouveau_statut": "perdu",
+   "nouveau_profit": -7.24,
+   "corrige_le": "2026-12-10T13:19:35+00:00",
+   "motif": "Re-vérification multi-sources : ESPN"
+  }
  },
  {
   "id": "mutualise_fdj|wina|7004295|N22N1N1",
@@ -48737,7 +49043,16 @@
   "detecte_le": "2026-12-08T20:42:51+00:00",
   "note": "P/Q=14.20x | Pin=7/7 | 11 grilles pub. | Garanti=12,500€ | H-23.3h",
   "bonnes_reponses": 1,
-  "regle_le": "2026-12-09T22:01:55+00:00"
+  "regle_le": "2026-12-09T22:01:55+00:00",
+  "resultat": {
+   "source": "Winamax (pool clôturé)",
+   "url": "https://www.winamax.fr/paris-sportifs",
+   "api": "winamax getPool 7004295",
+   "evenement": "Winamax Grille 7 n°4295",
+   "score": "1/7 bons pronostics",
+   "detail": "Résultats : 2-1-2-2-N-1-N · Rangs payés : 7 bons : 8 503,50 €, 6 bons : 202,46 € · Arsenal–Real Madrid 2 ✗ · Borussia Dortmund–Inter Milan 1 ✗ · Liverpool–FC Porto 2 ✓ · VfB Stuttgart–Lille 2 ✗ · PSV Eindhoven–Atletico Madrid N ✗ · Lens–Bodø/Glimt 1 ✗ · LASK–Fenerbahce N ✗",
+   "verifie_le": "2026-12-10T13:19:35+00:00"
+  }
  },
  {
   "id": "mutualise_fdj|wina|7004295|12221N1",
@@ -48929,7 +49244,16 @@
   "detecte_le": "2026-12-08T20:42:51+00:00",
   "note": "P/Q=13.60x | Pin=7/7 | 11 grilles pub. | Garanti=12,500€ | H-23.3h",
   "bonnes_reponses": 2,
-  "regle_le": "2026-12-09T22:01:55+00:00"
+  "regle_le": "2026-12-09T22:01:55+00:00",
+  "resultat": {
+   "source": "Winamax (pool clôturé)",
+   "url": "https://www.winamax.fr/paris-sportifs",
+   "api": "winamax getPool 7004295",
+   "evenement": "Winamax Grille 7 n°4295",
+   "score": "2/7 bons pronostics",
+   "detail": "Résultats : 2-1-2-2-N-1-N · Rangs payés : 7 bons : 8 503,50 €, 6 bons : 202,46 € · Arsenal–Real Madrid 2 ✗ · Borussia Dortmund–Inter Milan 1 ✗ · Liverpool–FC Porto 2 ✓ · VfB Stuttgart–Lille 2 ✓ · PSV Eindhoven–Atletico Madrid N ✗ · Lens–Bodø/Glimt 1 ✗ · LASK–Fenerbahce N ✗",
+   "verifie_le": "2026-12-10T13:19:35+00:00"
+  }
  },
  {
   "id": "mutualise_fdj|wina|7004295|122N11N",
@@ -49121,7 +49445,16 @@
   "detecte_le": "2026-12-08T20:33:42+00:00",
   "note": "P/Q=14.62x | Pin=7/7 | 10 grilles pub. | Garanti=12,500€ | H-23.4h",
   "bonnes_reponses": 3,
-  "regle_le": "2026-12-09T22:01:55+00:00"
+  "regle_le": "2026-12-09T22:01:55+00:00",
+  "resultat": {
+   "source": "Winamax (pool clôturé)",
+   "url": "https://www.winamax.fr/paris-sportifs",
+   "api": "winamax getPool 7004295",
+   "evenement": "Winamax Grille 7 n°4295",
+   "score": "3/7 bons pronostics",
+   "detail": "Résultats : 2-1-2-2-N-1-N · Rangs payés : 7 bons : 8 503,50 €, 6 bons : 202,46 € · Arsenal–Real Madrid 2 ✗ · Borussia Dortmund–Inter Milan 1 ✗ · Liverpool–FC Porto 2 ✓ · VfB Stuttgart–Lille 2 ✗ · PSV Eindhoven–Atletico Madrid N ✗ · Lens–Bodø/Glimt 1 ✓ · LASK–Fenerbahce N ✓",
+   "verifie_le": "2026-12-10T13:19:35+00:00"
+  }
  },
  {
   "id": "mutualise_fdj|Loto Foot 8|171|NN211221",
@@ -49321,7 +49654,16 @@
   "detecte_le": "2026-12-08T20:24:16+00:00",
   "note": "P/Q=22.48x | Couverture Pin=6/8 | Pactole=150,000€ | H-21.3h",
   "bonnes_reponses": 1,
-  "regle_le": "2026-12-09T22:15:56+00:00"
+  "regle_le": "2026-12-09T22:15:56+00:00",
+  "resultat": {
+   "source": "FDJ (résultats officiels)",
+   "url": "https://www.pointdevente.parionssport.fdj.fr/grilles/resultats",
+   "api": "https://www.pointdevente.parionssport.fdj.fr/grilles/resultats",
+   "evenement": "Loto Foot 8 n°171",
+   "score": "1/8 bons pronostics",
+   "detail": "Résultats : 1-2-2-N-2-1-N-2 · Rangs payés : 8 bons : 5 599,00 €, 7 bons : 362,70 € · Lens–Bodø/Glimt 1 ✗ · Stuttgart–Lille 2 ✗ · Liverpool–FC Porto 2 ✓ · Betis Séville–Como 1907 N ✗ · Slo.Bratislava–Shakht.Donetsk 2 ✗ · Dortmund–Inter Milan 1 ✗ · PSV Eindhoven–Atl. Madrid N ✗ · Arsenal–Real Madrid 2 ✗",
+   "verifie_le": "2026-12-10T13:19:35+00:00"
+  }
  },
  {
   "id": "mutualise_fdj|Loto Foot 8|171|NN221221",
@@ -49521,7 +49863,16 @@
   "detecte_le": "2026-12-08T20:24:16+00:00",
   "note": "P/Q=22.48x | Couverture Pin=6/8 | Pactole=150,000€ | H-21.3h",
   "bonnes_reponses": 1,
-  "regle_le": "2026-12-09T22:15:56+00:00"
+  "regle_le": "2026-12-09T22:15:56+00:00",
+  "resultat": {
+   "source": "FDJ (résultats officiels)",
+   "url": "https://www.pointdevente.parionssport.fdj.fr/grilles/resultats",
+   "api": "https://www.pointdevente.parionssport.fdj.fr/grilles/resultats",
+   "evenement": "Loto Foot 8 n°171",
+   "score": "1/8 bons pronostics",
+   "detail": "Résultats : 1-2-2-N-2-1-N-2 · Rangs payés : 8 bons : 5 599,00 €, 7 bons : 362,70 € · Lens–Bodø/Glimt 1 ✗ · Stuttgart–Lille 2 ✗ · Liverpool–FC Porto 2 ✓ · Betis Séville–Como 1907 N ✗ · Slo.Bratislava–Shakht.Donetsk 2 ✗ · Dortmund–Inter Milan 1 ✗ · PSV Eindhoven–Atl. Madrid N ✗ · Arsenal–Real Madrid 2 ✗",
+   "verifie_le": "2026-12-10T13:19:35+00:00"
+  }
  },
  {
   "id": "mutualise_fdj|Loto Foot 8|171|NN2N1221",
@@ -49721,7 +50072,16 @@
   "detecte_le": "2026-12-08T20:24:16+00:00",
   "note": "P/Q=22.48x | Couverture Pin=6/8 | Pactole=150,000€ | H-21.3h",
   "bonnes_reponses": 2,
-  "regle_le": "2026-12-09T22:15:56+00:00"
+  "regle_le": "2026-12-09T22:15:56+00:00",
+  "resultat": {
+   "source": "FDJ (résultats officiels)",
+   "url": "https://www.pointdevente.parionssport.fdj.fr/grilles/resultats",
+   "api": "https://www.pointdevente.parionssport.fdj.fr/grilles/resultats",
+   "evenement": "Loto Foot 8 n°171",
+   "score": "2/8 bons pronostics",
+   "detail": "Résultats : 1-2-2-N-2-1-N-2 · Rangs payés : 8 bons : 5 599,00 €, 7 bons : 362,70 € · Lens–Bodø/Glimt 1 ✗ · Stuttgart–Lille 2 ✗ · Liverpool–FC Porto 2 ✓ · Betis Séville–Como 1907 N ✓ · Slo.Bratislava–Shakht.Donetsk 2 ✗ · Dortmund–Inter Milan 1 ✗ · PSV Eindhoven–Atl. Madrid N ✗ · Arsenal–Real Madrid 2 ✗",
+   "verifie_le": "2026-12-10T13:19:35+00:00"
+  }
  },
  {
   "id": "mutualise_fdj|wina|7004295|N22N11N",
@@ -49913,7 +50273,16 @@
   "detecte_le": "2026-12-08T20:24:16+00:00",
   "note": "P/Q=15.52x | Pin=7/7 | 10 grilles pub. | Garanti=12,500€ | H-23.6h",
   "bonnes_reponses": 3,
-  "regle_le": "2026-12-09T22:01:55+00:00"
+  "regle_le": "2026-12-09T22:01:55+00:00",
+  "resultat": {
+   "source": "Winamax (pool clôturé)",
+   "url": "https://www.winamax.fr/paris-sportifs",
+   "api": "winamax getPool 7004295",
+   "evenement": "Winamax Grille 7 n°4295",
+   "score": "3/7 bons pronostics",
+   "detail": "Résultats : 2-1-2-2-N-1-N · Rangs payés : 7 bons : 8 503,50 €, 6 bons : 202,46 € · Arsenal–Real Madrid 2 ✗ · Borussia Dortmund–Inter Milan 1 ✗ · Liverpool–FC Porto 2 ✓ · VfB Stuttgart–Lille 2 ✗ · PSV Eindhoven–Atletico Madrid N ✗ · Lens–Bodø/Glimt 1 ✓ · LASK–Fenerbahce N ✓",
+   "verifie_le": "2026-12-10T13:19:35+00:00"
+  }
  },
  {
   "id": "props_us|basket|murray|k||Rebounds|6.5|MOINS",
@@ -49941,7 +50310,21 @@
   "profit": 5.58,
   "detecte_le": "2026-12-08T20:14:49+00:00",
   "note": "Interpolé NegBin (fanduel@4.5,draftkings@4.5)",
-  "regle_le": "2026-12-09T05:24:05+00:00"
+  "regle_le": "2026-12-09T05:24:05+00:00",
+  "resultat": {
+   "source": "ESPN",
+   "url": "https://www.espn.com/nba/game/_/gameId/401937080/spurs-grizzlies",
+   "api": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261208",
+   "competition": null,
+   "evenement": "Memphis Grizzlies – San Antonio Spurs",
+   "debut_source": "2026-12-09T02:30Z",
+   "statut_source": "STATUS_FINAL",
+   "inverse": false,
+   "score": "91-109",
+   "detail": "Kris Murray (Memphis Grizzlies) : 1 rebond en 23 min",
+   "stat_joueur": 1.0,
+   "verifie_le": "2026-12-10T13:19:35+00:00"
+  }
  },
  {
   "id": "mutualise_fdj|Loto Foot 12|108|NN11121N2212",
@@ -51269,7 +51652,16 @@
   "detecte_le": "2026-12-08T19:51:44+00:00",
   "note": "P/Q=8.74x | Pin=5/7 | 17 grilles pub. | Garanti=12,500€ | H-0.1h",
   "bonnes_reponses": 3,
-  "regle_le": "2026-12-08T22:06:18+00:00"
+  "regle_le": "2026-12-08T22:06:18+00:00",
+  "resultat": {
+   "source": "Winamax (pool clôturé)",
+   "url": "https://www.winamax.fr/paris-sportifs",
+   "api": "winamax getPool 7004294",
+   "evenement": "Winamax Grille 7 n°4294",
+   "score": "3/7 bons pronostics",
+   "detail": "Résultats : N-1-2-N-N-1-N · Rangs payés : 6 bons : 257,87 €, 5 bons : 22,31 € · Aston Villa–Paris SG N ✓ · FC Barcelone–Manchester City 1 ✗ · Bayern Munich–Slavia Prague 2 ✓ · Manchester United–RB Leipzig N ✗ · AS Rome–Sporting Portugal N ✗ · Naples–Club Bruges 1 ✓ · AEK Athènes–Galatasaray N ✗",
+   "verifie_le": "2026-12-10T13:19:35+00:00"
+  }
  },
  {
   "id": "mutualise_fdj|wina|7004294|N221121",
@@ -51453,7 +51845,16 @@
   "detecte_le": "2026-12-08T19:51:44+00:00",
   "note": "P/Q=8.66x | Pin=5/7 | 17 grilles pub. | Garanti=12,500€ | H-0.1h",
   "bonnes_reponses": 2,
-  "regle_le": "2026-12-08T22:06:18+00:00"
+  "regle_le": "2026-12-08T22:06:18+00:00",
+  "resultat": {
+   "source": "Winamax (pool clôturé)",
+   "url": "https://www.winamax.fr/paris-sportifs",
+   "api": "winamax getPool 7004294",
+   "evenement": "Winamax Grille 7 n°4294",
+   "score": "2/7 bons pronostics",
+   "detail": "Résultats : N-1-2-N-N-1-N · Rangs payés : 6 bons : 257,87 €, 5 bons : 22,31 € · Aston Villa–Paris SG N ✓ · FC Barcelone–Manchester City 1 ✗ · Bayern Munich–Slavia Prague 2 ✓ · Manchester United–RB Leipzig N ✗ · AS Rome–Sporting Portugal N ✗ · Naples–Club Bruges 1 ✗ · AEK Athènes–Galatasaray N ✗",
+   "verifie_le": "2026-12-10T13:19:35+00:00"
+  }
  },
  {
   "id": "mutualise_fdj|wina|7004294|N221111",
@@ -51637,7 +52038,16 @@
   "detecte_le": "2026-12-08T19:51:44+00:00",
   "note": "P/Q=8.07x | Pin=5/7 | 17 grilles pub. | Garanti=12,500€ | H-0.1h",
   "bonnes_reponses": 3,
-  "regle_le": "2026-12-08T22:06:18+00:00"
+  "regle_le": "2026-12-08T22:06:18+00:00",
+  "resultat": {
+   "source": "Winamax (pool clôturé)",
+   "url": "https://www.winamax.fr/paris-sportifs",
+   "api": "winamax getPool 7004294",
+   "evenement": "Winamax Grille 7 n°4294",
+   "score": "3/7 bons pronostics",
+   "detail": "Résultats : N-1-2-N-N-1-N · Rangs payés : 6 bons : 257,87 €, 5 bons : 22,31 € · Aston Villa–Paris SG N ✓ · FC Barcelone–Manchester City 1 ✗ · Bayern Munich–Slavia Prague 2 ✓ · Manchester United–RB Leipzig N ✗ · AS Rome–Sporting Portugal N ✗ · Naples–Club Bruges 1 ✓ · AEK Athènes–Galatasaray N ✗",
+   "verifie_le": "2026-12-10T13:19:35+00:00"
+  }
  },
  {
   "id": "mutualise_pmu_turf|08122026|R4C8|6|SG",
@@ -51674,7 +52084,16 @@
   "profit": -14.89,
   "detecte_le": "2026-12-08T19:51:44+00:00",
   "note": "Chute R4 4.9->2.4 (x2.04) | GrossePrise=False | T-12m | Harville Placé=75.7%",
-  "regle_le": "2026-12-08T20:28:50+00:00"
+  "regle_le": "2026-12-08T20:28:50+00:00",
+  "resultat": {
+   "source": "PMU (rapports définitifs)",
+   "url": "https://www.pmu.fr/turf/08122026/R4/C8/",
+   "api": "https://online.turfinfo.api.pmu.fr/rest/client/61/programme/08122026/R4/C8/rapports-definitifs?specialisation=INTERNET",
+   "evenement": "R4C8 PORNICHET (FRA)",
+   "score": "n°6 ALWAYS WELCOME 3e",
+   "detail": "Arrivée officielle : 4-5-2-6-1 · Rapports Simple Gagnant (pour 1 €) : n°4 : 3,80 €",
+   "verifie_le": "2026-12-10T13:19:35+00:00"
+  }
  },
  {
   "id": "mutualise_fdj|wina|7004294|222212N",
@@ -51858,7 +52277,16 @@
   "detecte_le": "2026-12-08T19:47:06+00:00",
   "note": "P/Q=9.60x | Pin=5/7 | 21 grilles pub. | Garanti=12,500€ | H-0.2h",
   "bonnes_reponses": 2,
-  "regle_le": "2026-12-08T22:06:18+00:00"
+  "regle_le": "2026-12-08T22:06:18+00:00",
+  "resultat": {
+   "source": "Winamax (pool clôturé)",
+   "url": "https://www.winamax.fr/paris-sportifs",
+   "api": "winamax getPool 7004294",
+   "evenement": "Winamax Grille 7 n°4294",
+   "score": "2/7 bons pronostics",
+   "detail": "Résultats : N-1-2-N-N-1-N · Rangs payés : 6 bons : 257,87 €, 5 bons : 22,31 € · Aston Villa–Paris SG N ✗ · FC Barcelone–Manchester City 1 ✗ · Bayern Munich–Slavia Prague 2 ✓ · Manchester United–RB Leipzig N ✗ · AS Rome–Sporting Portugal N ✗ · Naples–Club Bruges 1 ✗ · AEK Athènes–Galatasaray N ✓",
+   "verifie_le": "2026-12-10T13:19:35+00:00"
+  }
  },
  {
   "id": "mutualise_fdj|wina|7004294|N22112N",
@@ -52042,7 +52470,16 @@
   "detecte_le": "2026-12-08T19:47:06+00:00",
   "note": "P/Q=9.02x | Pin=5/7 | 21 grilles pub. | Garanti=12,500€ | H-0.2h",
   "bonnes_reponses": 3,
-  "regle_le": "2026-12-08T22:06:18+00:00"
+  "regle_le": "2026-12-08T22:06:18+00:00",
+  "resultat": {
+   "source": "Winamax (pool clôturé)",
+   "url": "https://www.winamax.fr/paris-sportifs",
+   "api": "winamax getPool 7004294",
+   "evenement": "Winamax Grille 7 n°4294",
+   "score": "3/7 bons pronostics",
+   "detail": "Résultats : N-1-2-N-N-1-N · Rangs payés : 6 bons : 257,87 €, 5 bons : 22,31 € · Aston Villa–Paris SG N ✓ · FC Barcelone–Manchester City 1 ✗ · Bayern Munich–Slavia Prague 2 ✓ · Manchester United–RB Leipzig N ✗ · AS Rome–Sporting Portugal N ✗ · Naples–Club Bruges 1 ✗ · AEK Athènes–Galatasaray N ✓",
+   "verifie_le": "2026-12-10T13:19:35+00:00"
+  }
  },
  {
   "id": "mutualise_fdj|wina|7004294|2222121",
@@ -52226,7 +52663,16 @@
   "detecte_le": "2026-12-08T19:47:06+00:00",
   "note": "P/Q=8.36x | Pin=5/7 | 21 grilles pub. | Garanti=12,500€ | H-0.2h",
   "bonnes_reponses": 1,
-  "regle_le": "2026-12-08T22:06:18+00:00"
+  "regle_le": "2026-12-08T22:06:18+00:00",
+  "resultat": {
+   "source": "Winamax (pool clôturé)",
+   "url": "https://www.winamax.fr/paris-sportifs",
+   "api": "winamax getPool 7004294",
+   "evenement": "Winamax Grille 7 n°4294",
+   "score": "1/7 bons pronostics",
+   "detail": "Résultats : N-1-2-N-N-1-N · Rangs payés : 6 bons : 257,87 €, 5 bons : 22,31 € · Aston Villa–Paris SG N ✗ · FC Barcelone–Manchester City 1 ✗ · Bayern Munich–Slavia Prague 2 ✓ · Manchester United–RB Leipzig N ✗ · AS Rome–Sporting Portugal N ✗ · Naples–Club Bruges 1 ✗ · AEK Athènes–Galatasaray N ✗",
+   "verifie_le": "2026-12-10T13:19:35+00:00"
+  }
  },
  {
   "id": "mutualise_pmu_turf|08122026|R5C7|1|SG",
@@ -52264,7 +52710,16 @@
   "detecte_le": "2026-12-08T19:47:06+00:00",
   "note": "Chute R5 6.0->3.3 (x1.82) | GrossePrise=False | T-0m | Harville Placé=61.5%",
   "cote_cloture": 3.0,
-  "regle_le": "2026-12-08T20:10:19+00:00"
+  "regle_le": "2026-12-08T20:10:19+00:00",
+  "resultat": {
+   "source": "PMU (rapports définitifs)",
+   "url": "https://www.pmu.fr/turf/08122026/R5/C7/",
+   "api": "https://online.turfinfo.api.pmu.fr/rest/client/61/programme/08122026/R5/C7/rapports-definitifs?specialisation=INTERNET",
+   "evenement": "R5C7 PONT DE VIVAUX (FRA)",
+   "score": "n°1 KOCKTAIL 1er",
+   "detail": "Arrivée officielle : 1-4-2-5-13 · Rapports Simple Gagnant (pour 1 €) : n°1 : 3,00 €",
+   "verifie_le": "2026-12-10T13:19:35+00:00"
+  }
  },
  {
   "id": "mutualise_pmu_turf|08122026|R5C7|12|SG",
@@ -52301,7 +52756,16 @@
   "profit": -5.52,
   "detecte_le": "2026-12-08T19:42:23+00:00",
   "note": "Chute R5 5.1->3.5 (x1.46) | GrossePrise=False | T-5m | Harville Placé=58.6%",
-  "regle_le": "2026-12-08T20:10:19+00:00"
+  "regle_le": "2026-12-08T20:10:19+00:00",
+  "resultat": {
+   "source": "PMU (rapports définitifs)",
+   "url": "https://www.pmu.fr/turf/08122026/R5/C7/",
+   "api": "https://online.turfinfo.api.pmu.fr/rest/client/61/programme/08122026/R5/C7/rapports-definitifs?specialisation=INTERNET",
+   "evenement": "R5C7 PONT DE VIVAUX (FRA)",
+   "score": "n°12 KANTISSIME WINNER 10e",
+   "detail": "Arrivée officielle : 1-4-2-5-13 · Rapports Simple Gagnant (pour 1 €) : n°1 : 3,00 €",
+   "verifie_le": "2026-12-10T13:19:35+00:00"
+  }
  },
  {
   "id": "mutualise_fdj|wina|7004294|1121121",
@@ -52485,7 +52949,16 @@
   "detecte_le": "2026-12-08T19:37:47+00:00",
   "note": "P/Q=10.24x | Pin=5/7 | 26 grilles pub. | Garanti=12,500€ | H-0.4h",
   "bonnes_reponses": 2,
-  "regle_le": "2026-12-08T22:06:18+00:00"
+  "regle_le": "2026-12-08T22:06:18+00:00",
+  "resultat": {
+   "source": "Winamax (pool clôturé)",
+   "url": "https://www.winamax.fr/paris-sportifs",
+   "api": "winamax getPool 7004294",
+   "evenement": "Winamax Grille 7 n°4294",
+   "score": "2/7 bons pronostics",
+   "detail": "Résultats : N-1-2-N-N-1-N · Rangs payés : 6 bons : 257,87 €, 5 bons : 22,31 € · Aston Villa–Paris SG N ✗ · FC Barcelone–Manchester City 1 ✓ · Bayern Munich–Slavia Prague 2 ✓ · Manchester United–RB Leipzig N ✗ · AS Rome–Sporting Portugal N ✗ · Naples–Club Bruges 1 ✗ · AEK Athènes–Galatasaray N ✗",
+   "verifie_le": "2026-12-10T13:19:35+00:00"
+  }
  },
  {
   "id": "mutualise_fdj|wina|7004294|112N122",
@@ -52669,7 +53142,16 @@
   "detecte_le": "2026-12-08T19:33:04+00:00",
   "note": "P/Q=8.28x | Pin=5/7 | 28 grilles pub. | Garanti=12,500€ | H-0.4h",
   "bonnes_reponses": 3,
-  "regle_le": "2026-12-08T22:06:18+00:00"
+  "regle_le": "2026-12-08T22:06:18+00:00",
+  "resultat": {
+   "source": "Winamax (pool clôturé)",
+   "url": "https://www.winamax.fr/paris-sportifs",
+   "api": "winamax getPool 7004294",
+   "evenement": "Winamax Grille 7 n°4294",
+   "score": "3/7 bons pronostics",
+   "detail": "Résultats : N-1-2-N-N-1-N · Rangs payés : 6 bons : 257,87 €, 5 bons : 22,31 € · Aston Villa–Paris SG N ✗ · FC Barcelone–Manchester City 1 ✓ · Bayern Munich–Slavia Prague 2 ✓ · Manchester United–RB Leipzig N ✓ · AS Rome–Sporting Portugal N ✗ · Naples–Club Bruges 1 ✗ · AEK Athènes–Galatasaray N ✗",
+   "verifie_le": "2026-12-10T13:19:35+00:00"
+  }
  },
  {
   "id": "mutualise_fdj|wina|7004294|1121122",
@@ -52853,7 +53335,16 @@
   "detecte_le": "2026-12-08T19:33:04+00:00",
   "note": "P/Q=8.03x | Pin=5/7 | 28 grilles pub. | Garanti=12,500€ | H-0.4h",
   "bonnes_reponses": 2,
-  "regle_le": "2026-12-08T22:06:18+00:00"
+  "regle_le": "2026-12-08T22:06:18+00:00",
+  "resultat": {
+   "source": "Winamax (pool clôturé)",
+   "url": "https://www.winamax.fr/paris-sportifs",
+   "api": "winamax getPool 7004294",
+   "evenement": "Winamax Grille 7 n°4294",
+   "score": "2/7 bons pronostics",
+   "detail": "Résultats : N-1-2-N-N-1-N · Rangs payés : 6 bons : 257,87 €, 5 bons : 22,31 € · Aston Villa–Paris SG N ✗ · FC Barcelone–Manchester City 1 ✓ · Bayern Munich–Slavia Prague 2 ✓ · Manchester United–RB Leipzig N ✗ · AS Rome–Sporting Portugal N ✗ · Naples–Club Bruges 1 ✗ · AEK Athènes–Galatasaray N ✗",
+   "verifie_le": "2026-12-10T13:19:35+00:00"
+  }
  },
  {
   "id": "mutualise_fdj|wina|7004294|1122121",
@@ -53037,7 +53528,16 @@
   "detecte_le": "2026-12-08T19:33:04+00:00",
   "note": "P/Q=7.86x | Pin=5/7 | 28 grilles pub. | Garanti=12,500€ | H-0.4h",
   "bonnes_reponses": 2,
-  "regle_le": "2026-12-08T22:06:18+00:00"
+  "regle_le": "2026-12-08T22:06:18+00:00",
+  "resultat": {
+   "source": "Winamax (pool clôturé)",
+   "url": "https://www.winamax.fr/paris-sportifs",
+   "api": "winamax getPool 7004294",
+   "evenement": "Winamax Grille 7 n°4294",
+   "score": "2/7 bons pronostics",
+   "detail": "Résultats : N-1-2-N-N-1-N · Rangs payés : 6 bons : 257,87 €, 5 bons : 22,31 € · Aston Villa–Paris SG N ✗ · FC Barcelone–Manchester City 1 ✓ · Bayern Munich–Slavia Prague 2 ✓ · Manchester United–RB Leipzig N ✗ · AS Rome–Sporting Portugal N ✗ · Naples–Club Bruges 1 ✗ · AEK Athènes–Galatasaray N ✗",
+   "verifie_le": "2026-12-10T13:19:35+00:00"
+  }
  },
  {
   "id": "mutualise_pmu_turf|08122026|R4C7|11|SG",
@@ -53074,7 +53574,16 @@
   "profit": -6.31,
   "detecte_le": "2026-12-08T19:33:04+00:00",
   "note": "Chute R4 8.1->3.8 (x2.13) | GrossePrise=False | T--2m | Harville Placé=55.8%",
-  "regle_le": "2026-12-08T19:47:06+00:00"
+  "regle_le": "2026-12-08T19:47:06+00:00",
+  "resultat": {
+   "source": "PMU (rapports définitifs)",
+   "url": "https://www.pmu.fr/turf/08122026/R4/C7/",
+   "api": "https://online.turfinfo.api.pmu.fr/rest/client/61/programme/08122026/R4/C7/rapports-definitifs?specialisation=INTERNET",
+   "evenement": "R4C7 PORNICHET (FRA)",
+   "score": "n°11 LENDAS 2e",
+   "detail": "Arrivée officielle : 12-11-8-3-14 · Rapports Simple Gagnant (pour 1 €) : n°12 : 11,80 €",
+   "verifie_le": "2026-12-10T13:19:35+00:00"
+  }
  },
  {
   "id": "mutualise_fdj|wina|7004294|1122122",
@@ -53258,7 +53767,16 @@
   "detecte_le": "2026-12-08T19:28:24+00:00",
   "note": "P/Q=9.59x | Pin=5/7 | 29 grilles pub. | Garanti=12,500€ | H-0.5h",
   "bonnes_reponses": 2,
-  "regle_le": "2026-12-08T22:06:18+00:00"
+  "regle_le": "2026-12-08T22:06:18+00:00",
+  "resultat": {
+   "source": "Winamax (pool clôturé)",
+   "url": "https://www.winamax.fr/paris-sportifs",
+   "api": "winamax getPool 7004294",
+   "evenement": "Winamax Grille 7 n°4294",
+   "score": "2/7 bons pronostics",
+   "detail": "Résultats : N-1-2-N-N-1-N · Rangs payés : 6 bons : 257,87 €, 5 bons : 22,31 € · Aston Villa–Paris SG N ✗ · FC Barcelone–Manchester City 1 ✓ · Bayern Munich–Slavia Prague 2 ✓ · Manchester United–RB Leipzig N ✗ · AS Rome–Sporting Portugal N ✗ · Naples–Club Bruges 1 ✗ · AEK Athènes–Galatasaray N ✗",
+   "verifie_le": "2026-12-10T13:19:35+00:00"
+  }
  },
  {
   "id": "mutualise_fdj|wina|7004294|1222112",
@@ -53442,7 +53960,16 @@
   "detecte_le": "2026-12-08T19:28:24+00:00",
   "note": "P/Q=8.98x | Pin=5/7 | 29 grilles pub. | Garanti=12,500€ | H-0.5h",
   "bonnes_reponses": 2,
-  "regle_le": "2026-12-08T22:06:18+00:00"
+  "regle_le": "2026-12-08T22:06:18+00:00",
+  "resultat": {
+   "source": "Winamax (pool clôturé)",
+   "url": "https://www.winamax.fr/paris-sportifs",
+   "api": "winamax getPool 7004294",
+   "evenement": "Winamax Grille 7 n°4294",
+   "score": "2/7 bons pronostics",
+   "detail": "Résultats : N-1-2-N-N-1-N · Rangs payés : 6 bons : 257,87 €, 5 bons : 22,31 € · Aston Villa–Paris SG N ✗ · FC Barcelone–Manchester City 1 ✗ · Bayern Munich–Slavia Prague 2 ✓ · Manchester United–RB Leipzig N ✗ · AS Rome–Sporting Portugal N ✗ · Naples–Club Bruges 1 ✓ · AEK Athènes–Galatasaray N ✗",
+   "verifie_le": "2026-12-10T13:19:35+00:00"
+  }
  },
  {
   "id": "props_us|basket|queta|n||Rebounds|8.5|MOINS",
@@ -53470,7 +53997,21 @@
   "profit": 8.83,
   "detecte_le": "2026-12-08T19:28:24+00:00",
   "note": "Interpolé NegBin (fanduel@6.5,draftkings@7.5)",
-  "regle_le": "2026-12-09T02:30:53+00:00"
+  "regle_le": "2026-12-09T02:30:53+00:00",
+  "resultat": {
+   "source": "ESPN",
+   "url": "https://www.espn.com/nba/game/_/gameId/401937079/celtics-hawks",
+   "api": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261208",
+   "competition": null,
+   "evenement": "Atlanta Hawks – Boston Celtics",
+   "debut_source": "2026-12-09T00:00Z",
+   "statut_source": "STATUS_FINAL",
+   "inverse": false,
+   "score": "97-111",
+   "detail": "Neemias Queta (Boston Celtics) : 6 rebonds en 27 min",
+   "stat_joueur": 6.0,
+   "verifie_le": "2026-12-10T13:19:35+00:00"
+  }
  },
  {
   "id": "mutualise_fdj|wina|7004294|11N2212",
@@ -53654,7 +54195,16 @@
   "detecte_le": "2026-12-08T19:25:35+00:00",
   "note": "P/Q=18.13x | Pin=5/7 | 31 grilles pub. | Garanti=12,500€ | H-0.6h",
   "bonnes_reponses": 2,
-  "regle_le": "2026-12-08T22:06:18+00:00"
+  "regle_le": "2026-12-08T22:06:18+00:00",
+  "resultat": {
+   "source": "Winamax (pool clôturé)",
+   "url": "https://www.winamax.fr/paris-sportifs",
+   "api": "winamax getPool 7004294",
+   "evenement": "Winamax Grille 7 n°4294",
+   "score": "2/7 bons pronostics",
+   "detail": "Résultats : N-1-2-N-N-1-N · Rangs payés : 6 bons : 257,87 €, 5 bons : 22,31 € · Aston Villa–Paris SG N ✗ · FC Barcelone–Manchester City 1 ✓ · Bayern Munich–Slavia Prague 2 ✗ · Manchester United–RB Leipzig N ✗ · AS Rome–Sporting Portugal N ✗ · Naples–Club Bruges 1 ✓ · AEK Athènes–Galatasaray N ✗",
+   "verifie_le": "2026-12-10T13:19:35+00:00"
+  }
  },
  {
   "id": "mutualise_fdj|wina|7004294|12N2122",
@@ -53838,7 +54388,16 @@
   "detecte_le": "2026-12-08T19:25:35+00:00",
   "note": "P/Q=17.32x | Pin=5/7 | 31 grilles pub. | Garanti=12,500€ | H-0.6h",
   "bonnes_reponses": 0,
-  "regle_le": "2026-12-08T22:06:18+00:00"
+  "regle_le": "2026-12-08T22:06:18+00:00",
+  "resultat": {
+   "source": "Winamax (pool clôturé)",
+   "url": "https://www.winamax.fr/paris-sportifs",
+   "api": "winamax getPool 7004294",
+   "evenement": "Winamax Grille 7 n°4294",
+   "score": "0/7 bons pronostics",
+   "detail": "Résultats : N-1-2-N-N-1-N · Rangs payés : 6 bons : 257,87 €, 5 bons : 22,31 € · Aston Villa–Paris SG N ✗ · FC Barcelone–Manchester City 1 ✗ · Bayern Munich–Slavia Prague 2 ✗ · Manchester United–RB Leipzig N ✗ · AS Rome–Sporting Portugal N ✗ · Naples–Club Bruges 1 ✗ · AEK Athènes–Galatasaray N ✗",
+   "verifie_le": "2026-12-10T13:19:35+00:00"
+  }
  },
  {
   "id": "mutualise_fdj|wina|7004294|11N2211",
@@ -54022,7 +54581,16 @@
   "detecte_le": "2026-12-08T19:25:35+00:00",
   "note": "P/Q=15.21x | Pin=5/7 | 31 grilles pub. | Garanti=12,500€ | H-0.6h",
   "bonnes_reponses": 2,
-  "regle_le": "2026-12-08T22:06:18+00:00"
+  "regle_le": "2026-12-08T22:06:18+00:00",
+  "resultat": {
+   "source": "Winamax (pool clôturé)",
+   "url": "https://www.winamax.fr/paris-sportifs",
+   "api": "winamax getPool 7004294",
+   "evenement": "Winamax Grille 7 n°4294",
+   "score": "2/7 bons pronostics",
+   "detail": "Résultats : N-1-2-N-N-1-N · Rangs payés : 6 bons : 257,87 €, 5 bons : 22,31 € · Aston Villa–Paris SG N ✗ · FC Barcelone–Manchester City 1 ✓ · Bayern Munich–Slavia Prague 2 ✗ · Manchester United–RB Leipzig N ✗ · AS Rome–Sporting Portugal N ✗ · Naples–Club Bruges 1 ✓ · AEK Athènes–Galatasaray N ✗",
+   "verifie_le": "2026-12-10T13:19:35+00:00"
+  }
  },
  {
   "id": "mutualise_fdj|wina|7004295|11NN111",
@@ -54214,7 +54782,16 @@
   "detecte_le": "2026-12-08T19:25:35+00:00",
   "note": "P/Q=5.29x | Pin=7/7 | 10 grilles pub. | Garanti=12,500€ | H-24.6h",
   "bonnes_reponses": 2,
-  "regle_le": "2026-12-09T22:01:55+00:00"
+  "regle_le": "2026-12-09T22:01:55+00:00",
+  "resultat": {
+   "source": "Winamax (pool clôturé)",
+   "url": "https://www.winamax.fr/paris-sportifs",
+   "api": "winamax getPool 7004295",
+   "evenement": "Winamax Grille 7 n°4295",
+   "score": "2/7 bons pronostics",
+   "detail": "Résultats : 2-1-2-2-N-1-N · Rangs payés : 7 bons : 8 503,50 €, 6 bons : 202,46 € · Arsenal–Real Madrid 2 ✗ · Borussia Dortmund–Inter Milan 1 ✓ · Liverpool–FC Porto 2 ✗ · VfB Stuttgart–Lille 2 ✗ · PSV Eindhoven–Atletico Madrid N ✗ · Lens–Bodø/Glimt 1 ✓ · LASK–Fenerbahce N ✗",
+   "verifie_le": "2026-12-10T13:19:35+00:00"
+  }
  },
  {
   "id": "mutualise_fdj|wina|7004294|22N1222",
@@ -54398,7 +54975,16 @@
   "detecte_le": "2026-12-08T19:20:50+00:00",
   "note": "P/Q=10.00x | Pin=5/7 | 33 grilles pub. | Garanti=12,500€ | H-0.7h",
   "bonnes_reponses": 0,
-  "regle_le": "2026-12-08T22:06:18+00:00"
+  "regle_le": "2026-12-08T22:06:18+00:00",
+  "resultat": {
+   "source": "Winamax (pool clôturé)",
+   "url": "https://www.winamax.fr/paris-sportifs",
+   "api": "winamax getPool 7004294",
+   "evenement": "Winamax Grille 7 n°4294",
+   "score": "0/7 bons pronostics",
+   "detail": "Résultats : N-1-2-N-N-1-N · Rangs payés : 6 bons : 257,87 €, 5 bons : 22,31 € · Aston Villa–Paris SG N ✗ · FC Barcelone–Manchester City 1 ✗ · Bayern Munich–Slavia Prague 2 ✗ · Manchester United–RB Leipzig N ✗ · AS Rome–Sporting Portugal N ✗ · Naples–Club Bruges 1 ✗ · AEK Athènes–Galatasaray N ✗",
+   "verifie_le": "2026-12-10T13:19:35+00:00"
+  }
  },
  {
   "id": "mutualise_pmu_turf|08122026|R4C7|8|SG",
@@ -54435,7 +55021,16 @@
   "profit": -2.39,
   "detecte_le": "2026-12-08T19:20:50+00:00",
   "note": "Chute R4 5.0->3.8 (x1.32) | GrossePrise=False | T-10m | Harville Placé=53.7%",
-  "regle_le": "2026-12-08T19:47:06+00:00"
+  "regle_le": "2026-12-08T19:47:06+00:00",
+  "resultat": {
+   "source": "PMU (rapports définitifs)",
+   "url": "https://www.pmu.fr/turf/08122026/R4/C7/",
+   "api": "https://online.turfinfo.api.pmu.fr/rest/client/61/programme/08122026/R4/C7/rapports-definitifs?specialisation=INTERNET",
+   "evenement": "R4C7 PORNICHET (FRA)",
+   "score": "n°8 KUTAY 3e",
+   "detail": "Arrivée officielle : 12-11-8-3-14 · Rapports Simple Gagnant (pour 1 €) : n°12 : 11,80 €",
+   "verifie_le": "2026-12-10T13:19:35+00:00"
+  }
  },
  {
   "id": "mutualise_pmu_turf|08122026|R5C6|2|SG",
@@ -54473,7 +55068,16 @@
   "detecte_le": "2026-12-08T19:16:12+00:00",
   "note": "Chute R5 7.1->3.6 (x1.97) | GrossePrise=False | T--1m | Harville Placé=60.1%",
   "cote_cloture": 4.5,
-  "regle_le": "2026-12-08T19:33:04+00:00"
+  "regle_le": "2026-12-08T19:33:04+00:00",
+  "resultat": {
+   "source": "PMU (rapports définitifs)",
+   "url": "https://www.pmu.fr/turf/08122026/R5/C6/",
+   "api": "https://online.turfinfo.api.pmu.fr/rest/client/61/programme/08122026/R5/C6/rapports-definitifs?specialisation=INTERNET",
+   "evenement": "R5C6 PONT DE VIVAUX (FRA)",
+   "score": "n°2 NUMBER ONE CHOC 1er",
+   "detail": "Arrivée officielle : 2-9-10-5-1 · Rapports Simple Gagnant (pour 1 €) : n°2 : 4,50 €",
+   "verifie_le": "2026-12-10T13:19:35+00:00"
+  }
  },
  {
   "id": "mutualise_fdj|Loto Foot 15|101|22111111112112N",
@@ -54816,7 +55420,16 @@
   "detecte_le": "2026-12-08T19:16:11+00:00",
   "note": "P/Q=3.63x | Couverture Pin=12/15 | Pactole=500,000€ | H-0.6h",
   "bonnes_reponses": 3,
-  "regle_le": "2026-12-09T22:15:56+00:00"
+  "regle_le": "2026-12-09T22:15:56+00:00",
+  "resultat": {
+   "source": "FDJ (résultats officiels)",
+   "url": "https://www.pointdevente.parionssport.fdj.fr/grilles/resultats",
+   "api": "https://www.pointdevente.parionssport.fdj.fr/grilles/resultats",
+   "evenement": "Loto Foot 15 n°101",
+   "score": "3/15 bons pronostics",
+   "detail": "Résultats : N-1-N-N-1-N-2-N-1-N-N-2-2-2-1 · Rangs payés : 12 bons : 15 650,90 €, 11 bons : 1 514,60 €, 10 bons : 241,60 € · Aston Villa–Paris SG N ✗ · FC Barcelone–Man. City 1 ✗ · Man. United–RB Leipzig N ✗ · AS Rome–Sporting N ✗ · Naples–Club Bruges 1 ✓ · AEK Athènes–Galatasaray N ✗ · Bayern Munich–Slavia Prague 2 ✗ · Betis Séville–Como 1907 N ✗ · Dortmund–Inter Milan 1 ✓ · Lask Linz–Fenerbahce N ✗ · PSV Eindhoven–Atl. Madrid N ✗ · Liverpool–FC Porto 2 ✗ · Arsenal–Real Madrid 2 ✗ · Stuttgart–Lille 2 ✓ · Lens–Bodø/Glimt 1 ✗",
+   "verifie_le": "2026-12-10T13:19:35+00:00"
+  }
  },
  {
   "id": "mutualise_pmu_place|08122026|R5C6|8|SP",
