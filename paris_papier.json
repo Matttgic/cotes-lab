@@ -1,5 +1,48 @@
 [
  {
+  "id": "derives_modeles|pinnacle|1641689020|WIN_TO_NIL|MATCH|None|DOM",
+  "strategie": "derives_modeles",
+  "type_pari": "simple",
+  "sport": "football",
+  "ligue": "Roumanie Liga 1",
+  "match_nom": "Universitatea Cluj - CFR Cluj",
+  "domicile": "Universitatea Cluj",
+  "exterieur": "CFR Cluj",
+  "debut": "2026-12-11T18:00:00+00:00",
+  "bookmaker": "Betclic",
+  "marche": "WIN_TO_NIL",
+  "periode": "MATCH",
+  "ligne": null,
+  "issue": "DOM",
+  "selection": "Universitatea Cluj / Non",
+  "cote": 2.9,
+  "proba_juste": 0.36647,
+  "cote_juste": 2.729,
+  "ev": 0.0628,
+  "mise": 3.95,
+  "statut": "en_cours",
+  "profit": null,
+  "detecte_le": "2026-12-11T15:53:15+00:00",
+  "note": "Dixon-Coles (λ=2.07/0.86, ρ=-0.015, mae=0.0059)",
+  "comparaison_books": [
+   {
+    "bookmaker": "Betclic",
+    "cote": 2.9,
+    "ev": 0.0628
+   },
+   {
+    "bookmaker": "PMU",
+    "cote": 2.5,
+    "ev": -0.0838
+   },
+   {
+    "bookmaker": "Winamax",
+    "cote": 2.45,
+    "ev": -0.1022
+   }
+  ]
+ },
+ {
   "id": "mutualise_fdj|Loto Foot 15|102|111221N11211121",
   "strategie": "mutualise_fdj",
   "type_pari": "grille_fdj",
@@ -359,12 +402,22 @@
   "cote_juste": 3.82,
   "ev": 0.3333,
   "mise": 5.22,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -5.22,
   "detecte_le": "2026-12-11T15:34:46+00:00",
   "note": "Betfair Exchange 3.82 (liq 577 €) vs PMU 5.1 | Harville Placé=42.8%",
   "betfair_cote": 3.82,
-  "betfair_matched": 578.0
+  "betfair_matched": 578.0,
+  "resultat": {
+   "source": "PMU (rapports définitifs)",
+   "url": "https://www.pmu.fr/turf/11122026/R1/C2/",
+   "api": "https://online.turfinfo.api.pmu.fr/rest/client/61/programme/11122026/R1/C2/rapports-definitifs?specialisation=INTERNET",
+   "evenement": "R1C2 DEAUVILLE (FRA)",
+   "score": "n°10 MANUAE 6e",
+   "detail": "Arrivée officielle : 3-4-2-6-5 · Rapports Simple Gagnant (pour 1 €) : n°3 : 17,50 €",
+   "verifie_le": "2026-12-11T15:53:15+00:00"
+  },
+  "regle_le": "2026-12-11T15:53:15+00:00"
  },
  {
   "id": "mutualise_fdj|Loto Foot 7|154|21N2211",

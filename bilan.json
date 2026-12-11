@@ -1,11 +1,11 @@
 {
  "global": {
-  "nb_paris": 1184,
-  "nb_regles": 982,
+  "nb_paris": 1185,
+  "nb_regles": 983,
   "nb_en_cours": 202,
-  "mises_totales": 4012.71,
-  "gain_net": -869.81,
-  "roi": -0.2168
+  "mises_totales": 4017.93,
+  "gain_net": -875.03,
+  "roi": -0.2178
  },
  "strategies": [
   {
@@ -3156,19 +3156,19 @@
    "description": "Surcotes Betfair Exchange WIN (toutes réunions, ≥ 250 €) et chutes tardives R1–R5 (≤ 15 min avant départ).",
    "limitation_anj": "Nulle (jeu mutualisé)",
    "nb_paris": 145,
-   "nb_regles": 144,
-   "nb_decides": 144,
-   "nb_en_cours": 1,
-   "mises_totales": 994.66,
-   "gain_net": -83.27,
-   "bankroll_actuelle": 916.73,
-   "roi": -0.0837,
+   "nb_regles": 145,
+   "nb_decides": 145,
+   "nb_en_cours": 0,
+   "mises_totales": 999.88,
+   "gain_net": -88.49,
+   "bankroll_actuelle": 911.51,
+   "roi": -0.0885,
    "ev_moyenne": 0.2738,
    "gagnes_reels": 34,
-   "gagnes_attendus": 44.07,
-   "brier_score": 0.1874,
-   "z_score": -0.48,
-   "p_value": 0.6317,
+   "gagnes_attendus": 44.33,
+   "brier_score": 0.1866,
+   "z_score": -0.51,
+   "p_value": 0.6112,
    "clv_moyenne": 0.0781,
    "nb_clv": 34,
    "statut": "Neutre",
@@ -3897,6 +3897,11 @@
      "t": "2026-12-11T15:20",
      "bankroll": 916.73,
      "profit_cumule": -83.27
+    },
+    {
+     "t": "2026-12-11T15:53",
+     "bankroll": 911.51,
+     "profit_cumule": -88.49
     }
    ]
   },
@@ -4407,15 +4412,15 @@
    "categorie": "Modèles",
    "description": "Comparaison multi-books FR (PMU, Winamax, Betclic, OlyBet, Vbet) sur marchés dérivés Foot & Tennis ancrés sur Pinnacle.",
    "limitation_anj": "Faible à moyenne",
-   "nb_paris": 8,
+   "nb_paris": 9,
    "nb_regles": 7,
    "nb_decides": 7,
-   "nb_en_cours": 1,
+   "nb_en_cours": 2,
    "mises_totales": 152.55,
    "gain_net": -44.09,
    "bankroll_actuelle": 955.91,
    "roi": -0.289,
-   "ev_moyenne": 0.0938,
+   "ev_moyenne": 0.0903,
    "gagnes_reels": 3,
    "gagnes_attendus": 4.98,
    "brier_score": 0.3162,
