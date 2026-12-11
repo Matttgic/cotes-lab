@@ -30,12 +30,22 @@
   "cote_juste": 4.92,
   "ev": 0.3421,
   "mise": 4.27,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -4.27,
   "detecte_le": "2026-12-11T11:05:02+00:00",
   "note": "Betfair Exchange 4.92 (liq 1 699 €) vs PMU 6.6 | Harville Placé=40.2%",
   "betfair_cote": 4.92,
-  "betfair_matched": 1700.0
+  "betfair_matched": 1700.0,
+  "resultat": {
+   "source": "PMU (rapports définitifs)",
+   "url": "https://www.pmu.fr/turf/11122026/R2/C2/",
+   "api": "https://online.turfinfo.api.pmu.fr/rest/client/61/programme/11122026/R2/C2/rapports-definitifs?specialisation=INTERNET",
+   "evenement": "R2C2 CAGNES/MER (FRA)",
+   "score": "n°5 JUNGLE SEA 5e",
+   "detail": "Arrivée officielle : 1-2-4-6-5 · Rapports Simple Gagnant (pour 1 €) : n°1 : 13,50 €",
+   "verifie_le": "2026-12-11T11:18:39+00:00"
+  },
+  "regle_le": "2026-12-11T11:18:39+00:00"
  },
  {
   "id": "mutualise_pmu_turf|11122026|R2C2|7|SG",
@@ -68,10 +78,20 @@
   "cote_juste": 3.72,
   "ev": 0.0747,
   "mise": 2.49,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -2.49,
   "detecte_le": "2026-12-11T11:00:14+00:00",
-  "note": "Chute R2 5.6->4.0 (x1.40) | GrossePrise=True | T-4m | Harville Placé=56.3%"
+  "note": "Chute R2 5.6->4.0 (x1.40) | GrossePrise=True | T-4m | Harville Placé=56.3%",
+  "resultat": {
+   "source": "PMU (rapports définitifs)",
+   "url": "https://www.pmu.fr/turf/11122026/R2/C2/",
+   "api": "https://online.turfinfo.api.pmu.fr/rest/client/61/programme/11122026/R2/C2/rapports-definitifs?specialisation=INTERNET",
+   "evenement": "R2C2 CAGNES/MER (FRA)",
+   "score": "n°7 SUROIT 7e",
+   "detail": "Arrivée officielle : 1-2-4-6-5 · Rapports Simple Gagnant (pour 1 €) : n°1 : 13,50 €",
+   "verifie_le": "2026-12-11T11:18:39+00:00"
+  },
+  "regle_le": "2026-12-11T11:18:39+00:00"
  },
  {
   "id": "mutualise_fdj|wina|7004298|N2N2121",
