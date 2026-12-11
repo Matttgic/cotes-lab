@@ -2554,10 +2554,21 @@
   "cote_juste": 1.65,
   "ev": 0.073,
   "mise": 6.49,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "gagne",
+  "profit": 5.19,
   "detecte_le": "2026-12-11T17:58:36+00:00",
-  "note": "Chute Simple Placé R1 WIN 10.0->4.9 (x2.04) | Placé est ~1.77 | T--0m | Harville PMU=47.3%"
+  "note": "Chute Simple Placé R1 WIN 10.0->4.9 (x2.04) | Placé est ~1.77 | T--0m | Harville PMU=47.3%",
+  "cote_cloture": 1.8,
+  "resultat": {
+   "source": "PMU (rapports définitifs)",
+   "url": "https://www.pmu.fr/turf/11122026/R1/C6/",
+   "api": "https://online.turfinfo.api.pmu.fr/rest/client/61/programme/11122026/R1/C6/rapports-definitifs?specialisation=INTERNET",
+   "evenement": "R1C6 DEAUVILLE (FRA)",
+   "score": "n°8 MUGHADIR 3e",
+   "detail": "Arrivée officielle : 6-7-8-4-11 · Rapports Simple Placé (pour 1 €) : n°6 : 1,40 €, n°8 : 1,80 €, n°7 : 6,00 €",
+   "verifie_le": "2026-12-11T18:12:36+00:00"
+  },
+  "regle_le": "2026-12-11T18:12:36+00:00"
  },
  {
   "id": "live_pauses|pinnacle|1641690696|timeout|VAINQUEUR|None|EXT",
@@ -2890,12 +2901,22 @@
   "cote_juste": 4.6,
   "ev": 0.5652,
   "mise": 5.74,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -5.74,
   "detecte_le": "2026-12-11T17:53:56+00:00",
   "note": "Betfair Exchange 4.60 (liq 1 031 €) vs PMU 7.2 | Harville Placé=34.9%",
   "betfair_cote": 4.6,
-  "betfair_matched": 1032.0
+  "betfair_matched": 1032.0,
+  "resultat": {
+   "source": "PMU (rapports définitifs)",
+   "url": "https://www.pmu.fr/turf/11122026/R1/C6/",
+   "api": "https://online.turfinfo.api.pmu.fr/rest/client/61/programme/11122026/R1/C6/rapports-definitifs?specialisation=INTERNET",
+   "evenement": "R1C6 DEAUVILLE (FRA)",
+   "score": "n°8 MUGHADIR 3e",
+   "detail": "Arrivée officielle : 6-7-8-4-11 · Rapports Simple Gagnant (pour 1 €) : n°6 : 3,70 €",
+   "verifie_le": "2026-12-11T18:12:36+00:00"
+  },
+  "regle_le": "2026-12-11T18:12:36+00:00"
  },
  {
   "id": "mutualise_fdj|Loto Foot 15|102|111N2N111221121",
