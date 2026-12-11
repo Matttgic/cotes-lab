@@ -2357,10 +2357,25 @@
   "cote_juste": 1.313,
   "ev": 0.0662,
   "mise": 13.99,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -13.99,
   "detecte_le": "2026-12-11T00:23:46+00:00",
-  "note": "Interpolé NegBin (fanduel@8.5,draftkings@8.5)"
+  "note": "Interpolé NegBin (fanduel@8.5,draftkings@8.5)",
+  "resultat": {
+   "source": "ESPN",
+   "url": "https://www.espn.com/nba/game/_/gameId/401937113/thunder-suns",
+   "api": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261210",
+   "competition": null,
+   "evenement": "Phoenix Suns – Oklahoma City Thunder",
+   "debut_source": "2026-12-11T02:00Z",
+   "statut_source": "STATUS_FINAL",
+   "inverse": false,
+   "score": "104-123",
+   "detail": "Aday Mara (Oklahoma City Thunder) : 12 rebonds en 25 min",
+   "stat_joueur": 12.0,
+   "verifie_le": "2026-12-11T04:29:51+00:00"
+  },
+  "regle_le": "2026-12-11T04:29:51+00:00"
  },
  {
   "id": "props_us|basket|ighodaro|o||Rebounds|6.5|MOINS",
@@ -2384,10 +2399,25 @@
   "cote_juste": 1.236,
   "ev": 0.2459,
   "mise": 15.84,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "gagne",
+  "profit": 8.55,
   "detecte_le": "2026-12-11T00:23:46+00:00",
-  "note": "Interpolé NegBin (fanduel@4.5,draftkings@4.5)"
+  "note": "Interpolé NegBin (fanduel@4.5,draftkings@4.5)",
+  "resultat": {
+   "source": "ESPN",
+   "url": "https://www.espn.com/nba/game/_/gameId/401937113/thunder-suns",
+   "api": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261210",
+   "competition": null,
+   "evenement": "Phoenix Suns – Oklahoma City Thunder",
+   "debut_source": "2026-12-11T02:00Z",
+   "statut_source": "STATUS_FINAL",
+   "inverse": false,
+   "score": "104-123",
+   "detail": "Oso Ighodaro (Phoenix Suns) : 4 rebonds en 19 min",
+   "stat_joueur": 4.0,
+   "verifie_le": "2026-12-11T04:29:51+00:00"
+  },
+  "regle_le": "2026-12-11T04:29:51+00:00"
  },
  {
   "id": "props_us|basket|hunter|d||Rebounds|6.5|MOINS",
