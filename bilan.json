@@ -1,11 +1,11 @@
 {
  "global": {
-  "nb_paris": 1038,
-  "nb_regles": 919,
+  "nb_paris": 1039,
+  "nb_regles": 920,
   "nb_en_cours": 119,
-  "mises_totales": 3241.24,
-  "gain_net": -883.48,
-  "roi": -0.2726
+  "mises_totales": 3265.7,
+  "gain_net": -907.94,
+  "roi": -0.278
  },
  "strategies": [
   {
@@ -4338,15 +4338,15 @@
    "categorie": "Props",
    "description": "Consensus FanDuel + DraftKings + Pinnacle, 1 seul pari/joueur, interpolation NegBin recalibrée ±2 et détection forfaits NBA.",
    "limitation_anj": "Faible à moyenne",
-   "nb_paris": 57,
+   "nb_paris": 58,
    "nb_regles": 31,
    "nb_decides": 31,
-   "nb_en_cours": 26,
+   "nb_en_cours": 27,
    "mises_totales": 460.01,
    "gain_net": 15.77,
    "bankroll_actuelle": 1015.77,
    "roi": 0.0343,
-   "ev_moyenne": 0.1651,
+   "ev_moyenne": 0.1659,
    "gagnes_reels": 21,
    "gagnes_attendus": 23.91,
    "brier_score": 0.2247,
@@ -4581,19 +4581,19 @@
    "description": "Détection strictement pendant les pauses de jeu (mi-temps, inter-tiers, sets) sur PMU, OlyBet et Vbet vs Pinnacle Live.",
    "limitation_anj": "Moyenne",
    "nb_paris": 40,
-   "nb_regles": 36,
-   "nb_decides": 36,
-   "nb_en_cours": 4,
-   "mises_totales": 454.6,
-   "gain_net": -69.79,
-   "bankroll_actuelle": 930.21,
-   "roi": -0.1535,
+   "nb_regles": 37,
+   "nb_decides": 37,
+   "nb_en_cours": 3,
+   "mises_totales": 479.06,
+   "gain_net": -94.25,
+   "bankroll_actuelle": 905.75,
+   "roi": -0.1967,
    "ev_moyenne": 0.1335,
    "gagnes_reels": 13,
-   "gagnes_attendus": 17.38,
-   "brier_score": 0.226,
-   "z_score": -0.76,
-   "p_value": 0.4449,
+   "gagnes_attendus": 17.97,
+   "brier_score": 0.2294,
+   "z_score": -0.99,
+   "p_value": 0.3203,
    "clv_moyenne": null,
    "nb_clv": 0,
    "statut": "Neutre",
@@ -4782,6 +4782,11 @@
      "t": "2026-12-11T02:38",
      "bankroll": 930.21,
      "profit_cumule": -69.79
+    },
+    {
+     "t": "2026-12-11T02:42",
+     "bankroll": 905.75,
+     "profit_cumule": -94.25
     }
    ]
   },

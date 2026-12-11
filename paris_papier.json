@@ -1,5 +1,44 @@
 [
  {
+  "id": "props_us|basket|achiuwa|p||Points|9.5|MOINS",
+  "strategie": "props_us",
+  "type_pari": "simple",
+  "sport": "basket",
+  "ligue": "NBA",
+  "match_nom": "Sacramento Kings - Minnesota Timberwolves",
+  "domicile": "Sacramento Kings",
+  "exterieur": "Minnesota Timberwolves",
+  "debut": "2026-12-11T03:10:00+00:00",
+  "bookmaker": "Winamax",
+  "marche": "JOUEUR:Points",
+  "periode": "MATCH",
+  "ligne": 9.5,
+  "issue": "MOINS",
+  "joueur": "Precious Achiuwa",
+  "selection": "Precious Achiuwa · Points MOINS 9.5",
+  "cote": 1.78,
+  "proba_juste": 0.68048,
+  "cote_juste": 1.47,
+  "ev": 0.2112,
+  "mise": 15.24,
+  "statut": "en_cours",
+  "profit": null,
+  "detecte_le": "2026-12-11T02:42:47+00:00",
+  "note": "Interpolé NegBin (draftkings@7.5)",
+  "comparaison_books": [
+   {
+    "bookmaker": "Winamax",
+    "cote": 1.78,
+    "ev": 0.2112
+   },
+   {
+    "bookmaker": "PMU",
+    "cote": 1.4,
+    "ev": -0.0473
+   }
+  ]
+ },
+ {
   "id": "mutualise_fdj|Loto Foot 7|154|11111N2",
   "strategie": "mutualise_fdj",
   "type_pari": "grille_fdj",
@@ -870,8 +909,8 @@
   "cote_juste": 1.69,
   "ev": 0.2309,
   "mise": 24.46,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -24.46,
   "detecte_le": "2026-12-11T00:42:09+00:00",
   "note": "Pause=timeout | Score=0-1 | vs Pinnacle Live",
   "comparaison_books": [
@@ -885,7 +924,21 @@
     "cote": 1.95,
     "ev": 0.154
    }
-  ]
+  ],
+  "resultat": {
+   "source": "LiveScore",
+   "url": "https://www.livescore.com/en/hockey/nhl/nhl-regular-season/new-york-islanders-vs-calgary-flames/1835467/",
+   "api": "https://prod-public-api.livescore.com/v1/api/app/date/hockey/20261211/0?locale=en",
+   "competition": "NHL · NHL: Regular season",
+   "evenement": "New York Islanders – Calgary Flames",
+   "debut_source": "2026-12-11T00:00:00+00:00",
+   "statut_source": "FT",
+   "inverse": false,
+   "score": "2-3",
+   "detail": null,
+   "verifie_le": "2026-12-11T02:42:47+00:00"
+  },
+  "regle_le": "2026-12-11T02:42:47+00:00"
  },
  {
   "id": "props_us|basket|mara|a||Rebounds|10.5|MOINS",
