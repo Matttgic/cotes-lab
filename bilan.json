@@ -1,11 +1,11 @@
 {
  "global": {
   "nb_paris": 1137,
-  "nb_regles": 966,
-  "nb_en_cours": 171,
-  "mises_totales": 3858.63,
-  "gain_net": -879.7,
-  "roi": -0.228
+  "nb_regles": 968,
+  "nb_en_cours": 169,
+  "mises_totales": 3908.49,
+  "gain_net": -843.93,
+  "roi": -0.2159
  },
  "strategies": [
   {
@@ -4781,19 +4781,19 @@
    "description": "Détection strictement pendant les pauses de jeu (mi-temps, inter-tiers, sets) sur PMU, OlyBet et Vbet vs Pinnacle Live.",
    "limitation_anj": "Moyenne",
    "nb_paris": 45,
-   "nb_regles": 43,
-   "nb_decides": 43,
-   "nb_en_cours": 2,
-   "mises_totales": 581.71,
-   "gain_net": -75.55,
-   "bankroll_actuelle": 924.45,
-   "roi": -0.1299,
+   "nb_regles": 45,
+   "nb_decides": 45,
+   "nb_en_cours": 0,
+   "mises_totales": 631.57,
+   "gain_net": -39.78,
+   "bankroll_actuelle": 960.22,
+   "roi": -0.063,
    "ev_moyenne": 0.1445,
-   "gagnes_reels": 16,
-   "gagnes_attendus": 21.2,
-   "brier_score": 0.2178,
-   "z_score": -0.72,
-   "p_value": 0.4739,
+   "gagnes_reels": 18,
+   "gagnes_attendus": 22.65,
+   "brier_score": 0.2126,
+   "z_score": -0.36,
+   "p_value": 0.7163,
    "clv_moyenne": null,
    "nb_clv": 0,
    "statut": "Neutre",
@@ -5017,6 +5017,16 @@
      "t": "2026-12-11T10:32",
      "bankroll": 924.45,
      "profit_cumule": -75.55
+    },
+    {
+     "t": "2026-12-11T13:38",
+     "bankroll": 934.99,
+     "profit_cumule": -65.01
+    },
+    {
+     "t": "2026-12-11T13:38",
+     "bankroll": 960.22,
+     "profit_cumule": -39.78
     }
    ]
   },
