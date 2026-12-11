@@ -862,10 +862,25 @@
   "cote_juste": 1.202,
   "ev": 0.2977,
   "mise": 15.84,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "gagne",
+  "profit": 8.87,
   "detecte_le": "2026-12-10T23:36:57+00:00",
-  "note": "Interpolé NegBin (fanduel@2.5,draftkings@2.5)"
+  "note": "Interpolé NegBin (fanduel@2.5,draftkings@2.5)",
+  "resultat": {
+   "source": "ESPN",
+   "url": "https://www.espn.com/nba/game/_/gameId/401938680/pistons-76ers",
+   "api": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261210",
+   "competition": null,
+   "evenement": "Philadelphia 76ers – Detroit Pistons",
+   "debut_source": "2026-12-11T00:00Z",
+   "statut_source": "STATUS_FINAL",
+   "inverse": false,
+   "score": "93-110",
+   "detail": "Duncan Robinson (Detroit Pistons) : 1 rebond en 30 min",
+   "stat_joueur": 1.0,
+   "verifie_le": "2026-12-11T02:19:37+00:00"
+  },
+  "regle_le": "2026-12-11T02:19:37+00:00"
  },
  {
   "id": "props_us|basket|risacher|z||Points|8.5|MOINS",
