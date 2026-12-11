@@ -2771,10 +2771,20 @@
   "cote_juste": 2.17,
   "ev": 0.0946,
   "mise": 4.82,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -4.82,
   "detecte_le": "2026-12-11T13:00:56+00:00",
-  "note": "Chute Simple Placé R3 WIN 15.0->7.7 (x1.95) | Placé est ~2.37 | T--1m | Harville PMU=35.4%"
+  "note": "Chute Simple Placé R3 WIN 15.0->7.7 (x1.95) | Placé est ~2.37 | T--1m | Harville PMU=35.4%",
+  "resultat": {
+   "source": "PMU (rapports définitifs)",
+   "url": "https://www.pmu.fr/turf/11122026/R3/C6/",
+   "api": "https://online.turfinfo.api.pmu.fr/rest/client/61/programme/11122026/R3/C6/rapports-definitifs?specialisation=INTERNET",
+   "evenement": "R3C6 ANGERS (FRA)",
+   "detail": "Arrivée officielle : 4-3-6-7-12 · Rapports Simple Placé (pour 1 €) : n°4 : 1,50 €, n°3 : 1,70 €, n°6 : 2,00 €",
+   "score": "n°5 LOLLIPOP STAR non classé",
+   "verifie_le": "2026-12-11T13:15:03+00:00"
+  },
+  "regle_le": "2026-12-11T13:15:03+00:00"
  },
  {
   "id": "mutualise_pmu_place|11122026|R3C6|3|SP",
@@ -2809,10 +2819,21 @@
   "cote_juste": 1.73,
   "ev": 0.0699,
   "mise": 5.74,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "gagne",
+  "profit": 4.02,
   "detecte_le": "2026-12-11T12:56:12+00:00",
-  "note": "Chute Simple Placé R3 WIN 14.0->5.9 (x2.37) | Placé est ~1.85 | T-4m | Harville PMU=45.4%"
+  "note": "Chute Simple Placé R3 WIN 14.0->5.9 (x2.37) | Placé est ~1.85 | T-4m | Harville PMU=45.4%",
+  "cote_cloture": 1.7,
+  "resultat": {
+   "source": "PMU (rapports définitifs)",
+   "url": "https://www.pmu.fr/turf/11122026/R3/C6/",
+   "api": "https://online.turfinfo.api.pmu.fr/rest/client/61/programme/11122026/R3/C6/rapports-definitifs?specialisation=INTERNET",
+   "evenement": "R3C6 ANGERS (FRA)",
+   "score": "n°3 LOZA 2e",
+   "detail": "Arrivée officielle : 4-3-6-7-12 · Rapports Simple Placé (pour 1 €) : n°4 : 1,50 €, n°3 : 1,70 €, n°6 : 2,00 €",
+   "verifie_le": "2026-12-11T13:15:03+00:00"
+  },
+  "regle_le": "2026-12-11T13:15:03+00:00"
  },
  {
   "id": "mutualise_fdj|wina|7004300|211N222",
