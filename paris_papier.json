@@ -2704,8 +2704,8 @@
   "cote_juste": 1.936,
   "ev": 0.1466,
   "mise": 13.92,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -13.92,
   "detecte_le": "2026-12-11T03:29:22+00:00",
   "note": "Pause=timeout | Score=1-1 | vs Pinnacle Live",
   "comparaison_books": [
@@ -2719,7 +2719,21 @@
     "cote": 2.0,
     "ev": 0.033
    }
-  ]
+  ],
+  "resultat": {
+   "source": "ESPN",
+   "url": "https://www.espn.com/nhl/game/_/gameId/401892904/capitals-kraken",
+   "api": "https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/scoreboard?dates=20261210",
+   "competition": null,
+   "evenement": "Seattle Kraken – Washington Capitals",
+   "debut_source": "2026-12-11T02:50Z",
+   "statut_source": "STATUS_FINAL",
+   "inverse": false,
+   "score": "3-6",
+   "detail": null,
+   "verifie_le": "2026-12-11T05:25:48+00:00"
+  },
+  "regle_le": "2026-12-11T05:25:48+00:00"
  },
  {
   "id": "live_pauses|pinnacle|1641624628|timeout|RESULTAT_1N2|None|DOM",
@@ -2742,8 +2756,8 @@
   "cote_juste": 2.44,
   "ev": 0.2909,
   "mise": 15.68,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -15.68,
   "detecte_le": "2026-12-11T03:29:22+00:00",
   "note": "Pause=timeout | Score=1-1 | vs Pinnacle Live",
   "comparaison_books": [
@@ -2757,7 +2771,21 @@
     "cote": 2.85,
     "ev": 0.168
    }
-  ]
+  ],
+  "resultat": {
+   "source": "ESPN",
+   "url": "https://www.espn.com/nhl/game/_/gameId/401892904/capitals-kraken",
+   "api": "https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/scoreboard?dates=20261210",
+   "competition": null,
+   "evenement": "Seattle Kraken – Washington Capitals",
+   "debut_source": "2026-12-11T02:50Z",
+   "statut_source": "STATUS_FINAL",
+   "inverse": false,
+   "score": "3-6",
+   "detail": null,
+   "verifie_le": "2026-12-11T05:25:48+00:00"
+  },
+  "regle_le": "2026-12-11T05:25:48+00:00"
  },
  {
   "id": "mutualise_fdj|wina|7004298|N22N121",
