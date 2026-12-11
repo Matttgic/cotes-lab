@@ -1,11 +1,11 @@
 {
  "global": {
-  "nb_paris": 1197,
-  "nb_regles": 987,
-  "nb_en_cours": 210,
-  "mises_totales": 4032.67,
-  "gain_net": -875.81,
-  "roi": -0.2172
+  "nb_paris": 1205,
+  "nb_regles": 988,
+  "nb_en_cours": 217,
+  "mises_totales": 4037.14,
+  "gain_net": -870.0,
+  "roi": -0.2155
  },
  "strategies": [
   {
@@ -14,15 +14,15 @@
    "categorie": "Mutualisé",
    "description": "Grilles FDJ Loto Foot et Winamax (7/9/12) ciblées sur pactoles, reports et ratios contrariens Pinnacle vs public.",
    "limitation_anj": "Nulle (jeu mutualisé)",
-   "nb_paris": 826,
+   "nb_paris": 833,
    "nb_regles": 622,
    "nb_decides": 622,
-   "nb_en_cours": 204,
+   "nb_en_cours": 211,
    "mises_totales": 622.0,
    "gain_net": -599.69,
    "bankroll_actuelle": 400.31,
    "roi": -0.9641,
-   "ev_moyenne": 4.8674,
+   "ev_moyenne": 4.835,
    "gagnes_reels": 1,
    "gagnes_attendus": 0.16,
    "brier_score": 0.0016,
@@ -3921,22 +3921,22 @@
    "categorie": "Mutualisé",
    "description": "Croisement Betfair Exchange PLACE + modèle Harville sur le Simple Placé PMU (zéro limitation, variance réduite).",
    "limitation_anj": "Nulle (jeu mutualisé)",
-   "nb_paris": 97,
-   "nb_regles": 96,
-   "nb_decides": 96,
+   "nb_paris": 98,
+   "nb_regles": 97,
+   "nb_decides": 97,
    "nb_en_cours": 1,
-   "mises_totales": 698.63,
-   "gain_net": -153.25,
-   "bankroll_actuelle": 846.75,
-   "roi": -0.2194,
-   "ev_moyenne": 0.1677,
-   "gagnes_reels": 37,
-   "gagnes_attendus": 47.99,
-   "brier_score": 0.2716,
-   "z_score": -1.63,
-   "p_value": 0.1021,
-   "clv_moyenne": 0.1452,
-   "nb_clv": 37,
+   "mises_totales": 703.1,
+   "gain_net": -147.44,
+   "bankroll_actuelle": 852.56,
+   "roi": -0.2097,
+   "ev_moyenne": 0.1666,
+   "gagnes_reels": 38,
+   "gagnes_attendus": 48.39,
+   "brier_score": 0.2724,
+   "z_score": -1.57,
+   "p_value": 0.1165,
+   "clv_moyenne": 0.1465,
+   "nb_clv": 38,
    "statut": "Sous-performant",
    "courbe": [
     {
@@ -4423,6 +4423,11 @@
      "t": "2026-12-11T16:44",
      "bankroll": 846.75,
      "profit_cumule": -153.25
+    },
+    {
+     "t": "2026-12-11T17:03",
+     "bankroll": 852.56,
+     "profit_cumule": -147.44
     }
    ]
   },
