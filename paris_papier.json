@@ -1,5 +1,376 @@
 [
  {
+  "id": "mutualise_pmu_turf|11122026|R1C6|8|SG",
+  "strategie": "mutualise_pmu_turf",
+  "sous_signal": "betfair_exchange",
+  "type_pari": "pmu_turf",
+  "sport": "hippisme",
+  "ligue": "DEAUVILLE (FRA)",
+  "match_nom": "R1C6 DEAUVILLE - SENT. LITTORAL",
+  "domicile": "DEAUVILLE",
+  "exterieur": "SENT. LITTORAL",
+  "debut": "2026-12-11T17:58:00+00:00",
+  "bookmaker": "PMU Turf",
+  "marche": "SIMPLE_GAGNANT",
+  "periode": "COURSE",
+  "ligne": null,
+  "issue": "8",
+  "selection": "#8 MUGHADIR (Simple Gagnant)",
+  "date_pmu": "11122026",
+  "reunion": 1,
+  "course": 6,
+  "cheval_num": 8,
+  "cote": 7.2,
+  "cote_ref": 10.0,
+  "ratio_chute": 1.39,
+  "grosse_prise": false,
+  "minutes_avant_depart": 5.0,
+  "p_place_harville": 0.3486,
+  "proba_juste": 0.21739,
+  "cote_juste": 4.6,
+  "ev": 0.5652,
+  "mise": 5.74,
+  "statut": "en_cours",
+  "profit": null,
+  "detecte_le": "2026-12-11T17:53:56+00:00",
+  "note": "Betfair Exchange 4.60 (liq 1 031 €) vs PMU 7.2 | Harville Placé=34.9%",
+  "betfair_cote": 4.6,
+  "betfair_matched": 1032.0
+ },
+ {
+  "id": "mutualise_fdj|Loto Foot 15|102|111N2N111221121",
+  "strategie": "mutualise_fdj",
+  "type_pari": "grille_fdj",
+  "operateur": "FDJ",
+  "sport": "football",
+  "ligue": "Loto Foot 15",
+  "match_nom": "Loto Foot 15 #102 (15 matchs)",
+  "domicile": "Loto Foot 15",
+  "exterieur": "Grille #102",
+  "debut": "2026-12-12T18:55:00+00:00",
+  "bookmaker": "FDJ Point de Vente",
+  "marche": "GRILLE_1N2",
+  "periode": "GRILLE",
+  "ligne": 15.0,
+  "issue": "111N2N111221121",
+  "selection": "Grille #3 : 1-1-1-N-2-N-1-1-1-2-2-1-1-2-1",
+  "produit": "Loto Foot 15",
+  "grid_number": 102,
+  "pronos": [
+   "1",
+   "1",
+   "1",
+   "N",
+   "2",
+   "N",
+   "1",
+   "1",
+   "1",
+   "2",
+   "2",
+   "1",
+   "1",
+   "2",
+   "1"
+  ],
+  "nb_matchs": 15,
+  "nb_pin": 10,
+  "pactole_eur": 2000000.0,
+  "ratio_pq": 2.94,
+  "heures_restantes": 25.0,
+  "events_detail": [
+   {
+    "num": 1,
+    "domicile": "Lyon",
+    "exterieur": "Marseille",
+    "debut": "2026-12-13T19:45:00+00:00",
+    "handicap": 0,
+    "pin_trouve": false,
+    "p_pin": null,
+    "q_pub": {
+     "1": 0.47,
+     "N": 0.24,
+     "2": 0.29
+    },
+    "choix": "1",
+    "ratio_choix": 1.0
+   },
+   {
+    "num": 2,
+    "domicile": "Nice",
+    "exterieur": "Lens",
+    "debut": "2026-12-12T19:45:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.4084,
+     "2": 0.3324,
+     "N": 0.2592
+    },
+    "q_pub": {
+     "1": 0.41,
+     "N": 0.25,
+     "2": 0.34
+    },
+    "choix": "1",
+    "ratio_choix": 1.0
+   },
+   {
+    "num": 3,
+    "domicile": "Brest",
+    "exterieur": "Troyes",
+    "debut": "2026-12-12T19:45:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.5524,
+     "2": 0.2059,
+     "N": 0.2416
+    },
+    "q_pub": {
+     "1": 0.58,
+     "N": 0.24,
+     "2": 0.18
+    },
+    "choix": "1",
+    "ratio_choix": 0.95
+   },
+   {
+    "num": 4,
+    "domicile": "Le Havre",
+    "exterieur": "Le Mans",
+    "debut": "2026-12-12T19:45:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.3334,
+     "2": 0.3773,
+     "N": 0.2893
+    },
+    "q_pub": {
+     "1": 0.34,
+     "N": 0.26,
+     "2": 0.4
+    },
+    "choix": "N",
+    "ratio_choix": 1.11
+   },
+   {
+    "num": 5,
+    "domicile": "Angers",
+    "exterieur": "Strasbourg",
+    "debut": "2026-12-12T19:45:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.2466,
+     "2": 0.4994,
+     "N": 0.254
+    },
+    "q_pub": {
+     "1": 0.21,
+     "N": 0.24,
+     "2": 0.55
+    },
+    "choix": "2",
+    "ratio_choix": 0.91
+   },
+   {
+    "num": 6,
+    "domicile": "Rennes",
+    "exterieur": "Monaco",
+    "debut": "2026-12-13T16:15:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.4082,
+     "2": 0.337,
+     "N": 0.2548
+    },
+    "q_pub": {
+     "1": 0.42,
+     "N": 0.23,
+     "2": 0.35
+    },
+    "choix": "N",
+    "ratio_choix": 1.11
+   },
+   {
+    "num": 7,
+    "domicile": "Lorient",
+    "exterieur": "Lille",
+    "debut": "2026-12-13T14:00:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.3188,
+     "2": 0.3835,
+     "N": 0.2977
+    },
+    "q_pub": {
+     "1": 0.3,
+     "N": 0.29,
+     "2": 0.41
+    },
+    "choix": "1",
+    "ratio_choix": 1.06
+   },
+   {
+    "num": 8,
+    "domicile": "Metz",
+    "exterieur": "Reims",
+    "debut": "2026-12-12T19:00:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.3837,
+     "2": 0.3638,
+     "N": 0.2525
+    },
+    "q_pub": {
+     "1": 0.39,
+     "N": 0.23,
+     "2": 0.38
+    },
+    "choix": "1",
+    "ratio_choix": 0.98
+   },
+   {
+    "num": 9,
+    "domicile": "Arsenal",
+    "exterieur": "Bournemouth",
+    "debut": "2026-12-13T14:00:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.6058,
+     "2": 0.1668,
+     "N": 0.2273
+    },
+    "q_pub": {
+     "1": 0.65,
+     "N": 0.22,
+     "2": 0.13
+    },
+    "choix": "1",
+    "ratio_choix": 0.93
+   },
+   {
+    "num": 10,
+    "domicile": "Crystal Palace",
+    "exterieur": "Man. United",
+    "debut": "2026-12-13T19:00:00+00:00",
+    "handicap": 0,
+    "pin_trouve": false,
+    "p_pin": null,
+    "q_pub": {
+     "1": 0.29,
+     "N": 0.23,
+     "2": 0.48
+    },
+    "choix": "2",
+    "ratio_choix": 1.0
+   },
+   {
+    "num": 11,
+    "domicile": "Lazio Rome",
+    "exterieur": "AS Rome",
+    "debut": "2026-12-13T11:30:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.2633,
+     "2": 0.4756,
+     "N": 0.2611
+    },
+    "q_pub": {
+     "1": 0.23,
+     "N": 0.23,
+     "2": 0.54
+    },
+    "choix": "2",
+    "ratio_choix": 0.88
+   },
+   {
+    "num": 12,
+    "domicile": "Como 1907",
+    "exterieur": "Bologne",
+    "debut": "2026-12-12T19:45:00+00:00",
+    "handicap": 0,
+    "pin_trouve": false,
+    "p_pin": null,
+    "q_pub": {
+     "1": 0.67,
+     "N": 0.22,
+     "2": 0.11
+    },
+    "choix": "1",
+    "ratio_choix": 1.0
+   },
+   {
+    "num": 13,
+    "domicile": "Naples",
+    "exterieur": "Milan AC",
+    "debut": "2026-12-13T19:45:00+00:00",
+    "handicap": 0,
+    "pin_trouve": false,
+    "p_pin": null,
+    "q_pub": {
+     "1": 0.47,
+     "N": 0.25,
+     "2": 0.28
+    },
+    "choix": "1",
+    "ratio_choix": 1.0
+   },
+   {
+    "num": 14,
+    "domicile": "Atl. Madrid",
+    "exterieur": "CF Valence",
+    "debut": "2026-12-13T13:00:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.7392,
+     "2": 0.0968,
+     "N": 0.1639
+    },
+    "q_pub": {
+     "1": 0.85,
+     "N": 0.12,
+     "2": 0.03
+    },
+    "choix": "2",
+    "ratio_choix": 3.23
+   },
+   {
+    "num": 15,
+    "domicile": "Real Madrid",
+    "exterieur": "Osasuna",
+    "debut": "2026-12-13T20:00:00+00:00",
+    "handicap": 0,
+    "pin_trouve": false,
+    "p_pin": null,
+    "q_pub": {
+     "1": 0.97,
+     "N": 0.02,
+     "2": 0.01
+    },
+    "choix": "1",
+    "ratio_choix": 1.0
+   }
+  ],
+  "cote": 25000.0,
+  "proba_juste": 1.95e-06,
+  "cote_juste": 511842.87,
+  "ev": 0.6193,
+  "mise": 1.0,
+  "statut": "en_cours",
+  "profit": null,
+  "detecte_le": "2026-12-11T17:53:55+00:00",
+  "note": "P/Q=2.94x | Couverture Pin=10/15 | Pactole=2,000,000€ | H-25.0h"
+ },
+ {
   "id": "live_pauses|pinnacle|1641598417|1ère mi-temps|TOTAL|1.5|PLUS",
   "strategie": "live_pauses",
   "type_pari": "simple",
@@ -1159,10 +1530,21 @@
   "cote_juste": 2.62,
   "ev": 0.068,
   "mise": 3.42,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "gagne",
+  "profit": 9.92,
   "detecte_le": "2026-12-11T17:26:08+00:00",
-  "note": "Chute R4 3.6->2.8 (x1.29) | GrossePrise=False | T-14m | Harville Placé=64.8%"
+  "note": "Chute R4 3.6->2.8 (x1.29) | GrossePrise=False | T-14m | Harville Placé=64.8%",
+  "cote_cloture": 3.9,
+  "resultat": {
+   "source": "PMU (rapports définitifs)",
+   "url": "https://www.pmu.fr/turf/11122026/R4/C6/",
+   "api": "https://online.turfinfo.api.pmu.fr/rest/client/61/programme/11122026/R4/C6/rapports-definitifs?specialisation=INTERNET",
+   "evenement": "R4C6 CABOURG (FRA)",
+   "score": "n°18 KAMIKAZE 1er",
+   "detail": "Arrivée officielle : 18-14-7-15-4 · Rapports Simple Gagnant (pour 1 €) : n°18 : 3,90 €",
+   "verifie_le": "2026-12-11T17:53:56+00:00"
+  },
+  "regle_le": "2026-12-11T17:53:56+00:00"
  },
  {
   "id": "mutualise_fdj|wina|7004298|121N121",
