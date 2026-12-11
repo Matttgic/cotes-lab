@@ -2647,10 +2647,24 @@
   "cote_juste": 1.474,
   "ev": 0.0448,
   "mise": 10.0,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -10.0,
   "detecte_le": "2026-12-11T20:22:57+00:00",
-  "note": "Markov Tennis (sA=0.582, sB=0.560)"
+  "note": "Markov Tennis (sA=0.582, sB=0.560)",
+  "resultat": {
+   "source": "LiveScore",
+   "url": "https://www.livescore.com/en/tennis/atp-world-finals/next-gen-atp-finals-group-a-2026/darwin-blanch-vs-joel-schwaerzler/1926369/",
+   "api": "https://prod-public-api.livescore.com/v1/api/app/date/tennis/20261211/0?locale=en",
+   "competition": "ATP World Finals · Next Gen ATP Finals: Group A",
+   "evenement": "Darwin Blanch – Joel Schwaerzler",
+   "debut_source": "2026-12-11T20:25:00+00:00",
+   "statut_source": "FT",
+   "inverse": false,
+   "score": "3-1 en sets",
+   "detail": "Jeux : 4-1 2-4 4-3(7-5) 4-3(7-5) · 2 tie-breaks",
+   "verifie_le": "2026-12-11T22:12:00+00:00"
+  },
+  "regle_le": "2026-12-11T22:12:00+00:00"
  },
  {
   "id": "mutualise_fdj|Loto Foot 15|102|N1122111122111N",
