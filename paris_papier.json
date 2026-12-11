@@ -767,8 +767,8 @@
   "cote_juste": 3.17,
   "ev": 0.1356,
   "mise": 5.97,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -5.97,
   "detecte_le": "2026-12-11T01:51:49+00:00",
   "note": "Pause=timeout | Score=0-0 | vs Pinnacle Live",
   "comparaison_books": [
@@ -782,7 +782,21 @@
     "cote": 3.2,
     "ev": 0.0094
    }
-  ]
+  ],
+  "resultat": {
+   "source": "ESPN",
+   "url": "https://www.espn.com/nhl/game/_/gameId/401892898/penguins-panthers",
+   "api": "https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/scoreboard?dates=20261210",
+   "competition": null,
+   "evenement": "Florida Panthers – Pittsburgh Penguins",
+   "debut_source": "2026-12-11T00:00Z",
+   "statut_source": "STATUS_FINAL",
+   "inverse": false,
+   "score": "2-0",
+   "detail": null,
+   "verifie_le": "2026-12-11T02:52:14+00:00"
+  },
+  "regle_le": "2026-12-11T02:52:14+00:00"
  },
  {
   "id": "live_pauses|pinnacle|1641619036|timeout|VAINQUEUR|None|DOM",
@@ -857,10 +871,24 @@
   "cote_juste": 1.383,
   "ev": 0.0848,
   "mise": 19.4,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "gagne",
+  "profit": 9.7,
   "detecte_le": "2026-12-11T00:56:10+00:00",
-  "note": "Pause=timeout | Score=1-2 | vs Pinnacle Live"
+  "note": "Pause=timeout | Score=1-2 | vs Pinnacle Live",
+  "resultat": {
+   "source": "ESPN",
+   "url": "https://www.espn.com/nhl/game/_/gameId/401892897/bruins-lightning",
+   "api": "https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/scoreboard?dates=20261210",
+   "competition": null,
+   "evenement": "Tampa Bay Lightning – Boston Bruins",
+   "debut_source": "2026-12-11T00:00Z",
+   "statut_source": "STATUS_FINAL",
+   "inverse": false,
+   "score": "1-5",
+   "detail": null,
+   "verifie_le": "2026-12-11T02:52:14+00:00"
+  },
+  "regle_le": "2026-12-11T02:52:14+00:00"
  },
  {
   "id": "live_pauses|pinnacle|1641631012|timeout|RESULTAT_1N2|None|EXT",
@@ -883,10 +911,24 @@
   "cote_juste": 1.603,
   "ev": 0.1542,
   "mise": 20.75,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "gagne",
+  "profit": 17.64,
   "detecte_le": "2026-12-11T00:56:10+00:00",
-  "note": "Pause=timeout | Score=1-2 | vs Pinnacle Live"
+  "note": "Pause=timeout | Score=1-2 | vs Pinnacle Live",
+  "resultat": {
+   "source": "ESPN",
+   "url": "https://www.espn.com/nhl/game/_/gameId/401892897/bruins-lightning",
+   "api": "https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/scoreboard?dates=20261210",
+   "competition": null,
+   "evenement": "Tampa Bay Lightning – Boston Bruins",
+   "debut_source": "2026-12-11T00:00Z",
+   "statut_source": "STATUS_FINAL",
+   "inverse": false,
+   "score": "1-5",
+   "detail": null,
+   "verifie_le": "2026-12-11T02:52:14+00:00"
+  },
+  "regle_le": "2026-12-11T02:52:14+00:00"
  },
  {
   "id": "live_pauses|pinnacle|1641619035|timeout|VAINQUEUR|None|DOM",
@@ -1286,10 +1328,25 @@
   "cote_juste": 1.432,
   "ev": 0.0475,
   "mise": 8.03,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "gagne",
+  "profit": 4.01,
   "detecte_le": "2026-12-11T00:18:57+00:00",
-  "note": "Interpolé NegBin (draftkings@8.5,pinnacle@8.5)"
+  "note": "Interpolé NegBin (draftkings@8.5,pinnacle@8.5)",
+  "resultat": {
+   "source": "ESPN",
+   "url": "https://www.espn.com/nba/game/_/gameId/401937111/cavaliers-heat",
+   "api": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261210",
+   "competition": null,
+   "evenement": "Miami Heat – Cleveland Cavaliers",
+   "debut_source": "2026-12-11T00:30Z",
+   "statut_source": "STATUS_FINAL",
+   "inverse": false,
+   "score": "139-89",
+   "detail": "Jarrett Allen (Cleveland Cavaliers) : 4 rebonds en 24 min",
+   "stat_joueur": 4.0,
+   "verifie_le": "2026-12-11T02:52:14+00:00"
+  },
+  "regle_le": "2026-12-11T02:52:14+00:00"
  },
  {
   "id": "props_us|basket|watson|p||Rebounds|6.5|MOINS",
@@ -1313,10 +1370,25 @@
   "cote_juste": 1.256,
   "ev": 0.1859,
   "mise": 15.84,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "gagne",
+  "profit": 7.76,
   "detecte_le": "2026-12-11T00:18:57+00:00",
-  "note": "Interpolé NegBin (draftkings@4.5,pinnacle@4.5)"
+  "note": "Interpolé NegBin (draftkings@4.5,pinnacle@4.5)",
+  "resultat": {
+   "source": "ESPN",
+   "url": "https://www.espn.com/nba/game/_/gameId/401937111/cavaliers-heat",
+   "api": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261210",
+   "competition": null,
+   "evenement": "Miami Heat – Cleveland Cavaliers",
+   "debut_source": "2026-12-11T00:30Z",
+   "statut_source": "STATUS_FINAL",
+   "inverse": false,
+   "score": "139-89",
+   "detail": "Peyton Watson (Cleveland Cavaliers) : 4 rebonds en 22 min",
+   "stat_joueur": 4.0,
+   "verifie_le": "2026-12-11T02:52:14+00:00"
+  },
+  "regle_le": "2026-12-11T02:52:14+00:00"
  },
  {
   "id": "props_us|basket|tyson|j||Rebounds|5.5|MOINS",
@@ -1340,10 +1412,25 @@
   "cote_juste": 1.309,
   "ev": 0.2602,
   "mise": 15.84,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "gagne",
+  "profit": 10.3,
   "detecte_le": "2026-12-11T00:18:57+00:00",
-  "note": "Interpolé NegBin (draftkings@3.5)"
+  "note": "Interpolé NegBin (draftkings@3.5)",
+  "resultat": {
+   "source": "ESPN",
+   "url": "https://www.espn.com/nba/game/_/gameId/401937111/cavaliers-heat",
+   "api": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261210",
+   "competition": null,
+   "evenement": "Miami Heat – Cleveland Cavaliers",
+   "debut_source": "2026-12-11T00:30Z",
+   "statut_source": "STATUS_FINAL",
+   "inverse": false,
+   "score": "139-89",
+   "detail": "Jaylon Tyson (Cleveland Cavaliers) : 3 rebonds en 29 min",
+   "stat_joueur": 3.0,
+   "verifie_le": "2026-12-11T02:52:14+00:00"
+  },
+  "regle_le": "2026-12-11T02:52:14+00:00"
  },
  {
   "id": "props_us|basket|wolf|d||Rebounds|7.5|MOINS",
