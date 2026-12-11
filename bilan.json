@@ -1,11 +1,11 @@
 {
  "global": {
-  "nb_paris": 1249,
-  "nb_regles": 997,
-  "nb_en_cours": 252,
-  "mises_totales": 4084.27,
-  "gain_net": -875.22,
-  "roi": -0.2143
+  "nb_paris": 1250,
+  "nb_regles": 999,
+  "nb_en_cours": 251,
+  "mises_totales": 4141.89,
+  "gain_net": -847.56,
+  "roi": -0.2046
  },
  "strategies": [
   {
@@ -14,15 +14,15 @@
    "categorie": "Mutualisé",
    "description": "Grilles FDJ Loto Foot et Winamax (7/9/12) ciblées sur pactoles, reports et ratios contrariens Pinnacle vs public.",
    "limitation_anj": "Nulle (jeu mutualisé)",
-   "nb_paris": 861,
+   "nb_paris": 862,
    "nb_regles": 622,
    "nb_decides": 622,
-   "nb_en_cours": 239,
+   "nb_en_cours": 240,
    "mises_totales": 622.0,
    "gain_net": -599.69,
    "bankroll_actuelle": 400.31,
    "roi": -0.9641,
-   "ev_moyenne": 4.6961,
+   "ev_moyenne": 4.6915,
    "gagnes_reels": 1,
    "gagnes_attendus": 0.16,
    "brier_score": 0.0016,
@@ -4926,19 +4926,19 @@
    "description": "Détection strictement pendant les pauses de jeu (mi-temps, inter-tiers, sets) sur PMU, OlyBet et Vbet vs Pinnacle Live.",
    "limitation_anj": "Moyenne",
    "nb_paris": 50,
-   "nb_regles": 45,
-   "nb_decides": 45,
-   "nb_en_cours": 5,
-   "mises_totales": 631.57,
-   "gain_net": -39.78,
-   "bankroll_actuelle": 960.22,
-   "roi": -0.063,
+   "nb_regles": 47,
+   "nb_decides": 47,
+   "nb_en_cours": 3,
+   "mises_totales": 689.19,
+   "gain_net": -12.12,
+   "bankroll_actuelle": 987.88,
+   "roi": -0.0176,
    "ev_moyenne": 0.1421,
-   "gagnes_reels": 18,
-   "gagnes_attendus": 22.65,
-   "brier_score": 0.2126,
-   "z_score": -0.36,
-   "p_value": 0.7163,
+   "gagnes_reels": 20,
+   "gagnes_attendus": 24.21,
+   "brier_score": 0.2056,
+   "z_score": -0.11,
+   "p_value": 0.9146,
    "clv_moyenne": null,
    "nb_clv": 0,
    "statut": "Neutre",
@@ -5172,6 +5172,16 @@
      "t": "2026-12-11T13:38",
      "bankroll": 960.22,
      "profit_cumule": -39.78
+    },
+    {
+     "t": "2026-12-11T18:45",
+     "bankroll": 970.02,
+     "profit_cumule": -29.98
+    },
+    {
+     "t": "2026-12-11T18:45",
+     "bankroll": 987.88,
+     "profit_cumule": -12.12
     }
    ]
   },
