@@ -1640,10 +1640,25 @@
   "cote_juste": 1.358,
   "ev": 0.1488,
   "mise": 15.84,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -15.84,
   "detecte_le": "2026-12-11T00:18:57+00:00",
-  "note": "Interpolé NegBin (draftkings@5.5,pinnacle@5.5)"
+  "note": "Interpolé NegBin (draftkings@5.5,pinnacle@5.5)",
+  "resultat": {
+   "source": "ESPN",
+   "url": "https://www.espn.com/nba/game/_/gameId/401937110/pelicans-nets",
+   "api": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261210",
+   "competition": null,
+   "evenement": "Brooklyn Nets – New Orleans Pelicans",
+   "debut_source": "2026-12-11T00:30Z",
+   "statut_source": "STATUS_FINAL",
+   "inverse": false,
+   "score": "121-116",
+   "detail": "Danny Wolf (Brooklyn Nets) : 12 rebonds en 33 min",
+   "stat_joueur": 12.0,
+   "verifie_le": "2026-12-11T03:15:17+00:00"
+  },
+  "regle_le": "2026-12-11T03:15:17+00:00"
  },
  {
   "id": "props_us|basket|queen|d||Rebounds|7.5|MOINS",
@@ -1667,10 +1682,25 @@
   "cote_juste": 1.393,
   "ev": 0.0908,
   "mise": 14.76,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "gagne",
+  "profit": 7.68,
   "detecte_le": "2026-12-11T00:18:57+00:00",
-  "note": "Interpolé NegBin (draftkings@5.5,pinnacle@5.5)"
+  "note": "Interpolé NegBin (draftkings@5.5,pinnacle@5.5)",
+  "resultat": {
+   "source": "ESPN",
+   "url": "https://www.espn.com/nba/game/_/gameId/401937110/pelicans-nets",
+   "api": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261210",
+   "competition": null,
+   "evenement": "Brooklyn Nets – New Orleans Pelicans",
+   "debut_source": "2026-12-11T00:30Z",
+   "statut_source": "STATUS_FINAL",
+   "inverse": false,
+   "score": "121-116",
+   "detail": "Derik Queen (New Orleans Pelicans) : 5 rebonds en 24 min",
+   "stat_joueur": 5.0,
+   "verifie_le": "2026-12-11T03:15:17+00:00"
+  },
+  "regle_le": "2026-12-11T03:15:17+00:00"
  },
  {
   "id": "props_us|basket|clowney|n||Rebounds|5.5|MOINS",
@@ -1694,10 +1724,25 @@
   "cote_juste": 1.394,
   "ev": 0.105,
   "mise": 15.84,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "gagne",
+  "profit": 8.55,
   "detecte_le": "2026-12-11T00:18:57+00:00",
-  "note": "Interpolé NegBin (draftkings@4.5)"
+  "note": "Interpolé NegBin (draftkings@4.5)",
+  "resultat": {
+   "source": "ESPN",
+   "url": "https://www.espn.com/nba/game/_/gameId/401937110/pelicans-nets",
+   "api": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261210",
+   "competition": null,
+   "evenement": "Brooklyn Nets – New Orleans Pelicans",
+   "debut_source": "2026-12-11T00:30Z",
+   "statut_source": "STATUS_FINAL",
+   "inverse": false,
+   "score": "121-116",
+   "detail": "Noah Clowney (Brooklyn Nets) : 3 rebonds en 31 min",
+   "stat_joueur": 3.0,
+   "verifie_le": "2026-12-11T03:15:17+00:00"
+  },
+  "regle_le": "2026-12-11T03:15:17+00:00"
  },
  {
   "id": "props_us|basket|clingan|d||Rebounds|13.5|MOINS",
