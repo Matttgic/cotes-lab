@@ -2250,10 +2250,24 @@
   "cote_juste": 3.656,
   "ev": 0.1489,
   "mise": 5.86,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -5.86,
   "detecte_le": "2026-12-11T19:50:21+00:00",
-  "note": "Pause=1ère mi-temps | Score=0-0 | vs Pinnacle Live"
+  "note": "Pause=1ère mi-temps | Score=0-0 | vs Pinnacle Live",
+  "resultat": {
+   "source": "LiveScore",
+   "url": "https://www.livescore.com/en/football/france/ligue-2/guingamp-vs-dijon/1795088/",
+   "api": "https://prod-public-api.livescore.com/v1/api/app/date/soccer/20261211/0?locale=en",
+   "competition": "France · Ligue 2",
+   "evenement": "Guingamp – Dijon",
+   "debut_source": "2026-12-11T19:00:00+00:00",
+   "statut_source": "FT",
+   "inverse": false,
+   "score": "0-1",
+   "detail": "Mi-temps 0-0",
+   "verifie_le": "2026-12-11T20:55:33+00:00"
+  },
+  "regle_le": "2026-12-11T20:55:33+00:00"
  },
  {
   "id": "live_pauses|pinnacle|1641401993|1ère mi-temps|TOTAL|5.5|PLUS",
@@ -2276,10 +2290,24 @@
   "cote_juste": 3.513,
   "ev": 0.0674,
   "mise": 3.08,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -3.08,
   "detecte_le": "2026-12-11T19:50:21+00:00",
-  "note": "Pause=1ère mi-temps | Score=2-1 | vs Pinnacle Live"
+  "note": "Pause=1ère mi-temps | Score=2-1 | vs Pinnacle Live",
+  "resultat": {
+   "source": "LiveScore",
+   "url": "https://www.livescore.com/en/football/france/ligue-2/boulogne-vs-rodez/1795081/",
+   "api": "https://prod-public-api.livescore.com/v1/api/app/date/soccer/20261211/0?locale=en",
+   "competition": "France · Ligue 2",
+   "evenement": "Boulogne – Rodez",
+   "debut_source": "2026-12-11T19:00:00+00:00",
+   "statut_source": "FT",
+   "inverse": false,
+   "score": "3-2",
+   "detail": "Mi-temps 2-1",
+   "verifie_le": "2026-12-11T20:55:33+00:00"
+  },
+  "regle_le": "2026-12-11T20:55:33+00:00"
  },
  {
   "id": "live_pauses|pinnacle|1641396023|1ère mi-temps|RESULTAT_1N2|None|DOM",
