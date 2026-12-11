@@ -1,11 +1,11 @@
 {
  "global": {
-  "nb_paris": 1253,
-  "nb_regles": 1001,
+  "nb_paris": 1254,
+  "nb_regles": 1002,
   "nb_en_cours": 252,
-  "mises_totales": 4154.41,
-  "gain_net": -841.58,
-  "roi": -0.2026
+  "mises_totales": 4157.75,
+  "gain_net": -844.92,
+  "roi": -0.2032
  },
  "strategies": [
   {
@@ -3946,15 +3946,15 @@
    "categorie": "Mutualisé",
    "description": "Croisement Betfair Exchange PLACE + modèle Harville sur le Simple Placé PMU (zéro limitation, variance réduite).",
    "limitation_anj": "Nulle (jeu mutualisé)",
-   "nb_paris": 103,
+   "nb_paris": 104,
    "nb_regles": 103,
    "nb_decides": 103,
-   "nb_en_cours": 0,
+   "nb_en_cours": 1,
    "mises_totales": 737.47,
    "gain_net": -134.74,
    "bankroll_actuelle": 865.26,
    "roi": -0.1827,
-   "ev_moyenne": 0.1617,
+   "ev_moyenne": 0.161,
    "gagnes_reels": 42,
    "gagnes_attendus": 51.92,
    "brier_score": 0.2714,
@@ -4936,19 +4936,19 @@
    "description": "Détection strictement pendant les pauses de jeu (mi-temps, inter-tiers, sets) sur PMU, OlyBet et Vbet vs Pinnacle Live.",
    "limitation_anj": "Moyenne",
    "nb_paris": 50,
-   "nb_regles": 47,
-   "nb_decides": 47,
-   "nb_en_cours": 3,
-   "mises_totales": 689.19,
-   "gain_net": -12.12,
-   "bankroll_actuelle": 987.88,
-   "roi": -0.0176,
+   "nb_regles": 48,
+   "nb_decides": 48,
+   "nb_en_cours": 2,
+   "mises_totales": 692.53,
+   "gain_net": -15.46,
+   "bankroll_actuelle": 984.54,
+   "roi": -0.0223,
    "ev_moyenne": 0.1421,
    "gagnes_reels": 20,
-   "gagnes_attendus": 24.21,
-   "brier_score": 0.2056,
-   "z_score": -0.11,
-   "p_value": 0.9146,
+   "gagnes_attendus": 24.42,
+   "brier_score": 0.2023,
+   "z_score": -0.14,
+   "p_value": 0.8914,
    "clv_moyenne": null,
    "nb_clv": 0,
    "statut": "Neutre",
@@ -5192,6 +5192,11 @@
      "t": "2026-12-11T18:45",
      "bankroll": 987.88,
      "profit_cumule": -12.12
+    },
+    {
+     "t": "2026-12-11T18:54",
+     "bankroll": 984.54,
+     "profit_cumule": -15.46
     }
    ]
   },

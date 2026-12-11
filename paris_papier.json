@@ -1,5 +1,43 @@
 [
  {
+  "id": "mutualise_pmu_place|11122026|R4C8|2|SP",
+  "strategie": "mutualise_pmu_place",
+  "sous_signal": "chute_pmu",
+  "type_pari": "pmu_turf",
+  "sport": "hippisme",
+  "ligue": "CABOURG (FRA)",
+  "match_nom": "R4C8 CABOURG - DES PEUPLIERS",
+  "domicile": "CABOURG",
+  "exterieur": "DES PEUPLIERS",
+  "debut": "2026-12-11T18:53:00+00:00",
+  "bookmaker": "PMU Turf",
+  "marche": "SIMPLE_PLACE",
+  "periode": "COURSE",
+  "ligne": null,
+  "issue": "2",
+  "selection": "#2 NEW LOVE STRO (Simple Placé · Top 3)",
+  "date_pmu": "11122026",
+  "reunion": 4,
+  "course": 8,
+  "cheval_num": 2,
+  "places_payees": 3,
+  "cote": 2.2,
+  "cote_win_pmu": 6.8,
+  "cote_ref": 16.0,
+  "ratio_chute": 2.35,
+  "grosse_prise": false,
+  "minutes_avant_depart": -1.0,
+  "p_place_harville": 0.3817,
+  "proba_juste": 0.49642,
+  "cote_juste": 2.01,
+  "ev": 0.0921,
+  "mise": 5.31,
+  "statut": "en_cours",
+  "profit": null,
+  "detecte_le": "2026-12-11T18:54:19+00:00",
+  "note": "Chute Simple Placé R4 WIN 16.0->6.8 (x2.35) | Placé est ~2.20 | T--1m | Harville PMU=38.2%"
+ },
+ {
   "id": "mutualise_pmu_turf|11122026|R4C8|9|SG",
   "strategie": "mutualise_pmu_turf",
   "sous_signal": "chute_pmu",
@@ -4192,8 +4230,8 @@
   "cote_juste": 4.734,
   "ev": 0.1195,
   "mise": 3.34,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -3.34,
   "detecte_le": "2026-12-11T17:58:36+00:00",
   "note": "Pause=timeout | Score=0-1 | vs Pinnacle Live",
   "comparaison_books": [
@@ -4207,7 +4245,21 @@
     "cote": 4.85,
     "ev": 0.0245
    }
-  ]
+  ],
+  "resultat": {
+   "source": "LiveScore",
+   "url": "https://www.livescore.com/en/hockey/finland/liiga/jyp-vs-jokerit/1789678/",
+   "api": "https://prod-public-api.livescore.com/v1/api/app/date/hockey/20261211/0?locale=en",
+   "competition": "Finland · Liiga",
+   "evenement": "JYP – Jokerit",
+   "debut_source": "2026-12-11T16:30:00+00:00",
+   "statut_source": "OT",
+   "inverse": false,
+   "score": "1-2",
+   "detail": "Temps réglementaire 1-1 · après prolongation",
+   "verifie_le": "2026-12-11T18:54:20+00:00"
+  },
+  "regle_le": "2026-12-11T18:54:20+00:00"
  },
  {
   "id": "mutualise_fdj|wina|7004298|2212N21",
