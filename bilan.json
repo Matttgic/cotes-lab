@@ -1,11 +1,11 @@
 {
  "global": {
-  "nb_paris": 1182,
-  "nb_regles": 981,
+  "nb_paris": 1183,
+  "nb_regles": 982,
   "nb_en_cours": 201,
-  "mises_totales": 4007.99,
-  "gain_net": -865.09,
-  "roi": -0.2158
+  "mises_totales": 4012.71,
+  "gain_net": -869.81,
+  "roi": -0.2168
  },
  "strategies": [
   {
@@ -3155,15 +3155,15 @@
    "categorie": "Mutualisé",
    "description": "Surcotes Betfair Exchange WIN (toutes réunions, ≥ 250 €) et chutes tardives R1–R5 (≤ 15 min avant départ).",
    "limitation_anj": "Nulle (jeu mutualisé)",
-   "nb_paris": 144,
+   "nb_paris": 145,
    "nb_regles": 144,
    "nb_decides": 144,
-   "nb_en_cours": 0,
+   "nb_en_cours": 1,
    "mises_totales": 994.66,
    "gain_net": -83.27,
    "bankroll_actuelle": 916.73,
    "roi": -0.0837,
-   "ev_moyenne": 0.2734,
+   "ev_moyenne": 0.2738,
    "gagnes_reels": 34,
    "gagnes_attendus": 44.07,
    "brier_score": 0.1874,
@@ -3907,19 +3907,19 @@
    "description": "Croisement Betfair Exchange PLACE + modèle Harville sur le Simple Placé PMU (zéro limitation, variance réduite).",
    "limitation_anj": "Nulle (jeu mutualisé)",
    "nb_paris": 94,
-   "nb_regles": 93,
-   "nb_decides": 93,
-   "nb_en_cours": 1,
-   "mises_totales": 683.95,
-   "gain_net": -152.53,
-   "bankroll_actuelle": 847.47,
-   "roi": -0.223,
+   "nb_regles": 94,
+   "nb_decides": 94,
+   "nb_en_cours": 0,
+   "mises_totales": 688.67,
+   "gain_net": -157.25,
+   "bankroll_actuelle": 842.75,
+   "roi": -0.2283,
    "ev_moyenne": 0.1695,
    "gagnes_reels": 36,
-   "gagnes_attendus": 46.6,
-   "brier_score": 0.2733,
-   "z_score": -1.64,
-   "p_value": 0.1018,
+   "gagnes_attendus": 47.07,
+   "brier_score": 0.2728,
+   "z_score": -1.68,
+   "p_value": 0.0921,
    "clv_moyenne": 0.1535,
    "nb_clv": 36,
    "statut": "Sous-performant",
@@ -4393,6 +4393,11 @@
      "t": "2026-12-11T15:20",
      "bankroll": 847.47,
      "profit_cumule": -152.53
+    },
+    {
+     "t": "2026-12-11T15:34",
+     "bankroll": 842.75,
+     "profit_cumule": -157.25
     }
    ]
   },
