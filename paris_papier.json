@@ -1067,10 +1067,24 @@
   "cote_juste": 1.284,
   "ev": 0.1295,
   "mise": 28.3,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "gagne",
+  "profit": 12.73,
   "detecte_le": "2026-12-11T13:10:28+00:00",
-  "note": "Markov Tennis (sA=0.555, sB=0.480)"
+  "note": "Markov Tennis (sA=0.555, sB=0.480)",
+  "resultat": {
+   "source": "ESPN",
+   "url": "https://www.espn.com/tennis/scoreboard/tournament/_/eventId/865-2026/competitionType/1",
+   "api": "https://site.api.espn.com/apis/site/v2/sports/tennis/atp/scoreboard?dates=20261211",
+   "competition": "Next Gen ATP Finals",
+   "evenement": "Jan Kumstat – Pierluigi Basile",
+   "debut_source": "2026-12-11T13:10Z",
+   "statut_source": "STATUS_FINAL",
+   "inverse": false,
+   "score": "3-0 en sets",
+   "detail": "Jeux : 4-1 4-0 4-1 · aucun tie-break",
+   "verifie_le": "2026-12-11T13:56:56+00:00"
+  },
+  "regle_le": "2026-12-11T13:56:56+00:00"
  },
  {
   "id": "mutualise_pmu_turf|11122026|R2C6|4|SG",
