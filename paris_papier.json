@@ -2582,12 +2582,23 @@
   "cote_juste": 4.9,
   "ev": 0.551,
   "mise": 5.3,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "gagne",
+  "profit": 21.2,
   "detecte_le": "2026-12-11T14:57:10+00:00",
   "note": "Betfair Exchange 4.90 (liq 432 €) vs PMU 7.6 | Harville Placé=32.3%",
   "betfair_cote": 4.9,
-  "betfair_matched": 432.0
+  "betfair_matched": 432.0,
+  "cote_cloture": 5.0,
+  "resultat": {
+   "source": "PMU (rapports définitifs)",
+   "url": "https://www.pmu.fr/turf/11122026/R1/C1/",
+   "api": "https://online.turfinfo.api.pmu.fr/rest/client/61/programme/11122026/R1/C1/rapports-definitifs?specialisation=INTERNET",
+   "evenement": "R1C1 DEAUVILLE (FRA)",
+   "score": "n°6 FAVOLO 1er",
+   "detail": "Arrivée officielle : 6-2-9-11-14 · Rapports Simple Gagnant (pour 1 €) : n°6 : 5,00 €",
+   "verifie_le": "2026-12-11T15:20:46+00:00"
+  },
+  "regle_le": "2026-12-11T15:20:46+00:00"
  },
  {
   "id": "mutualise_pmu_turf|11122026|R1C1|7|SG",
@@ -2620,10 +2631,20 @@
   "cote_juste": 3.24,
   "ev": 0.1735,
   "mise": 5.62,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -5.62,
   "detecte_le": "2026-12-11T14:57:10+00:00",
-  "note": "Chute R1 6.6->3.8 (x1.74) | GrossePrise=False | T-6m | Harville Placé=52.9%"
+  "note": "Chute R1 6.6->3.8 (x1.74) | GrossePrise=False | T-6m | Harville Placé=52.9%",
+  "resultat": {
+   "source": "PMU (rapports définitifs)",
+   "url": "https://www.pmu.fr/turf/11122026/R1/C1/",
+   "api": "https://online.turfinfo.api.pmu.fr/rest/client/61/programme/11122026/R1/C1/rapports-definitifs?specialisation=INTERNET",
+   "evenement": "R1C1 DEAUVILLE (FRA)",
+   "score": "n°7 TREVOR SENORA 14e",
+   "detail": "Arrivée officielle : 6-2-9-11-14 · Rapports Simple Gagnant (pour 1 €) : n°6 : 5,00 €",
+   "verifie_le": "2026-12-11T15:20:46+00:00"
+  },
+  "regle_le": "2026-12-11T15:20:46+00:00"
  },
  {
   "id": "mutualise_pmu_place|11122026|R1C1|7|SP",
@@ -2658,10 +2679,20 @@
   "cote_juste": 1.48,
   "ev": 0.0757,
   "mise": 8.79,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -8.79,
   "detecte_le": "2026-12-11T14:57:10+00:00",
-  "note": "Chute Simple Placé R1 WIN 6.6->3.8 (x1.74) | Placé est ~1.59 | T-6m | Harville PMU=52.9%"
+  "note": "Chute Simple Placé R1 WIN 6.6->3.8 (x1.74) | Placé est ~1.59 | T-6m | Harville PMU=52.9%",
+  "resultat": {
+   "source": "PMU (rapports définitifs)",
+   "url": "https://www.pmu.fr/turf/11122026/R1/C1/",
+   "api": "https://online.turfinfo.api.pmu.fr/rest/client/61/programme/11122026/R1/C1/rapports-definitifs?specialisation=INTERNET",
+   "evenement": "R1C1 DEAUVILLE (FRA)",
+   "score": "n°7 TREVOR SENORA 14e",
+   "detail": "Arrivée officielle : 6-2-9-11-14 · Rapports Simple Placé (pour 1 €) : n°9 : 1,80 €, n°6 : 2,10 €, n°2 : 3,10 €",
+   "verifie_le": "2026-12-11T15:20:46+00:00"
+  },
+  "regle_le": "2026-12-11T15:20:46+00:00"
  },
  {
   "id": "mutualise_fdj|wina|9000034|212NNN2N1",
