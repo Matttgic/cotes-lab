@@ -1,5 +1,463 @@
 [
  {
+  "id": "mutualise_pmu_turf|11122026|R1C7|8|SG",
+  "strategie": "mutualise_pmu_turf",
+  "sous_signal": "chute_pmu",
+  "type_pari": "pmu_turf",
+  "sport": "hippisme",
+  "ligue": "DEAUVILLE (FRA)",
+  "match_nom": "R1C7 DEAUVILLE - BEUVRON-EN-AUGE",
+  "domicile": "DEAUVILLE",
+  "exterieur": "BEUVRON-EN-AUGE",
+  "debut": "2026-12-11T18:37:00+00:00",
+  "bookmaker": "PMU Turf",
+  "marche": "SIMPLE_GAGNANT",
+  "periode": "COURSE",
+  "ligne": null,
+  "issue": "8",
+  "selection": "#8 ALLEGRESSE (Simple Gagnant)",
+  "date_pmu": "11122026",
+  "reunion": 1,
+  "course": 7,
+  "cheval_num": 8,
+  "cote": 4.0,
+  "cote_ref": 7.6,
+  "ratio_chute": 1.9,
+  "grosse_prise": false,
+  "minutes_avant_depart": 6.0,
+  "p_place_harville": 0.534,
+  "proba_juste": 0.28997,
+  "cote_juste": 3.45,
+  "ev": 0.1599,
+  "mise": 4.81,
+  "statut": "en_cours",
+  "profit": null,
+  "detecte_le": "2026-12-11T18:31:22+00:00",
+  "note": "Chute R1 7.6->4.0 (x1.90) | GrossePrise=False | T-6m | Harville Placé=53.4%"
+ },
+ {
+  "id": "mutualise_pmu_place|11122026|R1C7|8|SP",
+  "strategie": "mutualise_pmu_place",
+  "sous_signal": "chute_pmu",
+  "type_pari": "pmu_turf",
+  "sport": "hippisme",
+  "ligue": "DEAUVILLE (FRA)",
+  "match_nom": "R1C7 DEAUVILLE - BEUVRON-EN-AUGE",
+  "domicile": "DEAUVILLE",
+  "exterieur": "BEUVRON-EN-AUGE",
+  "debut": "2026-12-11T18:37:00+00:00",
+  "bookmaker": "PMU Turf",
+  "marche": "SIMPLE_PLACE",
+  "periode": "COURSE",
+  "ligne": null,
+  "issue": "8",
+  "selection": "#8 ALLEGRESSE (Simple Placé · Top 3)",
+  "date_pmu": "11122026",
+  "reunion": 1,
+  "course": 7,
+  "cheval_num": 8,
+  "places_payees": 3,
+  "cote": 1.57,
+  "cote_win_pmu": 4.0,
+  "cote_ref": 7.6,
+  "ratio_chute": 1.9,
+  "grosse_prise": false,
+  "minutes_avant_depart": 6.0,
+  "p_place_harville": 0.534,
+  "proba_juste": 0.67756,
+  "cote_juste": 1.48,
+  "ev": 0.0638,
+  "mise": 7.71,
+  "statut": "en_cours",
+  "profit": null,
+  "detecte_le": "2026-12-11T18:31:22+00:00",
+  "note": "Chute Simple Placé R1 WIN 7.6->4.0 (x1.90) | Placé est ~1.57 | T-6m | Harville PMU=53.4%"
+ },
+ {
+  "id": "combo_freebets_outrights|COMBO4|2026-12-11|8237302fab",
+  "strategie": "combo_freebets_outrights",
+  "type_pari": "combo",
+  "sport": "multi",
+  "ligue": "Combo Booster 4 matchs",
+  "match_nom": "Combo 4 sélections (+10%)",
+  "domicile": "Vikos BC",
+  "exterieur": "+3 matchs",
+  "debut": "2026-12-13T15:00:00+00:00",
+  "bookmaker": "OlyBet (Combo Booster)",
+  "marche": "COMBO_BOOSTER",
+  "periode": "MATCH",
+  "ligne": 4.0,
+  "issue": "4LEGS",
+  "legs": [
+   {
+    "sport": "basket",
+    "ligue": "Basket League",
+    "match_id": "olybet|31729805",
+    "pin_match_id": "pinnacle|1641832768",
+    "domicile": "Vikos BC",
+    "exterieur": "Doxa Lefkadas",
+    "debut": "2026-12-13T15:00:00+00:00",
+    "marche": "HANDICAP",
+    "periode": "MATCH",
+    "ligne": -2.5,
+    "issue": "EXT",
+    "cote": 2.03,
+    "proba_juste": 0.547148,
+    "ev_simple": 0.11071043999999985
+   },
+   {
+    "sport": "basket",
+    "ligue": "Championnat Elite",
+    "match_id": "olybet|31772370",
+    "pin_match_id": "pinnacle|1641781985",
+    "domicile": "Cholet Basket",
+    "exterieur": "JL Bourg Basket",
+    "debut": "2026-12-12T17:00:00+00:00",
+    "marche": "HANDICAP",
+    "periode": "MATCH",
+    "ligne": -2.5,
+    "issue": "EXT",
+    "cote": 2.07,
+    "proba_juste": 0.528543,
+    "ev_simple": 0.09408400999999977
+   },
+   {
+    "sport": "basket",
+    "ligue": "Primera FEB",
+    "match_id": "olybet|31816312",
+    "pin_match_id": "pinnacle|1642004161",
+    "domicile": "Coto Cordoba CB",
+    "exterieur": "Tizona Ford Burgos",
+    "debut": "2026-12-12T17:30:00+00:00",
+    "marche": "HANDICAP",
+    "periode": "MATCH",
+    "ligne": -2.5,
+    "issue": "EXT",
+    "cote": 2.04,
+    "proba_juste": 0.519674,
+    "ev_simple": 0.06013495999999985
+   },
+   {
+    "sport": "basket",
+    "ligue": "Championnat Elite",
+    "match_id": "olybet|31772559",
+    "pin_match_id": "pinnacle|1641782022",
+    "domicile": "Elan Chalon",
+    "exterieur": "Le Mans Sarthe Basket",
+    "debut": "2026-12-12T17:30:00+00:00",
+    "marche": "HANDICAP",
+    "periode": "MATCH",
+    "ligne": -2.0,
+    "issue": "EXT",
+    "cote": 2.03,
+    "proba_juste": 0.502299,
+    "ev_simple": 0.01966697000000006
+   }
+  ],
+  "bonus_pct": 0.1,
+  "selection": "Vikos BC(EXT@2.03) + Cholet Basket(EXT@2.07) + Coto Cordoba CB(EXT@2.04) + Elan Chalon(EXT@2.03)",
+  "cote": 19.04,
+  "proba_juste": 0.07549,
+  "cote_juste": 13.25,
+  "ev": 0.4374,
+  "mise": 2.29,
+  "statut": "en_cours",
+  "profit": null,
+  "detecte_le": "2026-12-11T18:31:22+00:00",
+  "note": "Cote brute 17.40 -> 19.04 (+10% cash)",
+  "comparaison_books": [
+   {
+    "bookmaker": "OlyBet (Combo Booster)",
+    "cote": 19.04,
+    "ev": 0.4374
+   },
+   {
+    "bookmaker": "Vbet (Combo Booster)",
+    "cote": 14.71,
+    "ev": 0.2901
+   }
+  ]
+ },
+ {
+  "id": "mutualise_fdj|wina|12000418|11122122111N",
+  "strategie": "mutualise_fdj",
+  "type_pari": "grille_winamax",
+  "operateur": "Winamax",
+  "sport": "football",
+  "ligue": "Winamax Grille 12",
+  "match_nom": "Winamax Grille 12 n°418 (12 matchs)",
+  "domicile": "Winamax Grille 12",
+  "exterieur": "n°418",
+  "debut": "2026-12-12T15:00:00+00:00",
+  "bookmaker": "Winamax Grilles",
+  "marche": "GRILLE_1N2",
+  "periode": "GRILLE",
+  "ligne": 12.0,
+  "issue": "11122122111N",
+  "selection": "Grille #4 : 1-1-1-2-2-1-2-2-1-1-1-N",
+  "produit": "Grille 12",
+  "grid_number": 418,
+  "pool_id": 12000418,
+  "pronos": [
+   "1",
+   "1",
+   "1",
+   "2",
+   "2",
+   "1",
+   "2",
+   "2",
+   "1",
+   "1",
+   "1",
+   "N"
+  ],
+  "nb_matchs": 12,
+  "nb_pin": 8,
+  "pactole_eur": 15000.0,
+  "mises_nettes_eur": 2465.25,
+  "report_eur": 6521.4,
+  "nb_grilles_pub": 92,
+  "source_tendance": "92 grilles collectives Winamax",
+  "ratio_pq": 24.65,
+  "heures_restantes": 20.5,
+  "events_detail": [
+   {
+    "num": 1,
+    "domicile": "Liverpool",
+    "exterieur": "Leeds",
+    "debut": "2026-12-12T15:00:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.4896,
+     "2": 0.2548,
+     "N": 0.2555
+    },
+    "q_pub": {
+     "1": 0.6912,
+     "N": 0.181,
+     "2": 0.1278
+    },
+    "choix": "1",
+    "ratio_choix": 0.71
+   },
+   {
+    "num": 2,
+    "domicile": "Paris SG",
+    "exterieur": "Paris FC",
+    "debut": "2026-12-12T16:15:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.6844,
+     "2": 0.1418,
+     "N": 0.1737
+    },
+    "q_pub": {
+     "1": 0.8098,
+     "N": 0.159,
+     "2": 0.0312
+    },
+    "choix": "1",
+    "ratio_choix": 0.85
+   },
+   {
+    "num": 3,
+    "domicile": "Manchester City",
+    "exterieur": "Chelsea",
+    "debut": "2026-12-12T17:30:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.5988,
+     "2": 0.1933,
+     "N": 0.2078
+    },
+    "q_pub": {
+     "1": 0.5274,
+     "N": 0.2976,
+     "2": 0.175
+    },
+    "choix": "1",
+    "ratio_choix": 1.14
+   },
+   {
+    "num": 4,
+    "domicile": "Malaga",
+    "exterieur": "FC Barcelone",
+    "debut": "2026-12-12T17:30:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.0483,
+     "2": 0.8803,
+     "N": 0.0714
+    },
+    "q_pub": {
+     "1": 0.0147,
+     "N": 0.0147,
+     "2": 0.9706
+    },
+    "choix": "2",
+    "ratio_choix": 0.91
+   },
+   {
+    "num": 5,
+    "domicile": "Lazio Rome",
+    "exterieur": "AS Rome",
+    "debut": "2026-12-13T11:30:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.2641,
+     "2": 0.4748,
+     "N": 0.2611
+    },
+    "q_pub": {
+     "1": 0.2727,
+     "N": 0.3613,
+     "2": 0.366
+    },
+    "choix": "2",
+    "ratio_choix": 1.3
+   },
+   {
+    "num": 6,
+    "domicile": "Atletico Madrid",
+    "exterieur": "Valence",
+    "debut": "2026-12-13T13:00:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.7392,
+     "2": 0.0968,
+     "N": 0.1639
+    },
+    "q_pub": {
+     "1": 0.894,
+     "N": 0.0911,
+     "2": 0.0149
+    },
+    "choix": "1",
+    "ratio_choix": 0.83
+   },
+   {
+    "num": 7,
+    "domicile": "Arsenal",
+    "exterieur": "Bournemouth",
+    "debut": "2026-12-13T14:00:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.6044,
+     "2": 0.1675,
+     "N": 0.228
+    },
+    "q_pub": {
+     "1": 0.7991,
+     "N": 0.1692,
+     "2": 0.0317
+    },
+    "choix": "2",
+    "ratio_choix": 5.28
+   },
+   {
+    "num": 8,
+    "domicile": "Werder Brême",
+    "exterieur": "Bayer Leverkusen",
+    "debut": "2026-12-13T18:30:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.2543,
+     "2": 0.5221,
+     "N": 0.2236
+    },
+    "q_pub": {
+     "1": 0.2196,
+     "N": 0.2259,
+     "2": 0.5545
+    },
+    "choix": "2",
+    "ratio_choix": 0.94
+   },
+   {
+    "num": 9,
+    "domicile": "Crystal Palace",
+    "exterieur": "Manchester United",
+    "debut": "2026-12-13T19:00:00+00:00",
+    "handicap": 0,
+    "pin_trouve": false,
+    "p_pin": null,
+    "q_pub": {
+     "1": 0.3047,
+     "N": 0.2416,
+     "2": 0.4538
+    },
+    "choix": "1",
+    "ratio_choix": 1.0
+   },
+   {
+    "num": 10,
+    "domicile": "Lyon",
+    "exterieur": "Marseille",
+    "debut": "2026-12-13T19:45:00+00:00",
+    "handicap": 0,
+    "pin_trouve": false,
+    "p_pin": null,
+    "q_pub": {
+     "1": 0.3397,
+     "N": 0.3847,
+     "2": 0.2755
+    },
+    "choix": "1",
+    "ratio_choix": 1.0
+   },
+   {
+    "num": 11,
+    "domicile": "Naples",
+    "exterieur": "Milan AC",
+    "debut": "2026-12-13T19:45:00+00:00",
+    "handicap": 0,
+    "pin_trouve": false,
+    "p_pin": null,
+    "q_pub": {
+     "1": 0.3341,
+     "N": 0.344,
+     "2": 0.3219
+    },
+    "choix": "1",
+    "ratio_choix": 1.0
+   },
+   {
+    "num": 12,
+    "domicile": "Real Madrid",
+    "exterieur": "Osasuna",
+    "debut": "2026-12-13T20:00:00+00:00",
+    "handicap": 0,
+    "pin_trouve": false,
+    "p_pin": null,
+    "q_pub": {
+     "1": 0.9705,
+     "N": 0.0147,
+     "2": 0.0147
+    },
+    "choix": "N",
+    "ratio_choix": 0.98
+   }
+  ],
+  "cote": 25000.0,
+  "proba_juste": 2.107e-05,
+  "cote_juste": 47465.54,
+  "ev": 1.1811,
+  "mise": 1.0,
+  "statut": "en_cours",
+  "profit": null,
+  "detecte_le": "2026-12-11T18:31:21+00:00",
+  "note": "P/Q=24.65x | Pin=8/12 | 92 grilles pub. | Report +6,521€ | Garanti=15,000€ | H-20.5h"
+ },
+ {
   "id": "mutualise_fdj|wina|7004298|NN12N21",
   "strategie": "mutualise_fdj",
   "type_pari": "grille_winamax",
