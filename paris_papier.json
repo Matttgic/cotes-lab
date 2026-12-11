@@ -1,5 +1,445 @@
 [
  {
+  "id": "mutualise_pmu_turf|11122026|R4C8|9|SG",
+  "strategie": "mutualise_pmu_turf",
+  "sous_signal": "chute_pmu",
+  "type_pari": "pmu_turf",
+  "sport": "hippisme",
+  "ligue": "CABOURG (FRA)",
+  "match_nom": "R4C8 CABOURG - DES PEUPLIERS",
+  "domicile": "CABOURG",
+  "exterieur": "DES PEUPLIERS",
+  "debut": "2026-12-11T18:53:00+00:00",
+  "bookmaker": "PMU Turf",
+  "marche": "SIMPLE_GAGNANT",
+  "periode": "COURSE",
+  "ligne": null,
+  "issue": "9",
+  "selection": "#9 NICKEL DU BOURG (Simple Gagnant)",
+  "date_pmu": "11122026",
+  "reunion": 4,
+  "course": 8,
+  "cheval_num": 9,
+  "cote": 3.1,
+  "cote_ref": 5.1,
+  "ratio_chute": 1.65,
+  "grosse_prise": false,
+  "minutes_avant_depart": 4.0,
+  "p_place_harville": 0.6634,
+  "proba_juste": 0.37626,
+  "cote_juste": 2.66,
+  "ev": 0.1664,
+  "mise": 7.13,
+  "statut": "en_cours",
+  "profit": null,
+  "detecte_le": "2026-12-11T18:49:45+00:00",
+  "note": "Chute R4 5.1->3.1 (x1.65) | GrossePrise=False | T-4m | Harville Placé=66.3%"
+ },
+ {
+  "id": "mutualise_fdj|Loto Foot 8|172|21222N1N",
+  "strategie": "mutualise_fdj",
+  "type_pari": "grille_fdj",
+  "operateur": "FDJ",
+  "sport": "football",
+  "ligue": "Loto Foot 8",
+  "match_nom": "Loto Foot 8 #172 (8 matchs)",
+  "domicile": "Loto Foot 8",
+  "exterieur": "Grille #172",
+  "debut": "2026-12-11T18:55:00+00:00",
+  "bookmaker": "FDJ Point de Vente",
+  "marche": "GRILLE_1N2",
+  "periode": "GRILLE",
+  "ligne": 8.0,
+  "issue": "21222N1N",
+  "selection": "Grille #3 : 2-1-2-2-2-N-1-N",
+  "produit": "Loto Foot 8",
+  "grid_number": 172,
+  "pronos": [
+   "2",
+   "1",
+   "2",
+   "2",
+   "2",
+   "N",
+   "1",
+   "N"
+  ],
+  "nb_matchs": 8,
+  "nb_pin": 7,
+  "pactole_eur": 150000.0,
+  "ratio_pq": 3.91,
+  "heures_restantes": 0.1,
+  "events_detail": [
+   {
+    "num": 1,
+    "domicile": "Auxerre",
+    "exterieur": "Toulouse",
+    "debut": "2026-12-11T19:45:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.2181,
+     "2": 0.5284,
+     "N": 0.2535
+    },
+    "q_pub": {
+     "1": 0.28,
+     "N": 0.29,
+     "2": 0.43
+    },
+    "choix": "2",
+    "ratio_choix": 1.23
+   },
+   {
+    "num": 2,
+    "domicile": "Nantes",
+    "exterieur": "Annecy FC",
+    "debut": "2026-12-11T19:00:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.6071,
+     "2": 0.1592,
+     "N": 0.2337
+    },
+    "q_pub": {
+     "1": 0.6,
+     "N": 0.22,
+     "2": 0.18
+    },
+    "choix": "1",
+    "ratio_choix": 1.01
+   },
+   {
+    "num": 3,
+    "domicile": "Laval",
+    "exterieur": "Dunkerque",
+    "debut": "2026-12-11T19:00:00+00:00",
+    "handicap": 0,
+    "pin_trouve": false,
+    "p_pin": null,
+    "q_pub": {
+     "1": 0.34,
+     "N": 0.31,
+     "2": 0.35
+    },
+    "choix": "2",
+    "ratio_choix": 1.0
+   },
+   {
+    "num": 4,
+    "domicile": "Guingamp",
+    "exterieur": "Dijon",
+    "debut": "2026-12-11T19:00:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.4063,
+     "2": 0.3246,
+     "N": 0.2691
+    },
+    "q_pub": {
+     "1": 0.48,
+     "N": 0.28,
+     "2": 0.24
+    },
+    "choix": "2",
+    "ratio_choix": 1.35
+   },
+   {
+    "num": 5,
+    "domicile": "Boulogne",
+    "exterieur": "Rodez",
+    "debut": "2026-12-11T19:00:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.4246,
+     "2": 0.2975,
+     "N": 0.2779
+    },
+    "q_pub": {
+     "1": 0.43,
+     "N": 0.31,
+     "2": 0.26
+    },
+    "choix": "2",
+    "ratio_choix": 1.14
+   },
+   {
+    "num": 6,
+    "domicile": "Nancy",
+    "exterieur": "Clermont",
+    "debut": "2026-12-11T19:00:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.6614,
+     "2": 0.1074,
+     "N": 0.2312
+    },
+    "q_pub": {
+     "1": 0.74,
+     "N": 0.16,
+     "2": 0.1
+    },
+    "choix": "N",
+    "ratio_choix": 1.44
+   },
+   {
+    "num": 7,
+    "domicile": "Udinese",
+    "exterieur": "Frosinone",
+    "debut": "2026-12-11T19:45:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.3176,
+     "2": 0.4156,
+     "N": 0.2668
+    },
+    "q_pub": {
+     "1": 0.3,
+     "N": 0.28,
+     "2": 0.42
+    },
+    "choix": "1",
+    "ratio_choix": 1.06
+   },
+   {
+    "num": 8,
+    "domicile": "Elche",
+    "exterieur": "FC Séville",
+    "debut": "2026-12-11T20:00:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.2243,
+     "2": 0.5103,
+     "N": 0.2655
+    },
+    "q_pub": {
+     "1": 0.16,
+     "N": 0.2,
+     "2": 0.64
+    },
+    "choix": "N",
+    "ratio_choix": 1.33
+   }
+  ],
+  "cote": 11554.08,
+  "proba_juste": 0.00021132,
+  "cote_juste": 4732.27,
+  "ev": 1.4416,
+  "mise": 1.0,
+  "statut": "en_cours",
+  "profit": null,
+  "detecte_le": "2026-12-11T18:49:44+00:00",
+  "note": "P/Q=3.91x | Couverture Pin=7/8 | Pactole=150,000€ | H-0.1h"
+ },
+ {
+  "id": "mutualise_fdj|Loto Foot 8|172|21N22N1N",
+  "strategie": "mutualise_fdj",
+  "type_pari": "grille_fdj",
+  "operateur": "FDJ",
+  "sport": "football",
+  "ligue": "Loto Foot 8",
+  "match_nom": "Loto Foot 8 #172 (8 matchs)",
+  "domicile": "Loto Foot 8",
+  "exterieur": "Grille #172",
+  "debut": "2026-12-11T18:55:00+00:00",
+  "bookmaker": "FDJ Point de Vente",
+  "marche": "GRILLE_1N2",
+  "periode": "GRILLE",
+  "ligne": 8.0,
+  "issue": "21N22N1N",
+  "selection": "Grille #4 : 2-1-N-2-2-N-1-N",
+  "produit": "Loto Foot 8",
+  "grid_number": 172,
+  "pronos": [
+   "2",
+   "1",
+   "N",
+   "2",
+   "2",
+   "N",
+   "1",
+   "N"
+  ],
+  "nb_matchs": 8,
+  "nb_pin": 7,
+  "pactole_eur": 150000.0,
+  "ratio_pq": 3.91,
+  "heures_restantes": 0.1,
+  "events_detail": [
+   {
+    "num": 1,
+    "domicile": "Auxerre",
+    "exterieur": "Toulouse",
+    "debut": "2026-12-11T19:45:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.2181,
+     "2": 0.5284,
+     "N": 0.2535
+    },
+    "q_pub": {
+     "1": 0.28,
+     "N": 0.29,
+     "2": 0.43
+    },
+    "choix": "2",
+    "ratio_choix": 1.23
+   },
+   {
+    "num": 2,
+    "domicile": "Nantes",
+    "exterieur": "Annecy FC",
+    "debut": "2026-12-11T19:00:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.6071,
+     "2": 0.1592,
+     "N": 0.2337
+    },
+    "q_pub": {
+     "1": 0.6,
+     "N": 0.22,
+     "2": 0.18
+    },
+    "choix": "1",
+    "ratio_choix": 1.01
+   },
+   {
+    "num": 3,
+    "domicile": "Laval",
+    "exterieur": "Dunkerque",
+    "debut": "2026-12-11T19:00:00+00:00",
+    "handicap": 0,
+    "pin_trouve": false,
+    "p_pin": null,
+    "q_pub": {
+     "1": 0.34,
+     "N": 0.31,
+     "2": 0.35
+    },
+    "choix": "N",
+    "ratio_choix": 1.0
+   },
+   {
+    "num": 4,
+    "domicile": "Guingamp",
+    "exterieur": "Dijon",
+    "debut": "2026-12-11T19:00:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.4063,
+     "2": 0.3246,
+     "N": 0.2691
+    },
+    "q_pub": {
+     "1": 0.48,
+     "N": 0.28,
+     "2": 0.24
+    },
+    "choix": "2",
+    "ratio_choix": 1.35
+   },
+   {
+    "num": 5,
+    "domicile": "Boulogne",
+    "exterieur": "Rodez",
+    "debut": "2026-12-11T19:00:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.4246,
+     "2": 0.2975,
+     "N": 0.2779
+    },
+    "q_pub": {
+     "1": 0.43,
+     "N": 0.31,
+     "2": 0.26
+    },
+    "choix": "2",
+    "ratio_choix": 1.14
+   },
+   {
+    "num": 6,
+    "domicile": "Nancy",
+    "exterieur": "Clermont",
+    "debut": "2026-12-11T19:00:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.6614,
+     "2": 0.1074,
+     "N": 0.2312
+    },
+    "q_pub": {
+     "1": 0.74,
+     "N": 0.16,
+     "2": 0.1
+    },
+    "choix": "N",
+    "ratio_choix": 1.44
+   },
+   {
+    "num": 7,
+    "domicile": "Udinese",
+    "exterieur": "Frosinone",
+    "debut": "2026-12-11T19:45:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.3176,
+     "2": 0.4156,
+     "N": 0.2668
+    },
+    "q_pub": {
+     "1": 0.3,
+     "N": 0.28,
+     "2": 0.42
+    },
+    "choix": "1",
+    "ratio_choix": 1.06
+   },
+   {
+    "num": 8,
+    "domicile": "Elche",
+    "exterieur": "FC Séville",
+    "debut": "2026-12-11T20:00:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.2243,
+     "2": 0.5103,
+     "N": 0.2655
+    },
+    "q_pub": {
+     "1": 0.16,
+     "N": 0.2,
+     "2": 0.64
+    },
+    "choix": "N",
+    "ratio_choix": 1.33
+   }
+  ],
+  "cote": 13044.83,
+  "proba_juste": 0.00018716,
+  "cote_juste": 5342.89,
+  "ev": 1.4415,
+  "mise": 1.0,
+  "statut": "en_cours",
+  "profit": null,
+  "detecte_le": "2026-12-11T18:49:44+00:00",
+  "note": "P/Q=3.91x | Couverture Pin=7/8 | Pactole=150,000€ | H-0.1h"
+ },
+ {
   "id": "mutualise_fdj|wina|7004298|1NNNN21",
   "strategie": "mutualise_fdj",
   "type_pari": "grille_winamax",
@@ -402,10 +842,20 @@
   "cote_juste": 3.45,
   "ev": 0.1599,
   "mise": 4.81,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -4.81,
   "detecte_le": "2026-12-11T18:31:22+00:00",
-  "note": "Chute R1 7.6->4.0 (x1.90) | GrossePrise=False | T-6m | Harville Placé=53.4%"
+  "note": "Chute R1 7.6->4.0 (x1.90) | GrossePrise=False | T-6m | Harville Placé=53.4%",
+  "resultat": {
+   "source": "PMU (rapports définitifs)",
+   "url": "https://www.pmu.fr/turf/11122026/R1/C7/",
+   "api": "https://online.turfinfo.api.pmu.fr/rest/client/61/programme/11122026/R1/C7/rapports-definitifs?specialisation=INTERNET",
+   "evenement": "R1C7 DEAUVILLE (FRA)",
+   "score": "n°8 ALLEGRESSE 3e",
+   "detail": "Arrivée officielle : 9-3-8-6-2 · Rapports Simple Gagnant (pour 1 €) : n°9 : 4,50 €",
+   "verifie_le": "2026-12-11T18:49:45+00:00"
+  },
+  "regle_le": "2026-12-11T18:49:45+00:00"
  },
  {
   "id": "mutualise_pmu_place|11122026|R1C7|8|SP",
@@ -440,10 +890,21 @@
   "cote_juste": 1.48,
   "ev": 0.0638,
   "mise": 7.71,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "gagne",
+  "profit": 10.79,
   "detecte_le": "2026-12-11T18:31:22+00:00",
-  "note": "Chute Simple Placé R1 WIN 7.6->4.0 (x1.90) | Placé est ~1.57 | T-6m | Harville PMU=53.4%"
+  "note": "Chute Simple Placé R1 WIN 7.6->4.0 (x1.90) | Placé est ~1.57 | T-6m | Harville PMU=53.4%",
+  "cote_cloture": 2.4,
+  "resultat": {
+   "source": "PMU (rapports définitifs)",
+   "url": "https://www.pmu.fr/turf/11122026/R1/C7/",
+   "api": "https://online.turfinfo.api.pmu.fr/rest/client/61/programme/11122026/R1/C7/rapports-definitifs?specialisation=INTERNET",
+   "evenement": "R1C7 DEAUVILLE (FRA)",
+   "score": "n°8 ALLEGRESSE 3e",
+   "detail": "Arrivée officielle : 9-3-8-6-2 · Rapports Simple Placé (pour 1 €) : n°9 : 1,90 €, n°8 : 2,40 €, n°3 : 2,50 €",
+   "verifie_le": "2026-12-11T18:49:45+00:00"
+  },
+  "regle_le": "2026-12-11T18:49:45+00:00"
  },
  {
   "id": "combo_freebets_outrights|COMBO4|2026-12-11|8237302fab",
