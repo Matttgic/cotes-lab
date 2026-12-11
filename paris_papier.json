@@ -45198,10 +45198,24 @@
   "cote_juste": 3.665,
   "ev": 0.146,
   "mise": 4.54,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -4.54,
   "detecte_le": "2026-12-11T03:29:22+00:00",
-  "note": "Cote Winamax (1N2 · EP +2 inclus)=4.20 | P(victoire)=24.8% -> P(EP+2)=27.3% (+2.46 pts gratuits)"
+  "note": "Cote Winamax (1N2 · EP +2 inclus)=4.20 | P(victoire)=24.8% -> P(EP+2)=27.3% (+2.46 pts gratuits)",
+  "resultat": {
+   "source": "ESPN",
+   "url": "https://www.espn.com/soccer/match/_/gameId/401921357/deportivo-cuenca-mushuc-runa",
+   "api": "https://site.api.espn.com/apis/site/v2/sports/soccer/all/scoreboard?dates=20261211",
+   "competition": null,
+   "evenement": "Mushuc Runa – Deportivo Cuenca",
+   "debut_source": "2026-12-11T20:30Z",
+   "statut_source": "STATUS_FULL_TIME",
+   "inverse": false,
+   "score": "1-1",
+   "detail": "n'a jamais mené de 2 buts",
+   "verifie_le": "2026-12-11T22:30:20+00:00"
+  },
+  "regle_le": "2026-12-11T22:30:20+00:00"
  },
  {
   "id": "live_pauses|pinnacle|1641624628|timeout|VAINQUEUR|None|DOM",
