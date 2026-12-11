@@ -1,5 +1,41 @@
 [
  {
+  "id": "mutualise_pmu_turf|11122026|R3C8|10|SG",
+  "strategie": "mutualise_pmu_turf",
+  "sous_signal": "chute_pmu",
+  "type_pari": "pmu_turf",
+  "sport": "hippisme",
+  "ligue": "ANGERS (FRA)",
+  "match_nom": "R3C8 ANGERS - DOMINIK CORDEAU",
+  "domicile": "ANGERS",
+  "exterieur": "DOMINIK CORDEAU",
+  "debut": "2026-12-11T14:10:00+00:00",
+  "bookmaker": "PMU Turf",
+  "marche": "SIMPLE_GAGNANT",
+  "periode": "COURSE",
+  "ligne": null,
+  "issue": "10",
+  "selection": "#10 KABRI (Simple Gagnant)",
+  "date_pmu": "11122026",
+  "reunion": 3,
+  "course": 8,
+  "cheval_num": 10,
+  "cote": 4.1,
+  "cote_ref": 6.5,
+  "ratio_chute": 1.59,
+  "grosse_prise": false,
+  "minutes_avant_depart": -0.0,
+  "p_place_harville": 0.5448,
+  "proba_juste": 0.28335,
+  "cote_juste": 3.53,
+  "ev": 0.1617,
+  "mise": 4.85,
+  "statut": "en_cours",
+  "profit": null,
+  "detecte_le": "2026-12-11T14:10:42+00:00",
+  "note": "Chute R3 6.5->4.1 (x1.59) | GrossePrise=False | T--0m | Harville Placé=54.5%"
+ },
+ {
   "id": "mutualise_fdj|Loto Foot 8|172|21N2122N",
   "strategie": "mutualise_fdj",
   "type_pari": "grille_fdj",
@@ -1165,10 +1201,20 @@
   "cote_juste": 4.19,
   "ev": 0.1454,
   "mise": 3.57,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -3.57,
   "detecte_le": "2026-12-11T13:52:25+00:00",
-  "note": "Chute R2 8.0->4.8 (x1.67) | GrossePrise=False | T-1m | Harville Placé=47.5%"
+  "note": "Chute R2 8.0->4.8 (x1.67) | GrossePrise=False | T-1m | Harville Placé=47.5%",
+  "resultat": {
+   "source": "PMU (rapports définitifs)",
+   "url": "https://www.pmu.fr/turf/11122026/R2/C7/",
+   "api": "https://online.turfinfo.api.pmu.fr/rest/client/61/programme/11122026/R2/C7/rapports-definitifs?specialisation=INTERNET",
+   "evenement": "R2C7 CAGNES/MER (FRA)",
+   "score": "n°3 AIR FORCE TWO 7e",
+   "detail": "Arrivée officielle : 2-13-5-10-4 · Rapports Simple Gagnant (pour 1 €) : n°2 : 7,70 €",
+   "verifie_le": "2026-12-11T14:10:42+00:00"
+  },
+  "regle_le": "2026-12-11T14:10:42+00:00"
  },
  {
   "id": "mutualise_pmu_place|11122026|R2C7|3|SP",
@@ -1203,10 +1249,20 @@
   "cote_juste": 1.64,
   "ev": 0.0777,
   "mise": 6.98,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -6.98,
   "detecte_le": "2026-12-11T13:52:25+00:00",
-  "note": "Chute Simple Placé R2 WIN 8.0->4.8 (x1.67) | Placé est ~1.77 | T-1m | Harville PMU=47.5%"
+  "note": "Chute Simple Placé R2 WIN 8.0->4.8 (x1.67) | Placé est ~1.77 | T-1m | Harville PMU=47.5%",
+  "resultat": {
+   "source": "PMU (rapports définitifs)",
+   "url": "https://www.pmu.fr/turf/11122026/R2/C7/",
+   "api": "https://online.turfinfo.api.pmu.fr/rest/client/61/programme/11122026/R2/C7/rapports-definitifs?specialisation=INTERNET",
+   "evenement": "R2C7 CAGNES/MER (FRA)",
+   "score": "n°3 AIR FORCE TWO 7e",
+   "detail": "Arrivée officielle : 2-13-5-10-4 · Rapports Simple Placé (pour 1 €) : n°2 : 2,70 €, n°5 : 3,50 €, n°13 : 4,90 €",
+   "verifie_le": "2026-12-11T14:10:42+00:00"
+  },
+  "regle_le": "2026-12-11T14:10:42+00:00"
  },
  {
   "id": "mutualise_pmu_turf|11122026|R2C7|6|SG",
@@ -1239,10 +1295,20 @@
   "cote_juste": 2.35,
   "ev": 0.1936,
   "mise": 10.04,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -10.04,
   "detecte_le": "2026-12-11T13:47:39+00:00",
-  "note": "Chute R2 4.8->2.8 (x1.71) | GrossePrise=False | T-6m | Harville Placé=66.8%"
+  "note": "Chute R2 4.8->2.8 (x1.71) | GrossePrise=False | T-6m | Harville Placé=66.8%",
+  "resultat": {
+   "source": "PMU (rapports définitifs)",
+   "url": "https://www.pmu.fr/turf/11122026/R2/C7/",
+   "api": "https://online.turfinfo.api.pmu.fr/rest/client/61/programme/11122026/R2/C7/rapports-definitifs?specialisation=INTERNET",
+   "evenement": "R2C7 CAGNES/MER (FRA)",
+   "score": "n°6 CITY OF GOLD 9e",
+   "detail": "Arrivée officielle : 2-13-5-10-4 · Rapports Simple Gagnant (pour 1 €) : n°2 : 7,70 €",
+   "verifie_le": "2026-12-11T14:10:42+00:00"
+  },
+  "regle_le": "2026-12-11T14:10:42+00:00"
  },
  {
   "id": "mutualise_pmu_place|11122026|R3C7|2|SP",
