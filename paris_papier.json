@@ -3703,8 +3703,8 @@
   "cote_juste": 1.47,
   "ev": 0.2112,
   "mise": 15.24,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "gagne",
+  "profit": 11.89,
   "detecte_le": "2026-12-11T02:42:47+00:00",
   "note": "Interpolé NegBin (draftkings@7.5)",
   "comparaison_books": [
@@ -3718,7 +3718,22 @@
     "cote": 1.4,
     "ev": -0.0473
    }
-  ]
+  ],
+  "resultat": {
+   "source": "ESPN",
+   "url": "https://www.espn.com/nba/game/_/gameId/401937116/timberwolves-kings",
+   "api": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261210",
+   "competition": null,
+   "evenement": "Sacramento Kings – Minnesota Timberwolves",
+   "debut_source": "2026-12-11T03:00Z",
+   "statut_source": "STATUS_FINAL",
+   "inverse": false,
+   "score": "109-106",
+   "detail": "Precious Achiuwa (Sacramento Kings) : 9 points en 20 min",
+   "stat_joueur": 9.0,
+   "verifie_le": "2026-12-11T05:34:58+00:00"
+  },
+  "regle_le": "2026-12-11T05:34:58+00:00"
  },
  {
   "id": "mutualise_fdj|Loto Foot 7|154|11111N2",
@@ -4770,10 +4785,25 @@
   "cote_juste": 1.25,
   "ev": 0.2003,
   "mise": 15.84,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "gagne",
+  "profit": 7.92,
   "detecte_le": "2026-12-11T00:23:46+00:00",
-  "note": "Interpolé NegBin (fanduel@4.5,draftkings@4.5)"
+  "note": "Interpolé NegBin (fanduel@4.5,draftkings@4.5)",
+  "resultat": {
+   "source": "ESPN",
+   "url": "https://www.espn.com/nba/game/_/gameId/401937116/timberwolves-kings",
+   "api": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261210",
+   "competition": null,
+   "evenement": "Sacramento Kings – Minnesota Timberwolves",
+   "debut_source": "2026-12-11T03:00Z",
+   "statut_source": "STATUS_FINAL",
+   "inverse": false,
+   "score": "109-106",
+   "detail": "De'Andre Hunter (Sacramento Kings) : 4 rebonds en 37 min",
+   "stat_joueur": 4.0,
+   "verifie_le": "2026-12-11T05:34:58+00:00"
+  },
+  "regle_le": "2026-12-11T05:34:58+00:00"
  },
  {
   "id": "props_us|basket|gobert|r||Rebounds|12.5|MOINS",
@@ -4797,10 +4827,25 @@
   "cote_juste": 1.398,
   "ev": 0.0875,
   "mise": 14.22,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -14.22,
   "detecte_le": "2026-12-11T00:23:46+00:00",
-  "note": "Interpolé NegBin (fanduel@10.5,draftkings@10.5)"
+  "note": "Interpolé NegBin (fanduel@10.5,draftkings@10.5)",
+  "resultat": {
+   "source": "ESPN",
+   "url": "https://www.espn.com/nba/game/_/gameId/401937116/timberwolves-kings",
+   "api": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261210",
+   "competition": null,
+   "evenement": "Sacramento Kings – Minnesota Timberwolves",
+   "debut_source": "2026-12-11T03:00Z",
+   "statut_source": "STATUS_FINAL",
+   "inverse": false,
+   "score": "109-106",
+   "detail": "Rudy Gobert (Minnesota Timberwolves) : 13 rebonds en 36 min",
+   "stat_joueur": 13.0,
+   "verifie_le": "2026-12-11T05:34:58+00:00"
+  },
+  "regle_le": "2026-12-11T05:34:58+00:00"
  },
  {
   "id": "props_us|basket|santos|g||Rebounds|6.5|MOINS",
