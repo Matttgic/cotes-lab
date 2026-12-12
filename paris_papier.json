@@ -1,5 +1,285 @@
 [
  {
+  "id": "mutualise_pmu_turf|12122026|R3C6|7|SG",
+  "strategie": "mutualise_pmu_turf",
+  "sous_signal": "chute_pmu",
+  "type_pari": "pmu_turf",
+  "sport": "hippisme",
+  "ligue": "LYON-PARILLY (FRA)",
+  "match_nom": "R3C6 LYON-PARILLY - DE DUCLAIR",
+  "domicile": "LYON-PARILLY",
+  "exterieur": "DE DUCLAIR",
+  "debut": "2026-12-12T12:40:00+00:00",
+  "bookmaker": "PMU Turf",
+  "marche": "SIMPLE_GAGNANT",
+  "periode": "COURSE",
+  "ligne": null,
+  "issue": "7",
+  "selection": "#7 LIGHTNING (Simple Gagnant)",
+  "date_pmu": "12122026",
+  "reunion": 3,
+  "course": 6,
+  "cheval_num": 7,
+  "cote": 4.3,
+  "cote_ref": 6.8,
+  "ratio_chute": 1.58,
+  "grosse_prise": false,
+  "minutes_avant_depart": 9.0,
+  "p_place_harville": 0.4872,
+  "proba_juste": 0.27016,
+  "cote_juste": 3.7,
+  "ev": 0.1617,
+  "mise": 4.4,
+  "statut": "en_cours",
+  "profit": null,
+  "detecte_le": "2026-12-12T12:31:47+00:00",
+  "note": "Chute R3 6.8->4.3 (x1.58) | GrossePrise=False | T-9m | Harville Placé=48.7%"
+ },
+ {
+  "id": "mutualise_pmu_place|12122026|R3C6|7|SP",
+  "strategie": "mutualise_pmu_place",
+  "sous_signal": "chute_pmu",
+  "type_pari": "pmu_turf",
+  "sport": "hippisme",
+  "ligue": "LYON-PARILLY (FRA)",
+  "match_nom": "R3C6 LYON-PARILLY - DE DUCLAIR",
+  "domicile": "LYON-PARILLY",
+  "exterieur": "DE DUCLAIR",
+  "debut": "2026-12-12T12:40:00+00:00",
+  "bookmaker": "PMU Turf",
+  "marche": "SIMPLE_PLACE",
+  "periode": "COURSE",
+  "ligne": null,
+  "issue": "7",
+  "selection": "#7 LIGHTNING (Simple Placé · Top 3)",
+  "date_pmu": "12122026",
+  "reunion": 3,
+  "course": 6,
+  "cheval_num": 7,
+  "places_payees": 3,
+  "cote": 1.72,
+  "cote_win_pmu": 4.3,
+  "cote_ref": 6.8,
+  "ratio_chute": 1.58,
+  "grosse_prise": false,
+  "minutes_avant_depart": 9.0,
+  "p_place_harville": 0.4872,
+  "proba_juste": 0.62751,
+  "cote_juste": 1.59,
+  "ev": 0.0793,
+  "mise": 7.71,
+  "statut": "en_cours",
+  "profit": null,
+  "detecte_le": "2026-12-12T12:31:47+00:00",
+  "note": "Chute Simple Placé R3 WIN 6.8->4.3 (x1.58) | Placé est ~1.72 | T-9m | Harville PMU=48.7%"
+ },
+ {
+  "id": "mutualise_fdj|Loto Foot 8|173|12N11222",
+  "strategie": "mutualise_fdj",
+  "type_pari": "grille_fdj",
+  "operateur": "FDJ",
+  "sport": "football",
+  "ligue": "Loto Foot 8",
+  "match_nom": "Loto Foot 8 #173 (8 matchs)",
+  "domicile": "Loto Foot 8",
+  "exterieur": "Grille #173",
+  "debut": "2026-12-12T16:10:00+00:00",
+  "bookmaker": "FDJ Point de Vente",
+  "marche": "GRILLE_1N2",
+  "periode": "GRILLE",
+  "ligne": 8.0,
+  "issue": "12N11222",
+  "selection": "Grille #4 : 1-2-N-1-1-2-2-2",
+  "produit": "Loto Foot 8",
+  "grid_number": 173,
+  "pronos": [
+   "1",
+   "2",
+   "N",
+   "1",
+   "1",
+   "2",
+   "2",
+   "2"
+  ],
+  "nb_matchs": 8,
+  "nb_pin": 8,
+  "pactole_eur": 0.0,
+  "ratio_pq": 3.34,
+  "heures_restantes": 3.6,
+  "events_detail": [
+   {
+    "num": 1,
+    "domicile": "Paris SG",
+    "exterieur": "Paris FC",
+    "debut": "2026-12-12T16:15:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.6477,
+     "2": 0.1599,
+     "N": 0.1924
+    },
+    "q_pub": {
+     "1": 0.73,
+     "N": 0.16,
+     "2": 0.11
+    },
+    "choix": "1",
+    "ratio_choix": 0.89
+   },
+   {
+    "num": 2,
+    "domicile": "Nice",
+    "exterieur": "Lens",
+    "debut": "2026-12-12T19:45:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.4048,
+     "2": 0.3294,
+     "N": 0.2658
+    },
+    "q_pub": {
+     "1": 0.47,
+     "N": 0.28,
+     "2": 0.25
+    },
+    "choix": "2",
+    "ratio_choix": 1.32
+   },
+   {
+    "num": 3,
+    "domicile": "Brest",
+    "exterieur": "Troyes",
+    "debut": "2026-12-12T19:45:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.5599,
+     "2": 0.2023,
+     "N": 0.2379
+    },
+    "q_pub": {
+     "1": 0.71,
+     "N": 0.16,
+     "2": 0.13
+    },
+    "choix": "N",
+    "ratio_choix": 1.49
+   },
+   {
+    "num": 4,
+    "domicile": "Le Havre",
+    "exterieur": "Le Mans",
+    "debut": "2026-12-12T19:45:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.3526,
+     "2": 0.3579,
+     "N": 0.2894
+    },
+    "q_pub": {
+     "1": 0.31,
+     "N": 0.3,
+     "2": 0.39
+    },
+    "choix": "1",
+    "ratio_choix": 1.14
+   },
+   {
+    "num": 5,
+    "domicile": "Angers",
+    "exterieur": "Strasbourg",
+    "debut": "2026-12-12T19:45:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.2448,
+     "2": 0.4984,
+     "N": 0.2568
+    },
+    "q_pub": {
+     "1": 0.23,
+     "N": 0.27,
+     "2": 0.5
+    },
+    "choix": "1",
+    "ratio_choix": 1.06
+   },
+   {
+    "num": 6,
+    "domicile": "Metz",
+    "exterieur": "Reims",
+    "debut": "2026-12-12T19:00:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.3594,
+     "2": 0.3567,
+     "N": 0.2839
+    },
+    "q_pub": {
+     "1": 0.39,
+     "N": 0.34,
+     "2": 0.27
+    },
+    "choix": "2",
+    "ratio_choix": 1.32
+   },
+   {
+    "num": 7,
+    "domicile": "Malaga",
+    "exterieur": "FC Barcelone",
+    "debut": "2026-12-12T17:30:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.0565,
+     "2": 0.8531,
+     "N": 0.0904
+    },
+    "q_pub": {
+     "1": 0.04,
+     "N": 0.05,
+     "2": 0.91
+    },
+    "choix": "2",
+    "ratio_choix": 0.94
+   },
+   {
+    "num": 8,
+    "domicile": "Man. City",
+    "exterieur": "Chelsea",
+    "debut": "2026-12-12T17:30:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.5904,
+     "2": 0.1921,
+     "N": 0.2174
+    },
+    "q_pub": {
+     "1": 0.65,
+     "N": 0.2,
+     "2": 0.15
+    },
+    "choix": "2",
+    "ratio_choix": 1.28
+   }
+  ],
+  "cote": 4551.57,
+  "proba_juste": 0.00025613,
+  "cote_juste": 3904.2,
+  "ev": 0.1658,
+  "mise": 1.0,
+  "statut": "en_cours",
+  "profit": null,
+  "detecte_le": "2026-12-12T12:31:46+00:00",
+  "note": "P/Q=3.34x | Couverture Pin=8/8 | Pactole=0€ | H-3.6h"
+ },
+ {
   "id": "mutualise_fdj|Loto Foot 8|173|22N12221",
   "strategie": "mutualise_fdj",
   "type_pari": "grille_fdj",
