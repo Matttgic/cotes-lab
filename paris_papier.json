@@ -1558,12 +1558,22 @@
   "cote_juste": 5.8,
   "ev": 0.4138,
   "mise": 3.89,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -3.89,
   "detecte_le": "2026-12-12T18:05:44+00:00",
   "note": "Betfair Exchange 5.80 (liq 2 533 €) vs PMU 8.2 | Harville Placé=34.1%",
   "betfair_cote": 5.8,
-  "betfair_matched": 2533.0
+  "betfair_matched": 2533.0,
+  "resultat": {
+   "source": "PMU (rapports définitifs)",
+   "url": "https://www.pmu.fr/turf/12122026/R4/C7/",
+   "api": "https://online.turfinfo.api.pmu.fr/rest/client/61/programme/12122026/R4/C7/rapports-definitifs?specialisation=INTERNET",
+   "evenement": "R4C7 DEAUVILLE (FRA)",
+   "score": "n°4 AGADOR 6e",
+   "detail": "Arrivée officielle : 10-8-2-6-1 · Rapports Simple Gagnant (pour 1 €) : n°10 : 13,30 €",
+   "verifie_le": "2026-12-12T18:33:33+00:00"
+  },
+  "regle_le": "2026-12-12T18:33:33+00:00"
  },
  {
   "id": "mutualise_fdj|Loto Foot 7|155|111111N",
@@ -1777,12 +1787,22 @@
   "cote_juste": 3.78,
   "ev": 0.457,
   "mise": 6.87,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -6.87,
   "detecte_le": "2026-12-12T17:56:18+00:00",
   "note": "Betfair Exchange 3.78 (liq 512 €) vs PMU 5.5 | Harville Placé=46.2%",
   "betfair_cote": 3.78,
-  "betfair_matched": 513.0
+  "betfair_matched": 513.0,
+  "resultat": {
+   "source": "PMU (rapports définitifs)",
+   "url": "https://www.pmu.fr/turf/12122026/R4/C7/",
+   "api": "https://online.turfinfo.api.pmu.fr/rest/client/61/programme/12122026/R4/C7/rapports-definitifs?specialisation=INTERNET",
+   "evenement": "R4C7 DEAUVILLE (FRA)",
+   "score": "n°8 LAVENDIN 2e",
+   "detail": "Arrivée officielle : 10-8-2-6-1 · Rapports Simple Gagnant (pour 1 €) : n°10 : 13,30 €",
+   "verifie_le": "2026-12-12T18:33:33+00:00"
+  },
+  "regle_le": "2026-12-12T18:33:33+00:00"
  },
  {
   "id": "mutualise_fdj|Loto Foot 15|102|121221121221N1N",
