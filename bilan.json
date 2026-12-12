@@ -1,11 +1,11 @@
 {
  "global": {
-  "nb_paris": 1432,
-  "nb_regles": 1200,
+  "nb_paris": 1433,
+  "nb_regles": 1201,
   "nb_en_cours": 232,
-  "mises_totales": 4562.78,
-  "gain_net": -519.15,
-  "roi": -0.1138
+  "mises_totales": 4576.2,
+  "gain_net": -513.78,
+  "roi": -0.1123
  },
  "strategies": [
   {
@@ -4006,21 +4006,21 @@
    "description": "Surcotes Betfair Exchange WIN (toutes réunions, ≥ 250 €) et chutes tardives R1–R5 (≤ 15 min avant départ).",
    "limitation_anj": "Nulle (jeu mutualisé)",
    "nb_paris": 158,
-   "nb_regles": 156,
-   "nb_decides": 156,
-   "nb_en_cours": 2,
-   "mises_totales": 1064.07,
-   "gain_net": -113.06,
-   "bankroll_actuelle": 886.94,
-   "roi": -0.1063,
+   "nb_regles": 157,
+   "nb_decides": 157,
+   "nb_en_cours": 1,
+   "mises_totales": 1077.49,
+   "gain_net": -107.69,
+   "bankroll_actuelle": 892.31,
+   "roi": -0.0999,
    "ev_moyenne": 0.2708,
-   "gagnes_reels": 37,
-   "gagnes_attendus": 47.84,
-   "brier_score": 0.1862,
-   "z_score": -0.64,
-   "p_value": 0.5253,
-   "clv_moyenne": 0.0695,
-   "nb_clv": 37,
+   "gagnes_reels": 38,
+   "gagnes_attendus": 48.46,
+   "brier_score": 0.1859,
+   "z_score": -0.6,
+   "p_value": 0.546,
+   "clv_moyenne": 0.0752,
+   "nb_clv": 38,
    "statut": "Neutre",
    "courbe": [
     {
@@ -4807,6 +4807,11 @@
      "t": "2026-12-12T11:17",
      "bankroll": 886.94,
      "profit_cumule": -113.06
+    },
+    {
+     "t": "2026-12-12T11:26",
+     "bankroll": 892.31,
+     "profit_cumule": -107.69
     }
    ]
   },
@@ -4816,15 +4821,15 @@
    "categorie": "Mutualisé",
    "description": "Croisement Betfair Exchange PLACE + modèle Harville sur le Simple Placé PMU (zéro limitation, variance réduite).",
    "limitation_anj": "Nulle (jeu mutualisé)",
-   "nb_paris": 105,
+   "nb_paris": 106,
    "nb_regles": 105,
    "nb_decides": 105,
-   "nb_en_cours": 0,
+   "nb_en_cours": 1,
    "mises_totales": 748.4,
    "gain_net": -136.12,
    "bankroll_actuelle": 863.88,
    "roi": -0.1819,
-   "ev_moyenne": 0.1602,
+   "ev_moyenne": 0.1595,
    "gagnes_reels": 43,
    "gagnes_attendus": 52.97,
    "brier_score": 0.2705,
