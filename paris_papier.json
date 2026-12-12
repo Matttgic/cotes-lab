@@ -1380,8 +1380,8 @@
   "cote_juste": 2.085,
   "ev": 0.0792,
   "mise": 8.26,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -8.26,
   "detecte_le": "2026-12-12T02:50:08+00:00",
   "note": "Pause=timeout | Score=1-1 | vs Pinnacle Live",
   "comparaison_books": [
@@ -1395,7 +1395,21 @@
     "cote": 2.13,
     "ev": 0.0216
    }
-  ]
+  ],
+  "resultat": {
+   "source": "LiveScore",
+   "url": "https://www.livescore.com/en/hockey/usa/ahl/milwaukee-admirals-vs-rockford-icehogs/1833394/",
+   "api": "https://prod-public-api.livescore.com/v1/api/app/date/hockey/20261212/0?locale=en",
+   "competition": "USA · AHL",
+   "evenement": "Milwaukee Admirals – Rockford IceHogs",
+   "debut_source": "2026-12-12T01:00:00+00:00",
+   "statut_source": "FT",
+   "inverse": false,
+   "score": "4-5",
+   "detail": null,
+   "verifie_le": "2026-12-12T03:55:22+00:00"
+  },
+  "regle_le": "2026-12-12T03:55:22+00:00"
  },
  {
   "id": "mutualise_fdj|Loto Foot 8|173|222N2222",
