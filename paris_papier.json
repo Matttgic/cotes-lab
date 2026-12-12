@@ -2014,10 +2014,24 @@
   "cote_juste": 2.18,
   "ev": 0.046,
   "mise": 4.59,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -4.59,
   "detecte_le": "2026-12-12T16:18:54+00:00",
-  "note": "Pause=1ère mi-temps | Score=1-0 | vs Pinnacle Live"
+  "note": "Pause=1ère mi-temps | Score=1-0 | vs Pinnacle Live",
+  "resultat": {
+   "source": "ESPN",
+   "url": "https://www.espn.com/soccer/match/_/gameId/401885373/santa-clara-estoril",
+   "api": "https://site.api.espn.com/apis/site/v2/sports/soccer/all/scoreboard?dates=20261212",
+   "competition": null,
+   "evenement": "Estoril – Santa Clara",
+   "debut_source": "2026-12-12T15:30Z",
+   "statut_source": "STATUS_FULL_TIME",
+   "inverse": false,
+   "score": "2-0",
+   "detail": null,
+   "verifie_le": "2026-12-12T17:28:34+00:00"
+  },
+  "regle_le": "2026-12-12T17:28:34+00:00"
  },
  {
   "id": "mutualise_fdj|Loto Foot 15|102|121121121221N1N",
