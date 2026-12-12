@@ -336,10 +336,24 @@
   "cote_juste": 1.766,
   "ev": 0.0705,
   "mise": 9.29,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "gagne",
+  "profit": 8.27,
   "detecte_le": "2026-12-12T20:10:58+00:00",
-  "note": "Markov Tennis (sA=0.712, sB=0.651)"
+  "note": "Markov Tennis (sA=0.712, sB=0.651)",
+  "resultat": {
+   "source": "LiveScore",
+   "url": "https://www.livescore.com/en/tennis/next-gen-atp-finals/next-gen-atp-finals-final-stage-2026/jan-kumstat-vs-darwin-blanch/1927804/",
+   "api": "https://prod-public-api.livescore.com/v1/api/app/date/tennis/20261212/0?locale=en",
+   "competition": "Next Generation ATP Finals · Next Gen ATP Finals: Final Stage",
+   "evenement": "Jan Kumstat – Darwin Blanch",
+   "debut_source": "2026-12-12T20:10:00+00:00",
+   "statut_source": "FT",
+   "inverse": false,
+   "score": "1-3 en sets",
+   "detail": "Jeux : 4-1 1-4 3-4(7-9) 2-4 · 1 tie-break",
+   "verifie_le": "2026-12-12T21:34:15+00:00"
+  },
+  "regle_le": "2026-12-12T21:34:15+00:00"
  },
  {
   "id": "props_us|basket|diabate|m||Rebounds|12.5|MOINS",
@@ -23367,7 +23381,20 @@
     "issue": "DOM",
     "cote": 1.46,
     "proba_juste": 0.740108,
-    "ev_simple": 0.08055767999999985
+    "ev_simple": 0.08055767999999985,
+    "statut": "perdu",
+    "resultat": {
+     "source": "LiveScore",
+     "url": "https://www.livescore.com/en/tennis/next-gen-atp-finals/next-gen-atp-finals-final-stage-2026/jan-kumstat-vs-darwin-blanch/1927804/",
+     "api": "https://prod-public-api.livescore.com/v1/api/app/date/tennis/20261212/0?locale=en",
+     "competition": "Next Generation ATP Finals · Next Gen ATP Finals: Final Stage",
+     "evenement": "Jan Kumstat – Darwin Blanch",
+     "debut_source": "2026-12-12T20:10:00+00:00",
+     "statut_source": "FT",
+     "inverse": false,
+     "score": "1-3 en sets",
+     "detail": "Jeux : 4-1 1-4 3-4(7-9) 2-4 · 1 tie-break"
+    }
    },
    {
     "sport": "football",
@@ -23383,7 +23410,20 @@
     "issue": "PLUS",
     "cote": 2.1,
     "proba_juste": 0.483248,
-    "ev_simple": 0.014820800000000078
+    "ev_simple": 0.014820800000000078,
+    "statut": "rembourse",
+    "resultat": {
+     "source": "ESPN",
+     "url": "https://www.espn.com/soccer/match/_/gameId/401888226/samsunspor-alanyaspor",
+     "api": "https://site.api.espn.com/apis/site/v2/sports/soccer/all/scoreboard?dates=20261212",
+     "competition": null,
+     "evenement": "Alanyaspor – Samsunspor",
+     "debut_source": "2026-12-12T13:00Z",
+     "statut_source": "STATUS_FULL_TIME",
+     "inverse": false,
+     "score": "1-2",
+     "detail": null
+    }
    },
    {
     "sport": "basket",
@@ -23415,7 +23455,20 @@
     "issue": "DOM",
     "cote": 1.52,
     "proba_juste": 0.645639,
-    "ev_simple": -0.018628720000000043
+    "ev_simple": -0.018628720000000043,
+    "statut": "gagne",
+    "resultat": {
+     "source": "ESPN",
+     "url": "https://www.espn.com/tennis/scoreboard/tournament/_/eventId/865-2026/competitionType/1",
+     "api": "https://site.api.espn.com/apis/site/v2/sports/tennis/atp/scoreboard?dates=20261212",
+     "competition": "Next Gen ATP Finals",
+     "evenement": "Martin Landaluce – Rei Sakamoto",
+     "debut_source": "2026-12-12T18:05Z",
+     "statut_source": "STATUS_FINAL",
+     "inverse": false,
+     "score": "3-1 en sets",
+     "detail": "Jeux : 4-0 3-4(4-7) 4-2 4-3(7-4) · 2 tie-breaks"
+    }
    }
   ],
   "bonus_pct": 0.1,
@@ -23425,10 +23478,19 @@
   "cote_juste": 5.82,
   "ev": 0.1465,
   "mise": 2.44,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -2.44,
   "detecte_le": "2026-12-12T08:05:54+00:00",
-  "note": "Cote brute 6.15 -> 6.67 (+10% cash)"
+  "note": "Cote brute 6.15 -> 6.67 (+10% cash)",
+  "resultat": {
+   "source": "Multi-sources (voir chaque sélection)",
+   "url": null,
+   "evenement": "Combiné 4 sélections",
+   "score": "1 gagnée(s) / 4",
+   "detail": "Jan Kumstat–Darwin Blanch : perdu (1-3 en sets) · Alanyaspor–Samsunspor : rembourse (1-2) · Spirou Basket–Landstede Hammers Zwolle : en attente · Martin Landaluce–Rei Sakamoto : gagne (3-1 en sets)",
+   "verifie_le": "2026-12-12T21:34:15+00:00"
+  },
+  "regle_le": "2026-12-12T21:34:15+00:00"
  },
  {
   "id": "mutualise_fdj|Loto Foot 15|102|111121N2112111N",
