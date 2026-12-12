@@ -1,5 +1,586 @@
 [
  {
+  "id": "mutualise_pmu_turf|12122026|R4C2|2|SG",
+  "strategie": "mutualise_pmu_turf",
+  "sous_signal": "betfair_exchange",
+  "type_pari": "pmu_turf",
+  "sport": "hippisme",
+  "ligue": "DEAUVILLE (FRA)",
+  "match_nom": "R4C2 DEAUVILLE - DES VAGUES",
+  "domicile": "DEAUVILLE",
+  "exterieur": "DES VAGUES",
+  "debut": "2026-12-12T15:07:00+00:00",
+  "bookmaker": "PMU Turf",
+  "marche": "SIMPLE_GAGNANT",
+  "periode": "COURSE",
+  "ligne": null,
+  "issue": "2",
+  "selection": "#2 ARKENSTONE (Simple Gagnant)",
+  "date_pmu": "12122026",
+  "reunion": 4,
+  "course": 2,
+  "cheval_num": 2,
+  "cote": 5.0,
+  "cote_ref": 5.8,
+  "ratio_chute": 1.16,
+  "grosse_prise": false,
+  "minutes_avant_depart": 7.0,
+  "p_place_harville": 0.4294,
+  "proba_juste": 0.26144,
+  "cote_juste": 3.82,
+  "ev": 0.3072,
+  "mise": 7.19,
+  "statut": "en_cours",
+  "profit": null,
+  "detecte_le": "2026-12-12T15:00:12+00:00",
+  "note": "Betfair Exchange 3.82 (liq 590 €) vs PMU 5.0 | Harville Placé=42.9%",
+  "betfair_cote": 3.82,
+  "betfair_matched": 590.0
+ },
+ {
+  "id": "mutualise_fdj|Loto Foot 7|155|211NN1N",
+  "strategie": "mutualise_fdj",
+  "type_pari": "grille_fdj",
+  "operateur": "FDJ",
+  "sport": "football",
+  "ligue": "Loto Foot 7",
+  "match_nom": "Loto Foot 7 #155 (7 matchs)",
+  "domicile": "Loto Foot 7",
+  "exterieur": "Grille #155",
+  "debut": "2026-12-13T13:55:00+00:00",
+  "bookmaker": "FDJ Point de Vente",
+  "marche": "GRILLE_1N2",
+  "periode": "GRILLE",
+  "ligne": 7.0,
+  "issue": "211NN1N",
+  "selection": "Grille #2 : 2-1-1-N-N-1-N",
+  "produit": "Loto Foot 7",
+  "grid_number": 155,
+  "pronos": [
+   "2",
+   "1",
+   "1",
+   "N",
+   "N",
+   "1",
+   "N"
+  ],
+  "nb_matchs": 7,
+  "nb_pin": 6,
+  "pactole_eur": 100000.0,
+  "ratio_pq": 3.54,
+  "heures_restantes": 22.9,
+  "events_detail": [
+   {
+    "num": 1,
+    "domicile": "Lyon",
+    "exterieur": "Marseille",
+    "debut": "2026-12-13T19:45:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.4442,
+     "2": 0.282,
+     "N": 0.2738
+    },
+    "q_pub": {
+     "1": 0.43,
+     "N": 0.31,
+     "2": 0.26
+    },
+    "choix": "2",
+    "ratio_choix": 1.08
+   },
+   {
+    "num": 2,
+    "domicile": "Rennes",
+    "exterieur": "Monaco",
+    "debut": "2026-12-13T16:15:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.4136,
+     "2": 0.3323,
+     "N": 0.2541
+    },
+    "q_pub": {
+     "1": 0.37,
+     "N": 0.32,
+     "2": 0.31
+    },
+    "choix": "1",
+    "ratio_choix": 1.12
+   },
+   {
+    "num": 3,
+    "domicile": "Lorient",
+    "exterieur": "Lille",
+    "debut": "2026-12-13T14:00:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.3156,
+     "2": 0.382,
+     "N": 0.3024
+    },
+    "q_pub": {
+     "1": 0.28,
+     "N": 0.3,
+     "2": 0.42
+    },
+    "choix": "1",
+    "ratio_choix": 1.13
+   },
+   {
+    "num": 4,
+    "domicile": "Naples",
+    "exterieur": "Milan AC",
+    "debut": "2026-12-13T19:45:00+00:00",
+    "handicap": 0,
+    "pin_trouve": false,
+    "p_pin": null,
+    "q_pub": {
+     "1": 0.28,
+     "N": 0.31,
+     "2": 0.41
+    },
+    "choix": "N",
+    "ratio_choix": 1.0
+   },
+   {
+    "num": 5,
+    "domicile": "Real Madrid",
+    "exterieur": "Osasuna",
+    "debut": "2026-12-13T20:00:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.8824,
+     "2": 0.0411,
+     "N": 0.0765
+    },
+    "q_pub": {
+     "1": 0.88,
+     "N": 0.07,
+     "2": 0.05
+    },
+    "choix": "N",
+    "ratio_choix": 1.09
+   },
+   {
+    "num": 6,
+    "domicile": "Crystal Palace",
+    "exterieur": "Man. United",
+    "debut": "2026-12-13T19:00:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.3103,
+     "2": 0.4444,
+     "N": 0.2453
+    },
+    "q_pub": {
+     "1": 0.23,
+     "N": 0.28,
+     "2": 0.49
+    },
+    "choix": "1",
+    "ratio_choix": 1.35
+   },
+   {
+    "num": 7,
+    "domicile": "Arsenal",
+    "exterieur": "Bournemouth",
+    "debut": "2026-12-13T14:00:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.6002,
+     "2": 0.1714,
+     "N": 0.2284
+    },
+    "q_pub": {
+     "1": 0.77,
+     "N": 0.13,
+     "2": 0.1
+    },
+    "choix": "N",
+    "ratio_choix": 1.76
+   }
+  ],
+  "cote": 25000.0,
+  "proba_juste": 6.19e-05,
+  "cote_juste": 16154.73,
+  "ev": 1.0786,
+  "mise": 1.0,
+  "statut": "en_cours",
+  "profit": null,
+  "detecte_le": "2026-12-12T15:00:11+00:00",
+  "note": "P/Q=3.54x | Couverture Pin=6/7 | Pactole=100,000€ | H-22.9h"
+ },
+ {
+  "id": "mutualise_fdj|Loto Foot 7|155|2111N1N",
+  "strategie": "mutualise_fdj",
+  "type_pari": "grille_fdj",
+  "operateur": "FDJ",
+  "sport": "football",
+  "ligue": "Loto Foot 7",
+  "match_nom": "Loto Foot 7 #155 (7 matchs)",
+  "domicile": "Loto Foot 7",
+  "exterieur": "Grille #155",
+  "debut": "2026-12-13T13:55:00+00:00",
+  "bookmaker": "FDJ Point de Vente",
+  "marche": "GRILLE_1N2",
+  "periode": "GRILLE",
+  "ligne": 7.0,
+  "issue": "2111N1N",
+  "selection": "Grille #3 : 2-1-1-1-N-1-N",
+  "produit": "Loto Foot 7",
+  "grid_number": 155,
+  "pronos": [
+   "2",
+   "1",
+   "1",
+   "1",
+   "N",
+   "1",
+   "N"
+  ],
+  "nb_matchs": 7,
+  "nb_pin": 6,
+  "pactole_eur": 100000.0,
+  "ratio_pq": 3.54,
+  "heures_restantes": 22.9,
+  "events_detail": [
+   {
+    "num": 1,
+    "domicile": "Lyon",
+    "exterieur": "Marseille",
+    "debut": "2026-12-13T19:45:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.4442,
+     "2": 0.282,
+     "N": 0.2738
+    },
+    "q_pub": {
+     "1": 0.43,
+     "N": 0.31,
+     "2": 0.26
+    },
+    "choix": "2",
+    "ratio_choix": 1.08
+   },
+   {
+    "num": 2,
+    "domicile": "Rennes",
+    "exterieur": "Monaco",
+    "debut": "2026-12-13T16:15:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.4136,
+     "2": 0.3323,
+     "N": 0.2541
+    },
+    "q_pub": {
+     "1": 0.37,
+     "N": 0.32,
+     "2": 0.31
+    },
+    "choix": "1",
+    "ratio_choix": 1.12
+   },
+   {
+    "num": 3,
+    "domicile": "Lorient",
+    "exterieur": "Lille",
+    "debut": "2026-12-13T14:00:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.3156,
+     "2": 0.382,
+     "N": 0.3024
+    },
+    "q_pub": {
+     "1": 0.28,
+     "N": 0.3,
+     "2": 0.42
+    },
+    "choix": "1",
+    "ratio_choix": 1.13
+   },
+   {
+    "num": 4,
+    "domicile": "Naples",
+    "exterieur": "Milan AC",
+    "debut": "2026-12-13T19:45:00+00:00",
+    "handicap": 0,
+    "pin_trouve": false,
+    "p_pin": null,
+    "q_pub": {
+     "1": 0.28,
+     "N": 0.31,
+     "2": 0.41
+    },
+    "choix": "1",
+    "ratio_choix": 1.0
+   },
+   {
+    "num": 5,
+    "domicile": "Real Madrid",
+    "exterieur": "Osasuna",
+    "debut": "2026-12-13T20:00:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.8824,
+     "2": 0.0411,
+     "N": 0.0765
+    },
+    "q_pub": {
+     "1": 0.88,
+     "N": 0.07,
+     "2": 0.05
+    },
+    "choix": "N",
+    "ratio_choix": 1.09
+   },
+   {
+    "num": 6,
+    "domicile": "Crystal Palace",
+    "exterieur": "Man. United",
+    "debut": "2026-12-13T19:00:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.3103,
+     "2": 0.4444,
+     "N": 0.2453
+    },
+    "q_pub": {
+     "1": 0.23,
+     "N": 0.28,
+     "2": 0.49
+    },
+    "choix": "1",
+    "ratio_choix": 1.35
+   },
+   {
+    "num": 7,
+    "domicile": "Arsenal",
+    "exterieur": "Bournemouth",
+    "debut": "2026-12-13T14:00:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.6002,
+     "2": 0.1714,
+     "N": 0.2284
+    },
+    "q_pub": {
+     "1": 0.77,
+     "N": 0.13,
+     "2": 0.1
+    },
+    "choix": "N",
+    "ratio_choix": 1.76
+   }
+  ],
+  "cote": 25000.0,
+  "proba_juste": 5.591e-05,
+  "cote_juste": 17885.6,
+  "ev": 1.0366,
+  "mise": 1.0,
+  "statut": "en_cours",
+  "profit": null,
+  "detecte_le": "2026-12-12T15:00:11+00:00",
+  "note": "P/Q=3.54x | Couverture Pin=6/7 | Pactole=100,000€ | H-22.9h"
+ },
+ {
+  "id": "mutualise_fdj|Loto Foot 7|155|2112N12",
+  "strategie": "mutualise_fdj",
+  "type_pari": "grille_fdj",
+  "operateur": "FDJ",
+  "sport": "football",
+  "ligue": "Loto Foot 7",
+  "match_nom": "Loto Foot 7 #155 (7 matchs)",
+  "domicile": "Loto Foot 7",
+  "exterieur": "Grille #155",
+  "debut": "2026-12-13T13:55:00+00:00",
+  "bookmaker": "FDJ Point de Vente",
+  "marche": "GRILLE_1N2",
+  "periode": "GRILLE",
+  "ligne": 7.0,
+  "issue": "2112N12",
+  "selection": "Grille #4 : 2-1-1-2-N-1-2",
+  "produit": "Loto Foot 7",
+  "grid_number": 155,
+  "pronos": [
+   "2",
+   "1",
+   "1",
+   "2",
+   "N",
+   "1",
+   "2"
+  ],
+  "nb_matchs": 7,
+  "nb_pin": 6,
+  "pactole_eur": 100000.0,
+  "ratio_pq": 3.45,
+  "heures_restantes": 22.9,
+  "events_detail": [
+   {
+    "num": 1,
+    "domicile": "Lyon",
+    "exterieur": "Marseille",
+    "debut": "2026-12-13T19:45:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.4442,
+     "2": 0.282,
+     "N": 0.2738
+    },
+    "q_pub": {
+     "1": 0.43,
+     "N": 0.31,
+     "2": 0.26
+    },
+    "choix": "2",
+    "ratio_choix": 1.08
+   },
+   {
+    "num": 2,
+    "domicile": "Rennes",
+    "exterieur": "Monaco",
+    "debut": "2026-12-13T16:15:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.4136,
+     "2": 0.3323,
+     "N": 0.2541
+    },
+    "q_pub": {
+     "1": 0.37,
+     "N": 0.32,
+     "2": 0.31
+    },
+    "choix": "1",
+    "ratio_choix": 1.12
+   },
+   {
+    "num": 3,
+    "domicile": "Lorient",
+    "exterieur": "Lille",
+    "debut": "2026-12-13T14:00:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.3156,
+     "2": 0.382,
+     "N": 0.3024
+    },
+    "q_pub": {
+     "1": 0.28,
+     "N": 0.3,
+     "2": 0.42
+    },
+    "choix": "1",
+    "ratio_choix": 1.13
+   },
+   {
+    "num": 4,
+    "domicile": "Naples",
+    "exterieur": "Milan AC",
+    "debut": "2026-12-13T19:45:00+00:00",
+    "handicap": 0,
+    "pin_trouve": false,
+    "p_pin": null,
+    "q_pub": {
+     "1": 0.28,
+     "N": 0.31,
+     "2": 0.41
+    },
+    "choix": "2",
+    "ratio_choix": 1.0
+   },
+   {
+    "num": 5,
+    "domicile": "Real Madrid",
+    "exterieur": "Osasuna",
+    "debut": "2026-12-13T20:00:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.8824,
+     "2": 0.0411,
+     "N": 0.0765
+    },
+    "q_pub": {
+     "1": 0.88,
+     "N": 0.07,
+     "2": 0.05
+    },
+    "choix": "N",
+    "ratio_choix": 1.09
+   },
+   {
+    "num": 6,
+    "domicile": "Crystal Palace",
+    "exterieur": "Man. United",
+    "debut": "2026-12-13T19:00:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.3103,
+     "2": 0.4444,
+     "N": 0.2453
+    },
+    "q_pub": {
+     "1": 0.23,
+     "N": 0.28,
+     "2": 0.49
+    },
+    "choix": "1",
+    "ratio_choix": 1.35
+   },
+   {
+    "num": 7,
+    "domicile": "Arsenal",
+    "exterieur": "Bournemouth",
+    "debut": "2026-12-13T14:00:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.6002,
+     "2": 0.1714,
+     "N": 0.2284
+    },
+    "q_pub": {
+     "1": 0.77,
+     "N": 0.13,
+     "2": 0.1
+    },
+    "choix": "2",
+    "ratio_choix": 1.71
+   }
+  ],
+  "cote": 25000.0,
+  "proba_juste": 6.142e-05,
+  "cote_juste": 16280.77,
+  "ev": 1.0335,
+  "mise": 1.0,
+  "statut": "en_cours",
+  "profit": null,
+  "detecte_le": "2026-12-12T15:00:11+00:00",
+  "note": "P/Q=3.45x | Couverture Pin=6/7 | Pactole=100,000€ | H-22.9h"
+ },
+ {
   "id": "live_pauses|pinnacle|1640973731|1ère mi-temps|TOTAL|3.5|MOINS",
   "strategie": "live_pauses",
   "type_pari": "simple",
@@ -2857,10 +3438,24 @@
   "cote_juste": 1.736,
   "ev": 0.0884,
   "mise": 12.98,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -12.98,
   "detecte_le": "2026-12-12T13:55:04+00:00",
-  "note": "Pause=1ère mi-temps | Score=1-1 | vs Pinnacle Live"
+  "note": "Pause=1ère mi-temps | Score=1-1 | vs Pinnacle Live",
+  "resultat": {
+   "source": "LiveScore",
+   "url": "https://www.livescore.com/en/football/spain/laliga-2/leganes-vs-ad-ceuta-fc/1811188/",
+   "api": "https://prod-public-api.livescore.com/v1/api/app/date/soccer/20261212/0?locale=en",
+   "competition": "Spain · LaLiga 2",
+   "evenement": "Leganes – AD Ceuta FC",
+   "debut_source": "2026-12-12T13:00:00+00:00",
+   "statut_source": "FT",
+   "inverse": false,
+   "score": "3-3",
+   "detail": "Mi-temps 1-1",
+   "verifie_le": "2026-12-12T15:00:14+00:00"
+  },
+  "regle_le": "2026-12-12T15:00:14+00:00"
  },
  {
   "id": "live_pauses|pinnacle|1641749679|1ère mi-temps|HANDICAP|-1.5|DOM",
@@ -2883,10 +3478,24 @@
   "cote_juste": 4.018,
   "ev": 0.12,
   "mise": 4.48,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -4.48,
   "detecte_le": "2026-12-12T13:55:04+00:00",
-  "note": "Pause=1ère mi-temps | Score=1-1 | vs Pinnacle Live"
+  "note": "Pause=1ère mi-temps | Score=1-1 | vs Pinnacle Live",
+  "resultat": {
+   "source": "LiveScore",
+   "url": "https://www.livescore.com/en/football/spain/laliga-2/leganes-vs-ad-ceuta-fc/1811188/",
+   "api": "https://prod-public-api.livescore.com/v1/api/app/date/soccer/20261212/0?locale=en",
+   "competition": "Spain · LaLiga 2",
+   "evenement": "Leganes – AD Ceuta FC",
+   "debut_source": "2026-12-12T13:00:00+00:00",
+   "statut_source": "FT",
+   "inverse": false,
+   "score": "3-3",
+   "detail": "Mi-temps 1-1",
+   "verifie_le": "2026-12-12T15:00:14+00:00"
+  },
+  "regle_le": "2026-12-12T15:00:14+00:00"
  },
  {
   "id": "live_pauses|pinnacle|1641749679|1ère mi-temps|TOTAL|3.5|MOINS",
@@ -2909,10 +3518,24 @@
   "cote_juste": 1.368,
   "ev": 0.1697,
   "mise": 31.35,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -31.35,
   "detecte_le": "2026-12-12T13:55:04+00:00",
-  "note": "Pause=1ère mi-temps | Score=1-1 | vs Pinnacle Live"
+  "note": "Pause=1ère mi-temps | Score=1-1 | vs Pinnacle Live",
+  "resultat": {
+   "source": "LiveScore",
+   "url": "https://www.livescore.com/en/football/spain/laliga-2/leganes-vs-ad-ceuta-fc/1811188/",
+   "api": "https://prod-public-api.livescore.com/v1/api/app/date/soccer/20261212/0?locale=en",
+   "competition": "Spain · LaLiga 2",
+   "evenement": "Leganes – AD Ceuta FC",
+   "debut_source": "2026-12-12T13:00:00+00:00",
+   "statut_source": "FT",
+   "inverse": false,
+   "score": "3-3",
+   "detail": "Mi-temps 1-1",
+   "verifie_le": "2026-12-12T15:00:14+00:00"
+  },
+  "regle_le": "2026-12-12T15:00:14+00:00"
  },
  {
   "id": "mutualise_fdj|Loto Foot 15|102|12112112122121N",
