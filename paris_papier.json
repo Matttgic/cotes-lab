@@ -2044,8 +2044,8 @@
   "cote_juste": 2.323,
   "ev": 0.2915,
   "mise": 18.06,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "gagne",
+  "profit": 36.12,
   "detecte_le": "2026-12-12T00:49:43+00:00",
   "note": "Pause=timeout | Score=0-1 | vs Pinnacle Live",
   "comparaison_books": [
@@ -2059,7 +2059,21 @@
     "cote": 2.65,
     "ev": 0.1408
    }
-  ]
+  ],
+  "resultat": {
+   "source": "LiveScore",
+   "url": "https://www.livescore.com/en/hockey/usa/ahl/cleveland-monsters-vs-laval-rocket/1833390/",
+   "api": "https://prod-public-api.livescore.com/v1/api/app/date/hockey/20261212/0?locale=en",
+   "competition": "USA · AHL",
+   "evenement": "Cleveland Monsters – Laval Rocket",
+   "debut_source": "2026-12-12T00:00:00+00:00",
+   "statut_source": "FT",
+   "inverse": false,
+   "score": "5-4",
+   "detail": null,
+   "verifie_le": "2026-12-12T03:04:22+00:00"
+  },
+  "regle_le": "2026-12-12T03:04:22+00:00"
  },
  {
   "id": "live_pauses|pinnacle|1641713728|timeout|RESULTAT_1N2|None|NUL",
