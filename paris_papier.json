@@ -2401,8 +2401,8 @@
   "cote_juste": 5.727,
   "ev": 0.2223,
   "mise": 5.0,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -5.0,
   "detecte_le": "2026-12-12T03:36:48+00:00",
   "note": "Pause=timeout | Score=3-2 | vs Pinnacle Live",
   "comparaison_books": [
@@ -2416,7 +2416,21 @@
     "cote": 6.4,
     "ev": 0.1175
    }
-  ]
+  ],
+  "resultat": {
+   "source": "LiveScore",
+   "url": "https://www.livescore.com/en/hockey/usa/ahl/colorado-eagles-vs-san-jose-barracuda/1833404/",
+   "api": "https://prod-public-api.livescore.com/v1/api/app/date/hockey/20261212/0?locale=en",
+   "competition": "USA · AHL",
+   "evenement": "Colorado Eagles – San Jose Barracuda",
+   "debut_source": "2026-12-12T02:05:00+00:00",
+   "statut_source": "FT",
+   "inverse": false,
+   "score": "5-3",
+   "detail": null,
+   "verifie_le": "2026-12-12T04:37:18+00:00"
+  },
+  "regle_le": "2026-12-12T04:37:18+00:00"
  },
  {
   "id": "mutualise_fdj|Loto Foot 8|173|N22N2222",
