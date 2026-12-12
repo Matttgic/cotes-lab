@@ -1,5 +1,222 @@
 [
  {
+  "id": "mutualise_pmu_turf|12122026|R5C4|5|SG",
+  "strategie": "mutualise_pmu_turf",
+  "sous_signal": "chute_pmu",
+  "type_pari": "pmu_turf",
+  "sport": "hippisme",
+  "ligue": "CAGNES/MER (FRA)",
+  "match_nom": "R5C4 CAGNES/MER - VISA INF. CLUB",
+  "domicile": "CAGNES/MER",
+  "exterieur": "VISA INF. CLUB",
+  "debut": "2026-12-12T17:56:00+00:00",
+  "bookmaker": "PMU Turf",
+  "marche": "SIMPLE_GAGNANT",
+  "periode": "COURSE",
+  "ligne": null,
+  "issue": "5",
+  "selection": "#5 JASON (Simple Gagnant)",
+  "date_pmu": "12122026",
+  "reunion": 5,
+  "course": 4,
+  "cheval_num": 5,
+  "cote": 2.5,
+  "cote_ref": 3.2,
+  "ratio_chute": 1.28,
+  "grosse_prise": false,
+  "minutes_avant_depart": 14.0,
+  "p_place_harville": 0.7168,
+  "proba_juste": 0.42518,
+  "cote_juste": 2.35,
+  "ev": 0.063,
+  "mise": 4.12,
+  "statut": "en_cours",
+  "profit": null,
+  "detecte_le": "2026-12-12T17:42:29+00:00",
+  "note": "Chute R5 3.2->2.5 (x1.28) | GrossePrise=False | T-14m | Harville Placé=71.7%"
+ },
+ {
+  "id": "mutualise_fdj|Loto Foot 7|155|111N11N",
+  "strategie": "mutualise_fdj",
+  "type_pari": "grille_fdj",
+  "operateur": "FDJ",
+  "sport": "football",
+  "ligue": "Loto Foot 7",
+  "match_nom": "Loto Foot 7 #155 (7 matchs)",
+  "domicile": "Loto Foot 7",
+  "exterieur": "Grille #155",
+  "debut": "2026-12-13T13:55:00+00:00",
+  "bookmaker": "FDJ Point de Vente",
+  "marche": "GRILLE_1N2",
+  "periode": "GRILLE",
+  "ligne": 7.0,
+  "issue": "111N11N",
+  "selection": "Grille #4 : 1-1-1-N-1-1-N",
+  "produit": "Loto Foot 7",
+  "grid_number": 155,
+  "pronos": [
+   "1",
+   "1",
+   "1",
+   "N",
+   "1",
+   "1",
+   "N"
+  ],
+  "nb_matchs": 7,
+  "nb_pin": 6,
+  "pactole_eur": 100000.0,
+  "ratio_pq": 2.87,
+  "heures_restantes": 20.2,
+  "events_detail": [
+   {
+    "num": 1,
+    "domicile": "Lyon",
+    "exterieur": "Marseille",
+    "debut": "2026-12-13T19:45:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.4442,
+     "2": 0.282,
+     "N": 0.2738
+    },
+    "q_pub": {
+     "1": 0.43,
+     "N": 0.31,
+     "2": 0.26
+    },
+    "choix": "1",
+    "ratio_choix": 1.03
+   },
+   {
+    "num": 2,
+    "domicile": "Rennes",
+    "exterieur": "Monaco",
+    "debut": "2026-12-13T16:15:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.4136,
+     "2": 0.3323,
+     "N": 0.2541
+    },
+    "q_pub": {
+     "1": 0.36,
+     "N": 0.32,
+     "2": 0.32
+    },
+    "choix": "1",
+    "ratio_choix": 1.15
+   },
+   {
+    "num": 3,
+    "domicile": "Lorient",
+    "exterieur": "Lille",
+    "debut": "2026-12-13T14:00:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.3156,
+     "2": 0.382,
+     "N": 0.3024
+    },
+    "q_pub": {
+     "1": 0.28,
+     "N": 0.3,
+     "2": 0.42
+    },
+    "choix": "1",
+    "ratio_choix": 1.13
+   },
+   {
+    "num": 4,
+    "domicile": "Naples",
+    "exterieur": "Milan AC",
+    "debut": "2026-12-13T19:45:00+00:00",
+    "handicap": 0,
+    "pin_trouve": false,
+    "p_pin": null,
+    "q_pub": {
+     "1": 0.28,
+     "N": 0.32,
+     "2": 0.4
+    },
+    "choix": "N",
+    "ratio_choix": 1.0
+   },
+   {
+    "num": 5,
+    "domicile": "Real Madrid",
+    "exterieur": "Osasuna",
+    "debut": "2026-12-13T20:00:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.8824,
+     "2": 0.0411,
+     "N": 0.0765
+    },
+    "q_pub": {
+     "1": 0.86,
+     "N": 0.09,
+     "2": 0.05
+    },
+    "choix": "1",
+    "ratio_choix": 1.03
+   },
+   {
+    "num": 6,
+    "domicile": "Crystal Palace",
+    "exterieur": "Man. United",
+    "debut": "2026-12-13T19:00:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.3103,
+     "2": 0.4444,
+     "N": 0.2453
+    },
+    "q_pub": {
+     "1": 0.24,
+     "N": 0.28,
+     "2": 0.48
+    },
+    "choix": "1",
+    "ratio_choix": 1.29
+   },
+   {
+    "num": 7,
+    "domicile": "Arsenal",
+    "exterieur": "Bournemouth",
+    "debut": "2026-12-13T14:00:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.6044,
+     "2": 0.1688,
+     "N": 0.2269
+    },
+    "q_pub": {
+     "1": 0.75,
+     "N": 0.14,
+     "2": 0.11
+    },
+    "choix": "N",
+    "ratio_choix": 1.62
+   }
+  ],
+  "cote": 1559.42,
+  "proba_juste": 0.00115222,
+  "cote_juste": 867.89,
+  "ev": 0.7968,
+  "mise": 1.0,
+  "statut": "en_cours",
+  "profit": null,
+  "detecte_le": "2026-12-12T17:42:28+00:00",
+  "note": "P/Q=2.87x | Couverture Pin=6/7 | Pactole=100,000€ | H-20.2h"
+ },
+ {
   "id": "live_pauses|pinnacle|1641598419|1ère mi-temps|TOTAL|4.5|PLUS",
   "strategie": "live_pauses",
   "type_pari": "simple",
@@ -58,10 +275,20 @@
   "cote_juste": 1.8,
   "ev": 0.0664,
   "mise": 5.34,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -5.34,
   "detecte_le": "2026-12-12T17:24:01+00:00",
-  "note": "Chute Simple Placé R4 WIN 7.4->5.1 (x1.45) | Placé est ~1.92 | T-4m | Harville PMU=43.8%"
+  "note": "Chute Simple Placé R4 WIN 7.4->5.1 (x1.45) | Placé est ~1.92 | T-4m | Harville PMU=43.8%",
+  "resultat": {
+   "source": "PMU (rapports définitifs)",
+   "url": "https://www.pmu.fr/turf/12122026/R4/C6/",
+   "api": "https://online.turfinfo.api.pmu.fr/rest/client/61/programme/12122026/R4/C6/rapports-definitifs?specialisation=INTERNET",
+   "evenement": "R4C6 DEAUVILLE (FRA)",
+   "score": "n°1 LE TEXAN 8e",
+   "detail": "Arrivée officielle : 8-6-2-13-15 · Rapports Simple Placé (pour 1 €) : n°2 : 2,10 €, n°8 : 2,30 €, n°6 : 2,80 €",
+   "verifie_le": "2026-12-12T17:42:30+00:00"
+  },
+  "regle_le": "2026-12-12T17:42:30+00:00"
  },
  {
   "id": "live_pauses|pinnacle|1641396044|1ère mi-temps|TOTAL|2.5|PLUS",
@@ -156,12 +383,22 @@
   "cote_juste": 5.05,
   "ev": 0.5842,
   "mise": 5.7,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -5.7,
   "detecte_le": "2026-12-12T17:14:33+00:00",
   "note": "Betfair Exchange 5.05 (liq 540 €) vs PMU 8.0 | Harville Placé=30.5%",
   "betfair_cote": 5.05,
-  "betfair_matched": 541.0
+  "betfair_matched": 541.0,
+  "resultat": {
+   "source": "PMU (rapports définitifs)",
+   "url": "https://www.pmu.fr/turf/12122026/R4/C6/",
+   "api": "https://online.turfinfo.api.pmu.fr/rest/client/61/programme/12122026/R4/C6/rapports-definitifs?specialisation=INTERNET",
+   "evenement": "R4C6 DEAUVILLE (FRA)",
+   "score": "n°1 LE TEXAN 8e",
+   "detail": "Arrivée officielle : 8-6-2-13-15 · Rapports Simple Gagnant (pour 1 €) : n°8 : 7,90 €",
+   "verifie_le": "2026-12-12T17:42:30+00:00"
+  },
+  "regle_le": "2026-12-12T17:42:30+00:00"
  },
  {
   "id": "steam_tardif|pinnacle|1641772777|TOTAL|MATCH|2.5|MOINS",
