@@ -1,5 +1,1205 @@
 [
  {
+  "id": "mutualise_pmu_turf|12122026|R1C5|11|SG",
+  "strategie": "mutualise_pmu_turf",
+  "sous_signal": "chute_pmu",
+  "type_pari": "pmu_turf",
+  "sport": "hippisme",
+  "ligue": "VINCENNES (FRA)",
+  "match_nom": "R1C5 VINCENNES - NARQUOIS",
+  "domicile": "VINCENNES",
+  "exterieur": "NARQUOIS",
+  "debut": "2026-12-12T14:50:00+00:00",
+  "bookmaker": "PMU Turf",
+  "marche": "SIMPLE_GAGNANT",
+  "periode": "COURSE",
+  "ligne": null,
+  "issue": "11",
+  "selection": "#11 LAROZE DU GERS (Simple Gagnant)",
+  "date_pmu": "12122026",
+  "reunion": 1,
+  "course": 5,
+  "cheval_num": 11,
+  "cote": 3.7,
+  "cote_ref": 5.5,
+  "ratio_chute": 1.49,
+  "grosse_prise": false,
+  "minutes_avant_depart": 9.0,
+  "p_place_harville": 0.6841,
+  "proba_juste": 0.29202,
+  "cote_juste": 3.42,
+  "ev": 0.0805,
+  "mise": 2.74,
+  "statut": "en_cours",
+  "profit": null,
+  "detecte_le": "2026-12-12T14:41:41+00:00",
+  "note": "Chute R1 5.5->3.7 (x1.49) | GrossePrise=False | T-9m | Harville Placé=68.4%"
+ },
+ {
+  "id": "mutualise_fdj|wina|12000418|21122112N11N",
+  "strategie": "mutualise_fdj",
+  "type_pari": "grille_winamax",
+  "operateur": "Winamax",
+  "sport": "football",
+  "ligue": "Winamax Grille 12",
+  "match_nom": "Winamax Grille 12 n°418 (12 matchs)",
+  "domicile": "Winamax Grille 12",
+  "exterieur": "n°418",
+  "debut": "2026-12-12T15:00:00+00:00",
+  "bookmaker": "Winamax Grilles",
+  "marche": "GRILLE_1N2",
+  "periode": "GRILLE",
+  "ligne": 12.0,
+  "issue": "21122112N11N",
+  "selection": "Grille #1 : 2-1-1-2-2-1-1-2-N-1-1-N",
+  "produit": "Grille 12",
+  "grid_number": 418,
+  "pool_id": 12000418,
+  "pronos": [
+   "2",
+   "1",
+   "1",
+   "2",
+   "2",
+   "1",
+   "1",
+   "2",
+   "N",
+   "1",
+   "1",
+   "N"
+  ],
+  "nb_matchs": 12,
+  "nb_pin": 11,
+  "pactole_eur": 15000.0,
+  "mises_nettes_eur": 5879.25,
+  "report_eur": 6521.4,
+  "nb_grilles_pub": 1,
+  "source_tendance": "Estimation (1 grilles pub. + biais favoris)",
+  "ratio_pq": 1.68,
+  "heures_restantes": 0.3,
+  "events_detail": [
+   {
+    "num": 1,
+    "domicile": "Liverpool",
+    "exterieur": "Leeds",
+    "debut": "2026-12-12T15:00:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.4868,
+     "2": 0.2535,
+     "N": 0.2598
+    },
+    "q_pub": {
+     "1": 0.5414,
+     "N": 0.2408,
+     "2": 0.2178
+    },
+    "choix": "2",
+    "ratio_choix": 1.16
+   },
+   {
+    "num": 2,
+    "domicile": "Paris SG",
+    "exterieur": "Paris FC",
+    "debut": "2026-12-12T16:15:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.6407,
+     "2": 0.1633,
+     "N": 0.196
+    },
+    "q_pub": {
+     "1": 0.7294,
+     "N": 0.142,
+     "2": 0.1286
+    },
+    "choix": "1",
+    "ratio_choix": 0.88
+   },
+   {
+    "num": 3,
+    "domicile": "Manchester City",
+    "exterieur": "Chelsea",
+    "debut": "2026-12-12T17:30:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.5821,
+     "2": 0.1974,
+     "N": 0.2205
+    },
+    "q_pub": {
+     "1": 0.6715,
+     "N": 0.1696,
+     "2": 0.1589
+    },
+    "choix": "1",
+    "ratio_choix": 0.87
+   },
+   {
+    "num": 4,
+    "domicile": "Malaga",
+    "exterieur": "FC Barcelone",
+    "debut": "2026-12-12T17:30:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.0536,
+     "2": 0.8577,
+     "N": 0.0886
+    },
+    "q_pub": {
+     "1": 0.0247,
+     "N": 0.039,
+     "2": 0.9362
+    },
+    "choix": "2",
+    "ratio_choix": 0.92
+   },
+   {
+    "num": 5,
+    "domicile": "Lazio Rome",
+    "exterieur": "AS Rome",
+    "debut": "2026-12-13T11:30:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.2664,
+     "2": 0.4679,
+     "N": 0.2657
+    },
+    "q_pub": {
+     "1": 0.3057,
+     "N": 0.2148,
+     "2": 0.4794
+    },
+    "choix": "2",
+    "ratio_choix": 0.98
+   },
+   {
+    "num": 6,
+    "domicile": "Atletico Madrid",
+    "exterieur": "Valence",
+    "debut": "2026-12-13T13:00:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.7236,
+     "2": 0.1054,
+     "N": 0.171
+    },
+    "q_pub": {
+     "1": 0.8401,
+     "N": 0.1016,
+     "2": 0.0583
+    },
+    "choix": "1",
+    "ratio_choix": 0.86
+   },
+   {
+    "num": 7,
+    "domicile": "Arsenal",
+    "exterieur": "Bournemouth",
+    "debut": "2026-12-13T14:00:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.6002,
+     "2": 0.1714,
+     "N": 0.2284
+    },
+    "q_pub": {
+     "1": 0.701,
+     "N": 0.1699,
+     "2": 0.1291
+    },
+    "choix": "1",
+    "ratio_choix": 0.86
+   },
+   {
+    "num": 8,
+    "domicile": "Werder Brême",
+    "exterieur": "Bayer Leverkusen",
+    "debut": "2026-12-13T18:30:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.2523,
+     "2": 0.5245,
+     "N": 0.2232
+    },
+    "q_pub": {
+     "1": 0.2294,
+     "N": 0.2381,
+     "2": 0.5325
+    },
+    "choix": "2",
+    "ratio_choix": 0.98
+   },
+   {
+    "num": 9,
+    "domicile": "Crystal Palace",
+    "exterieur": "Manchester United",
+    "debut": "2026-12-13T19:00:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.3103,
+     "2": 0.4444,
+     "N": 0.2453
+    },
+    "q_pub": {
+     "1": 0.339,
+     "N": 0.197,
+     "2": 0.464
+    },
+    "choix": "N",
+    "ratio_choix": 1.25
+   },
+   {
+    "num": 10,
+    "domicile": "Lyon",
+    "exterieur": "Marseille",
+    "debut": "2026-12-13T19:45:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.4442,
+     "2": 0.282,
+     "N": 0.2738
+    },
+    "q_pub": {
+     "1": 0.4755,
+     "N": 0.252,
+     "2": 0.2725
+    },
+    "choix": "1",
+    "ratio_choix": 0.93
+   },
+   {
+    "num": 11,
+    "domicile": "Naples",
+    "exterieur": "Milan AC",
+    "debut": "2026-12-13T19:45:00+00:00",
+    "handicap": 0,
+    "pin_trouve": false,
+    "p_pin": null,
+    "q_pub": {
+     "1": 0.4104,
+     "N": 0.2649,
+     "2": 0.3248
+    },
+    "choix": "1",
+    "ratio_choix": 1.0
+   },
+   {
+    "num": 12,
+    "domicile": "Real Madrid",
+    "exterieur": "Osasuna",
+    "debut": "2026-12-13T20:00:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.8824,
+     "2": 0.0411,
+     "N": 0.0765
+    },
+    "q_pub": {
+     "1": 0.9522,
+     "N": 0.031,
+     "2": 0.0168
+    },
+    "choix": "N",
+    "ratio_choix": 2.47
+   }
+  ],
+  "cote": 25000.0,
+  "proba_juste": 3e-05,
+  "cote_juste": 33328.25,
+  "ev": 0.1677,
+  "mise": 1.0,
+  "statut": "en_cours",
+  "profit": null,
+  "detecte_le": "2026-12-12T14:41:40+00:00",
+  "note": "P/Q=1.68x | Pin=11/12 | 1 grilles pub. | Report +6,521€ | Garanti=15,000€ | H-0.3h"
+ },
+ {
+  "id": "mutualise_fdj|wina|12000418|1112N112N11N",
+  "strategie": "mutualise_fdj",
+  "type_pari": "grille_winamax",
+  "operateur": "Winamax",
+  "sport": "football",
+  "ligue": "Winamax Grille 12",
+  "match_nom": "Winamax Grille 12 n°418 (12 matchs)",
+  "domicile": "Winamax Grille 12",
+  "exterieur": "n°418",
+  "debut": "2026-12-12T15:00:00+00:00",
+  "bookmaker": "Winamax Grilles",
+  "marche": "GRILLE_1N2",
+  "periode": "GRILLE",
+  "ligne": 12.0,
+  "issue": "1112N112N11N",
+  "selection": "Grille #2 : 1-1-1-2-N-1-1-2-N-1-1-N",
+  "produit": "Grille 12",
+  "grid_number": 418,
+  "pool_id": 12000418,
+  "pronos": [
+   "1",
+   "1",
+   "1",
+   "2",
+   "N",
+   "1",
+   "1",
+   "2",
+   "N",
+   "1",
+   "1",
+   "N"
+  ],
+  "nb_matchs": 12,
+  "nb_pin": 11,
+  "pactole_eur": 15000.0,
+  "mises_nettes_eur": 5879.25,
+  "report_eur": 6521.4,
+  "nb_grilles_pub": 1,
+  "source_tendance": "Estimation (1 grilles pub. + biais favoris)",
+  "ratio_pq": 1.64,
+  "heures_restantes": 0.3,
+  "events_detail": [
+   {
+    "num": 1,
+    "domicile": "Liverpool",
+    "exterieur": "Leeds",
+    "debut": "2026-12-12T15:00:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.4868,
+     "2": 0.2535,
+     "N": 0.2598
+    },
+    "q_pub": {
+     "1": 0.5414,
+     "N": 0.2408,
+     "2": 0.2178
+    },
+    "choix": "1",
+    "ratio_choix": 0.9
+   },
+   {
+    "num": 2,
+    "domicile": "Paris SG",
+    "exterieur": "Paris FC",
+    "debut": "2026-12-12T16:15:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.6407,
+     "2": 0.1633,
+     "N": 0.196
+    },
+    "q_pub": {
+     "1": 0.7294,
+     "N": 0.142,
+     "2": 0.1286
+    },
+    "choix": "1",
+    "ratio_choix": 0.88
+   },
+   {
+    "num": 3,
+    "domicile": "Manchester City",
+    "exterieur": "Chelsea",
+    "debut": "2026-12-12T17:30:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.5821,
+     "2": 0.1974,
+     "N": 0.2205
+    },
+    "q_pub": {
+     "1": 0.6715,
+     "N": 0.1696,
+     "2": 0.1589
+    },
+    "choix": "1",
+    "ratio_choix": 0.87
+   },
+   {
+    "num": 4,
+    "domicile": "Malaga",
+    "exterieur": "FC Barcelone",
+    "debut": "2026-12-12T17:30:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.0536,
+     "2": 0.8577,
+     "N": 0.0886
+    },
+    "q_pub": {
+     "1": 0.0247,
+     "N": 0.039,
+     "2": 0.9362
+    },
+    "choix": "2",
+    "ratio_choix": 0.92
+   },
+   {
+    "num": 5,
+    "domicile": "Lazio Rome",
+    "exterieur": "AS Rome",
+    "debut": "2026-12-13T11:30:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.2664,
+     "2": 0.4679,
+     "N": 0.2657
+    },
+    "q_pub": {
+     "1": 0.3057,
+     "N": 0.2148,
+     "2": 0.4794
+    },
+    "choix": "N",
+    "ratio_choix": 1.24
+   },
+   {
+    "num": 6,
+    "domicile": "Atletico Madrid",
+    "exterieur": "Valence",
+    "debut": "2026-12-13T13:00:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.7236,
+     "2": 0.1054,
+     "N": 0.171
+    },
+    "q_pub": {
+     "1": 0.8401,
+     "N": 0.1016,
+     "2": 0.0583
+    },
+    "choix": "1",
+    "ratio_choix": 0.86
+   },
+   {
+    "num": 7,
+    "domicile": "Arsenal",
+    "exterieur": "Bournemouth",
+    "debut": "2026-12-13T14:00:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.6002,
+     "2": 0.1714,
+     "N": 0.2284
+    },
+    "q_pub": {
+     "1": 0.701,
+     "N": 0.1699,
+     "2": 0.1291
+    },
+    "choix": "1",
+    "ratio_choix": 0.86
+   },
+   {
+    "num": 8,
+    "domicile": "Werder Brême",
+    "exterieur": "Bayer Leverkusen",
+    "debut": "2026-12-13T18:30:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.2523,
+     "2": 0.5245,
+     "N": 0.2232
+    },
+    "q_pub": {
+     "1": 0.2294,
+     "N": 0.2381,
+     "2": 0.5325
+    },
+    "choix": "2",
+    "ratio_choix": 0.98
+   },
+   {
+    "num": 9,
+    "domicile": "Crystal Palace",
+    "exterieur": "Manchester United",
+    "debut": "2026-12-13T19:00:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.3103,
+     "2": 0.4444,
+     "N": 0.2453
+    },
+    "q_pub": {
+     "1": 0.339,
+     "N": 0.197,
+     "2": 0.464
+    },
+    "choix": "N",
+    "ratio_choix": 1.25
+   },
+   {
+    "num": 10,
+    "domicile": "Lyon",
+    "exterieur": "Marseille",
+    "debut": "2026-12-13T19:45:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.4442,
+     "2": 0.282,
+     "N": 0.2738
+    },
+    "q_pub": {
+     "1": 0.4755,
+     "N": 0.252,
+     "2": 0.2725
+    },
+    "choix": "1",
+    "ratio_choix": 0.93
+   },
+   {
+    "num": 11,
+    "domicile": "Naples",
+    "exterieur": "Milan AC",
+    "debut": "2026-12-13T19:45:00+00:00",
+    "handicap": 0,
+    "pin_trouve": false,
+    "p_pin": null,
+    "q_pub": {
+     "1": 0.4104,
+     "N": 0.2649,
+     "2": 0.3248
+    },
+    "choix": "1",
+    "ratio_choix": 1.0
+   },
+   {
+    "num": 12,
+    "domicile": "Real Madrid",
+    "exterieur": "Osasuna",
+    "debut": "2026-12-13T20:00:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.8824,
+     "2": 0.0411,
+     "N": 0.0765
+    },
+    "q_pub": {
+     "1": 0.9522,
+     "N": 0.031,
+     "2": 0.0168
+    },
+    "choix": "N",
+    "ratio_choix": 2.47
+   }
+  ],
+  "cote": 25000.0,
+  "proba_juste": 3.272e-05,
+  "cote_juste": 30566.86,
+  "ev": 0.1529,
+  "mise": 1.0,
+  "statut": "en_cours",
+  "profit": null,
+  "detecte_le": "2026-12-12T14:41:40+00:00",
+  "note": "P/Q=1.64x | Pin=11/12 | 1 grilles pub. | Report +6,521€ | Garanti=15,000€ | H-0.3h"
+ },
+ {
+  "id": "mutualise_fdj|wina|12000418|2112N112211N",
+  "strategie": "mutualise_fdj",
+  "type_pari": "grille_winamax",
+  "operateur": "Winamax",
+  "sport": "football",
+  "ligue": "Winamax Grille 12",
+  "match_nom": "Winamax Grille 12 n°418 (12 matchs)",
+  "domicile": "Winamax Grille 12",
+  "exterieur": "n°418",
+  "debut": "2026-12-12T15:00:00+00:00",
+  "bookmaker": "Winamax Grilles",
+  "marche": "GRILLE_1N2",
+  "periode": "GRILLE",
+  "ligne": 12.0,
+  "issue": "2112N112211N",
+  "selection": "Grille #3 : 2-1-1-2-N-1-1-2-2-1-1-N",
+  "produit": "Grille 12",
+  "grid_number": 418,
+  "pool_id": 12000418,
+  "pronos": [
+   "2",
+   "1",
+   "1",
+   "2",
+   "N",
+   "1",
+   "1",
+   "2",
+   "2",
+   "1",
+   "1",
+   "N"
+  ],
+  "nb_matchs": 12,
+  "nb_pin": 11,
+  "pactole_eur": 15000.0,
+  "mises_nettes_eur": 5879.25,
+  "report_eur": 6521.4,
+  "nb_grilles_pub": 1,
+  "source_tendance": "Estimation (1 grilles pub. + biais favoris)",
+  "ratio_pq": 1.63,
+  "heures_restantes": 0.3,
+  "events_detail": [
+   {
+    "num": 1,
+    "domicile": "Liverpool",
+    "exterieur": "Leeds",
+    "debut": "2026-12-12T15:00:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.4868,
+     "2": 0.2535,
+     "N": 0.2598
+    },
+    "q_pub": {
+     "1": 0.5414,
+     "N": 0.2408,
+     "2": 0.2178
+    },
+    "choix": "2",
+    "ratio_choix": 1.16
+   },
+   {
+    "num": 2,
+    "domicile": "Paris SG",
+    "exterieur": "Paris FC",
+    "debut": "2026-12-12T16:15:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.6407,
+     "2": 0.1633,
+     "N": 0.196
+    },
+    "q_pub": {
+     "1": 0.7294,
+     "N": 0.142,
+     "2": 0.1286
+    },
+    "choix": "1",
+    "ratio_choix": 0.88
+   },
+   {
+    "num": 3,
+    "domicile": "Manchester City",
+    "exterieur": "Chelsea",
+    "debut": "2026-12-12T17:30:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.5821,
+     "2": 0.1974,
+     "N": 0.2205
+    },
+    "q_pub": {
+     "1": 0.6715,
+     "N": 0.1696,
+     "2": 0.1589
+    },
+    "choix": "1",
+    "ratio_choix": 0.87
+   },
+   {
+    "num": 4,
+    "domicile": "Malaga",
+    "exterieur": "FC Barcelone",
+    "debut": "2026-12-12T17:30:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.0536,
+     "2": 0.8577,
+     "N": 0.0886
+    },
+    "q_pub": {
+     "1": 0.0247,
+     "N": 0.039,
+     "2": 0.9362
+    },
+    "choix": "2",
+    "ratio_choix": 0.92
+   },
+   {
+    "num": 5,
+    "domicile": "Lazio Rome",
+    "exterieur": "AS Rome",
+    "debut": "2026-12-13T11:30:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.2664,
+     "2": 0.4679,
+     "N": 0.2657
+    },
+    "q_pub": {
+     "1": 0.3057,
+     "N": 0.2148,
+     "2": 0.4794
+    },
+    "choix": "N",
+    "ratio_choix": 1.24
+   },
+   {
+    "num": 6,
+    "domicile": "Atletico Madrid",
+    "exterieur": "Valence",
+    "debut": "2026-12-13T13:00:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.7236,
+     "2": 0.1054,
+     "N": 0.171
+    },
+    "q_pub": {
+     "1": 0.8401,
+     "N": 0.1016,
+     "2": 0.0583
+    },
+    "choix": "1",
+    "ratio_choix": 0.86
+   },
+   {
+    "num": 7,
+    "domicile": "Arsenal",
+    "exterieur": "Bournemouth",
+    "debut": "2026-12-13T14:00:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.6002,
+     "2": 0.1714,
+     "N": 0.2284
+    },
+    "q_pub": {
+     "1": 0.701,
+     "N": 0.1699,
+     "2": 0.1291
+    },
+    "choix": "1",
+    "ratio_choix": 0.86
+   },
+   {
+    "num": 8,
+    "domicile": "Werder Brême",
+    "exterieur": "Bayer Leverkusen",
+    "debut": "2026-12-13T18:30:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.2523,
+     "2": 0.5245,
+     "N": 0.2232
+    },
+    "q_pub": {
+     "1": 0.2294,
+     "N": 0.2381,
+     "2": 0.5325
+    },
+    "choix": "2",
+    "ratio_choix": 0.98
+   },
+   {
+    "num": 9,
+    "domicile": "Crystal Palace",
+    "exterieur": "Manchester United",
+    "debut": "2026-12-13T19:00:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.3103,
+     "2": 0.4444,
+     "N": 0.2453
+    },
+    "q_pub": {
+     "1": 0.339,
+     "N": 0.197,
+     "2": 0.464
+    },
+    "choix": "2",
+    "ratio_choix": 0.96
+   },
+   {
+    "num": 10,
+    "domicile": "Lyon",
+    "exterieur": "Marseille",
+    "debut": "2026-12-13T19:45:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.4442,
+     "2": 0.282,
+     "N": 0.2738
+    },
+    "q_pub": {
+     "1": 0.4755,
+     "N": 0.252,
+     "2": 0.2725
+    },
+    "choix": "1",
+    "ratio_choix": 0.93
+   },
+   {
+    "num": 11,
+    "domicile": "Naples",
+    "exterieur": "Milan AC",
+    "debut": "2026-12-13T19:45:00+00:00",
+    "handicap": 0,
+    "pin_trouve": false,
+    "p_pin": null,
+    "q_pub": {
+     "1": 0.4104,
+     "N": 0.2649,
+     "2": 0.3248
+    },
+    "choix": "1",
+    "ratio_choix": 1.0
+   },
+   {
+    "num": 12,
+    "domicile": "Real Madrid",
+    "exterieur": "Osasuna",
+    "debut": "2026-12-13T20:00:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.8824,
+     "2": 0.0411,
+     "N": 0.0765
+    },
+    "q_pub": {
+     "1": 0.9522,
+     "N": 0.031,
+     "2": 0.0168
+    },
+    "choix": "N",
+    "ratio_choix": 2.47
+   }
+  ],
+  "cote": 25000.0,
+  "proba_juste": 3.086e-05,
+  "cote_juste": 32402.09,
+  "ev": 0.1552,
+  "mise": 1.0,
+  "statut": "en_cours",
+  "profit": null,
+  "detecte_le": "2026-12-12T14:41:40+00:00",
+  "note": "P/Q=1.63x | Pin=11/12 | 1 grilles pub. | Report +6,521€ | Garanti=15,000€ | H-0.3h"
+ },
+ {
+  "id": "mutualise_fdj|wina|12000418|1N122112211N",
+  "strategie": "mutualise_fdj",
+  "type_pari": "grille_winamax",
+  "operateur": "Winamax",
+  "sport": "football",
+  "ligue": "Winamax Grille 12",
+  "match_nom": "Winamax Grille 12 n°418 (12 matchs)",
+  "domicile": "Winamax Grille 12",
+  "exterieur": "n°418",
+  "debut": "2026-12-12T15:00:00+00:00",
+  "bookmaker": "Winamax Grilles",
+  "marche": "GRILLE_1N2",
+  "periode": "GRILLE",
+  "ligne": 12.0,
+  "issue": "1N122112211N",
+  "selection": "Grille #4 : 1-N-1-2-2-1-1-2-2-1-1-N",
+  "produit": "Grille 12",
+  "grid_number": 418,
+  "pool_id": 12000418,
+  "pronos": [
+   "1",
+   "N",
+   "1",
+   "2",
+   "2",
+   "1",
+   "1",
+   "2",
+   "2",
+   "1",
+   "1",
+   "N"
+  ],
+  "nb_matchs": 12,
+  "nb_pin": 11,
+  "pactole_eur": 15000.0,
+  "mises_nettes_eur": 5879.25,
+  "report_eur": 6521.4,
+  "nb_grilles_pub": 1,
+  "source_tendance": "Estimation (1 grilles pub. + biais favoris)",
+  "ratio_pq": 1.57,
+  "heures_restantes": 0.3,
+  "events_detail": [
+   {
+    "num": 1,
+    "domicile": "Liverpool",
+    "exterieur": "Leeds",
+    "debut": "2026-12-12T15:00:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.4868,
+     "2": 0.2535,
+     "N": 0.2598
+    },
+    "q_pub": {
+     "1": 0.5414,
+     "N": 0.2408,
+     "2": 0.2178
+    },
+    "choix": "1",
+    "ratio_choix": 0.9
+   },
+   {
+    "num": 2,
+    "domicile": "Paris SG",
+    "exterieur": "Paris FC",
+    "debut": "2026-12-12T16:15:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.6407,
+     "2": 0.1633,
+     "N": 0.196
+    },
+    "q_pub": {
+     "1": 0.7294,
+     "N": 0.142,
+     "2": 0.1286
+    },
+    "choix": "N",
+    "ratio_choix": 1.38
+   },
+   {
+    "num": 3,
+    "domicile": "Manchester City",
+    "exterieur": "Chelsea",
+    "debut": "2026-12-12T17:30:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.5821,
+     "2": 0.1974,
+     "N": 0.2205
+    },
+    "q_pub": {
+     "1": 0.6715,
+     "N": 0.1696,
+     "2": 0.1589
+    },
+    "choix": "1",
+    "ratio_choix": 0.87
+   },
+   {
+    "num": 4,
+    "domicile": "Malaga",
+    "exterieur": "FC Barcelone",
+    "debut": "2026-12-12T17:30:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.0536,
+     "2": 0.8577,
+     "N": 0.0886
+    },
+    "q_pub": {
+     "1": 0.0247,
+     "N": 0.039,
+     "2": 0.9362
+    },
+    "choix": "2",
+    "ratio_choix": 0.92
+   },
+   {
+    "num": 5,
+    "domicile": "Lazio Rome",
+    "exterieur": "AS Rome",
+    "debut": "2026-12-13T11:30:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.2664,
+     "2": 0.4679,
+     "N": 0.2657
+    },
+    "q_pub": {
+     "1": 0.3057,
+     "N": 0.2148,
+     "2": 0.4794
+    },
+    "choix": "2",
+    "ratio_choix": 0.98
+   },
+   {
+    "num": 6,
+    "domicile": "Atletico Madrid",
+    "exterieur": "Valence",
+    "debut": "2026-12-13T13:00:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.7236,
+     "2": 0.1054,
+     "N": 0.171
+    },
+    "q_pub": {
+     "1": 0.8401,
+     "N": 0.1016,
+     "2": 0.0583
+    },
+    "choix": "1",
+    "ratio_choix": 0.86
+   },
+   {
+    "num": 7,
+    "domicile": "Arsenal",
+    "exterieur": "Bournemouth",
+    "debut": "2026-12-13T14:00:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.6002,
+     "2": 0.1714,
+     "N": 0.2284
+    },
+    "q_pub": {
+     "1": 0.701,
+     "N": 0.1699,
+     "2": 0.1291
+    },
+    "choix": "1",
+    "ratio_choix": 0.86
+   },
+   {
+    "num": 8,
+    "domicile": "Werder Brême",
+    "exterieur": "Bayer Leverkusen",
+    "debut": "2026-12-13T18:30:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.2523,
+     "2": 0.5245,
+     "N": 0.2232
+    },
+    "q_pub": {
+     "1": 0.2294,
+     "N": 0.2381,
+     "2": 0.5325
+    },
+    "choix": "2",
+    "ratio_choix": 0.98
+   },
+   {
+    "num": 9,
+    "domicile": "Crystal Palace",
+    "exterieur": "Manchester United",
+    "debut": "2026-12-13T19:00:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.3103,
+     "2": 0.4444,
+     "N": 0.2453
+    },
+    "q_pub": {
+     "1": 0.339,
+     "N": 0.197,
+     "2": 0.464
+    },
+    "choix": "2",
+    "ratio_choix": 0.96
+   },
+   {
+    "num": 10,
+    "domicile": "Lyon",
+    "exterieur": "Marseille",
+    "debut": "2026-12-13T19:45:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.4442,
+     "2": 0.282,
+     "N": 0.2738
+    },
+    "q_pub": {
+     "1": 0.4755,
+     "N": 0.252,
+     "2": 0.2725
+    },
+    "choix": "1",
+    "ratio_choix": 0.93
+   },
+   {
+    "num": 11,
+    "domicile": "Naples",
+    "exterieur": "Milan AC",
+    "debut": "2026-12-13T19:45:00+00:00",
+    "handicap": 0,
+    "pin_trouve": false,
+    "p_pin": null,
+    "q_pub": {
+     "1": 0.4104,
+     "N": 0.2649,
+     "2": 0.3248
+    },
+    "choix": "1",
+    "ratio_choix": 1.0
+   },
+   {
+    "num": 12,
+    "domicile": "Real Madrid",
+    "exterieur": "Osasuna",
+    "debut": "2026-12-13T20:00:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.8824,
+     "2": 0.0411,
+     "N": 0.0765
+    },
+    "q_pub": {
+     "1": 0.9522,
+     "N": 0.031,
+     "2": 0.0168
+    },
+    "choix": "N",
+    "ratio_choix": 2.47
+   }
+  ],
+  "cote": 25000.0,
+  "proba_juste": 3.193e-05,
+  "cote_juste": 31321.9,
+  "ev": 0.1104,
+  "mise": 1.0,
+  "statut": "en_cours",
+  "profit": null,
+  "detecte_le": "2026-12-12T14:41:40+00:00",
+  "note": "P/Q=1.57x | Pin=11/12 | 1 grilles pub. | Report +6,521€ | Garanti=15,000€ | H-0.3h"
+ },
+ {
   "id": "combo_freebets_outrights|COMBO4|2026-12-12|2dea46d60b",
   "strategie": "combo_freebets_outrights",
   "type_pari": "combo",
