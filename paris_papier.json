@@ -25977,8 +25977,8 @@
   "cote_juste": 12.86,
   "ev": 0.0885,
   "mise": 10.0,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -10.0,
   "detecte_le": "2026-12-12T06:51:59+00:00",
   "note": "Conversion Freebet = 101.1% (DC)",
   "comparaison_books": [
@@ -25997,7 +25997,21 @@
     "cote": 11.0,
     "ev": -0.1447
    }
-  ]
+  ],
+  "resultat": {
+   "source": "LiveScore",
+   "url": "https://www.livescore.com/en/football/belgium/belgian-pro-league-2025/sk-beveren-vs-cercle-brugge/1798178/",
+   "api": "https://prod-public-api.livescore.com/v1/api/app/date/soccer/20261212/0?locale=en",
+   "competition": "Belgium · Belgian Pro League",
+   "evenement": "SK Beveren – Cercle Brugge",
+   "debut_source": "2026-12-12T19:45:00+00:00",
+   "statut_source": "FT",
+   "inverse": false,
+   "score": "3-0",
+   "detail": "Mi-temps 1-0",
+   "verifie_le": "2026-12-12T21:39:03+00:00"
+  },
+  "regle_le": "2026-12-12T21:39:03+00:00"
  },
  {
   "id": "mutualise_fdj|Loto Foot 15|102|N1112112122111N",
