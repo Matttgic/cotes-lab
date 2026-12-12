@@ -1,5 +1,387 @@
 [
  {
+  "id": "combo_freebets_outrights|FREEBET|pinnacle|1641778770|CS|3-0",
+  "strategie": "combo_freebets_outrights",
+  "type_pari": "simple",
+  "sport": "football",
+  "ligue": "Hungary - NB 1",
+  "match_nom": "Gyor ETO - Kisvarda FC",
+  "domicile": "Gyor ETO",
+  "exterieur": "Kisvarda FC",
+  "debut": "2026-12-12T16:00:00+00:00",
+  "bookmaker": "Winamax (Freebet)",
+  "marche": "CORRECT_SCORE",
+  "periode": "MATCH",
+  "ligne": null,
+  "issue": "3-0",
+  "selection": "[Freebet 108%] Score exact 3-0",
+  "cote": 19.0,
+  "proba_juste": 0.05983,
+  "cote_juste": 16.71,
+  "ev": 0.1368,
+  "mise": 10.0,
+  "statut": "en_cours",
+  "profit": null,
+  "detecte_le": "2026-12-12T16:00:23+00:00",
+  "note": "Conversion Freebet = 107.7% (DC)",
+  "comparaison_books": [
+   {
+    "bookmaker": "Winamax (Freebet)",
+    "cote": 19.0,
+    "ev": 0.1368
+   },
+   {
+    "bookmaker": "PMU (Freebet)",
+    "cote": 5.4,
+    "ev": -0.6769
+   }
+  ]
+ },
+ {
+  "id": "mutualise_pmu_place|12122026|R1C7|14|SP",
+  "strategie": "mutualise_pmu_place",
+  "sous_signal": "chute_pmu",
+  "type_pari": "pmu_turf",
+  "sport": "hippisme",
+  "ligue": "VINCENNES (FRA)",
+  "match_nom": "R1C7 VINCENNES - JEAN FRERE",
+  "domicile": "VINCENNES",
+  "exterieur": "JEAN FRERE",
+  "debut": "2026-12-12T16:00:00+00:00",
+  "bookmaker": "PMU Turf",
+  "marche": "SIMPLE_PLACE",
+  "periode": "COURSE",
+  "ligne": null,
+  "issue": "14",
+  "selection": "#14 KETBERNY (Simple Placé · Top 3)",
+  "date_pmu": "12122026",
+  "reunion": 1,
+  "course": 7,
+  "cheval_num": 14,
+  "places_payees": 3,
+  "cote": 2.46,
+  "cote_win_pmu": 7.7,
+  "cote_ref": 12.0,
+  "ratio_chute": 1.56,
+  "grosse_prise": false,
+  "minutes_avant_depart": 0.0,
+  "p_place_harville": 0.3411,
+  "proba_juste": 0.44781,
+  "cote_juste": 2.23,
+  "ev": 0.1016,
+  "mise": 4.97,
+  "statut": "en_cours",
+  "profit": null,
+  "detecte_le": "2026-12-12T16:00:22+00:00",
+  "note": "Chute Simple Placé R1 WIN 12.0->7.7 (x1.56) | Placé est ~2.46 | T-0m | Harville PMU=34.1%"
+ },
+ {
+  "id": "derives_modeles|pinnacle|1641778770|WIN_TO_NIL|MATCH|None|DOM",
+  "strategie": "derives_modeles",
+  "type_pari": "simple",
+  "sport": "football",
+  "ligue": "Hungary - NB 1",
+  "match_nom": "Gyor ETO - Kisvarda FC",
+  "domicile": "Gyor ETO",
+  "exterieur": "Kisvarda FC",
+  "debut": "2026-12-12T16:00:00+00:00",
+  "bookmaker": "Winamax",
+  "marche": "WIN_TO_NIL",
+  "periode": "MATCH",
+  "ligne": null,
+  "issue": "DOM",
+  "selection": "Ironi Kiryat Shmona et non",
+  "cote": 3.7,
+  "proba_juste": 0.28369,
+  "cote_juste": 3.525,
+  "ev": 0.0497,
+  "mise": 2.19,
+  "statut": "en_cours",
+  "profit": null,
+  "detecte_le": "2026-12-12T16:00:22+00:00",
+  "note": "Dixon-Coles (λ=1.97/1.09, ρ=-0.062, mae=0.0015)",
+  "comparaison_books": [
+   {
+    "bookmaker": "Winamax",
+    "cote": 3.7,
+    "ev": 0.0497
+   },
+   {
+    "bookmaker": "PMU",
+    "cote": 2.88,
+    "ev": -0.183
+   }
+  ]
+ },
+ {
+  "id": "derives_modeles|pinnacle|1641778770|RESULTAT_OVER25|MATCH|None|DOM_OVER25",
+  "strategie": "derives_modeles",
+  "type_pari": "simple",
+  "sport": "football",
+  "ligue": "Hungary - NB 1",
+  "match_nom": "Gyor ETO - Kisvarda FC",
+  "domicile": "Gyor ETO",
+  "exterieur": "Kisvarda FC",
+  "debut": "2026-12-12T16:00:00+00:00",
+  "bookmaker": "Winamax",
+  "marche": "RESULTAT_OVER25",
+  "periode": "MATCH",
+  "ligne": null,
+  "issue": "DOM_OVER25",
+  "selection": "Ironi Kiryat Shmona et plus de 2,5",
+  "cote": 3.0,
+  "proba_juste": 0.39433,
+  "cote_juste": 2.536,
+  "ev": 0.183,
+  "mise": 10.9,
+  "statut": "en_cours",
+  "profit": null,
+  "detecte_le": "2026-12-12T16:00:22+00:00",
+  "note": "Dixon-Coles (λ=1.97/1.09, ρ=-0.062, mae=0.0015)"
+ },
+ {
+  "id": "derives_modeles|pinnacle|1641778770|RESULTAT_BTTS|MATCH|None|DOM_YES",
+  "strategie": "derives_modeles",
+  "type_pari": "simple",
+  "sport": "football",
+  "ligue": "Hungary - NB 1",
+  "match_nom": "Gyor ETO - Kisvarda FC",
+  "domicile": "Gyor ETO",
+  "exterieur": "Kisvarda FC",
+  "debut": "2026-12-12T16:00:00+00:00",
+  "bookmaker": "Winamax",
+  "marche": "RESULTAT_BTTS",
+  "periode": "MATCH",
+  "ligne": null,
+  "issue": "DOM_YES",
+  "selection": "Ironi Kiryat Shmona et oui",
+  "cote": 3.65,
+  "proba_juste": 0.28826,
+  "cote_juste": 3.469,
+  "ev": 0.0522,
+  "mise": 2.35,
+  "statut": "en_cours",
+  "profit": null,
+  "detecte_le": "2026-12-12T16:00:22+00:00",
+  "note": "Dixon-Coles (λ=1.97/1.09, ρ=-0.062, mae=0.0015)"
+ },
+ {
+  "id": "derives_modeles|pinnacle|1641778770|DC_OVER25|MATCH|None|DC_1X_OVER25",
+  "strategie": "derives_modeles",
+  "type_pari": "simple",
+  "sport": "football",
+  "ligue": "Hungary - NB 1",
+  "match_nom": "Gyor ETO - Kisvarda FC",
+  "domicile": "Gyor ETO",
+  "exterieur": "Kisvarda FC",
+  "debut": "2026-12-12T16:00:00+00:00",
+  "bookmaker": "Winamax",
+  "marche": "DC_OVER25",
+  "periode": "MATCH",
+  "ligne": null,
+  "issue": "DC_1X_OVER25",
+  "selection": "Ironi Kiryat Shmona/match nul et plus de 2,5",
+  "cote": 2.35,
+  "proba_juste": 0.46298,
+  "cote_juste": 2.16,
+  "ev": 0.088,
+  "mise": 7.77,
+  "statut": "en_cours",
+  "profit": null,
+  "detecte_le": "2026-12-12T16:00:22+00:00",
+  "note": "Dixon-Coles (λ=1.97/1.09, ρ=-0.062, mae=0.0015)"
+ },
+ {
+  "id": "mutualise_fdj|wina|7004300|2112212",
+  "strategie": "mutualise_fdj",
+  "type_pari": "grille_winamax",
+  "operateur": "Winamax",
+  "sport": "football",
+  "ligue": "Winamax Grille 7",
+  "match_nom": "Winamax Grille 7 n°4300 (7 matchs)",
+  "domicile": "Winamax Grille 7",
+  "exterieur": "n°4300",
+  "debut": "2026-12-12T16:15:00+00:00",
+  "bookmaker": "Winamax Grilles",
+  "marche": "GRILLE_1N2",
+  "periode": "GRILLE",
+  "ligne": 7.0,
+  "issue": "2112212",
+  "selection": "Grille #2 : 2-1-1-2-2-1-2",
+  "produit": "Grille 7",
+  "grid_number": 4300,
+  "pool_id": 7004300,
+  "pronos": [
+   "2",
+   "1",
+   "1",
+   "2",
+   "2",
+   "1",
+   "2"
+  ],
+  "nb_matchs": 7,
+  "nb_pin": 7,
+  "pactole_eur": 5000.0,
+  "mises_nettes_eur": 6990.0,
+  "report_eur": 0.0,
+  "nb_grilles_pub": 22,
+  "source_tendance": "22 grilles collectives Winamax",
+  "ratio_pq": 6.47,
+  "heures_restantes": 0.2,
+  "events_detail": [
+   {
+    "num": 1,
+    "domicile": "Paris SG",
+    "exterieur": "Paris FC",
+    "debut": "2026-12-12T16:15:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.6122,
+     "2": 0.174,
+     "N": 0.2138
+    },
+    "q_pub": {
+     "1": 0.6929,
+     "N": 0.1953,
+     "2": 0.1118
+    },
+    "choix": "2",
+    "ratio_choix": 1.56
+   },
+   {
+    "num": 2,
+    "domicile": "Manchester City",
+    "exterieur": "Chelsea",
+    "debut": "2026-12-12T17:30:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.5788,
+     "2": 0.1984,
+     "N": 0.2228
+    },
+    "q_pub": {
+     "1": 0.5726,
+     "N": 0.2719,
+     "2": 0.1555
+    },
+    "choix": "1",
+    "ratio_choix": 1.01
+   },
+   {
+    "num": 3,
+    "domicile": "Metz",
+    "exterieur": "Reims",
+    "debut": "2026-12-12T19:00:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.3614,
+     "2": 0.3559,
+     "N": 0.2827
+    },
+    "q_pub": {
+     "1": 0.3426,
+     "N": 0.3237,
+     "2": 0.3336
+    },
+    "choix": "1",
+    "ratio_choix": 1.05
+   },
+   {
+    "num": 4,
+    "domicile": "Angers",
+    "exterieur": "Strasbourg",
+    "debut": "2026-12-12T19:45:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.2409,
+     "2": 0.4958,
+     "N": 0.2632
+    },
+    "q_pub": {
+     "1": 0.2315,
+     "N": 0.3041,
+     "2": 0.4643
+    },
+    "choix": "2",
+    "ratio_choix": 1.07
+   },
+   {
+    "num": 5,
+    "domicile": "Brest",
+    "exterieur": "Troyes",
+    "debut": "2026-12-12T19:45:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.5386,
+     "2": 0.2182,
+     "N": 0.2432
+    },
+    "q_pub": {
+     "1": 0.6886,
+     "N": 0.2329,
+     "2": 0.0785
+    },
+    "choix": "2",
+    "ratio_choix": 2.78
+   },
+   {
+    "num": 6,
+    "domicile": "Le Havre",
+    "exterieur": "Le Mans",
+    "debut": "2026-12-12T19:45:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.3487,
+     "2": 0.3619,
+     "N": 0.2894
+    },
+    "q_pub": {
+     "1": 0.3193,
+     "N": 0.2936,
+     "2": 0.3871
+    },
+    "choix": "1",
+    "ratio_choix": 1.09
+   },
+   {
+    "num": 7,
+    "domicile": "Nice",
+    "exterieur": "Lens",
+    "debut": "2026-12-12T19:45:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.414,
+     "2": 0.322,
+     "N": 0.264
+    },
+    "q_pub": {
+     "1": 0.3869,
+     "N": 0.3453,
+     "2": 0.2677
+    },
+    "choix": "2",
+    "ratio_choix": 1.2
+   }
+  ],
+  "cote": 5526.32,
+  "proba_juste": 0.00044237,
+  "cote_juste": 2260.55,
+  "ev": 1.4447,
+  "mise": 1.0,
+  "statut": "en_cours",
+  "profit": null,
+  "detecte_le": "2026-12-12T16:00:21+00:00",
+  "note": "P/Q=6.47x | Pin=7/7 | 22 grilles pub. | Garanti=5,000€ | H-0.2h"
+ },
+ {
   "id": "mutualise_fdj|wina|7004300|N222212",
   "strategie": "mutualise_fdj",
   "type_pari": "grille_winamax",
@@ -617,12 +999,22 @@
   "cote_juste": 4.75,
   "ev": 0.2211,
   "mise": 3.1,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -3.1,
   "detecte_le": "2026-12-12T15:37:10+00:00",
   "note": "Betfair Exchange 4.75 (liq 693 €) vs PMU 5.8 | Harville Placé=38.7%",
   "betfair_cote": 4.75,
-  "betfair_matched": 694.0
+  "betfair_matched": 694.0,
+  "resultat": {
+   "source": "PMU (rapports définitifs)",
+   "url": "https://www.pmu.fr/turf/12122026/R4/C3/",
+   "api": "https://online.turfinfo.api.pmu.fr/rest/client/61/programme/12122026/R4/C3/rapports-definitifs?specialisation=INTERNET",
+   "evenement": "R4C3 DEAUVILLE (FRA)",
+   "score": "n°13 CHANTILLY LACE 4e",
+   "detail": "Arrivée officielle : 1-8-12-13-6 · Rapports Simple Gagnant (pour 1 €) : n°1 : 3,70 €",
+   "verifie_le": "2026-12-12T16:00:23+00:00"
+  },
+  "regle_le": "2026-12-12T16:00:23+00:00"
  },
  {
   "id": "mutualise_pmu_turf|12122026|R4C3|1|SG",
@@ -655,10 +1047,21 @@
   "cote_juste": 3.15,
   "ev": 0.1755,
   "mise": 6.25,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "gagne",
+  "profit": 16.88,
   "detecte_le": "2026-12-12T15:32:39+00:00",
-  "note": "Chute R4 8.1->3.7 (x2.19) | GrossePrise=True | T-11m | Harville Placé=53.2%"
+  "note": "Chute R4 8.1->3.7 (x2.19) | GrossePrise=True | T-11m | Harville Placé=53.2%",
+  "cote_cloture": 3.7,
+  "resultat": {
+   "source": "PMU (rapports définitifs)",
+   "url": "https://www.pmu.fr/turf/12122026/R4/C3/",
+   "api": "https://online.turfinfo.api.pmu.fr/rest/client/61/programme/12122026/R4/C3/rapports-definitifs?specialisation=INTERNET",
+   "evenement": "R4C3 DEAUVILLE (FRA)",
+   "score": "n°1 ABLOOM 1er",
+   "detail": "Arrivée officielle : 1-8-12-13-6 · Rapports Simple Gagnant (pour 1 €) : n°1 : 3,70 €",
+   "verifie_le": "2026-12-12T16:00:23+00:00"
+  },
+  "regle_le": "2026-12-12T16:00:23+00:00"
  },
  {
   "id": "mutualise_pmu_place|12122026|R4C3|1|SP",
@@ -693,10 +1096,21 @@
   "cote_juste": 1.47,
   "ev": 0.0754,
   "mise": 9.29,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "gagne",
+  "profit": 10.22,
   "detecte_le": "2026-12-12T15:32:39+00:00",
-  "note": "Chute Simple Placé R4 WIN 8.1->3.7 (x2.19) | Placé est ~1.58 | T-11m | Harville PMU=53.2%"
+  "note": "Chute Simple Placé R4 WIN 8.1->3.7 (x2.19) | Placé est ~1.58 | T-11m | Harville PMU=53.2%",
+  "cote_cloture": 2.1,
+  "resultat": {
+   "source": "PMU (rapports définitifs)",
+   "url": "https://www.pmu.fr/turf/12122026/R4/C3/",
+   "api": "https://online.turfinfo.api.pmu.fr/rest/client/61/programme/12122026/R4/C3/rapports-definitifs?specialisation=INTERNET",
+   "evenement": "R4C3 DEAUVILLE (FRA)",
+   "score": "n°1 ABLOOM 1er",
+   "detail": "Arrivée officielle : 1-8-12-13-6 · Rapports Simple Placé (pour 1 €) : n°1 : 2,10 €, n°12 : 6,40 €, n°8 : 9,90 €",
+   "verifie_le": "2026-12-12T16:00:23+00:00"
+  },
+  "regle_le": "2026-12-12T16:00:23+00:00"
  },
  {
   "id": "mutualise_fdj|wina|7004300|2121211",
