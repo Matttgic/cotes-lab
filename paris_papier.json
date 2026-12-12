@@ -10438,10 +10438,25 @@
   "cote_juste": 1.283,
   "ev": 0.1539,
   "mise": 16.7,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -16.7,
   "detecte_le": "2026-12-11T21:09:29+00:00",
-  "note": "Interpolé NegBin (fanduel@2.5,draftkings@2.5)"
+  "note": "Interpolé NegBin (fanduel@2.5,draftkings@2.5)",
+  "resultat": {
+   "source": "ESPN",
+   "url": "https://www.espn.com/nba/game/_/gameId/401909456/spurs-celtics",
+   "api": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261211",
+   "competition": null,
+   "evenement": "Boston Celtics – San Antonio Spurs",
+   "debut_source": "2026-12-12T01:00Z",
+   "statut_source": "STATUS_FINAL",
+   "inverse": false,
+   "score": "94-84",
+   "detail": "Baylor Scheierman (Boston Celtics) : 10 rebonds en 28 min",
+   "stat_joueur": 10.0,
+   "verifie_le": "2026-12-12T03:41:11+00:00"
+  },
+  "regle_le": "2026-12-12T03:41:11+00:00"
  },
  {
   "id": "mutualise_fdj|wina|7004300|2121212",
