@@ -1,5 +1,186 @@
 [
  {
+  "id": "mutualise_fdj|Loto Foot 7|155|111N112",
+  "strategie": "mutualise_fdj",
+  "type_pari": "grille_fdj",
+  "operateur": "FDJ",
+  "sport": "football",
+  "ligue": "Loto Foot 7",
+  "match_nom": "Loto Foot 7 #155 (7 matchs)",
+  "domicile": "Loto Foot 7",
+  "exterieur": "Grille #155",
+  "debut": "2026-12-13T13:55:00+00:00",
+  "bookmaker": "FDJ Point de Vente",
+  "marche": "GRILLE_1N2",
+  "periode": "GRILLE",
+  "ligne": 7.0,
+  "issue": "111N112",
+  "selection": "Grille #4 : 1-1-1-N-1-1-2",
+  "produit": "Loto Foot 7",
+  "grid_number": 155,
+  "pronos": [
+   "1",
+   "1",
+   "1",
+   "N",
+   "1",
+   "1",
+   "2"
+  ],
+  "nb_matchs": 7,
+  "nb_pin": 6,
+  "pactole_eur": 100000.0,
+  "ratio_pq": 2.88,
+  "heures_restantes": 16.2,
+  "events_detail": [
+   {
+    "num": 1,
+    "domicile": "Lyon",
+    "exterieur": "Marseille",
+    "debut": "2026-12-13T19:45:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.4464,
+     "2": 0.2797,
+     "N": 0.2739
+    },
+    "q_pub": {
+     "1": 0.42,
+     "N": 0.31,
+     "2": 0.27
+    },
+    "choix": "1",
+    "ratio_choix": 1.06
+   },
+   {
+    "num": 2,
+    "domicile": "Rennes",
+    "exterieur": "Monaco",
+    "debut": "2026-12-13T16:15:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.415,
+     "2": 0.3319,
+     "N": 0.2531
+    },
+    "q_pub": {
+     "1": 0.36,
+     "N": 0.32,
+     "2": 0.32
+    },
+    "choix": "1",
+    "ratio_choix": 1.15
+   },
+   {
+    "num": 3,
+    "domicile": "Lorient",
+    "exterieur": "Lille",
+    "debut": "2026-12-13T14:00:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.3113,
+     "2": 0.3865,
+     "N": 0.3023
+    },
+    "q_pub": {
+     "1": 0.28,
+     "N": 0.3,
+     "2": 0.42
+    },
+    "choix": "1",
+    "ratio_choix": 1.11
+   },
+   {
+    "num": 4,
+    "domicile": "Naples",
+    "exterieur": "Milan AC",
+    "debut": "2026-12-13T19:45:00+00:00",
+    "handicap": 0,
+    "pin_trouve": false,
+    "p_pin": null,
+    "q_pub": {
+     "1": 0.28,
+     "N": 0.32,
+     "2": 0.4
+    },
+    "choix": "N",
+    "ratio_choix": 1.0
+   },
+   {
+    "num": 5,
+    "domicile": "Real Madrid",
+    "exterieur": "Osasuna",
+    "debut": "2026-12-13T20:00:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.8892,
+     "2": 0.038,
+     "N": 0.0728
+    },
+    "q_pub": {
+     "1": 0.86,
+     "N": 0.09,
+     "2": 0.05
+    },
+    "choix": "1",
+    "ratio_choix": 1.03
+   },
+   {
+    "num": 6,
+    "domicile": "Crystal Palace",
+    "exterieur": "Man. United",
+    "debut": "2026-12-13T19:00:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.3014,
+     "2": 0.4551,
+     "N": 0.2435
+    },
+    "q_pub": {
+     "1": 0.24,
+     "N": 0.28,
+     "2": 0.48
+    },
+    "choix": "1",
+    "ratio_choix": 1.26
+   },
+   {
+    "num": 7,
+    "domicile": "Arsenal",
+    "exterieur": "Bournemouth",
+    "debut": "2026-12-13T14:00:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.5877,
+     "2": 0.179,
+     "N": 0.2333
+    },
+    "q_pub": {
+     "1": 0.75,
+     "N": 0.14,
+     "2": 0.11
+    },
+    "choix": "2",
+    "ratio_choix": 1.63
+   }
+  ],
+  "cote": 2031.97,
+  "proba_juste": 0.00088519,
+  "cote_juste": 1129.7,
+  "ev": 0.7987,
+  "mise": 1.0,
+  "statut": "en_cours",
+  "profit": null,
+  "detecte_le": "2026-12-12T21:43:46+00:00",
+  "note": "P/Q=2.88x | Couverture Pin=6/7 | Pactole=100,000€ | H-16.2h"
+ },
+ {
   "id": "derives_modeles|pinnacle|1641855761|DC_BTTS|MATCH|None|DC_X2_YES",
   "strategie": "derives_modeles",
   "type_pari": "simple",
@@ -5827,10 +6008,21 @@
   "cote_juste": 1839.16,
   "ev": 1.3403,
   "mise": 1.0,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -1.0,
   "detecte_le": "2026-12-12T16:14:20+00:00",
-  "note": "P/Q=5.15x | Pin=7/7 | 19 grilles pub. | Garanti=5,000€ | H-0.0h"
+  "note": "P/Q=5.15x | Pin=7/7 | 19 grilles pub. | Garanti=5,000€ | H-0.0h",
+  "bonnes_reponses": 3,
+  "resultat": {
+   "source": "Winamax (pool clôturé)",
+   "url": "https://www.winamax.fr/paris-sportifs",
+   "api": "winamax getPool 7004300",
+   "evenement": "Winamax Grille 7 n°4300",
+   "score": "3/7 bons pronostics",
+   "detail": "Résultats : 1-N-2-1-2-1-2 · Rangs payés : 7 bons : 1 958,44 €, 6 bons : 163,20 € · Paris SG–Paris FC 1 ✓ · Manchester City–Chelsea N ✗ · Metz–Reims 2 ✗ · Angers–Strasbourg 1 ✗ · Brest–Troyes 2 ✓ · Le Havre–Le Mans 1 ✗ · Nice–Lens 2 ✓",
+   "verifie_le": "2026-12-12T21:43:47+00:00"
+  },
+  "regle_le": "2026-12-12T21:43:47+00:00"
  },
  {
   "id": "mutualise_pmu_turf|12122026|R5C1|6|SG",
@@ -6063,10 +6255,21 @@
   "cote_juste": 1938.32,
   "ev": 1.3544,
   "mise": 1.0,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -1.0,
   "detecte_le": "2026-12-12T16:09:49+00:00",
-  "note": "P/Q=5.43x | Pin=7/7 | 19 grilles pub. | Garanti=5,000€ | H-0.1h"
+  "note": "P/Q=5.43x | Pin=7/7 | 19 grilles pub. | Garanti=5,000€ | H-0.1h",
+  "bonnes_reponses": 5,
+  "resultat": {
+   "source": "Winamax (pool clôturé)",
+   "url": "https://www.winamax.fr/paris-sportifs",
+   "api": "winamax getPool 7004300",
+   "evenement": "Winamax Grille 7 n°4300",
+   "score": "5/7 bons pronostics",
+   "detail": "Résultats : 1-N-2-1-2-1-2 · Rangs payés : 7 bons : 1 958,44 €, 6 bons : 163,20 € · Paris SG–Paris FC 1 ✓ · Manchester City–Chelsea N ✗ · Metz–Reims 2 ✓ · Angers–Strasbourg 1 ✗ · Brest–Troyes 2 ✓ · Le Havre–Le Mans 1 ✓ · Nice–Lens 2 ✓",
+   "verifie_le": "2026-12-12T21:43:47+00:00"
+  },
+  "regle_le": "2026-12-12T21:43:47+00:00"
  },
  {
   "id": "mutualise_fdj|wina|7004300|1212212",
@@ -6253,10 +6456,21 @@
   "cote_juste": 1908.89,
   "ev": 1.3628,
   "mise": 1.0,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -1.0,
   "detecte_le": "2026-12-12T16:09:49+00:00",
-  "note": "P/Q=5.42x | Pin=7/7 | 19 grilles pub. | Garanti=5,000€ | H-0.1h"
+  "note": "P/Q=5.42x | Pin=7/7 | 19 grilles pub. | Garanti=5,000€ | H-0.1h",
+  "bonnes_reponses": 4,
+  "resultat": {
+   "source": "Winamax (pool clôturé)",
+   "url": "https://www.winamax.fr/paris-sportifs",
+   "api": "winamax getPool 7004300",
+   "evenement": "Winamax Grille 7 n°4300",
+   "score": "4/7 bons pronostics",
+   "detail": "Résultats : 1-N-2-1-2-1-2 · Rangs payés : 7 bons : 1 958,44 €, 6 bons : 163,20 € · Paris SG–Paris FC 1 ✓ · Manchester City–Chelsea N ✗ · Metz–Reims 2 ✗ · Angers–Strasbourg 1 ✗ · Brest–Troyes 2 ✓ · Le Havre–Le Mans 1 ✓ · Nice–Lens 2 ✓",
+   "verifie_le": "2026-12-12T21:43:47+00:00"
+  },
+  "regle_le": "2026-12-12T21:43:47+00:00"
  },
  {
   "id": "mutualise_fdj|wina|7004300|12N2212",
@@ -6443,10 +6657,21 @@
   "cote_juste": 2440.47,
   "ev": 1.1574,
   "mise": 1.0,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -1.0,
   "detecte_le": "2026-12-12T16:09:49+00:00",
-  "note": "P/Q=5.22x | Pin=7/7 | 19 grilles pub. | Garanti=5,000€ | H-0.1h"
+  "note": "P/Q=5.22x | Pin=7/7 | 19 grilles pub. | Garanti=5,000€ | H-0.1h",
+  "bonnes_reponses": 4,
+  "resultat": {
+   "source": "Winamax (pool clôturé)",
+   "url": "https://www.winamax.fr/paris-sportifs",
+   "api": "winamax getPool 7004300",
+   "evenement": "Winamax Grille 7 n°4300",
+   "score": "4/7 bons pronostics",
+   "detail": "Résultats : 1-N-2-1-2-1-2 · Rangs payés : 7 bons : 1 958,44 €, 6 bons : 163,20 € · Paris SG–Paris FC 1 ✓ · Manchester City–Chelsea N ✗ · Metz–Reims 2 ✗ · Angers–Strasbourg 1 ✗ · Brest–Troyes 2 ✓ · Le Havre–Le Mans 1 ✓ · Nice–Lens 2 ✓",
+   "verifie_le": "2026-12-12T21:43:47+00:00"
+  },
+  "regle_le": "2026-12-12T21:43:47+00:00"
  },
  {
   "id": "mutualise_fdj|wina|7004300|1222222",
@@ -6633,10 +6858,21 @@
   "cote_juste": 1867.51,
   "ev": 1.3163,
   "mise": 1.0,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -1.0,
   "detecte_le": "2026-12-12T16:09:49+00:00",
-  "note": "P/Q=5.20x | Pin=7/7 | 19 grilles pub. | Garanti=5,000€ | H-0.1h"
+  "note": "P/Q=5.20x | Pin=7/7 | 19 grilles pub. | Garanti=5,000€ | H-0.1h",
+  "bonnes_reponses": 4,
+  "resultat": {
+   "source": "Winamax (pool clôturé)",
+   "url": "https://www.winamax.fr/paris-sportifs",
+   "api": "winamax getPool 7004300",
+   "evenement": "Winamax Grille 7 n°4300",
+   "score": "4/7 bons pronostics",
+   "detail": "Résultats : 1-N-2-1-2-1-2 · Rangs payés : 7 bons : 1 958,44 €, 6 bons : 163,20 € · Paris SG–Paris FC 1 ✓ · Manchester City–Chelsea N ✗ · Metz–Reims 2 ✓ · Angers–Strasbourg 1 ✗ · Brest–Troyes 2 ✓ · Le Havre–Le Mans 1 ✗ · Nice–Lens 2 ✓",
+   "verifie_le": "2026-12-12T21:43:47+00:00"
+  },
+  "regle_le": "2026-12-12T21:43:47+00:00"
  },
  {
   "id": "mutualise_pmu_turf|12122026|R4C4|3|SG",
@@ -7568,10 +7804,21 @@
   "cote_juste": 2260.55,
   "ev": 1.4447,
   "mise": 1.0,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -1.0,
   "detecte_le": "2026-12-12T16:00:21+00:00",
-  "note": "P/Q=6.47x | Pin=7/7 | 22 grilles pub. | Garanti=5,000€ | H-0.2h"
+  "note": "P/Q=6.47x | Pin=7/7 | 22 grilles pub. | Garanti=5,000€ | H-0.2h",
+  "bonnes_reponses": 3,
+  "resultat": {
+   "source": "Winamax (pool clôturé)",
+   "url": "https://www.winamax.fr/paris-sportifs",
+   "api": "winamax getPool 7004300",
+   "evenement": "Winamax Grille 7 n°4300",
+   "score": "3/7 bons pronostics",
+   "detail": "Résultats : 1-N-2-1-2-1-2 · Rangs payés : 7 bons : 1 958,44 €, 6 bons : 163,20 € · Paris SG–Paris FC 1 ✗ · Manchester City–Chelsea N ✗ · Metz–Reims 2 ✗ · Angers–Strasbourg 1 ✗ · Brest–Troyes 2 ✓ · Le Havre–Le Mans 1 ✓ · Nice–Lens 2 ✓",
+   "verifie_le": "2026-12-12T21:43:47+00:00"
+  },
+  "regle_le": "2026-12-12T21:43:47+00:00"
  },
  {
   "id": "mutualise_fdj|wina|7004300|N222212",
@@ -7758,10 +8005,21 @@
   "cote_juste": 5451.1,
   "ev": 1.3921,
   "mise": 1.0,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -1.0,
   "detecte_le": "2026-12-12T15:55:41+00:00",
-  "note": "P/Q=8.57x | Pin=7/7 | 27 grilles pub. | Garanti=5,000€ | H-0.3h"
+  "note": "P/Q=8.57x | Pin=7/7 | 27 grilles pub. | Garanti=5,000€ | H-0.3h",
+  "bonnes_reponses": 4,
+  "resultat": {
+   "source": "Winamax (pool clôturé)",
+   "url": "https://www.winamax.fr/paris-sportifs",
+   "api": "winamax getPool 7004300",
+   "evenement": "Winamax Grille 7 n°4300",
+   "score": "4/7 bons pronostics",
+   "detail": "Résultats : 1-N-2-1-2-1-2 · Rangs payés : 7 bons : 1 958,44 €, 6 bons : 163,20 € · Paris SG–Paris FC 1 ✗ · Manchester City–Chelsea N ✗ · Metz–Reims 2 ✓ · Angers–Strasbourg 1 ✗ · Brest–Troyes 2 ✓ · Le Havre–Le Mans 1 ✓ · Nice–Lens 2 ✓",
+   "verifie_le": "2026-12-12T21:43:47+00:00"
+  },
+  "regle_le": "2026-12-12T21:43:47+00:00"
  },
  {
   "id": "live_pauses|pinnacle|1641768046|1ère mi-temps|HANDICAP|-1.5|EXT",
@@ -8517,10 +8775,21 @@
   "cote_juste": 3912.52,
   "ev": 1.5071,
   "mise": 1.0,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -1.0,
   "detecte_le": "2026-12-12T15:32:38+00:00",
-  "note": "P/Q=10.13x | Pin=7/7 | 31 grilles pub. | Garanti=5,000€ | H-0.7h"
+  "note": "P/Q=10.13x | Pin=7/7 | 31 grilles pub. | Garanti=5,000€ | H-0.7h",
+  "bonnes_reponses": 4,
+  "resultat": {
+   "source": "Winamax (pool clôturé)",
+   "url": "https://www.winamax.fr/paris-sportifs",
+   "api": "winamax getPool 7004300",
+   "evenement": "Winamax Grille 7 n°4300",
+   "score": "4/7 bons pronostics",
+   "detail": "Résultats : 1-N-2-1-2-1-2 · Rangs payés : 7 bons : 1 958,44 €, 6 bons : 163,20 € · Paris SG–Paris FC 1 ✗ · Manchester City–Chelsea N ✗ · Metz–Reims 2 ✓ · Angers–Strasbourg 1 ✓ · Brest–Troyes 2 ✓ · Le Havre–Le Mans 1 ✓ · Nice–Lens 2 ✗",
+   "verifie_le": "2026-12-12T21:43:47+00:00"
+  },
+  "regle_le": "2026-12-12T21:43:47+00:00"
  },
  {
   "id": "mutualise_fdj|Loto Foot 15|102|11122112112111N",
@@ -9158,10 +9427,21 @@
   "cote_juste": 2356.82,
   "ev": 1.6146,
   "mise": 1.0,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -1.0,
   "detecte_le": "2026-12-12T15:23:24+00:00",
-  "note": "P/Q=9.15x | Pin=7/7 | 33 grilles pub. | Garanti=5,000€ | H-0.9h"
+  "note": "P/Q=9.15x | Pin=7/7 | 33 grilles pub. | Garanti=5,000€ | H-0.9h",
+  "bonnes_reponses": 4,
+  "resultat": {
+   "source": "Winamax (pool clôturé)",
+   "url": "https://www.winamax.fr/paris-sportifs",
+   "api": "winamax getPool 7004300",
+   "evenement": "Winamax Grille 7 n°4300",
+   "score": "4/7 bons pronostics",
+   "detail": "Résultats : 1-N-2-1-2-1-2 · Rangs payés : 7 bons : 1 958,44 €, 6 bons : 163,20 € · Paris SG–Paris FC 1 ✗ · Manchester City–Chelsea N ✗ · Metz–Reims 2 ✓ · Angers–Strasbourg 1 ✗ · Brest–Troyes 2 ✓ · Le Havre–Le Mans 1 ✓ · Nice–Lens 2 ✓",
+   "verifie_le": "2026-12-12T21:43:47+00:00"
+  },
+  "regle_le": "2026-12-12T21:43:47+00:00"
  },
  {
   "id": "mutualise_fdj|wina|7004300|21222N2",
@@ -9348,10 +9628,21 @@
   "cote_juste": 2828.48,
   "ev": 1.5496,
   "mise": 1.0,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -1.0,
   "detecte_le": "2026-12-12T15:04:29+00:00",
-  "note": "P/Q=9.38x | Pin=7/7 | 41 grilles pub. | Garanti=5,000€ | H-1.2h"
+  "note": "P/Q=9.38x | Pin=7/7 | 41 grilles pub. | Garanti=5,000€ | H-1.2h",
+  "bonnes_reponses": 3,
+  "resultat": {
+   "source": "Winamax (pool clôturé)",
+   "url": "https://www.winamax.fr/paris-sportifs",
+   "api": "winamax getPool 7004300",
+   "evenement": "Winamax Grille 7 n°4300",
+   "score": "3/7 bons pronostics",
+   "detail": "Résultats : 1-N-2-1-2-1-2 · Rangs payés : 7 bons : 1 958,44 €, 6 bons : 163,20 € · Paris SG–Paris FC 1 ✗ · Manchester City–Chelsea N ✗ · Metz–Reims 2 ✓ · Angers–Strasbourg 1 ✗ · Brest–Troyes 2 ✓ · Le Havre–Le Mans 1 ✗ · Nice–Lens 2 ✓",
+   "verifie_le": "2026-12-12T21:43:47+00:00"
+  },
+  "regle_le": "2026-12-12T21:43:47+00:00"
  },
  {
   "id": "mutualise_pmu_place|12122026|R4C2|2|SP",
@@ -12281,10 +12572,21 @@
   "cote_juste": 2306.03,
   "ev": 2.036,
   "mise": 1.0,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -1.0,
   "detecte_le": "2026-12-12T14:23:06+00:00",
-  "note": "P/Q=12.39x | Pin=7/7 | 42 grilles pub. | Garanti=5,000€ | H-1.9h"
+  "note": "P/Q=12.39x | Pin=7/7 | 42 grilles pub. | Garanti=5,000€ | H-1.9h",
+  "bonnes_reponses": 2,
+  "resultat": {
+   "source": "Winamax (pool clôturé)",
+   "url": "https://www.winamax.fr/paris-sportifs",
+   "api": "winamax getPool 7004300",
+   "evenement": "Winamax Grille 7 n°4300",
+   "score": "2/7 bons pronostics",
+   "detail": "Résultats : 1-N-2-1-2-1-2 · Rangs payés : 7 bons : 1 958,44 €, 6 bons : 163,20 € · Paris SG–Paris FC 1 ✗ · Manchester City–Chelsea N ✗ · Metz–Reims 2 ✗ · Angers–Strasbourg 1 ✗ · Brest–Troyes 2 ✓ · Le Havre–Le Mans 1 ✗ · Nice–Lens 2 ✓",
+   "verifie_le": "2026-12-12T21:43:47+00:00"
+  },
+  "regle_le": "2026-12-12T21:43:47+00:00"
  },
  {
   "id": "mutualise_fdj|Loto Foot 12|109|112211N12N22",
@@ -13722,10 +14024,21 @@
   "cote_juste": 6808.75,
   "ev": 2.6768,
   "mise": 1.0,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -1.0,
   "detecte_le": "2026-12-12T13:50:33+00:00",
-  "note": "P/Q=21.95x | Pin=7/7 | 40 grilles pub. | Garanti=5,000€ | H-2.4h"
+  "note": "P/Q=21.95x | Pin=7/7 | 40 grilles pub. | Garanti=5,000€ | H-2.4h",
+  "bonnes_reponses": 2,
+  "resultat": {
+   "source": "Winamax (pool clôturé)",
+   "url": "https://www.winamax.fr/paris-sportifs",
+   "api": "winamax getPool 7004300",
+   "evenement": "Winamax Grille 7 n°4300",
+   "score": "2/7 bons pronostics",
+   "detail": "Résultats : 1-N-2-1-2-1-2 · Rangs payés : 7 bons : 1 958,44 €, 6 bons : 163,20 € · Paris SG–Paris FC 1 ✗ · Manchester City–Chelsea N ✗ · Metz–Reims 2 ✗ · Angers–Strasbourg 1 ✗ · Brest–Troyes 2 ✓ · Le Havre–Le Mans 1 ✗ · Nice–Lens 2 ✓",
+   "verifie_le": "2026-12-12T21:43:47+00:00"
+  },
+  "regle_le": "2026-12-12T21:43:47+00:00"
  },
  {
   "id": "live_pauses|pinnacle|1641718190|1ère mi-temps|TOTAL|3.5|PLUS",
@@ -14282,10 +14595,21 @@
   "cote_juste": 5683.97,
   "ev": 3.1956,
   "mise": 1.0,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -1.0,
   "detecte_le": "2026-12-12T13:17:50+00:00",
-  "note": "P/Q=24.69x | Pin=7/7 | 39 grilles pub. | Garanti=5,000€ | H-3.0h"
+  "note": "P/Q=24.69x | Pin=7/7 | 39 grilles pub. | Garanti=5,000€ | H-3.0h",
+  "bonnes_reponses": 3,
+  "resultat": {
+   "source": "Winamax (pool clôturé)",
+   "url": "https://www.winamax.fr/paris-sportifs",
+   "api": "winamax getPool 7004300",
+   "evenement": "Winamax Grille 7 n°4300",
+   "score": "3/7 bons pronostics",
+   "detail": "Résultats : 1-N-2-1-2-1-2 · Rangs payés : 7 bons : 1 958,44 €, 6 bons : 163,20 € · Paris SG–Paris FC 1 ✗ · Manchester City–Chelsea N ✗ · Metz–Reims 2 ✓ · Angers–Strasbourg 1 ✗ · Brest–Troyes 2 ✓ · Le Havre–Le Mans 1 ✗ · Nice–Lens 2 ✓",
+   "verifie_le": "2026-12-12T21:43:47+00:00"
+  },
+  "regle_le": "2026-12-12T21:43:47+00:00"
  },
  {
   "id": "mutualise_fdj|wina|7004300|212N222",
@@ -14472,10 +14796,21 @@
   "cote_juste": 5018.46,
   "ev": 3.33,
   "mise": 1.0,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -1.0,
   "detecte_le": "2026-12-12T13:08:38+00:00",
-  "note": "P/Q=21.70x | Pin=7/7 | 38 grilles pub. | Garanti=5,000€ | H-3.1h"
+  "note": "P/Q=21.70x | Pin=7/7 | 38 grilles pub. | Garanti=5,000€ | H-3.1h",
+  "bonnes_reponses": 3,
+  "resultat": {
+   "source": "Winamax (pool clôturé)",
+   "url": "https://www.winamax.fr/paris-sportifs",
+   "api": "winamax getPool 7004300",
+   "evenement": "Winamax Grille 7 n°4300",
+   "score": "3/7 bons pronostics",
+   "detail": "Résultats : 1-N-2-1-2-1-2 · Rangs payés : 7 bons : 1 958,44 €, 6 bons : 163,20 € · Paris SG–Paris FC 1 ✗ · Manchester City–Chelsea N ✗ · Metz–Reims 2 ✓ · Angers–Strasbourg 1 ✗ · Brest–Troyes 2 ✓ · Le Havre–Le Mans 1 ✗ · Nice–Lens 2 ✓",
+   "verifie_le": "2026-12-12T21:43:47+00:00"
+  },
+  "regle_le": "2026-12-12T21:43:47+00:00"
  },
  {
   "id": "mutualise_pmu_turf|12122026|R3C6|15|SG",
@@ -16097,10 +16432,21 @@
   "cote_juste": 4270.55,
   "ev": 2.4352,
   "mise": 1.0,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -1.0,
   "detecte_le": "2026-12-12T11:54:22+00:00",
-  "note": "P/Q=10.85x | Pin=7/7 | 45 grilles pub. | Garanti=5,000€ | H-4.3h"
+  "note": "P/Q=10.85x | Pin=7/7 | 45 grilles pub. | Garanti=5,000€ | H-4.3h",
+  "bonnes_reponses": 3,
+  "resultat": {
+   "source": "Winamax (pool clôturé)",
+   "url": "https://www.winamax.fr/paris-sportifs",
+   "api": "winamax getPool 7004300",
+   "evenement": "Winamax Grille 7 n°4300",
+   "score": "3/7 bons pronostics",
+   "detail": "Résultats : 1-N-2-1-2-1-2 · Rangs payés : 7 bons : 1 958,44 €, 6 bons : 163,20 € · Paris SG–Paris FC 1 ✗ · Manchester City–Chelsea N ✗ · Metz–Reims 2 ✗ · Angers–Strasbourg 1 ✓ · Brest–Troyes 2 ✓ · Le Havre–Le Mans 1 ✓ · Nice–Lens 2 ✗",
+   "verifie_le": "2026-12-12T21:43:47+00:00"
+  },
+  "regle_le": "2026-12-12T21:43:47+00:00"
  },
  {
   "id": "mutualise_fdj|Loto Foot 7|155|2112N1N",
@@ -18167,10 +18513,21 @@
   "cote_juste": 2546.16,
   "ev": 2.3717,
   "mise": 1.0,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -1.0,
   "detecte_le": "2026-12-12T10:12:31+00:00",
-  "note": "P/Q=8.99x | Pin=7/7 | 41 grilles pub. | Garanti=5,000€ | H-6.0h"
+  "note": "P/Q=8.99x | Pin=7/7 | 41 grilles pub. | Garanti=5,000€ | H-6.0h",
+  "bonnes_reponses": 1,
+  "resultat": {
+   "source": "Winamax (pool clôturé)",
+   "url": "https://www.winamax.fr/paris-sportifs",
+   "api": "winamax getPool 7004300",
+   "evenement": "Winamax Grille 7 n°4300",
+   "score": "1/7 bons pronostics",
+   "detail": "Résultats : 1-N-2-1-2-1-2 · Rangs payés : 7 bons : 1 958,44 €, 6 bons : 163,20 € · Paris SG–Paris FC 1 ✗ · Manchester City–Chelsea N ✗ · Metz–Reims 2 ✗ · Angers–Strasbourg 1 ✗ · Brest–Troyes 2 ✓ · Le Havre–Le Mans 1 ✗ · Nice–Lens 2 ✗",
+   "verifie_le": "2026-12-12T21:43:47+00:00"
+  },
+  "regle_le": "2026-12-12T21:43:47+00:00"
  },
  {
   "id": "mutualise_fdj|wina|12000418|21122N12211N",
@@ -18993,10 +19350,21 @@
   "cote_juste": 2662.33,
   "ev": 1.4446,
   "mise": 1.0,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -1.0,
   "detecte_le": "2026-12-12T10:02:53+00:00",
-  "note": "P/Q=9.18x | Pin=7/7 | 41 grilles pub. | Garanti=5,000€ | H-6.2h"
+  "note": "P/Q=9.18x | Pin=7/7 | 41 grilles pub. | Garanti=5,000€ | H-6.2h",
+  "bonnes_reponses": 2,
+  "resultat": {
+   "source": "Winamax (pool clôturé)",
+   "url": "https://www.winamax.fr/paris-sportifs",
+   "api": "winamax getPool 7004300",
+   "evenement": "Winamax Grille 7 n°4300",
+   "score": "2/7 bons pronostics",
+   "detail": "Résultats : 1-N-2-1-2-1-2 · Rangs payés : 7 bons : 1 958,44 €, 6 bons : 163,20 € · Paris SG–Paris FC 1 ✗ · Manchester City–Chelsea N ✗ · Metz–Reims 2 ✗ · Angers–Strasbourg 1 ✗ · Brest–Troyes 2 ✓ · Le Havre–Le Mans 1 ✓ · Nice–Lens 2 ✗",
+   "verifie_le": "2026-12-12T21:43:47+00:00"
+  },
+  "regle_le": "2026-12-12T21:43:47+00:00"
  },
  {
   "id": "mutualise_fdj|Loto Foot 15|102|121121N2122111N",
@@ -25951,10 +26319,21 @@
   "cote_juste": 7028.88,
   "ev": 1.9234,
   "mise": 1.0,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -1.0,
   "detecte_le": "2026-12-12T06:56:32+00:00",
-  "note": "P/Q=17.67x | Pin=7/7 | 30 grilles pub. | Garanti=5,000€ | H-9.3h"
+  "note": "P/Q=17.67x | Pin=7/7 | 30 grilles pub. | Garanti=5,000€ | H-9.3h",
+  "bonnes_reponses": 4,
+  "resultat": {
+   "source": "Winamax (pool clôturé)",
+   "url": "https://www.winamax.fr/paris-sportifs",
+   "api": "winamax getPool 7004300",
+   "evenement": "Winamax Grille 7 n°4300",
+   "score": "4/7 bons pronostics",
+   "detail": "Résultats : 1-N-2-1-2-1-2 · Rangs payés : 7 bons : 1 958,44 €, 6 bons : 163,20 € · Paris SG–Paris FC 1 ✗ · Manchester City–Chelsea N ✗ · Metz–Reims 2 ✗ · Angers–Strasbourg 1 ✓ · Brest–Troyes 2 ✓ · Le Havre–Le Mans 1 ✓ · Nice–Lens 2 ✓",
+   "verifie_le": "2026-12-12T21:43:47+00:00"
+  },
+  "regle_le": "2026-12-12T21:43:47+00:00"
  },
  {
   "id": "combo_freebets_outrights|FREEBET|pinnacle|1641423790|CS|0-0",
@@ -26543,10 +26922,21 @@
   "cote_juste": 7899.23,
   "ev": 2.0823,
   "mise": 1.0,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -1.0,
   "detecte_le": "2026-12-12T06:51:57+00:00",
-  "note": "P/Q=20.20x | Pin=7/7 | 29 grilles pub. | Garanti=5,000€ | H-9.4h"
+  "note": "P/Q=20.20x | Pin=7/7 | 29 grilles pub. | Garanti=5,000€ | H-9.4h",
+  "bonnes_reponses": 3,
+  "resultat": {
+   "source": "Winamax (pool clôturé)",
+   "url": "https://www.winamax.fr/paris-sportifs",
+   "api": "winamax getPool 7004300",
+   "evenement": "Winamax Grille 7 n°4300",
+   "score": "3/7 bons pronostics",
+   "detail": "Résultats : 1-N-2-1-2-1-2 · Rangs payés : 7 bons : 1 958,44 €, 6 bons : 163,20 € · Paris SG–Paris FC 1 ✗ · Manchester City–Chelsea N ✗ · Metz–Reims 2 ✗ · Angers–Strasbourg 1 ✗ · Brest–Troyes 2 ✓ · Le Havre–Le Mans 1 ✓ · Nice–Lens 2 ✓",
+   "verifie_le": "2026-12-12T21:43:47+00:00"
+  },
+  "regle_le": "2026-12-12T21:43:47+00:00"
  },
  {
   "id": "mutualise_fdj|Loto Foot 8|173|122N1222",
@@ -30945,10 +31335,21 @@
   "cote_juste": 8177.14,
   "ev": 2.2905,
   "mise": 1.0,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -1.0,
   "detecte_le": "2026-12-12T05:51:18+00:00",
-  "note": "P/Q=23.53x | Pin=7/7 | 30 grilles pub. | Garanti=5,000€ | H-10.4h"
+  "note": "P/Q=23.53x | Pin=7/7 | 30 grilles pub. | Garanti=5,000€ | H-10.4h",
+  "bonnes_reponses": 4,
+  "resultat": {
+   "source": "Winamax (pool clôturé)",
+   "url": "https://www.winamax.fr/paris-sportifs",
+   "api": "winamax getPool 7004300",
+   "evenement": "Winamax Grille 7 n°4300",
+   "score": "4/7 bons pronostics",
+   "detail": "Résultats : 1-N-2-1-2-1-2 · Rangs payés : 7 bons : 1 958,44 €, 6 bons : 163,20 € · Paris SG–Paris FC 1 ✗ · Manchester City–Chelsea N ✗ · Metz–Reims 2 ✓ · Angers–Strasbourg 1 ✗ · Brest–Troyes 2 ✓ · Le Havre–Le Mans 1 ✓ · Nice–Lens 2 ✓",
+   "verifie_le": "2026-12-12T21:43:47+00:00"
+  },
+  "regle_le": "2026-12-12T21:43:47+00:00"
  },
  {
   "id": "mutualise_fdj|Loto Foot 15|102|1N122112122111N",
@@ -33904,10 +34305,21 @@
   "cote_juste": 7573.64,
   "ev": 2.4314,
   "mise": 1.0,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -1.0,
   "detecte_le": "2026-12-12T05:00:32+00:00",
-  "note": "P/Q=23.96x | Pin=7/7 | 29 grilles pub. | Garanti=5,000€ | H-11.2h"
+  "note": "P/Q=23.96x | Pin=7/7 | 29 grilles pub. | Garanti=5,000€ | H-11.2h",
+  "bonnes_reponses": 3,
+  "resultat": {
+   "source": "Winamax (pool clôturé)",
+   "url": "https://www.winamax.fr/paris-sportifs",
+   "api": "winamax getPool 7004300",
+   "evenement": "Winamax Grille 7 n°4300",
+   "score": "3/7 bons pronostics",
+   "detail": "Résultats : 1-N-2-1-2-1-2 · Rangs payés : 7 bons : 1 958,44 €, 6 bons : 163,20 € · Paris SG–Paris FC 1 ✗ · Manchester City–Chelsea N ✗ · Metz–Reims 2 ✓ · Angers–Strasbourg 1 ✗ · Brest–Troyes 2 ✓ · Le Havre–Le Mans 1 ✗ · Nice–Lens 2 ✓",
+   "verifie_le": "2026-12-12T21:43:47+00:00"
+  },
+  "regle_le": "2026-12-12T21:43:47+00:00"
  },
  {
   "id": "mutualise_fdj|Loto Foot 15|102|111N2212122111N",
@@ -35583,10 +35995,21 @@
   "cote_juste": 2474.86,
   "ev": 2.235,
   "mise": 1.0,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -1.0,
   "detecte_le": "2026-12-12T04:18:34+00:00",
-  "note": "P/Q=15.36x | Pin=7/7 | 28 grilles pub. | Garanti=5,000€ | H-11.9h"
+  "note": "P/Q=15.36x | Pin=7/7 | 28 grilles pub. | Garanti=5,000€ | H-11.9h",
+  "bonnes_reponses": 3,
+  "resultat": {
+   "source": "Winamax (pool clôturé)",
+   "url": "https://www.winamax.fr/paris-sportifs",
+   "api": "winamax getPool 7004300",
+   "evenement": "Winamax Grille 7 n°4300",
+   "score": "3/7 bons pronostics",
+   "detail": "Résultats : 1-N-2-1-2-1-2 · Rangs payés : 7 bons : 1 958,44 €, 6 bons : 163,20 € · Paris SG–Paris FC 1 ✗ · Manchester City–Chelsea N ✗ · Metz–Reims 2 ✓ · Angers–Strasbourg 1 ✗ · Brest–Troyes 2 ✓ · Le Havre–Le Mans 1 ✗ · Nice–Lens 2 ✓",
+   "verifie_le": "2026-12-12T21:43:47+00:00"
+  },
+  "regle_le": "2026-12-12T21:43:47+00:00"
  },
  {
   "id": "mutualise_fdj|Loto Foot 7|155|2212N2N",
@@ -45486,10 +45909,21 @@
   "cote_juste": 7497.99,
   "ev": 1.7332,
   "mise": 1.0,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -1.0,
   "detecte_le": "2026-12-11T22:07:24+00:00",
-  "note": "P/Q=15.29x | Pin=7/7 | 20 grilles pub. | Garanti=5,000€ | H-18.1h"
+  "note": "P/Q=15.29x | Pin=7/7 | 20 grilles pub. | Garanti=5,000€ | H-18.1h",
+  "bonnes_reponses": 3,
+  "resultat": {
+   "source": "Winamax (pool clôturé)",
+   "url": "https://www.winamax.fr/paris-sportifs",
+   "api": "winamax getPool 7004300",
+   "evenement": "Winamax Grille 7 n°4300",
+   "score": "3/7 bons pronostics",
+   "detail": "Résultats : 1-N-2-1-2-1-2 · Rangs payés : 7 bons : 1 958,44 €, 6 bons : 163,20 € · Paris SG–Paris FC 1 ✗ · Manchester City–Chelsea N ✗ · Metz–Reims 2 ✗ · Angers–Strasbourg 1 ✗ · Brest–Troyes 2 ✓ · Le Havre–Le Mans 1 ✓ · Nice–Lens 2 ✓",
+   "verifie_le": "2026-12-12T21:43:47+00:00"
+  },
+  "regle_le": "2026-12-12T21:43:47+00:00"
  },
  {
   "id": "mutualise_fdj|wina|7004300|21N1222",
@@ -45676,10 +46110,21 @@
   "cote_juste": 7193.84,
   "ev": 1.7649,
   "mise": 1.0,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -1.0,
   "detecte_le": "2026-12-11T22:02:44+00:00",
-  "note": "P/Q=15.27x | Pin=7/7 | 20 grilles pub. | Garanti=5,000€ | H-18.2h"
+  "note": "P/Q=15.27x | Pin=7/7 | 20 grilles pub. | Garanti=5,000€ | H-18.2h",
+  "bonnes_reponses": 3,
+  "resultat": {
+   "source": "Winamax (pool clôturé)",
+   "url": "https://www.winamax.fr/paris-sportifs",
+   "api": "winamax getPool 7004300",
+   "evenement": "Winamax Grille 7 n°4300",
+   "score": "3/7 bons pronostics",
+   "detail": "Résultats : 1-N-2-1-2-1-2 · Rangs payés : 7 bons : 1 958,44 €, 6 bons : 163,20 € · Paris SG–Paris FC 1 ✗ · Manchester City–Chelsea N ✗ · Metz–Reims 2 ✗ · Angers–Strasbourg 1 ✓ · Brest–Troyes 2 ✓ · Le Havre–Le Mans 1 ✗ · Nice–Lens 2 ✓",
+   "verifie_le": "2026-12-12T21:43:47+00:00"
+  },
+  "regle_le": "2026-12-12T21:43:47+00:00"
  },
  {
   "id": "mutualise_fdj|wina|7004300|21NN222",
@@ -45866,10 +46311,21 @@
   "cote_juste": 6984.25,
   "ev": 1.6799,
   "mise": 1.0,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -1.0,
   "detecte_le": "2026-12-11T22:02:44+00:00",
-  "note": "P/Q=14.43x | Pin=7/7 | 20 grilles pub. | Garanti=5,000€ | H-18.2h"
+  "note": "P/Q=14.43x | Pin=7/7 | 20 grilles pub. | Garanti=5,000€ | H-18.2h",
+  "bonnes_reponses": 2,
+  "resultat": {
+   "source": "Winamax (pool clôturé)",
+   "url": "https://www.winamax.fr/paris-sportifs",
+   "api": "winamax getPool 7004300",
+   "evenement": "Winamax Grille 7 n°4300",
+   "score": "2/7 bons pronostics",
+   "detail": "Résultats : 1-N-2-1-2-1-2 · Rangs payés : 7 bons : 1 958,44 €, 6 bons : 163,20 € · Paris SG–Paris FC 1 ✗ · Manchester City–Chelsea N ✗ · Metz–Reims 2 ✗ · Angers–Strasbourg 1 ✗ · Brest–Troyes 2 ✓ · Le Havre–Le Mans 1 ✗ · Nice–Lens 2 ✓",
+   "verifie_le": "2026-12-12T21:43:47+00:00"
+  },
+  "regle_le": "2026-12-12T21:43:47+00:00"
  },
  {
   "id": "mutualise_fdj|wina|7004300|2212222",
@@ -46056,10 +46512,21 @@
   "cote_juste": 7187.16,
   "ev": 1.5491,
   "mise": 1.0,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -1.0,
   "detecte_le": "2026-12-11T22:02:44+00:00",
-  "note": "P/Q=13.77x | Pin=7/7 | 20 grilles pub. | Garanti=5,000€ | H-18.2h"
+  "note": "P/Q=13.77x | Pin=7/7 | 20 grilles pub. | Garanti=5,000€ | H-18.2h",
+  "bonnes_reponses": 2,
+  "resultat": {
+   "source": "Winamax (pool clôturé)",
+   "url": "https://www.winamax.fr/paris-sportifs",
+   "api": "winamax getPool 7004300",
+   "evenement": "Winamax Grille 7 n°4300",
+   "score": "2/7 bons pronostics",
+   "detail": "Résultats : 1-N-2-1-2-1-2 · Rangs payés : 7 bons : 1 958,44 €, 6 bons : 163,20 € · Paris SG–Paris FC 1 ✗ · Manchester City–Chelsea N ✗ · Metz–Reims 2 ✗ · Angers–Strasbourg 1 ✗ · Brest–Troyes 2 ✓ · Le Havre–Le Mans 1 ✗ · Nice–Lens 2 ✓",
+   "verifie_le": "2026-12-12T21:43:47+00:00"
+  },
+  "regle_le": "2026-12-12T21:43:47+00:00"
  },
  {
   "id": "mutualise_fdj|Loto Foot 15|102|121N2111122111N",
@@ -47626,10 +48093,21 @@
   "cote_juste": 4969.28,
   "ev": 1.4189,
   "mise": 1.0,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -1.0,
   "detecte_le": "2026-12-11T21:09:29+00:00",
-  "note": "P/Q=10.94x | Pin=7/7 | 17 grilles pub. | Garanti=5,000€ | H-19.1h"
+  "note": "P/Q=10.94x | Pin=7/7 | 17 grilles pub. | Garanti=5,000€ | H-19.1h",
+  "bonnes_reponses": 4,
+  "resultat": {
+   "source": "Winamax (pool clôturé)",
+   "url": "https://www.winamax.fr/paris-sportifs",
+   "api": "winamax getPool 7004300",
+   "evenement": "Winamax Grille 7 n°4300",
+   "score": "4/7 bons pronostics",
+   "detail": "Résultats : 1-N-2-1-2-1-2 · Rangs payés : 7 bons : 1 958,44 €, 6 bons : 163,20 € · Paris SG–Paris FC 1 ✗ · Manchester City–Chelsea N ✗ · Metz–Reims 2 ✓ · Angers–Strasbourg 1 ✓ · Brest–Troyes 2 ✓ · Le Havre–Le Mans 1 ✗ · Nice–Lens 2 ✓",
+   "verifie_le": "2026-12-12T21:43:47+00:00"
+  },
+  "regle_le": "2026-12-12T21:43:47+00:00"
  },
  {
   "id": "props_us|basket|scheierman|b||Rebounds|4.5|MOINS",
@@ -47858,10 +48336,21 @@
   "cote_juste": 5474.11,
   "ev": 1.1326,
   "mise": 1.0,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -1.0,
   "detecte_le": "2026-12-11T21:04:57+00:00",
-  "note": "P/Q=9.09x | Pin=7/7 | 16 grilles pub. | Garanti=5,000€ | H-19.2h"
+  "note": "P/Q=9.09x | Pin=7/7 | 16 grilles pub. | Garanti=5,000€ | H-19.2h",
+  "bonnes_reponses": 5,
+  "resultat": {
+   "source": "Winamax (pool clôturé)",
+   "url": "https://www.winamax.fr/paris-sportifs",
+   "api": "winamax getPool 7004300",
+   "evenement": "Winamax Grille 7 n°4300",
+   "score": "5/7 bons pronostics",
+   "detail": "Résultats : 1-N-2-1-2-1-2 · Rangs payés : 7 bons : 1 958,44 €, 6 bons : 163,20 € · Paris SG–Paris FC 1 ✗ · Manchester City–Chelsea N ✗ · Metz–Reims 2 ✓ · Angers–Strasbourg 1 ✓ · Brest–Troyes 2 ✓ · Le Havre–Le Mans 1 ✓ · Nice–Lens 2 ✓",
+   "verifie_le": "2026-12-12T21:43:47+00:00"
+  },
+  "regle_le": "2026-12-12T21:43:47+00:00"
  },
  {
   "id": "live_pauses|pinnacle|1641284190|1ère mi-temps|TOTAL|1.5|PLUS",
@@ -49548,10 +50037,21 @@
   "cote_juste": 6307.64,
   "ev": 1.0717,
   "mise": 1.0,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -1.0,
   "detecte_le": "2026-12-11T20:04:12+00:00",
-  "note": "P/Q=9.15x | Pin=7/7 | 13 grilles pub. | Garanti=5,000€ | H-20.2h"
+  "note": "P/Q=9.15x | Pin=7/7 | 13 grilles pub. | Garanti=5,000€ | H-20.2h",
+  "bonnes_reponses": 4,
+  "resultat": {
+   "source": "Winamax (pool clôturé)",
+   "url": "https://www.winamax.fr/paris-sportifs",
+   "api": "winamax getPool 7004300",
+   "evenement": "Winamax Grille 7 n°4300",
+   "score": "4/7 bons pronostics",
+   "detail": "Résultats : 1-N-2-1-2-1-2 · Rangs payés : 7 bons : 1 958,44 €, 6 bons : 163,20 € · Paris SG–Paris FC 1 ✗ · Manchester City–Chelsea N ✗ · Metz–Reims 2 ✓ · Angers–Strasbourg 1 ✓ · Brest–Troyes 2 ✓ · Le Havre–Le Mans 1 ✗ · Nice–Lens 2 ✓",
+   "verifie_le": "2026-12-12T21:43:47+00:00"
+  },
+  "regle_le": "2026-12-12T21:43:47+00:00"
  },
  {
   "id": "mutualise_fdj|wina|12000418|22122112211N",
@@ -50600,10 +51100,21 @@
   "cote_juste": 4608.54,
   "ev": 1.0369,
   "mise": 1.0,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -1.0,
   "detecte_le": "2026-12-11T19:41:01+00:00",
-  "note": "P/Q=8.34x | Pin=7/7 | 13 grilles pub. | Garanti=5,000€ | H-20.6h"
+  "note": "P/Q=8.34x | Pin=7/7 | 13 grilles pub. | Garanti=5,000€ | H-20.6h",
+  "bonnes_reponses": 3,
+  "resultat": {
+   "source": "Winamax (pool clôturé)",
+   "url": "https://www.winamax.fr/paris-sportifs",
+   "api": "winamax getPool 7004300",
+   "evenement": "Winamax Grille 7 n°4300",
+   "score": "3/7 bons pronostics",
+   "detail": "Résultats : 1-N-2-1-2-1-2 · Rangs payés : 7 bons : 1 958,44 €, 6 bons : 163,20 € · Paris SG–Paris FC 1 ✗ · Manchester City–Chelsea N ✗ · Metz–Reims 2 ✗ · Angers–Strasbourg 1 ✓ · Brest–Troyes 2 ✓ · Le Havre–Le Mans 1 ✗ · Nice–Lens 2 ✓",
+   "verifie_le": "2026-12-12T21:43:47+00:00"
+  },
+  "regle_le": "2026-12-12T21:43:47+00:00"
  },
  {
   "id": "mutualise_fdj|wina|9000034|21NNN2211",
@@ -67656,10 +68167,21 @@
   "cote_juste": 2764.16,
   "ev": 1.3819,
   "mise": 1.0,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -1.0,
   "detecte_le": "2026-12-11T15:11:23+00:00",
-  "note": "P/Q=6.85x | Pin=7/7 | 9 grilles pub. | Garanti=5,000€ | H-25.1h"
+  "note": "P/Q=6.85x | Pin=7/7 | 9 grilles pub. | Garanti=5,000€ | H-25.1h",
+  "bonnes_reponses": 1,
+  "resultat": {
+   "source": "Winamax (pool clôturé)",
+   "url": "https://www.winamax.fr/paris-sportifs",
+   "api": "winamax getPool 7004300",
+   "evenement": "Winamax Grille 7 n°4300",
+   "score": "1/7 bons pronostics",
+   "detail": "Résultats : 1-N-2-1-2-1-2 · Rangs payés : 7 bons : 1 958,44 €, 6 bons : 163,20 € · Paris SG–Paris FC 1 ✗ · Manchester City–Chelsea N ✓ · Metz–Reims 2 ✗ · Angers–Strasbourg 1 ✗ · Brest–Troyes 2 ✗ · Le Havre–Le Mans 1 ✗ · Nice–Lens 2 ✗",
+   "verifie_le": "2026-12-12T21:43:47+00:00"
+  },
+  "regle_le": "2026-12-12T21:43:47+00:00"
  },
  {
   "id": "mutualise_fdj|wina|7004300|NN12121",
@@ -67846,10 +68368,21 @@
   "cote_juste": 1718.76,
   "ev": 1.655,
   "mise": 1.0,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -1.0,
   "detecte_le": "2026-12-11T15:11:23+00:00",
-  "note": "P/Q=6.74x | Pin=7/7 | 9 grilles pub. | Garanti=5,000€ | H-25.1h"
+  "note": "P/Q=6.74x | Pin=7/7 | 9 grilles pub. | Garanti=5,000€ | H-25.1h",
+  "bonnes_reponses": 1,
+  "resultat": {
+   "source": "Winamax (pool clôturé)",
+   "url": "https://www.winamax.fr/paris-sportifs",
+   "api": "winamax getPool 7004300",
+   "evenement": "Winamax Grille 7 n°4300",
+   "score": "1/7 bons pronostics",
+   "detail": "Résultats : 1-N-2-1-2-1-2 · Rangs payés : 7 bons : 1 958,44 €, 6 bons : 163,20 € · Paris SG–Paris FC 1 ✗ · Manchester City–Chelsea N ✓ · Metz–Reims 2 ✗ · Angers–Strasbourg 1 ✗ · Brest–Troyes 2 ✗ · Le Havre–Le Mans 1 ✗ · Nice–Lens 2 ✗",
+   "verifie_le": "2026-12-12T21:43:47+00:00"
+  },
+  "regle_le": "2026-12-12T21:43:47+00:00"
  },
  {
   "id": "mutualise_fdj|wina|7004300|NN1N12N",
@@ -68036,10 +68569,21 @@
   "cote_juste": 5424.79,
   "ev": 0.9872,
   "mise": 1.0,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -1.0,
   "detecte_le": "2026-12-11T15:11:23+00:00",
-  "note": "P/Q=6.40x | Pin=7/7 | 9 grilles pub. | Garanti=5,000€ | H-25.1h"
+  "note": "P/Q=6.40x | Pin=7/7 | 9 grilles pub. | Garanti=5,000€ | H-25.1h",
+  "bonnes_reponses": 1,
+  "resultat": {
+   "source": "Winamax (pool clôturé)",
+   "url": "https://www.winamax.fr/paris-sportifs",
+   "api": "winamax getPool 7004300",
+   "evenement": "Winamax Grille 7 n°4300",
+   "score": "1/7 bons pronostics",
+   "detail": "Résultats : 1-N-2-1-2-1-2 · Rangs payés : 7 bons : 1 958,44 €, 6 bons : 163,20 € · Paris SG–Paris FC 1 ✗ · Manchester City–Chelsea N ✓ · Metz–Reims 2 ✗ · Angers–Strasbourg 1 ✗ · Brest–Troyes 2 ✗ · Le Havre–Le Mans 1 ✗ · Nice–Lens 2 ✗",
+   "verifie_le": "2026-12-12T21:43:47+00:00"
+  },
+  "regle_le": "2026-12-12T21:43:47+00:00"
  },
  {
   "id": "mutualise_fdj|wina|7004300|NN121NN",
@@ -68226,10 +68770,21 @@
   "cote_juste": 3604.74,
   "ev": 1.129,
   "mise": 1.0,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -1.0,
   "detecte_le": "2026-12-11T15:11:23+00:00",
-  "note": "P/Q=6.36x | Pin=7/7 | 9 grilles pub. | Garanti=5,000€ | H-25.1h"
+  "note": "P/Q=6.36x | Pin=7/7 | 9 grilles pub. | Garanti=5,000€ | H-25.1h",
+  "bonnes_reponses": 1,
+  "resultat": {
+   "source": "Winamax (pool clôturé)",
+   "url": "https://www.winamax.fr/paris-sportifs",
+   "api": "winamax getPool 7004300",
+   "evenement": "Winamax Grille 7 n°4300",
+   "score": "1/7 bons pronostics",
+   "detail": "Résultats : 1-N-2-1-2-1-2 · Rangs payés : 7 bons : 1 958,44 €, 6 bons : 163,20 € · Paris SG–Paris FC 1 ✗ · Manchester City–Chelsea N ✓ · Metz–Reims 2 ✗ · Angers–Strasbourg 1 ✗ · Brest–Troyes 2 ✗ · Le Havre–Le Mans 1 ✗ · Nice–Lens 2 ✗",
+   "verifie_le": "2026-12-12T21:43:47+00:00"
+  },
+  "regle_le": "2026-12-12T21:43:47+00:00"
  },
  {
   "id": "mutualise_fdj|wina|7004298|1212121",
@@ -68613,10 +69168,21 @@
   "cote_juste": 6261.8,
   "ev": 0.7811,
   "mise": 1.0,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -1.0,
   "detecte_le": "2026-12-11T14:57:10+00:00",
-  "note": "P/Q=6.75x | Pin=7/7 | 10 grilles pub. | Garanti=5,000€ | H-25.3h"
+  "note": "P/Q=6.75x | Pin=7/7 | 10 grilles pub. | Garanti=5,000€ | H-25.3h",
+  "bonnes_reponses": 3,
+  "resultat": {
+   "source": "Winamax (pool clôturé)",
+   "url": "https://www.winamax.fr/paris-sportifs",
+   "api": "winamax getPool 7004300",
+   "evenement": "Winamax Grille 7 n°4300",
+   "score": "3/7 bons pronostics",
+   "detail": "Résultats : 1-N-2-1-2-1-2 · Rangs payés : 7 bons : 1 958,44 €, 6 bons : 163,20 € · Paris SG–Paris FC 1 ✗ · Manchester City–Chelsea N ✗ · Metz–Reims 2 ✗ · Angers–Strasbourg 1 ✓ · Brest–Troyes 2 ✓ · Le Havre–Le Mans 1 ✗ · Nice–Lens 2 ✓",
+   "verifie_le": "2026-12-12T21:43:47+00:00"
+  },
+  "regle_le": "2026-12-12T21:43:47+00:00"
  },
  {
   "id": "mutualise_fdj|wina|9000034|211NN2211",
@@ -78067,10 +78633,21 @@
   "cote_juste": 4787.1,
   "ev": 0.6835,
   "mise": 1.0,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -1.0,
   "detecte_le": "2026-12-11T12:47:00+00:00",
-  "note": "P/Q=5.73x | Pin=7/7 | 9 grilles pub. | Garanti=5,000€ | H-27.5h"
+  "note": "P/Q=5.73x | Pin=7/7 | 9 grilles pub. | Garanti=5,000€ | H-27.5h",
+  "bonnes_reponses": 2,
+  "resultat": {
+   "source": "Winamax (pool clôturé)",
+   "url": "https://www.winamax.fr/paris-sportifs",
+   "api": "winamax getPool 7004300",
+   "evenement": "Winamax Grille 7 n°4300",
+   "score": "2/7 bons pronostics",
+   "detail": "Résultats : 1-N-2-1-2-1-2 · Rangs payés : 7 bons : 1 958,44 €, 6 bons : 163,20 € · Paris SG–Paris FC 1 ✗ · Manchester City–Chelsea N ✗ · Metz–Reims 2 ✗ · Angers–Strasbourg 1 ✗ · Brest–Troyes 2 ✓ · Le Havre–Le Mans 1 ✗ · Nice–Lens 2 ✓",
+   "verifie_le": "2026-12-12T21:43:47+00:00"
+  },
+  "regle_le": "2026-12-12T21:43:47+00:00"
  },
  {
   "id": "mutualise_fdj|wina|7004300|2111212",
@@ -78257,10 +78834,21 @@
   "cote_juste": 5597.67,
   "ev": 0.5587,
   "mise": 1.0,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -1.0,
   "detecte_le": "2026-12-11T12:47:00+00:00",
-  "note": "P/Q=5.32x | Pin=7/7 | 9 grilles pub. | Garanti=5,000€ | H-27.5h"
+  "note": "P/Q=5.32x | Pin=7/7 | 9 grilles pub. | Garanti=5,000€ | H-27.5h",
+  "bonnes_reponses": 4,
+  "resultat": {
+   "source": "Winamax (pool clôturé)",
+   "url": "https://www.winamax.fr/paris-sportifs",
+   "api": "winamax getPool 7004300",
+   "evenement": "Winamax Grille 7 n°4300",
+   "score": "4/7 bons pronostics",
+   "detail": "Résultats : 1-N-2-1-2-1-2 · Rangs payés : 7 bons : 1 958,44 €, 6 bons : 163,20 € · Paris SG–Paris FC 1 ✗ · Manchester City–Chelsea N ✗ · Metz–Reims 2 ✗ · Angers–Strasbourg 1 ✓ · Brest–Troyes 2 ✓ · Le Havre–Le Mans 1 ✓ · Nice–Lens 2 ✓",
+   "verifie_le": "2026-12-12T21:43:47+00:00"
+  },
+  "regle_le": "2026-12-12T21:43:47+00:00"
  },
  {
   "id": "mutualise_fdj|Loto Foot 8|172|21221221",
@@ -80805,10 +81393,21 @@
   "cote_juste": 6401.11,
   "ev": 0.5834,
   "mise": 1.0,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -1.0,
   "detecte_le": "2026-12-11T11:23:30+00:00",
-  "note": "P/Q=5.51x | Pin=7/7 | 8 grilles pub. | Garanti=5,000€ | H-28.9h"
+  "note": "P/Q=5.51x | Pin=7/7 | 8 grilles pub. | Garanti=5,000€ | H-28.9h",
+  "bonnes_reponses": 2,
+  "resultat": {
+   "source": "Winamax (pool clôturé)",
+   "url": "https://www.winamax.fr/paris-sportifs",
+   "api": "winamax getPool 7004300",
+   "evenement": "Winamax Grille 7 n°4300",
+   "score": "2/7 bons pronostics",
+   "detail": "Résultats : 1-N-2-1-2-1-2 · Rangs payés : 7 bons : 1 958,44 €, 6 bons : 163,20 € · Paris SG–Paris FC 1 ✗ · Manchester City–Chelsea N ✗ · Metz–Reims 2 ✗ · Angers–Strasbourg 1 ✗ · Brest–Troyes 2 ✓ · Le Havre–Le Mans 1 ✗ · Nice–Lens 2 ✓",
+   "verifie_le": "2026-12-12T21:43:47+00:00"
+  },
+  "regle_le": "2026-12-12T21:43:47+00:00"
  },
  {
   "id": "mutualise_fdj|wina|7004300|21N2222",
@@ -80995,10 +81594,21 @@
   "cote_juste": 3607.13,
   "ev": 0.699,
   "mise": 1.0,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -1.0,
   "detecte_le": "2026-12-11T11:23:30+00:00",
-  "note": "P/Q=5.17x | Pin=7/7 | 8 grilles pub. | Garanti=5,000€ | H-28.9h"
+  "note": "P/Q=5.17x | Pin=7/7 | 8 grilles pub. | Garanti=5,000€ | H-28.9h",
+  "bonnes_reponses": 2,
+  "resultat": {
+   "source": "Winamax (pool clôturé)",
+   "url": "https://www.winamax.fr/paris-sportifs",
+   "api": "winamax getPool 7004300",
+   "evenement": "Winamax Grille 7 n°4300",
+   "score": "2/7 bons pronostics",
+   "detail": "Résultats : 1-N-2-1-2-1-2 · Rangs payés : 7 bons : 1 958,44 €, 6 bons : 163,20 € · Paris SG–Paris FC 1 ✗ · Manchester City–Chelsea N ✗ · Metz–Reims 2 ✗ · Angers–Strasbourg 1 ✗ · Brest–Troyes 2 ✓ · Le Havre–Le Mans 1 ✗ · Nice–Lens 2 ✓",
+   "verifie_le": "2026-12-12T21:43:47+00:00"
+  },
+  "regle_le": "2026-12-12T21:43:47+00:00"
  },
  {
   "id": "mutualise_pmu_turf|11122026|R2C2|5|SG",
@@ -93716,10 +94326,21 @@
   "cote_juste": 4929.57,
   "ev": 0.3905,
   "mise": 1.0,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -1.0,
   "detecte_le": "2026-12-10T22:22:25+00:00",
-  "note": "P/Q=4.05x | Pin=7/7 | 6 grilles pub. | Garanti=5,000€ | H-41.9h"
+  "note": "P/Q=4.05x | Pin=7/7 | 6 grilles pub. | Garanti=5,000€ | H-41.9h",
+  "bonnes_reponses": 3,
+  "resultat": {
+   "source": "Winamax (pool clôturé)",
+   "url": "https://www.winamax.fr/paris-sportifs",
+   "api": "winamax getPool 7004300",
+   "evenement": "Winamax Grille 7 n°4300",
+   "score": "3/7 bons pronostics",
+   "detail": "Résultats : 1-N-2-1-2-1-2 · Rangs payés : 7 bons : 1 958,44 €, 6 bons : 163,20 € · Paris SG–Paris FC 1 ✗ · Manchester City–Chelsea N ✗ · Metz–Reims 2 ✗ · Angers–Strasbourg 1 ✗ · Brest–Troyes 2 ✓ · Le Havre–Le Mans 1 ✓ · Nice–Lens 2 ✓",
+   "verifie_le": "2026-12-12T21:43:47+00:00"
+  },
+  "regle_le": "2026-12-12T21:43:47+00:00"
  },
  {
   "id": "mutualise_fdj|wina|7004300|21122N2",
@@ -93906,10 +94527,21 @@
   "cote_juste": 3080.67,
   "ev": 0.5134,
   "mise": 1.0,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -1.0,
   "detecte_le": "2026-12-10T22:22:25+00:00",
-  "note": "P/Q=3.85x | Pin=7/7 | 6 grilles pub. | Garanti=5,000€ | H-41.9h"
+  "note": "P/Q=3.85x | Pin=7/7 | 6 grilles pub. | Garanti=5,000€ | H-41.9h",
+  "bonnes_reponses": 2,
+  "resultat": {
+   "source": "Winamax (pool clôturé)",
+   "url": "https://www.winamax.fr/paris-sportifs",
+   "api": "winamax getPool 7004300",
+   "evenement": "Winamax Grille 7 n°4300",
+   "score": "2/7 bons pronostics",
+   "detail": "Résultats : 1-N-2-1-2-1-2 · Rangs payés : 7 bons : 1 958,44 €, 6 bons : 163,20 € · Paris SG–Paris FC 1 ✗ · Manchester City–Chelsea N ✗ · Metz–Reims 2 ✗ · Angers–Strasbourg 1 ✗ · Brest–Troyes 2 ✓ · Le Havre–Le Mans 1 ✗ · Nice–Lens 2 ✓",
+   "verifie_le": "2026-12-12T21:43:47+00:00"
+  },
+  "regle_le": "2026-12-12T21:43:47+00:00"
  },
  {
   "id": "props_us|basket|davis|a||Rebounds|13.5|MOINS",
@@ -94555,10 +95187,21 @@
   "cote_juste": 4755.85,
   "ev": 0.4072,
   "mise": 1.0,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -1.0,
   "detecte_le": "2026-12-10T22:12:59+00:00",
-  "note": "P/Q=3.99x | Pin=7/7 | 5 grilles pub. | Garanti=5,000€ | H-42.0h"
+  "note": "P/Q=3.99x | Pin=7/7 | 5 grilles pub. | Garanti=5,000€ | H-42.0h",
+  "bonnes_reponses": 2,
+  "resultat": {
+   "source": "Winamax (pool clôturé)",
+   "url": "https://www.winamax.fr/paris-sportifs",
+   "api": "winamax getPool 7004300",
+   "evenement": "Winamax Grille 7 n°4300",
+   "score": "2/7 bons pronostics",
+   "detail": "Résultats : 1-N-2-1-2-1-2 · Rangs payés : 7 bons : 1 958,44 €, 6 bons : 163,20 € · Paris SG–Paris FC 1 ✗ · Manchester City–Chelsea N ✗ · Metz–Reims 2 ✗ · Angers–Strasbourg 1 ✗ · Brest–Troyes 2 ✓ · Le Havre–Le Mans 1 ✗ · Nice–Lens 2 ✓",
+   "verifie_le": "2026-12-12T21:43:47+00:00"
+  },
+  "regle_le": "2026-12-12T21:43:47+00:00"
  },
  {
   "id": "mutualise_fdj|wina|7004300|21N2212",
@@ -94745,10 +95388,21 @@
   "cote_juste": 3773.19,
   "ev": 0.3453,
   "mise": 1.0,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -1.0,
   "detecte_le": "2026-12-10T22:12:59+00:00",
-  "note": "P/Q=3.40x | Pin=7/7 | 5 grilles pub. | Garanti=5,000€ | H-42.0h"
+  "note": "P/Q=3.40x | Pin=7/7 | 5 grilles pub. | Garanti=5,000€ | H-42.0h",
+  "bonnes_reponses": 3,
+  "resultat": {
+   "source": "Winamax (pool clôturé)",
+   "url": "https://www.winamax.fr/paris-sportifs",
+   "api": "winamax getPool 7004300",
+   "evenement": "Winamax Grille 7 n°4300",
+   "score": "3/7 bons pronostics",
+   "detail": "Résultats : 1-N-2-1-2-1-2 · Rangs payés : 7 bons : 1 958,44 €, 6 bons : 163,20 € · Paris SG–Paris FC 1 ✗ · Manchester City–Chelsea N ✗ · Metz–Reims 2 ✗ · Angers–Strasbourg 1 ✗ · Brest–Troyes 2 ✓ · Le Havre–Le Mans 1 ✓ · Nice–Lens 2 ✓",
+   "verifie_le": "2026-12-12T21:43:47+00:00"
+  },
+  "regle_le": "2026-12-12T21:43:47+00:00"
  },
  {
   "id": "mutualise_fdj|wina|7004300|22N21N2",
@@ -94935,10 +95589,21 @@
   "cote_juste": 5831.19,
   "ev": 0.2058,
   "mise": 1.0,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -1.0,
   "detecte_le": "2026-12-10T22:12:59+00:00",
-  "note": "P/Q=3.37x | Pin=7/7 | 5 grilles pub. | Garanti=5,000€ | H-42.0h"
+  "note": "P/Q=3.37x | Pin=7/7 | 5 grilles pub. | Garanti=5,000€ | H-42.0h",
+  "bonnes_reponses": 1,
+  "resultat": {
+   "source": "Winamax (pool clôturé)",
+   "url": "https://www.winamax.fr/paris-sportifs",
+   "api": "winamax getPool 7004300",
+   "evenement": "Winamax Grille 7 n°4300",
+   "score": "1/7 bons pronostics",
+   "detail": "Résultats : 1-N-2-1-2-1-2 · Rangs payés : 7 bons : 1 958,44 €, 6 bons : 163,20 € · Paris SG–Paris FC 1 ✗ · Manchester City–Chelsea N ✗ · Metz–Reims 2 ✗ · Angers–Strasbourg 1 ✗ · Brest–Troyes 2 ✗ · Le Havre–Le Mans 1 ✗ · Nice–Lens 2 ✓",
+   "verifie_le": "2026-12-12T21:43:47+00:00"
+  },
+  "regle_le": "2026-12-12T21:43:47+00:00"
  },
  {
   "id": "mutualise_fdj|wina|7004300|21N22N1",
@@ -95125,10 +95790,21 @@
   "cote_juste": 3826.19,
   "ev": 0.3286,
   "mise": 1.0,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -1.0,
   "detecte_le": "2026-12-10T22:12:59+00:00",
-  "note": "P/Q=3.37x | Pin=7/7 | 5 grilles pub. | Garanti=5,000€ | H-42.0h"
+  "note": "P/Q=3.37x | Pin=7/7 | 5 grilles pub. | Garanti=5,000€ | H-42.0h",
+  "bonnes_reponses": 1,
+  "resultat": {
+   "source": "Winamax (pool clôturé)",
+   "url": "https://www.winamax.fr/paris-sportifs",
+   "api": "winamax getPool 7004300",
+   "evenement": "Winamax Grille 7 n°4300",
+   "score": "1/7 bons pronostics",
+   "detail": "Résultats : 1-N-2-1-2-1-2 · Rangs payés : 7 bons : 1 958,44 €, 6 bons : 163,20 € · Paris SG–Paris FC 1 ✗ · Manchester City–Chelsea N ✗ · Metz–Reims 2 ✗ · Angers–Strasbourg 1 ✗ · Brest–Troyes 2 ✓ · Le Havre–Le Mans 1 ✗ · Nice–Lens 2 ✗",
+   "verifie_le": "2026-12-12T21:43:47+00:00"
+  },
+  "regle_le": "2026-12-12T21:43:47+00:00"
  },
  {
   "id": "mutualise_fdj|wina|7004298|N21N121",
