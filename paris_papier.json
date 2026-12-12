@@ -2018,10 +2018,24 @@
   "cote_juste": 5.14,
   "ev": 0.2062,
   "mise": 4.92,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "gagne",
+  "profit": 25.58,
   "detecte_le": "2026-12-12T00:49:43+00:00",
-  "note": "Pause=timeout | Score=0-3 | vs Pinnacle Live"
+  "note": "Pause=timeout | Score=0-3 | vs Pinnacle Live",
+  "resultat": {
+   "source": "ESPN",
+   "url": "https://www.espn.com/nhl/boxscore/_/gameId/401892905",
+   "api": "https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/scoreboard?dates=20261211",
+   "competition": null,
+   "evenement": "Detroit Red Wings – New York Rangers",
+   "debut_source": "2026-12-12T00:00Z",
+   "statut_source": "STATUS_FINAL",
+   "inverse": false,
+   "score": "4-5",
+   "detail": "Temps réglementaire 4-4",
+   "verifie_le": "2026-12-12T02:45:36+00:00"
+  },
+  "regle_le": "2026-12-12T02:45:36+00:00"
  },
  {
   "id": "live_pauses|pinnacle|1641718178|timeout|VAINQUEUR|None|DOM",
@@ -2044,8 +2058,8 @@
   "cote_juste": 2.287,
   "ev": 0.2112,
   "mise": 14.79,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "gagne",
+  "profit": 26.18,
   "detecte_le": "2026-12-12T00:45:05+00:00",
   "note": "Pause=timeout | Score=0-1 | vs Pinnacle Live",
   "comparaison_books": [
@@ -2059,7 +2073,21 @@
     "cote": 2.35,
     "ev": 0.0276
    }
-  ]
+  ],
+  "resultat": {
+   "source": "LiveScore",
+   "url": "https://www.livescore.com/en/hockey/usa/ahl/hamilton-hammers-vs-belleville-senators/1833391/",
+   "api": "https://prod-public-api.livescore.com/v1/api/app/date/hockey/20261212/0?locale=en",
+   "competition": "USA · AHL",
+   "evenement": "Hamilton Hammers – Belleville Senators",
+   "debut_source": "2026-12-12T00:00:00+00:00",
+   "statut_source": "FT",
+   "inverse": false,
+   "score": "4-1",
+   "detail": null,
+   "verifie_le": "2026-12-12T02:45:36+00:00"
+  },
+  "regle_le": "2026-12-12T02:45:36+00:00"
  },
  {
   "id": "mutualise_fdj|Loto Foot 8|173|22212122",
