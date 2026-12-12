@@ -1,5 +1,224 @@
 [
  {
+  "id": "mutualise_pmu_place|12122026|R3C2|12|SP",
+  "strategie": "mutualise_pmu_place",
+  "sous_signal": "chute_pmu",
+  "type_pari": "pmu_turf",
+  "sport": "hippisme",
+  "ligue": "LYON-PARILLY (FRA)",
+  "match_nom": "R3C2 LYON-PARILLY - MARENNES-OLERON",
+  "domicile": "LYON-PARILLY",
+  "exterieur": "MARENNES-OLERON",
+  "debut": "2026-12-12T10:27:00+00:00",
+  "bookmaker": "PMU Turf",
+  "marche": "SIMPLE_PLACE",
+  "periode": "COURSE",
+  "ligne": null,
+  "issue": "12",
+  "selection": "#12 MERITE JULRY (Simple Placé · Top 3)",
+  "date_pmu": "12122026",
+  "reunion": 3,
+  "course": 2,
+  "cheval_num": 12,
+  "places_payees": 3,
+  "cote": 1.96,
+  "cote_win_pmu": 6.3,
+  "cote_ref": 9.6,
+  "ratio_chute": 1.52,
+  "grosse_prise": false,
+  "minutes_avant_depart": 6.0,
+  "p_place_harville": 0.4296,
+  "proba_juste": 0.55023,
+  "cote_juste": 1.82,
+  "ev": 0.0784,
+  "mise": 5.62,
+  "statut": "en_cours",
+  "profit": null,
+  "detecte_le": "2026-12-12T10:21:47+00:00",
+  "note": "Chute Simple Placé R3 WIN 9.6->6.3 (x1.52) | Placé est ~1.96 | T-6m | Harville PMU=43.0%"
+ },
+ {
+  "id": "mutualise_fdj|Loto Foot 7|155|211211N",
+  "strategie": "mutualise_fdj",
+  "type_pari": "grille_fdj",
+  "operateur": "FDJ",
+  "sport": "football",
+  "ligue": "Loto Foot 7",
+  "match_nom": "Loto Foot 7 #155 (7 matchs)",
+  "domicile": "Loto Foot 7",
+  "exterieur": "Grille #155",
+  "debut": "2026-12-13T13:55:00+00:00",
+  "bookmaker": "FDJ Point de Vente",
+  "marche": "GRILLE_1N2",
+  "periode": "GRILLE",
+  "ligne": 7.0,
+  "issue": "211211N",
+  "selection": "Grille #4 : 2-1-1-2-1-1-N",
+  "produit": "Loto Foot 7",
+  "grid_number": 155,
+  "pronos": [
+   "2",
+   "1",
+   "1",
+   "2",
+   "1",
+   "1",
+   "N"
+  ],
+  "nb_matchs": 7,
+  "nb_pin": 6,
+  "pactole_eur": 100000.0,
+  "ratio_pq": 3.32,
+  "heures_restantes": 27.6,
+  "events_detail": [
+   {
+    "num": 1,
+    "domicile": "Lyon",
+    "exterieur": "Marseille",
+    "debut": "2026-12-13T19:45:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.4442,
+     "2": 0.282,
+     "N": 0.2738
+    },
+    "q_pub": {
+     "1": 0.45,
+     "N": 0.31,
+     "2": 0.24
+    },
+    "choix": "2",
+    "ratio_choix": 1.17
+   },
+   {
+    "num": 2,
+    "domicile": "Rennes",
+    "exterieur": "Monaco",
+    "debut": "2026-12-13T16:15:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.4136,
+     "2": 0.3323,
+     "N": 0.2541
+    },
+    "q_pub": {
+     "1": 0.39,
+     "N": 0.3,
+     "2": 0.31
+    },
+    "choix": "1",
+    "ratio_choix": 1.06
+   },
+   {
+    "num": 3,
+    "domicile": "Lorient",
+    "exterieur": "Lille",
+    "debut": "2026-12-13T14:00:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.3156,
+     "2": 0.382,
+     "N": 0.3024
+    },
+    "q_pub": {
+     "1": 0.28,
+     "N": 0.31,
+     "2": 0.41
+    },
+    "choix": "1",
+    "ratio_choix": 1.13
+   },
+   {
+    "num": 4,
+    "domicile": "Naples",
+    "exterieur": "Milan AC",
+    "debut": "2026-12-13T19:45:00+00:00",
+    "handicap": 0,
+    "pin_trouve": false,
+    "p_pin": null,
+    "q_pub": {
+     "1": 0.28,
+     "N": 0.31,
+     "2": 0.41
+    },
+    "choix": "2",
+    "ratio_choix": 1.0
+   },
+   {
+    "num": 5,
+    "domicile": "Real Madrid",
+    "exterieur": "Osasuna",
+    "debut": "2026-12-13T20:00:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.8824,
+     "2": 0.0411,
+     "N": 0.0765
+    },
+    "q_pub": {
+     "1": 0.85,
+     "N": 0.09,
+     "2": 0.06
+    },
+    "choix": "1",
+    "ratio_choix": 1.04
+   },
+   {
+    "num": 6,
+    "domicile": "Crystal Palace",
+    "exterieur": "Man. United",
+    "debut": "2026-12-13T19:00:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.3103,
+     "2": 0.4444,
+     "N": 0.2453
+    },
+    "q_pub": {
+     "1": 0.24,
+     "N": 0.28,
+     "2": 0.48
+    },
+    "choix": "1",
+    "ratio_choix": 1.29
+   },
+   {
+    "num": 7,
+    "domicile": "Arsenal",
+    "exterieur": "Bournemouth",
+    "debut": "2026-12-13T14:00:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.5971,
+     "2": 0.174,
+     "N": 0.229
+    },
+    "q_pub": {
+     "1": 0.76,
+     "N": 0.13,
+     "2": 0.11
+    },
+    "choix": "N",
+    "ratio_choix": 1.76
+   }
+  ],
+  "cote": 2193.25,
+  "proba_juste": 0.00094615,
+  "cote_juste": 1056.92,
+  "ev": 1.0751,
+  "mise": 1.0,
+  "statut": "en_cours",
+  "profit": null,
+  "detecte_le": "2026-12-12T10:21:45+00:00",
+  "note": "P/Q=3.32x | Couverture Pin=6/7 | Pactole=100,000€ | H-27.6h"
+ },
+ {
   "id": "mutualise_pmu_turf|12122026|R3C2|4|SG",
   "strategie": "mutualise_pmu_turf",
   "sous_signal": "chute_pmu",
