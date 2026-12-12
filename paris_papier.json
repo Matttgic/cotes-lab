@@ -1,5 +1,43 @@
 [
  {
+  "id": "mutualise_pmu_turf|12122026|R4C7|8|SG",
+  "strategie": "mutualise_pmu_turf",
+  "sous_signal": "betfair_exchange",
+  "type_pari": "pmu_turf",
+  "sport": "hippisme",
+  "ligue": "DEAUVILLE (FRA)",
+  "match_nom": "R4C7 DEAUVILLE - BUSTE DESIRE H.",
+  "domicile": "DEAUVILLE",
+  "exterieur": "BUSTE DESIRE H.",
+  "debut": "2026-12-12T18:14:00+00:00",
+  "bookmaker": "PMU Turf",
+  "marche": "SIMPLE_GAGNANT",
+  "periode": "COURSE",
+  "ligne": null,
+  "issue": "8",
+  "selection": "#8 LAVENDIN (Simple Gagnant)",
+  "date_pmu": "12122026",
+  "reunion": 4,
+  "course": 7,
+  "cheval_num": 8,
+  "cote": 5.5,
+  "cote_ref": 6.3,
+  "ratio_chute": 1.15,
+  "grosse_prise": false,
+  "minutes_avant_depart": 18.0,
+  "p_place_harville": 0.4616,
+  "proba_juste": 0.2649,
+  "cote_juste": 3.78,
+  "ev": 0.457,
+  "mise": 6.87,
+  "statut": "en_cours",
+  "profit": null,
+  "detecte_le": "2026-12-12T17:56:18+00:00",
+  "note": "Betfair Exchange 3.78 (liq 512 €) vs PMU 5.5 | Harville Placé=46.2%",
+  "betfair_cote": 3.78,
+  "betfair_matched": 513.0
+ },
+ {
   "id": "mutualise_fdj|Loto Foot 15|102|121221121221N1N",
   "strategie": "mutualise_fdj",
   "type_pari": "grille_fdj",
@@ -4459,8 +4497,8 @@
   "cote_juste": 16.71,
   "ev": 0.1368,
   "mise": 10.0,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -10.0,
   "detecte_le": "2026-12-12T16:00:23+00:00",
   "note": "Conversion Freebet = 107.7% (DC)",
   "comparaison_books": [
@@ -4474,7 +4512,21 @@
     "cote": 5.4,
     "ev": -0.6769
    }
-  ]
+  ],
+  "resultat": {
+   "source": "LiveScore",
+   "url": "https://www.livescore.com/en/football/hungary/nb-i/gyori-eto-vs-kisvarda-fc/1809617/",
+   "api": "https://prod-public-api.livescore.com/v1/api/app/date/soccer/20261212/0?locale=en",
+   "competition": "Hungary · NB I",
+   "evenement": "Gyori ETO – Kisvarda FC",
+   "debut_source": "2026-12-12T16:00:00+00:00",
+   "statut_source": "FT",
+   "inverse": false,
+   "score": "2-0",
+   "detail": "Mi-temps 1-0",
+   "verifie_le": "2026-12-12T17:56:18+00:00"
+  },
+  "regle_le": "2026-12-12T17:56:18+00:00"
  },
  {
   "id": "mutualise_pmu_place|12122026|R1C7|14|SP",
@@ -4546,8 +4598,8 @@
   "cote_juste": 3.525,
   "ev": 0.0497,
   "mise": 2.19,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "gagne",
+  "profit": 5.91,
   "detecte_le": "2026-12-12T16:00:22+00:00",
   "note": "Dixon-Coles (λ=1.97/1.09, ρ=-0.062, mae=0.0015)",
   "comparaison_books": [
@@ -4561,7 +4613,21 @@
     "cote": 2.88,
     "ev": -0.183
    }
-  ]
+  ],
+  "resultat": {
+   "source": "LiveScore",
+   "url": "https://www.livescore.com/en/football/hungary/nb-i/gyori-eto-vs-kisvarda-fc/1809617/",
+   "api": "https://prod-public-api.livescore.com/v1/api/app/date/soccer/20261212/0?locale=en",
+   "competition": "Hungary · NB I",
+   "evenement": "Gyori ETO – Kisvarda FC",
+   "debut_source": "2026-12-12T16:00:00+00:00",
+   "statut_source": "FT",
+   "inverse": false,
+   "score": "2-0",
+   "detail": "Mi-temps 1-0",
+   "verifie_le": "2026-12-12T17:56:18+00:00"
+  },
+  "regle_le": "2026-12-12T17:56:18+00:00"
  },
  {
   "id": "derives_modeles|pinnacle|1641778770|RESULTAT_OVER25|MATCH|None|DOM_OVER25",
@@ -4584,10 +4650,24 @@
   "cote_juste": 2.536,
   "ev": 0.183,
   "mise": 10.9,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -10.9,
   "detecte_le": "2026-12-12T16:00:22+00:00",
-  "note": "Dixon-Coles (λ=1.97/1.09, ρ=-0.062, mae=0.0015)"
+  "note": "Dixon-Coles (λ=1.97/1.09, ρ=-0.062, mae=0.0015)",
+  "resultat": {
+   "source": "LiveScore",
+   "url": "https://www.livescore.com/en/football/hungary/nb-i/gyori-eto-vs-kisvarda-fc/1809617/",
+   "api": "https://prod-public-api.livescore.com/v1/api/app/date/soccer/20261212/0?locale=en",
+   "competition": "Hungary · NB I",
+   "evenement": "Gyori ETO – Kisvarda FC",
+   "debut_source": "2026-12-12T16:00:00+00:00",
+   "statut_source": "FT",
+   "inverse": false,
+   "score": "2-0",
+   "detail": "Mi-temps 1-0",
+   "verifie_le": "2026-12-12T17:56:18+00:00"
+  },
+  "regle_le": "2026-12-12T17:56:18+00:00"
  },
  {
   "id": "derives_modeles|pinnacle|1641778770|RESULTAT_BTTS|MATCH|None|DOM_YES",
@@ -4610,10 +4690,24 @@
   "cote_juste": 3.469,
   "ev": 0.0522,
   "mise": 2.35,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -2.35,
   "detecte_le": "2026-12-12T16:00:22+00:00",
-  "note": "Dixon-Coles (λ=1.97/1.09, ρ=-0.062, mae=0.0015)"
+  "note": "Dixon-Coles (λ=1.97/1.09, ρ=-0.062, mae=0.0015)",
+  "resultat": {
+   "source": "LiveScore",
+   "url": "https://www.livescore.com/en/football/hungary/nb-i/gyori-eto-vs-kisvarda-fc/1809617/",
+   "api": "https://prod-public-api.livescore.com/v1/api/app/date/soccer/20261212/0?locale=en",
+   "competition": "Hungary · NB I",
+   "evenement": "Gyori ETO – Kisvarda FC",
+   "debut_source": "2026-12-12T16:00:00+00:00",
+   "statut_source": "FT",
+   "inverse": false,
+   "score": "2-0",
+   "detail": "Mi-temps 1-0",
+   "verifie_le": "2026-12-12T17:56:18+00:00"
+  },
+  "regle_le": "2026-12-12T17:56:18+00:00"
  },
  {
   "id": "derives_modeles|pinnacle|1641778770|DC_OVER25|MATCH|None|DC_1X_OVER25",
@@ -4636,10 +4730,24 @@
   "cote_juste": 2.16,
   "ev": 0.088,
   "mise": 7.77,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -7.77,
   "detecte_le": "2026-12-12T16:00:22+00:00",
-  "note": "Dixon-Coles (λ=1.97/1.09, ρ=-0.062, mae=0.0015)"
+  "note": "Dixon-Coles (λ=1.97/1.09, ρ=-0.062, mae=0.0015)",
+  "resultat": {
+   "source": "LiveScore",
+   "url": "https://www.livescore.com/en/football/hungary/nb-i/gyori-eto-vs-kisvarda-fc/1809617/",
+   "api": "https://prod-public-api.livescore.com/v1/api/app/date/soccer/20261212/0?locale=en",
+   "competition": "Hungary · NB I",
+   "evenement": "Gyori ETO – Kisvarda FC",
+   "debut_source": "2026-12-12T16:00:00+00:00",
+   "statut_source": "FT",
+   "inverse": false,
+   "score": "2-0",
+   "detail": "Mi-temps 1-0",
+   "verifie_le": "2026-12-12T17:56:18+00:00"
+  },
+  "regle_le": "2026-12-12T17:56:18+00:00"
  },
  {
   "id": "mutualise_fdj|wina|7004300|2112212",
@@ -17238,11 +17346,25 @@
   "cote_juste": 1.507,
   "ev": 0.1415,
   "mise": 24.57,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "gagne",
+  "profit": 17.69,
   "detecte_le": "2026-12-12T09:25:52+00:00",
   "note": "Steam Pinnacle 1.71->1.44 (-15.9%, +11.2 pts en 27 min) | T-2.6h vs Betclic 1.72",
-  "cote_cloture": 2.062
+  "cote_cloture": 2.062,
+  "resultat": {
+   "source": "LiveScore",
+   "url": "https://www.livescore.com/en/hockey/finland/liiga/kiekko-espoo-vs-lukko/1789724/",
+   "api": "https://prod-public-api.livescore.com/v1/api/app/date/hockey/20261212/0?locale=en",
+   "competition": "Finland · Liiga",
+   "evenement": "Kiekko-Espoo – Lukko",
+   "debut_source": "2026-12-12T15:00:00+00:00",
+   "statut_source": "AP",
+   "inverse": false,
+   "score": "3-4",
+   "detail": "Temps réglementaire 3-3 · après tirs au but",
+   "verifie_le": "2026-12-12T17:56:18+00:00"
+  },
+  "regle_le": "2026-12-12T17:56:18+00:00"
  },
  {
   "id": "mutualise_fdj|wina|12000418|N1122N12211N",
