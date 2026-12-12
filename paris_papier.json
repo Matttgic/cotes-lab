@@ -2975,8 +2975,8 @@
   "cote_juste": 2.122,
   "ev": 0.0745,
   "mise": 7.28,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "gagne",
+  "profit": 9.32,
   "detecte_le": "2026-12-12T17:14:33+00:00",
   "note": "Steam Pinnacle 2.16->2.01 (-6.9%, +4.0 pts en 28 min) | T-0.3h vs PMU 2.28",
   "comparaison_books": [
@@ -2996,7 +2996,21 @@
     "ev": -0.1658
    }
   ],
-  "cote_cloture": 2.1219
+  "cote_cloture": 2.1219,
+  "resultat": {
+   "source": "LiveScore",
+   "url": "https://www.livescore.com/en/football/bosnia/premier-league/zrinjski-mostar-vs-sloga-doboj/1885534/",
+   "api": "https://prod-public-api.livescore.com/v1/api/app/date/soccer/20261212/0?locale=en",
+   "competition": "Bosnia and Herzegovina · Premier League",
+   "evenement": "Zrinjski Mostar – Sloga Doboj",
+   "debut_source": "2026-12-12T17:30:00+00:00",
+   "statut_source": "FT",
+   "inverse": false,
+   "score": "2-0",
+   "detail": "Mi-temps 0-0",
+   "verifie_le": "2026-12-12T19:24:34+00:00"
+  },
+  "regle_le": "2026-12-12T19:24:34+00:00"
  },
  {
   "id": "mutualise_pmu_turf|12122026|R1C9|6|SG",

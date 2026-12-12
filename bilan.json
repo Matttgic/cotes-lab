@@ -1,11 +1,11 @@
 {
  "global": {
   "nb_paris": 1552,
-  "nb_regles": 1266,
-  "nb_en_cours": 286,
-  "mises_totales": 5046.98,
-  "gain_net": -454.48,
-  "roi": -0.09
+  "nb_regles": 1267,
+  "nb_en_cours": 285,
+  "mises_totales": 5054.26,
+  "gain_net": -445.16,
+  "roi": -0.0881
  },
  "strategies": [
   {
@@ -6512,19 +6512,19 @@
    "description": "Détection des chutes nettes de cotes Pinnacle (-7 %+) dans les 6 h avant coup d'envoi avant réalignement des 5 bookmakers FR.",
    "limitation_anj": "Moyenne à élevée",
    "nb_paris": 2,
-   "nb_regles": 1,
-   "nb_decides": 1,
-   "nb_en_cours": 1,
-   "mises_totales": 24.57,
-   "gain_net": 17.69,
-   "bankroll_actuelle": 1017.69,
-   "roi": 0.72,
+   "nb_regles": 2,
+   "nb_decides": 2,
+   "nb_en_cours": 0,
+   "mises_totales": 31.85,
+   "gain_net": 27.01,
+   "bankroll_actuelle": 1027.01,
+   "roi": 0.848,
    "ev_moyenne": 0.108,
-   "gagnes_reels": 1,
-   "gagnes_attendus": 0.66,
-   "brier_score": 0.1131,
-   "z_score": 0.85,
-   "p_value": 0.3962,
+   "gagnes_reels": 2,
+   "gagnes_attendus": 1.13,
+   "brier_score": 0.1963,
+   "z_score": 1.2,
+   "p_value": 0.2282,
    "clv_moyenne": -0.0457,
    "nb_clv": 2,
    "statut": "En collecte",
@@ -6538,6 +6538,11 @@
      "t": "2026-12-12T17:56",
      "bankroll": 1017.69,
      "profit_cumule": 17.69
+    },
+    {
+     "t": "2026-12-12T19:24",
+     "bankroll": 1027.01,
+     "profit_cumule": 27.01
     }
    ]
   },
