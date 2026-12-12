@@ -1,11 +1,11 @@
 {
  "global": {
-  "nb_paris": 1521,
-  "nb_regles": 1234,
-  "nb_en_cours": 287,
-  "mises_totales": 4820.64,
-  "gain_net": -417.89,
-  "roi": -0.0867
+  "nb_paris": 1522,
+  "nb_regles": 1237,
+  "nb_en_cours": 285,
+  "mises_totales": 4864.05,
+  "gain_net": -396.28,
+  "roi": -0.0815
  },
  "strategies": [
   {
@@ -14,15 +14,15 @@
    "categorie": "Mutualisé",
    "description": "Grilles FDJ Loto Foot et Winamax (7/9/12) ciblées sur pactoles, reports et ratios contrariens Pinnacle vs public.",
    "limitation_anj": "Nulle (jeu mutualisé)",
-   "nb_paris": 1056,
+   "nb_paris": 1057,
    "nb_regles": 792,
    "nb_decides": 792,
-   "nb_en_cours": 264,
+   "nb_en_cours": 265,
    "mises_totales": 792.0,
    "gain_net": -321.59,
    "bankroll_actuelle": 678.41,
    "roi": -0.406,
-   "ev_moyenne": 5.5789,
+   "ev_moyenne": 5.574,
    "gagnes_reels": 2,
    "gagnes_attendus": 0.23,
    "brier_score": 0.0025,
@@ -4882,21 +4882,21 @@
    "description": "Croisement Betfair Exchange PLACE + modèle Harville sur le Simple Placé PMU (zéro limitation, variance réduite).",
    "limitation_anj": "Nulle (jeu mutualisé)",
    "nb_paris": 118,
-   "nb_regles": 116,
-   "nb_decides": 116,
-   "nb_en_cours": 2,
-   "mises_totales": 819.97,
-   "gain_net": -79.86,
-   "bankroll_actuelle": 920.14,
-   "roi": -0.0974,
+   "nb_regles": 117,
+   "nb_decides": 117,
+   "nb_en_cours": 1,
+   "mises_totales": 826.02,
+   "gain_net": -71.39,
+   "bankroll_actuelle": 928.61,
+   "roi": -0.0864,
    "ev_moyenne": 0.1515,
-   "gagnes_reels": 51,
-   "gagnes_attendus": 59.24,
-   "brier_score": 0.2658,
-   "z_score": -0.82,
-   "p_value": 0.4111,
-   "clv_moyenne": 0.079,
-   "nb_clv": 51,
+   "gagnes_reels": 52,
+   "gagnes_attendus": 59.82,
+   "brier_score": 0.265,
+   "z_score": -0.73,
+   "p_value": 0.4632,
+   "clv_moyenne": 0.0727,
+   "nb_clv": 52,
    "statut": "Neutre",
    "courbe": [
     {
@@ -5483,6 +5483,11 @@
      "t": "2026-12-12T16:37",
      "bankroll": 920.14,
      "profit_cumule": -79.86
+    },
+    {
+     "t": "2026-12-12T16:56",
+     "bankroll": 928.61,
+     "profit_cumule": -71.39
     }
    ]
   },
@@ -5961,19 +5966,19 @@
    "description": "Détection strictement pendant les pauses de jeu (mi-temps, inter-tiers, sets) sur PMU, OlyBet et Vbet vs Pinnacle Live.",
    "limitation_anj": "Moyenne",
    "nb_paris": 78,
-   "nb_regles": 74,
-   "nb_decides": 74,
-   "nb_en_cours": 4,
-   "mises_totales": 956.74,
-   "gain_net": 9.99,
-   "bankroll_actuelle": 1009.99,
-   "roi": 0.0104,
+   "nb_regles": 76,
+   "nb_decides": 76,
+   "nb_en_cours": 2,
+   "mises_totales": 994.1,
+   "gain_net": 23.13,
+   "bankroll_actuelle": 1023.13,
+   "roi": 0.0233,
    "ev_moyenne": 0.1395,
-   "gagnes_reels": 30,
-   "gagnes_attendus": 35.76,
-   "brier_score": 0.2142,
-   "z_score": 0.08,
-   "p_value": 0.9398,
+   "gagnes_reels": 31,
+   "gagnes_attendus": 36.97,
+   "brier_score": 0.212,
+   "z_score": 0.17,
+   "p_value": 0.8639,
    "clv_moyenne": null,
    "nb_clv": 0,
    "statut": "Neutre",
@@ -6352,6 +6357,16 @@
      "t": "2026-12-12T16:28",
      "bankroll": 1009.99,
      "profit_cumule": 9.99
+    },
+    {
+     "t": "2026-12-12T16:56",
+     "bankroll": 1030.43,
+     "profit_cumule": 30.43
+    },
+    {
+     "t": "2026-12-12T16:56",
+     "bankroll": 1023.13,
+     "profit_cumule": 23.13
     }
    ]
   },
