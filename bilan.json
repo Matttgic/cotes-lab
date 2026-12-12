@@ -1,11 +1,11 @@
 {
  "global": {
   "nb_paris": 1449,
-  "nb_regles": 1209,
-  "nb_en_cours": 240,
-  "mises_totales": 4622.83,
-  "gain_net": -483.7,
-  "roi": -0.1046
+  "nb_regles": 1210,
+  "nb_en_cours": 239,
+  "mises_totales": 4628.71,
+  "gain_net": -489.58,
+  "roi": -0.1058
  },
  "strategies": [
   {
@@ -4837,19 +4837,19 @@
    "description": "Croisement Betfair Exchange PLACE + modèle Harville sur le Simple Placé PMU (zéro limitation, variance réduite).",
    "limitation_anj": "Nulle (jeu mutualisé)",
    "nb_paris": 109,
-   "nb_regles": 108,
-   "nb_decides": 108,
-   "nb_en_cours": 1,
-   "mises_totales": 769.4,
-   "gain_net": -117.44,
-   "bankroll_actuelle": 882.56,
-   "roi": -0.1526,
+   "nb_regles": 109,
+   "nb_decides": 109,
+   "nb_en_cours": 0,
+   "mises_totales": 775.28,
+   "gain_net": -123.32,
+   "bankroll_actuelle": 876.68,
+   "roi": -0.1591,
    "ev_moyenne": 0.1573,
    "gagnes_reels": 45,
-   "gagnes_attendus": 54.77,
-   "brier_score": 0.2705,
-   "z_score": -1.23,
-   "p_value": 0.2196,
+   "gagnes_attendus": 55.31,
+   "brier_score": 0.2707,
+   "z_score": -1.29,
+   "p_value": 0.1983,
    "clv_moyenne": 0.1035,
    "nb_clv": 45,
    "statut": "Neutre",
@@ -5398,6 +5398,11 @@
      "t": "2026-12-12T12:54",
      "bankroll": 882.56,
      "profit_cumule": -117.44
+    },
+    {
+     "t": "2026-12-12T13:46",
+     "bankroll": 876.68,
+     "profit_cumule": -123.32
     }
    ]
   },
