@@ -667,10 +667,20 @@
   "cote_juste": 4.06,
   "ev": 0.1332,
   "mise": 3.61,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -3.61,
   "detecte_le": "2026-12-12T16:14:20+00:00",
-  "note": "Chute R5 8.4->4.6 (x1.83) | GrossePrise=False | T-1m | Harville Placé=50.9%"
+  "note": "Chute R5 8.4->4.6 (x1.83) | GrossePrise=False | T-1m | Harville Placé=50.9%",
+  "resultat": {
+   "source": "PMU (rapports définitifs)",
+   "url": "https://www.pmu.fr/turf/12122026/R5/C1/",
+   "api": "https://online.turfinfo.api.pmu.fr/rest/client/61/programme/12122026/R5/C1/rapports-definitifs?specialisation=INTERNET",
+   "evenement": "R5C1 CAGNES/MER (FRA)",
+   "score": "n°6 OSHIMO 2e",
+   "detail": "Arrivée officielle : 1-6-2-3 · Rapports Simple Gagnant (pour 1 €) : n°1 : 5,00 €",
+   "verifie_le": "2026-12-12T16:33:01+00:00"
+  },
+  "regle_le": "2026-12-12T16:33:01+00:00"
  },
  {
   "id": "mutualise_fdj|wina|7004300|1222212",
@@ -1539,10 +1549,21 @@
   "cote_juste": 1.77,
   "ev": 0.0618,
   "mise": 5.08,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "gagne",
+  "profit": 3.56,
   "detecte_le": "2026-12-12T16:09:49+00:00",
-  "note": "Chute Simple Placé R5 WIN 8.4->5.7 (x1.47) | Placé est ~1.88 | T-6m | Harville PMU=44.6%"
+  "note": "Chute Simple Placé R5 WIN 8.4->5.7 (x1.47) | Placé est ~1.88 | T-6m | Harville PMU=44.6%",
+  "cote_cloture": 1.7,
+  "resultat": {
+   "source": "PMU (rapports définitifs)",
+   "url": "https://www.pmu.fr/turf/12122026/R5/C1/",
+   "api": "https://online.turfinfo.api.pmu.fr/rest/client/61/programme/12122026/R5/C1/rapports-definitifs?specialisation=INTERNET",
+   "evenement": "R5C1 CAGNES/MER (FRA)",
+   "score": "n°6 OSHIMO 2e",
+   "detail": "Arrivée officielle : 1-6-2-3 · Rapports Simple Placé (pour 1 €) : n°6 : 1,70 €, n°1 : 2,10 €, n°2 : 7,40 €",
+   "verifie_le": "2026-12-12T16:33:01+00:00"
+  },
+  "regle_le": "2026-12-12T16:33:01+00:00"
  },
  {
   "id": "mutualise_fdj|Loto Foot 12|109|111112N12122",
