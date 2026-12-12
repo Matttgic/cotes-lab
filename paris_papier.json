@@ -1,5 +1,273 @@
 [
  {
+  "id": "live_pauses|pinnacle|1641404072|1ère mi-temps|RESULTAT_1N2|None|DOM",
+  "strategie": "live_pauses",
+  "type_pari": "simple",
+  "sport": "football",
+  "ligue": "Bundesliga",
+  "match_nom": "1. FC Köln - RB Leipzig",
+  "domicile": "1. FC Köln",
+  "exterieur": "RB Leipzig",
+  "debut": "2026-12-12T14:30:00+00:00",
+  "bookmaker": "PMU",
+  "marche": "RESULTAT_1N2",
+  "periode": "MATCH",
+  "ligne": null,
+  "issue": "DOM",
+  "selection": "[PAUSE: 1ère mi-temps] RESULTAT_1N2 DOM ()",
+  "cote": 1.3,
+  "proba_juste": 0.8697,
+  "cote_juste": 1.15,
+  "ev": 0.1306,
+  "mise": 30.06,
+  "statut": "en_cours",
+  "profit": null,
+  "detecte_le": "2026-12-12T15:23:26+00:00",
+  "note": "Pause=1ère mi-temps | Score=3-1 | vs Pinnacle Live"
+ },
+ {
+  "id": "live_pauses|pinnacle|1641404068|1ère mi-temps|TOTAL|6.5|PLUS",
+  "strategie": "live_pauses",
+  "type_pari": "simple",
+  "sport": "football",
+  "ligue": "Bundesliga",
+  "match_nom": "Borussia Dortmund - FC Augsburg",
+  "domicile": "Borussia Dortmund",
+  "exterieur": "FC Augsburg",
+  "debut": "2026-12-12T14:30:00+00:00",
+  "bookmaker": "PMU",
+  "marche": "TOTAL",
+  "periode": "MATCH",
+  "ligne": 6.5,
+  "issue": "PLUS",
+  "selection": "[PAUSE: 1ère mi-temps] TOTAL PLUS (6.5)",
+  "cote": 2.8,
+  "proba_juste": 0.38191,
+  "cote_juste": 2.618,
+  "ev": 0.0693,
+  "mise": 4.82,
+  "statut": "en_cours",
+  "profit": null,
+  "detecte_le": "2026-12-12T15:23:26+00:00",
+  "note": "Pause=1ère mi-temps | Score=4-0 | vs Pinnacle Live"
+ },
+ {
+  "id": "live_pauses|pinnacle|1641408456|1ère mi-temps|TOTAL|3.5|PLUS",
+  "strategie": "live_pauses",
+  "type_pari": "simple",
+  "sport": "football",
+  "ligue": "Bundesliga",
+  "match_nom": "VfB Stuttgart - 1. FC Union Berlin",
+  "domicile": "VfB Stuttgart",
+  "exterieur": "1. FC Union Berlin",
+  "debut": "2026-12-12T14:30:00+00:00",
+  "bookmaker": "PMU",
+  "marche": "TOTAL",
+  "periode": "MATCH",
+  "ligne": 3.5,
+  "issue": "PLUS",
+  "selection": "[PAUSE: 1ère mi-temps] TOTAL PLUS (3.5)",
+  "cote": 2.75,
+  "proba_juste": 0.40071,
+  "cote_juste": 2.496,
+  "ev": 0.102,
+  "mise": 7.3,
+  "statut": "en_cours",
+  "profit": null,
+  "detecte_le": "2026-12-12T15:23:26+00:00",
+  "note": "Pause=1ère mi-temps | Score=1-0 | vs Pinnacle Live"
+ },
+ {
+  "id": "mutualise_fdj|wina|7004300|2122212",
+  "strategie": "mutualise_fdj",
+  "type_pari": "grille_winamax",
+  "operateur": "Winamax",
+  "sport": "football",
+  "ligue": "Winamax Grille 7",
+  "match_nom": "Winamax Grille 7 n°4300 (7 matchs)",
+  "domicile": "Winamax Grille 7",
+  "exterieur": "n°4300",
+  "debut": "2026-12-12T16:15:00+00:00",
+  "bookmaker": "Winamax Grilles",
+  "marche": "GRILLE_1N2",
+  "periode": "GRILLE",
+  "ligne": 7.0,
+  "issue": "2122212",
+  "selection": "Grille #2 : 2-1-2-2-2-1-2",
+  "produit": "Grille 7",
+  "grid_number": 4300,
+  "pool_id": 7004300,
+  "pronos": [
+   "2",
+   "1",
+   "2",
+   "2",
+   "2",
+   "1",
+   "2"
+  ],
+  "nb_matchs": 7,
+  "nb_pin": 7,
+  "pactole_eur": 5000.0,
+  "mises_nettes_eur": 5742.75,
+  "report_eur": 0.0,
+  "nb_grilles_pub": 33,
+  "source_tendance": "33 grilles collectives Winamax",
+  "ratio_pq": 9.15,
+  "heures_restantes": 0.9,
+  "events_detail": [
+   {
+    "num": 1,
+    "domicile": "Paris SG",
+    "exterieur": "Paris FC",
+    "debut": "2026-12-12T16:15:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.6344,
+     "2": 0.167,
+     "N": 0.1986
+    },
+    "q_pub": {
+     "1": 0.6967,
+     "N": 0.2059,
+     "2": 0.0974
+    },
+    "choix": "2",
+    "ratio_choix": 1.71
+   },
+   {
+    "num": 2,
+    "domicile": "Manchester City",
+    "exterieur": "Chelsea",
+    "debut": "2026-12-12T17:30:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.582,
+     "2": 0.196,
+     "N": 0.222
+    },
+    "q_pub": {
+     "1": 0.5695,
+     "N": 0.2806,
+     "2": 0.1499
+    },
+    "choix": "1",
+    "ratio_choix": 1.02
+   },
+   {
+    "num": 3,
+    "domicile": "Metz",
+    "exterieur": "Reims",
+    "debut": "2026-12-12T19:00:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.3585,
+     "2": 0.3572,
+     "N": 0.2843
+    },
+    "q_pub": {
+     "1": 0.3684,
+     "N": 0.3019,
+     "2": 0.3298
+    },
+    "choix": "2",
+    "ratio_choix": 1.08
+   },
+   {
+    "num": 4,
+    "domicile": "Angers",
+    "exterieur": "Strasbourg",
+    "debut": "2026-12-12T19:45:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.2383,
+     "2": 0.4987,
+     "N": 0.2629
+    },
+    "q_pub": {
+     "1": 0.2145,
+     "N": 0.3331,
+     "2": 0.4524
+    },
+    "choix": "2",
+    "ratio_choix": 1.1
+   },
+   {
+    "num": 5,
+    "domicile": "Brest",
+    "exterieur": "Troyes",
+    "debut": "2026-12-12T19:45:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.5386,
+     "2": 0.2182,
+     "N": 0.2432
+    },
+    "q_pub": {
+     "1": 0.7231,
+     "N": 0.2171,
+     "2": 0.0599
+    },
+    "choix": "2",
+    "ratio_choix": 3.64
+   },
+   {
+    "num": 6,
+    "domicile": "Le Havre",
+    "exterieur": "Le Mans",
+    "debut": "2026-12-12T19:45:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.3487,
+     "2": 0.3619,
+     "N": 0.2894
+    },
+    "q_pub": {
+     "1": 0.3457,
+     "N": 0.2893,
+     "2": 0.365
+    },
+    "choix": "1",
+    "ratio_choix": 1.01
+   },
+   {
+    "num": 7,
+    "domicile": "Nice",
+    "exterieur": "Lens",
+    "debut": "2026-12-12T19:45:00+00:00",
+    "handicap": 0,
+    "pin_trouve": true,
+    "p_pin": {
+     "1": 0.414,
+     "2": 0.322,
+     "N": 0.264
+    },
+    "q_pub": {
+     "1": 0.3716,
+     "N": 0.3577,
+     "2": 0.2706
+    },
+    "choix": "2",
+    "ratio_choix": 1.19
+   }
+  ],
+  "cote": 6162.19,
+  "proba_juste": 0.0004243,
+  "cote_juste": 2356.82,
+  "ev": 1.6146,
+  "mise": 1.0,
+  "statut": "en_cours",
+  "profit": null,
+  "detecte_le": "2026-12-12T15:23:24+00:00",
+  "note": "P/Q=9.15x | Pin=7/7 | 33 grilles pub. | Garanti=5,000€ | H-0.9h"
+ },
+ {
   "id": "mutualise_fdj|wina|7004300|21222N2",
   "strategie": "mutualise_fdj",
   "type_pari": "grille_winamax",
@@ -222,10 +490,21 @@
   "cote_juste": 1.51,
   "ev": 0.0699,
   "mise": 8.0,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "gagne",
+  "profit": 6.4,
   "detecte_le": "2026-12-12T15:04:29+00:00",
-  "note": "Chute Simple Placé R4 WIN 5.8->3.9 (x1.49) | Placé est ~1.62 | T-3m | Harville PMU=51.9%"
+  "note": "Chute Simple Placé R4 WIN 5.8->3.9 (x1.49) | Placé est ~1.62 | T-3m | Harville PMU=51.9%",
+  "cote_cloture": 1.8,
+  "resultat": {
+   "source": "PMU (rapports définitifs)",
+   "url": "https://www.pmu.fr/turf/12122026/R4/C2/",
+   "api": "https://online.turfinfo.api.pmu.fr/rest/client/61/programme/12122026/R4/C2/rapports-definitifs?specialisation=INTERNET",
+   "evenement": "R4C2 DEAUVILLE (FRA)",
+   "score": "n°2 ARKENSTONE 1er",
+   "detail": "Arrivée officielle : 2-8-5-4-13 · Rapports Simple Placé (pour 1 €) : n°2 : 1,80 €, n°5 : 1,80 €, n°8 : 2,40 €",
+   "verifie_le": "2026-12-12T15:23:27+00:00"
+  },
+  "regle_le": "2026-12-12T15:23:27+00:00"
  },
  {
   "id": "mutualise_pmu_turf|12122026|R4C2|2|SG",
@@ -258,12 +537,23 @@
   "cote_juste": 3.82,
   "ev": 0.3072,
   "mise": 7.19,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "gagne",
+  "profit": 20.13,
   "detecte_le": "2026-12-12T15:00:12+00:00",
   "note": "Betfair Exchange 3.82 (liq 590 €) vs PMU 5.0 | Harville Placé=42.9%",
   "betfair_cote": 3.82,
-  "betfair_matched": 590.0
+  "betfair_matched": 590.0,
+  "cote_cloture": 3.8,
+  "resultat": {
+   "source": "PMU (rapports définitifs)",
+   "url": "https://www.pmu.fr/turf/12122026/R4/C2/",
+   "api": "https://online.turfinfo.api.pmu.fr/rest/client/61/programme/12122026/R4/C2/rapports-definitifs?specialisation=INTERNET",
+   "evenement": "R4C2 DEAUVILLE (FRA)",
+   "score": "n°2 ARKENSTONE 1er",
+   "detail": "Arrivée officielle : 2-8-5-4-13 · Rapports Simple Gagnant (pour 1 €) : n°2 : 3,80 €",
+   "verifie_le": "2026-12-12T15:23:27+00:00"
+  },
+  "regle_le": "2026-12-12T15:23:27+00:00"
  },
  {
   "id": "mutualise_fdj|Loto Foot 7|155|211NN1N",
