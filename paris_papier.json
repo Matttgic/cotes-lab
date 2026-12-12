@@ -7436,8 +7436,8 @@
   "cote_juste": 2.082,
   "ev": 0.0569,
   "mise": 4.7,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "gagne",
+  "profit": 5.64,
   "detecte_le": "2026-12-12T05:28:16+00:00",
   "note": "Cote Winamax (1N2 · EP +2 inclus)=2.20 | P(victoire)=46.0% -> P(EP+2)=48.0% (+2.00 pts gratuits)",
   "comparaison_books": [
@@ -7451,7 +7451,21 @@
     "cote": 2.15,
     "ev": 0.0328
    }
-  ]
+  ],
+  "resultat": {
+   "source": "ESPN",
+   "url": "https://www.espn.com/soccer/match/_/gameId/401892125/brisbane-roar-fc-central-coast-mariners-fc",
+   "api": "https://site.api.espn.com/apis/site/v2/sports/soccer/all/scoreboard?dates=20261212",
+   "competition": null,
+   "evenement": "Central Coast Mariners FC – Brisbane Roar FC",
+   "debut_source": "2026-12-12T06:00Z",
+   "statut_source": "STATUS_FULL_TIME",
+   "inverse": false,
+   "score": "0-1",
+   "detail": null,
+   "verifie_le": "2026-12-12T07:56:48+00:00"
+  },
+  "regle_le": "2026-12-12T07:56:48+00:00"
  },
  {
   "id": "mutualise_fdj|Loto Foot 8|173|N2211222",
