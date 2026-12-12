@@ -3568,10 +3568,24 @@
   "cote_juste": 2.618,
   "ev": 0.0693,
   "mise": 4.82,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -4.82,
   "detecte_le": "2026-12-12T15:23:26+00:00",
-  "note": "Pause=1ère mi-temps | Score=4-0 | vs Pinnacle Live"
+  "note": "Pause=1ère mi-temps | Score=4-0 | vs Pinnacle Live",
+  "resultat": {
+   "source": "ESPN",
+   "url": "https://www.espn.com/soccer/match/_/gameId/401884709/fc-augsburg-borussia-dortmund",
+   "api": "https://site.api.espn.com/apis/site/v2/sports/soccer/all/scoreboard?dates=20261212",
+   "competition": null,
+   "evenement": "Borussia Dortmund – FC Augsburg",
+   "debut_source": "2026-12-12T14:30Z",
+   "statut_source": "STATUS_FULL_TIME",
+   "inverse": false,
+   "score": "4-2",
+   "detail": null,
+   "verifie_le": "2026-12-12T16:28:20+00:00"
+  },
+  "regle_le": "2026-12-12T16:28:20+00:00"
  },
  {
   "id": "live_pauses|pinnacle|1641408456|1ère mi-temps|TOTAL|3.5|PLUS",
@@ -3594,10 +3608,24 @@
   "cote_juste": 2.496,
   "ev": 0.102,
   "mise": 7.3,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -7.3,
   "detecte_le": "2026-12-12T15:23:26+00:00",
-  "note": "Pause=1ère mi-temps | Score=1-0 | vs Pinnacle Live"
+  "note": "Pause=1ère mi-temps | Score=1-0 | vs Pinnacle Live",
+  "resultat": {
+   "source": "ESPN",
+   "url": "https://www.espn.com/soccer/match/_/gameId/401884708/1-fc-union-berlin-vfb-stuttgart",
+   "api": "https://site.api.espn.com/apis/site/v2/sports/soccer/all/scoreboard?dates=20261212",
+   "competition": null,
+   "evenement": "VfB Stuttgart – 1. FC Union Berlin",
+   "debut_source": "2026-12-12T14:30Z",
+   "statut_source": "STATUS_FULL_TIME",
+   "inverse": false,
+   "score": "2-1",
+   "detail": null,
+   "verifie_le": "2026-12-12T16:28:20+00:00"
+  },
+  "regle_le": "2026-12-12T16:28:20+00:00"
  },
  {
   "id": "mutualise_fdj|wina|7004300|2122212",
