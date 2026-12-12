@@ -1,11 +1,11 @@
 {
  "global": {
-  "nb_paris": 1549,
-  "nb_regles": 1257,
+  "nb_paris": 1551,
+  "nb_regles": 1259,
   "nb_en_cours": 292,
-  "mises_totales": 4994.63,
-  "gain_net": -449.18,
-  "roi": -0.0899
+  "mises_totales": 5010.05,
+  "gain_net": -434.08,
+  "roi": -0.0866
  },
  "strategies": [
   {
@@ -4005,22 +4005,22 @@
    "categorie": "Mutualisé",
    "description": "Surcotes Betfair Exchange WIN (toutes réunions, ≥ 250 €) et chutes tardives R1–R5 (≤ 15 min avant départ).",
    "limitation_anj": "Nulle (jeu mutualisé)",
-   "nb_paris": 182,
-   "nb_regles": 178,
-   "nb_decides": 178,
-   "nb_en_cours": 4,
-   "mises_totales": 1183.11,
-   "gain_net": -38.07,
-   "bankroll_actuelle": 961.93,
-   "roi": -0.0322,
-   "ev_moyenne": 0.2639,
-   "gagnes_reels": 47,
-   "gagnes_attendus": 54.41,
-   "brier_score": 0.194,
-   "z_score": -0.21,
-   "p_value": 0.836,
-   "clv_moyenne": 0.0594,
-   "nb_clv": 47,
+   "nb_paris": 183,
+   "nb_regles": 180,
+   "nb_decides": 180,
+   "nb_en_cours": 3,
+   "mises_totales": 1198.53,
+   "gain_net": -22.97,
+   "bankroll_actuelle": 977.03,
+   "roi": -0.0192,
+   "ev_moyenne": 0.2634,
+   "gagnes_reels": 48,
+   "gagnes_attendus": 55.27,
+   "brier_score": 0.195,
+   "z_score": -0.12,
+   "p_value": 0.9009,
+   "clv_moyenne": 0.0546,
+   "nb_clv": 48,
    "statut": "Neutre",
    "courbe": [
     {
@@ -4917,6 +4917,16 @@
      "t": "2026-12-12T18:33",
      "bankroll": 961.93,
      "profit_cumule": -38.07
+    },
+    {
+     "t": "2026-12-12T18:47",
+     "bankroll": 983.73,
+     "profit_cumule": -16.27
+    },
+    {
+     "t": "2026-12-12T18:47",
+     "bankroll": 977.03,
+     "profit_cumule": -22.97
     }
    ]
   },
@@ -4926,15 +4936,15 @@
    "categorie": "Mutualisé",
    "description": "Croisement Betfair Exchange PLACE + modèle Harville sur le Simple Placé PMU (zéro limitation, variance réduite).",
    "limitation_anj": "Nulle (jeu mutualisé)",
-   "nb_paris": 121,
+   "nb_paris": 122,
    "nb_regles": 119,
    "nb_decides": 119,
-   "nb_en_cours": 2,
+   "nb_en_cours": 3,
    "mises_totales": 836.05,
    "gain_net": -81.42,
    "bankroll_actuelle": 918.58,
    "roi": -0.0974,
-   "ev_moyenne": 0.1497,
+   "ev_moyenne": 0.1491,
    "gagnes_reels": 52,
    "gagnes_attendus": 60.77,
    "brier_score": 0.2644,
