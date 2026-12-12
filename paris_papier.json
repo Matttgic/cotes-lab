@@ -347,10 +347,20 @@
   "cote_juste": 2.29,
   "ev": 0.1815,
   "mise": 10.42,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -10.42,
   "detecte_le": "2026-12-12T17:14:33+00:00",
-  "note": "Chute R5 5.5->2.7 (x2.04) | GrossePrise=False | T-1m | Harville Placé=73.1%"
+  "note": "Chute R5 5.5->2.7 (x2.04) | GrossePrise=False | T-1m | Harville Placé=73.1%",
+  "resultat": {
+   "source": "PMU (rapports définitifs)",
+   "url": "https://www.pmu.fr/turf/12122026/R5/C3/",
+   "api": "https://online.turfinfo.api.pmu.fr/rest/client/61/programme/12122026/R5/C3/rapports-definitifs?specialisation=INTERNET",
+   "evenement": "R5C3 CAGNES/MER (FRA)",
+   "detail": "Arrivée officielle : 6-7-10-8-14 · Rapports Simple Gagnant (pour 1 €) : n°6 : 3,70 €",
+   "score": "n°12 NOUMIA D'EM non classé",
+   "verifie_le": "2026-12-12T17:47:08+00:00"
+  },
+  "regle_le": "2026-12-12T17:47:08+00:00"
  },
  {
   "id": "mutualise_pmu_turf|12122026|R4C6|1|SG",
