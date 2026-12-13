@@ -2094,10 +2094,24 @@
   "cote_juste": 1.424,
   "ev": 0.2425,
   "mise": 30.46,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -30.46,
   "detecte_le": "2026-12-13T05:54:46+00:00",
-  "note": "Pause=1ère mi-temps | Score=0-1 | vs Pinnacle Live"
+  "note": "Pause=1ère mi-temps | Score=0-1 | vs Pinnacle Live",
+  "resultat": {
+   "source": "LiveScore",
+   "url": "https://www.livescore.com/en/football/japan/j-league/sanfrecce-hiroshima-vs-kashima-antlers/1795885/",
+   "api": "https://prod-public-api.livescore.com/v1/api/app/date/soccer/20261213/0?locale=en",
+   "competition": "Japan · J1 League",
+   "evenement": "Sanfrecce Hiroshima – Kashima Antlers",
+   "debut_source": "2026-12-13T05:00:00+00:00",
+   "statut_source": "FT",
+   "inverse": false,
+   "score": "3-1",
+   "detail": "Mi-temps 0-1",
+   "verifie_le": "2026-12-13T07:04:19+00:00"
+  },
+  "regle_le": "2026-12-13T07:04:19+00:00"
  },
  {
   "id": "mutualise_fdj|Loto Foot 8|174|N122122N",
