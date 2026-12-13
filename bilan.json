@@ -1,11 +1,11 @@
 {
  "global": {
-  "nb_paris": 1872,
-  "nb_regles": 1540,
-  "nb_en_cours": 332,
-  "mises_totales": 6649.93,
-  "gain_net": -331.77,
-  "roi": -0.0499
+  "nb_paris": 1877,
+  "nb_regles": 1542,
+  "nb_en_cours": 335,
+  "mises_totales": 6700.38,
+  "gain_net": -290.37,
+  "roi": -0.0433
  },
  "strategies": [
   {
@@ -14,15 +14,15 @@
    "categorie": "Mutualisé",
    "description": "Grilles FDJ Loto Foot et Winamax (7/9/12) ciblées sur pactoles, reports et ratios contrariens Pinnacle vs public.",
    "limitation_anj": "Nulle (jeu mutualisé)",
-   "nb_paris": 1243,
+   "nb_paris": 1244,
    "nb_regles": 934,
    "nb_decides": 934,
-   "nb_en_cours": 309,
+   "nb_en_cours": 310,
    "mises_totales": 934.0,
    "gain_net": -316.99,
    "bankroll_actuelle": 683.01,
    "roi": -0.3394,
-   "ev_moyenne": 5.175,
+   "ev_moyenne": 5.1712,
    "gagnes_reels": 3,
    "gagnes_attendus": 0.28,
    "brier_score": 0.0032,
@@ -7130,20 +7130,20 @@
    "categorie": "Live",
    "description": "Détection strictement pendant les pauses de jeu (mi-temps, inter-tiers, sets) sur PMU, OlyBet et Vbet vs Pinnacle Live.",
    "limitation_anj": "Moyenne",
-   "nb_paris": 140,
-   "nb_regles": 135,
-   "nb_decides": 135,
-   "nb_en_cours": 5,
-   "mises_totales": 1755.42,
-   "gain_net": 25.04,
-   "bankroll_actuelle": 1025.04,
-   "roi": 0.0143,
-   "ev_moyenne": 0.1424,
-   "gagnes_reels": 55,
-   "gagnes_attendus": 64.55,
-   "brier_score": 0.2201,
-   "z_score": 0.14,
-   "p_value": 0.8918,
+   "nb_paris": 144,
+   "nb_regles": 137,
+   "nb_decides": 137,
+   "nb_en_cours": 7,
+   "mises_totales": 1805.87,
+   "gain_net": 66.44,
+   "bankroll_actuelle": 1066.44,
+   "roi": 0.0368,
+   "ev_moyenne": 0.1431,
+   "gagnes_reels": 57,
+   "gagnes_attendus": 65.79,
+   "brier_score": 0.2191,
+   "z_score": 0.36,
+   "p_value": 0.7221,
    "clv_moyenne": null,
    "nb_clv": 0,
    "statut": "Neutre",
@@ -7827,6 +7827,16 @@
      "t": "2026-12-13T18:51",
      "bankroll": 1025.04,
      "profit_cumule": 25.04
+    },
+    {
+     "t": "2026-12-13T19:21",
+     "bankroll": 1046.77,
+     "profit_cumule": 46.77
+    },
+    {
+     "t": "2026-12-13T19:21",
+     "bankroll": 1066.44,
+     "profit_cumule": 66.44
     }
    ]
   },
