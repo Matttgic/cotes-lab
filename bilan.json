@@ -1,11 +1,11 @@
 {
  "global": {
   "nb_paris": 1759,
-  "nb_regles": 1429,
-  "nb_en_cours": 330,
-  "mises_totales": 5916.72,
-  "gain_net": -258.91,
-  "roi": -0.0438
+  "nb_regles": 1435,
+  "nb_en_cours": 324,
+  "mises_totales": 5966.93,
+  "gain_net": -235.23,
+  "roi": -0.0394
  },
  "strategies": [
   {
@@ -4486,21 +4486,21 @@
    "description": "Surcotes Betfair Exchange WIN (toutes réunions, ≥ 250 €) et chutes tardives R1–R5 (≤ 15 min avant départ).",
    "limitation_anj": "Nulle (jeu mutualisé)",
    "nb_paris": 198,
-   "nb_regles": 196,
-   "nb_decides": 196,
-   "nb_en_cours": 2,
-   "mises_totales": 1291.43,
-   "gain_net": -53.12,
-   "bankroll_actuelle": 946.88,
-   "roi": -0.0411,
+   "nb_regles": 198,
+   "nb_decides": 198,
+   "nb_en_cours": 0,
+   "mises_totales": 1296.38,
+   "gain_net": -42.23,
+   "bankroll_actuelle": 957.77,
+   "roi": -0.0326,
    "ev_moyenne": 0.2584,
-   "gagnes_reels": 52,
-   "gagnes_attendus": 60.37,
-   "brier_score": 0.1969,
-   "z_score": -0.28,
-   "p_value": 0.7787,
-   "clv_moyenne": 0.0617,
-   "nb_clv": 52,
+   "gagnes_reels": 53,
+   "gagnes_attendus": 60.73,
+   "brier_score": 0.198,
+   "z_score": -0.22,
+   "p_value": 0.8234,
+   "clv_moyenne": 0.057,
+   "nb_clv": 53,
    "statut": "Neutre",
    "courbe": [
     {
@@ -5487,6 +5487,16 @@
      "t": "2026-12-13T15:09",
      "bankroll": 946.88,
      "profit_cumule": -53.12
+    },
+    {
+     "t": "2026-12-13T15:23",
+     "bankroll": 960.08,
+     "profit_cumule": -39.92
+    },
+    {
+     "t": "2026-12-13T15:23",
+     "bankroll": 957.77,
+     "profit_cumule": -42.23
     }
    ]
   },
@@ -5497,21 +5507,21 @@
    "description": "Croisement Betfair Exchange PLACE + modèle Harville sur le Simple Placé PMU (zéro limitation, variance réduite).",
    "limitation_anj": "Nulle (jeu mutualisé)",
    "nb_paris": 130,
-   "nb_regles": 128,
-   "nb_decides": 128,
-   "nb_en_cours": 2,
-   "mises_totales": 895.68,
-   "gain_net": -100.3,
-   "bankroll_actuelle": 899.7,
-   "roi": -0.112,
+   "nb_regles": 130,
+   "nb_decides": 130,
+   "nb_en_cours": 0,
+   "mises_totales": 907.73,
+   "gain_net": -97.52,
+   "bankroll_actuelle": 902.48,
+   "roi": -0.1074,
    "ev_moyenne": 0.1462,
-   "gagnes_reels": 55,
-   "gagnes_attendus": 65.67,
-   "brier_score": 0.2628,
-   "z_score": -1.01,
-   "p_value": 0.314,
-   "clv_moyenne": 0.067,
-   "nb_clv": 55,
+   "gagnes_reels": 56,
+   "gagnes_attendus": 66.63,
+   "brier_score": 0.2611,
+   "z_score": -0.97,
+   "p_value": 0.3301,
+   "clv_moyenne": 0.0621,
+   "nb_clv": 56,
    "statut": "Neutre",
    "courbe": [
     {
@@ -6158,6 +6168,16 @@
      "t": "2026-12-13T12:23",
      "bankroll": 899.7,
      "profit_cumule": -100.3
+    },
+    {
+     "t": "2026-12-13T15:23",
+     "bankroll": 908.08,
+     "profit_cumule": -91.92
+    },
+    {
+     "t": "2026-12-13T15:23",
+     "bankroll": 902.48,
+     "profit_cumule": -97.52
     }
    ]
   },
@@ -6776,19 +6796,19 @@
    "description": "Détection strictement pendant les pauses de jeu (mi-temps, inter-tiers, sets) sur PMU, OlyBet et Vbet vs Pinnacle Live.",
    "limitation_anj": "Moyenne",
    "nb_paris": 115,
-   "nb_regles": 97,
-   "nb_decides": 97,
-   "nb_en_cours": 18,
-   "mises_totales": 1247.65,
-   "gain_net": 80.39,
-   "bankroll_actuelle": 1080.39,
-   "roi": 0.0644,
+   "nb_regles": 99,
+   "nb_decides": 99,
+   "nb_en_cours": 16,
+   "mises_totales": 1280.86,
+   "gain_net": 90.4,
+   "bankroll_actuelle": 1090.4,
+   "roi": 0.0706,
    "ev_moyenne": 0.1361,
-   "gagnes_reels": 41,
-   "gagnes_attendus": 47.03,
-   "brier_score": 0.2086,
-   "z_score": 0.54,
-   "p_value": 0.5919,
+   "gagnes_reels": 42,
+   "gagnes_attendus": 48.1,
+   "brier_score": 0.2066,
+   "z_score": 0.6,
+   "p_value": 0.5511,
    "clv_moyenne": null,
    "nb_clv": 0,
    "statut": "Neutre",
@@ -7282,6 +7302,16 @@
      "t": "2026-12-13T14:55",
      "bankroll": 1080.39,
      "profit_cumule": 80.39
+    },
+    {
+     "t": "2026-12-13T15:23",
+     "bankroll": 1074.19,
+     "profit_cumule": 74.19
+    },
+    {
+     "t": "2026-12-13T15:23",
+     "bankroll": 1090.4,
+     "profit_cumule": 90.4
     }
    ]
   },
