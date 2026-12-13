@@ -1,11 +1,11 @@
 {
  "global": {
-  "nb_paris": 1767,
-  "nb_regles": 1440,
-  "nb_en_cours": 327,
-  "mises_totales": 6016.8,
-  "gain_net": -285.1,
-  "roi": -0.0474
+  "nb_paris": 1769,
+  "nb_regles": 1448,
+  "nb_en_cours": 321,
+  "mises_totales": 6073.05,
+  "gain_net": -221.31,
+  "roi": -0.0364
  },
  "strategies": [
   {
@@ -14,15 +14,15 @@
    "categorie": "Mutualisé",
    "description": "Grilles FDJ Loto Foot et Winamax (7/9/12) ciblées sur pactoles, reports et ratios contrariens Pinnacle vs public.",
    "limitation_anj": "Nulle (jeu mutualisé)",
-   "nb_paris": 1190,
+   "nb_paris": 1192,
    "nb_regles": 888,
    "nb_decides": 888,
-   "nb_en_cours": 302,
+   "nb_en_cours": 304,
    "mises_totales": 888.0,
    "gain_net": -270.99,
    "bankroll_actuelle": 729.01,
    "roi": -0.3052,
-   "ev_moyenne": 5.3865,
+   "ev_moyenne": 5.3786,
    "gagnes_reels": 3,
    "gagnes_attendus": 0.27,
    "brier_score": 0.0034,
@@ -6735,19 +6735,19 @@
    "description": "Meilleure cote FR sur Early Payout +2 buts (Winamax, Betclic, OlyBet, Vbet) et Abandon Tennis (Super Sub non référencé coupé).",
    "limitation_anj": "Faible",
    "nb_paris": 11,
-   "nb_regles": 7,
-   "nb_decides": 7,
-   "nb_en_cours": 4,
-   "mises_totales": 24.69,
-   "gain_net": -2.66,
-   "bankroll_actuelle": 997.34,
-   "roi": -0.1077,
+   "nb_regles": 8,
+   "nb_decides": 8,
+   "nb_en_cours": 3,
+   "mises_totales": 28.03,
+   "gain_net": 5.02,
+   "bankroll_actuelle": 1005.02,
+   "roi": 0.1791,
    "ev_moyenne": 0.0645,
-   "gagnes_reels": 3,
-   "gagnes_attendus": 2.97,
-   "brier_score": 0.1933,
-   "z_score": -0.2,
-   "p_value": 0.8421,
+   "gagnes_reels": 4,
+   "gagnes_attendus": 3.29,
+   "brier_score": 0.2259,
+   "z_score": 0.35,
+   "p_value": 0.7252,
    "clv_moyenne": null,
    "nb_clv": 0,
    "statut": "En collecte",
@@ -6791,6 +6791,11 @@
      "t": "2026-12-12T07:56",
      "bankroll": 997.34,
      "profit_cumule": -2.66
+    },
+    {
+     "t": "2026-12-13T15:55",
+     "bankroll": 1005.02,
+     "profit_cumule": 5.02
     }
    ]
   },
@@ -6801,19 +6806,19 @@
    "description": "Détection strictement pendant les pauses de jeu (mi-temps, inter-tiers, sets) sur PMU, OlyBet et Vbet vs Pinnacle Live.",
    "limitation_anj": "Moyenne",
    "nb_paris": 120,
-   "nb_regles": 102,
-   "nb_decides": 102,
-   "nb_en_cours": 18,
-   "mises_totales": 1316.87,
-   "gain_net": 54.39,
-   "bankroll_actuelle": 1054.39,
-   "roi": 0.0413,
+   "nb_regles": 109,
+   "nb_decides": 109,
+   "nb_en_cours": 11,
+   "mises_totales": 1369.78,
+   "gain_net": 110.5,
+   "bankroll_actuelle": 1110.5,
+   "roi": 0.0807,
    "ev_moyenne": 0.1365,
-   "gagnes_reels": 42,
-   "gagnes_attendus": 49.54,
-   "brier_score": 0.2077,
-   "z_score": 0.35,
-   "p_value": 0.7235,
+   "gagnes_reels": 47,
+   "gagnes_attendus": 52.53,
+   "brier_score": 0.2117,
+   "z_score": 0.71,
+   "p_value": 0.4785,
    "clv_moyenne": null,
    "nb_clv": 0,
    "statut": "Neutre",
@@ -7332,6 +7337,41 @@
      "t": "2026-12-13T15:51",
      "bankroll": 1054.39,
      "profit_cumule": 54.39
+    },
+    {
+     "t": "2026-12-13T15:55",
+     "bankroll": 1072.77,
+     "profit_cumule": 72.77
+    },
+    {
+     "t": "2026-12-13T15:55",
+     "bankroll": 1080.2,
+     "profit_cumule": 80.2
+    },
+    {
+     "t": "2026-12-13T15:55",
+     "bankroll": 1072.91,
+     "profit_cumule": 72.91
+    },
+    {
+     "t": "2026-12-13T15:55",
+     "bankroll": 1082.93,
+     "profit_cumule": 82.93
+    },
+    {
+     "t": "2026-12-13T15:55",
+     "bankroll": 1105.5,
+     "profit_cumule": 105.5
+    },
+    {
+     "t": "2026-12-13T15:55",
+     "bankroll": 1113.36,
+     "profit_cumule": 113.36
+    },
+    {
+     "t": "2026-12-13T15:55",
+     "bankroll": 1110.5,
+     "profit_cumule": 110.5
     }
    ]
   },
