@@ -1,5 +1,81 @@
 [
  {
+  "id": "live_pauses|pinnacle|1641837590|timeout|RESULTAT_1N2|None|EXT",
+  "strategie": "live_pauses",
+  "type_pari": "simple",
+  "sport": "hockey",
+  "ligue": "",
+  "match_nom": "Chicago Wolves - Milwaukee Admirals",
+  "domicile": "Chicago Wolves",
+  "exterieur": "Milwaukee Admirals",
+  "debut": "2026-12-13T21:00:00+00:00",
+  "bookmaker": "OlyBet Live",
+  "marche": "RESULTAT_1N2",
+  "periode": "TEMPS_REG",
+  "ligne": null,
+  "issue": "EXT",
+  "selection": "[PAUSE: timeout] RESULTAT_1N2 EXT ()",
+  "cote": 3.1,
+  "proba_juste": 0.39063,
+  "cote_juste": 2.56,
+  "ev": 0.2109,
+  "mise": 12.11,
+  "statut": "en_cours",
+  "profit": null,
+  "detecte_le": "2026-12-13T22:49:58+00:00",
+  "note": "Pause=timeout | Score=1-1 | vs Pinnacle Live",
+  "comparaison_books": [
+   {
+    "bookmaker": "OlyBet Live",
+    "cote": 3.1,
+    "ev": 0.2109
+   },
+   {
+    "bookmaker": "Vbet Live",
+    "cote": 2.9,
+    "ev": 0.1328
+   }
+  ]
+ },
+ {
+  "id": "live_pauses|pinnacle|1641837590|timeout|VAINQUEUR|None|EXT",
+  "strategie": "live_pauses",
+  "type_pari": "simple",
+  "sport": "hockey",
+  "ligue": "",
+  "match_nom": "Chicago Wolves - Milwaukee Admirals",
+  "domicile": "Chicago Wolves",
+  "exterieur": "Milwaukee Admirals",
+  "debut": "2026-12-13T21:00:00+00:00",
+  "bookmaker": "OlyBet Live",
+  "marche": "VAINQUEUR",
+  "periode": "MATCH",
+  "ligne": null,
+  "issue": "EXT",
+  "selection": "[PAUSE: timeout] VAINQUEUR EXT ()",
+  "cote": 1.84,
+  "proba_juste": 0.56757,
+  "cote_juste": 1.762,
+  "ev": 0.0443,
+  "mise": 6.36,
+  "statut": "en_cours",
+  "profit": null,
+  "detecte_le": "2026-12-13T22:49:58+00:00",
+  "note": "Pause=timeout | Score=1-1 | vs Pinnacle Live",
+  "comparaison_books": [
+   {
+    "bookmaker": "OlyBet Live",
+    "cote": 1.84,
+    "ev": 0.0443
+   },
+   {
+    "bookmaker": "Vbet Live",
+    "cote": 1.75,
+    "ev": -0.0068
+   }
+  ]
+ },
+ {
   "id": "mutualise_fdj|wina|7004304|22212N2",
   "strategie": "mutualise_fdj",
   "type_pari": "grille_winamax",
