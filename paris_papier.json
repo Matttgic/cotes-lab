@@ -47,8 +47,8 @@
   "cote_juste": 6.711,
   "ev": 0.192,
   "mise": 3.53,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -3.53,
   "detecte_le": "2026-12-13T01:44:28+00:00",
   "note": "Pause=timeout | Score=2-0 | vs Pinnacle Live",
   "comparaison_books": [
@@ -62,7 +62,21 @@
     "cote": 8.0,
     "ev": 0.192
    }
-  ]
+  ],
+  "resultat": {
+   "source": "LiveScore",
+   "url": "https://www.livescore.com/en/hockey/usa/ahl/abbotsford-canucks-vs-bakersfield-condors/1833457/",
+   "api": "https://prod-public-api.livescore.com/v1/api/app/date/hockey/20261213/0?locale=en",
+   "competition": "USA · AHL",
+   "evenement": "Abbotsford Canucks – Bakersfield Condors",
+   "debut_source": "2026-12-13T00:00:00+00:00",
+   "statut_source": "FT",
+   "inverse": false,
+   "score": "3-2",
+   "detail": null,
+   "verifie_le": "2026-12-13T02:44:55+00:00"
+  },
+  "regle_le": "2026-12-13T02:44:55+00:00"
  },
  {
   "id": "live_pauses|pinnacle|1641797919|timeout|RESULTAT_1N2|None|NUL",
@@ -85,8 +99,8 @@
   "cote_juste": 5.052,
   "ev": 0.2273,
   "mise": 5.63,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -5.63,
   "detecte_le": "2026-12-13T01:44:28+00:00",
   "note": "Pause=timeout | Score=2-0 | vs Pinnacle Live",
   "comparaison_books": [
@@ -100,7 +114,21 @@
     "cote": 4.9,
     "ev": -0.0301
    }
-  ]
+  ],
+  "resultat": {
+   "source": "LiveScore",
+   "url": "https://www.livescore.com/en/hockey/usa/ahl/abbotsford-canucks-vs-bakersfield-condors/1833457/",
+   "api": "https://prod-public-api.livescore.com/v1/api/app/date/hockey/20261213/0?locale=en",
+   "competition": "USA · AHL",
+   "evenement": "Abbotsford Canucks – Bakersfield Condors",
+   "debut_source": "2026-12-13T00:00:00+00:00",
+   "statut_source": "FT",
+   "inverse": false,
+   "score": "3-2",
+   "detail": null,
+   "verifie_le": "2026-12-13T02:44:55+00:00"
+  },
+  "regle_le": "2026-12-13T02:44:55+00:00"
  },
  {
   "id": "mutualise_fdj|wina|7004302|122211N",
