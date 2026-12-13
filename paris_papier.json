@@ -3850,10 +3850,24 @@
   "cote_juste": 2.056,
   "ev": 0.0941,
   "mise": 10.17,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -10.17,
   "detecte_le": "2026-12-13T15:18:39+00:00",
-  "note": "Pause=1ère mi-temps | Score=0-0 | vs Pinnacle Live"
+  "note": "Pause=1ère mi-temps | Score=0-0 | vs Pinnacle Live",
+  "resultat": {
+   "source": "LiveScore",
+   "url": "https://www.livescore.com/en/football/azerbaijan/premier-league/sabah-fk-vs-shafa/1852934/",
+   "api": "https://prod-public-api.livescore.com/v1/api/app/date/soccer/20261213/0?locale=en",
+   "competition": "Azerbaijan · Premier League",
+   "evenement": "Sabah FK – Shafa",
+   "debut_source": "2026-12-13T14:30:00+00:00",
+   "statut_source": "FT",
+   "inverse": false,
+   "score": "0-0",
+   "detail": "Mi-temps 0-0",
+   "verifie_le": "2026-12-13T16:28:12+00:00"
+  },
+  "regle_le": "2026-12-13T16:28:12+00:00"
  },
  {
   "id": "mutualise_pmu_turf|13122026|R5C1|4|SG",
