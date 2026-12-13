@@ -1,11 +1,11 @@
 {
  "global": {
-  "nb_paris": 1759,
-  "nb_regles": 1435,
-  "nb_en_cours": 324,
-  "mises_totales": 5966.93,
-  "gain_net": -235.23,
-  "roi": -0.0394
+  "nb_paris": 1760,
+  "nb_regles": 1438,
+  "nb_en_cours": 322,
+  "mises_totales": 6000.36,
+  "gain_net": -268.66,
+  "roi": -0.0448
  },
  "strategies": [
   {
@@ -4485,15 +4485,15 @@
    "categorie": "Mutualisé",
    "description": "Surcotes Betfair Exchange WIN (toutes réunions, ≥ 250 €) et chutes tardives R1–R5 (≤ 15 min avant départ).",
    "limitation_anj": "Nulle (jeu mutualisé)",
-   "nb_paris": 198,
+   "nb_paris": 199,
    "nb_regles": 198,
    "nb_decides": 198,
-   "nb_en_cours": 0,
+   "nb_en_cours": 1,
    "mises_totales": 1296.38,
    "gain_net": -42.23,
    "bankroll_actuelle": 957.77,
    "roi": -0.0326,
-   "ev_moyenne": 0.2584,
+   "ev_moyenne": 0.2577,
    "gagnes_reels": 53,
    "gagnes_attendus": 60.73,
    "brier_score": 0.198,
@@ -6796,19 +6796,19 @@
    "description": "Détection strictement pendant les pauses de jeu (mi-temps, inter-tiers, sets) sur PMU, OlyBet et Vbet vs Pinnacle Live.",
    "limitation_anj": "Moyenne",
    "nb_paris": 115,
-   "nb_regles": 99,
-   "nb_decides": 99,
-   "nb_en_cours": 16,
-   "mises_totales": 1280.86,
-   "gain_net": 90.4,
-   "bankroll_actuelle": 1090.4,
-   "roi": 0.0706,
+   "nb_regles": 101,
+   "nb_decides": 101,
+   "nb_en_cours": 14,
+   "mises_totales": 1304.29,
+   "gain_net": 66.97,
+   "bankroll_actuelle": 1066.97,
+   "roi": 0.0513,
    "ev_moyenne": 0.1361,
    "gagnes_reels": 42,
-   "gagnes_attendus": 48.1,
-   "brier_score": 0.2066,
-   "z_score": 0.6,
-   "p_value": 0.5511,
+   "gagnes_attendus": 49.03,
+   "brier_score": 0.2072,
+   "z_score": 0.44,
+   "p_value": 0.6618,
    "clv_moyenne": null,
    "nb_clv": 0,
    "statut": "Neutre",
@@ -7312,6 +7312,16 @@
      "t": "2026-12-13T15:23",
      "bankroll": 1090.4,
      "profit_cumule": 90.4
+    },
+    {
+     "t": "2026-12-13T15:28",
+     "bankroll": 1079.75,
+     "profit_cumule": 79.75
+    },
+    {
+     "t": "2026-12-13T15:28",
+     "bankroll": 1066.97,
+     "profit_cumule": 66.97
     }
    ]
   },
@@ -7378,19 +7388,19 @@
    "description": "Combo Booster dédoublonné par match actif (5 books FR), conversion Freebets Exact Score et Outrights Polymarket.",
    "limitation_anj": "Très faible (combinés) / Moyenne",
    "nb_paris": 16,
-   "nb_regles": 12,
-   "nb_decides": 12,
-   "nb_en_cours": 4,
-   "mises_totales": 90.05,
-   "gain_net": -90.05,
-   "bankroll_actuelle": 909.95,
+   "nb_regles": 13,
+   "nb_decides": 13,
+   "nb_en_cours": 3,
+   "mises_totales": 100.05,
+   "gain_net": -100.05,
+   "bankroll_actuelle": 899.95,
    "roi": -1.0,
    "ev_moyenne": 0.1615,
    "gagnes_reels": 0,
-   "gagnes_attendus": 1.04,
-   "brier_score": 0.0091,
-   "z_score": -0.76,
-   "p_value": 0.4448,
+   "gagnes_attendus": 1.08,
+   "brier_score": 0.0086,
+   "z_score": -0.79,
+   "p_value": 0.4302,
    "clv_moyenne": null,
    "nb_clv": 0,
    "statut": "En collecte",
@@ -7459,6 +7469,11 @@
      "t": "2026-12-13T13:33",
      "bankroll": 909.95,
      "profit_cumule": -90.05
+    },
+    {
+     "t": "2026-12-13T15:28",
+     "bankroll": 899.95,
+     "profit_cumule": -100.05
     }
    ]
   }

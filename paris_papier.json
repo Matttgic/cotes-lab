@@ -1,5 +1,41 @@
 [
  {
+  "id": "mutualise_pmu_turf|13122026|R1C6|7|SG",
+  "strategie": "mutualise_pmu_turf",
+  "sous_signal": "chute_pmu",
+  "type_pari": "pmu_turf",
+  "sport": "hippisme",
+  "ligue": "VINCENNES (FRA)",
+  "match_nom": "R1C6 VINCENNES - CRECY CHAPELLE",
+  "domicile": "VINCENNES",
+  "exterieur": "CRECY CHAPELLE",
+  "debut": "2026-12-13T15:30:00+00:00",
+  "bookmaker": "PMU Turf",
+  "marche": "SIMPLE_GAGNANT",
+  "periode": "COURSE",
+  "ligne": null,
+  "issue": "7",
+  "selection": "#7 KESITO D'URVILLE (Simple Gagnant)",
+  "date_pmu": "13122026",
+  "reunion": 1,
+  "course": 6,
+  "cheval_num": 7,
+  "cote": 4.0,
+  "cote_ref": 6.8,
+  "ratio_chute": 1.7,
+  "grosse_prise": false,
+  "minutes_avant_depart": 2.0,
+  "p_place_harville": 0.6204,
+  "proba_juste": 0.28025,
+  "cote_juste": 3.57,
+  "ev": 0.121,
+  "mise": 3.86,
+  "statut": "en_cours",
+  "profit": null,
+  "detecte_le": "2026-12-13T15:28:01+00:00",
+  "note": "Chute R1 6.8->4.0 (x1.70) | GrossePrise=False | T-2m | Harville Placé=62.0%"
+ },
+ {
   "id": "live_pauses|pinnacle|1641404069|1ère mi-temps|TOTAL|4.5|PLUS",
   "strategie": "live_pauses",
   "type_pari": "simple",
@@ -1343,10 +1379,24 @@
   "cote_juste": 3.074,
   "ev": 0.2363,
   "mise": 10.65,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -10.65,
   "detecte_le": "2026-12-13T14:19:49+00:00",
-  "note": "Pause=1ère mi-temps | Score=0-0 | vs Pinnacle Live"
+  "note": "Pause=1ère mi-temps | Score=0-0 | vs Pinnacle Live",
+  "resultat": {
+   "source": "ESPN",
+   "url": "https://www.espn.com/soccer/match/_/gameId/401875512/ado-den-haag-willem-ii",
+   "api": "https://site.api.espn.com/apis/site/v2/sports/soccer/all/scoreboard?dates=20261213",
+   "competition": null,
+   "evenement": "Willem II – ADO Den Haag",
+   "debut_source": "2026-12-13T13:30Z",
+   "statut_source": "STATUS_FULL_TIME",
+   "inverse": false,
+   "score": "0-0",
+   "detail": null,
+   "verifie_le": "2026-12-13T15:28:02+00:00"
+  },
+  "regle_le": "2026-12-13T15:28:02+00:00"
  },
  {
   "id": "live_pauses|pinnacle|1641388585|1ère mi-temps|TOTAL|1.5|PLUS",
@@ -1369,10 +1419,24 @@
   "cote_juste": 1.657,
   "ev": 0.08,
   "mise": 12.78,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -12.78,
   "detecte_le": "2026-12-13T14:19:49+00:00",
-  "note": "Pause=1ère mi-temps | Score=0-0 | vs Pinnacle Live"
+  "note": "Pause=1ère mi-temps | Score=0-0 | vs Pinnacle Live",
+  "resultat": {
+   "source": "ESPN",
+   "url": "https://www.espn.com/soccer/match/_/gameId/401875512/ado-den-haag-willem-ii",
+   "api": "https://site.api.espn.com/apis/site/v2/sports/soccer/all/scoreboard?dates=20261213",
+   "competition": null,
+   "evenement": "Willem II – ADO Den Haag",
+   "debut_source": "2026-12-13T13:30Z",
+   "statut_source": "STATUS_FULL_TIME",
+   "inverse": false,
+   "score": "0-0",
+   "detail": null,
+   "verifie_le": "2026-12-13T15:28:02+00:00"
+  },
+  "regle_le": "2026-12-13T15:28:02+00:00"
  },
  {
   "id": "live_pauses|pinnacle|1641396086|1ère mi-temps|TOTAL|4.5|PLUS",
@@ -5504,8 +5568,8 @@
   "cote_juste": 21.97,
   "ev": 0.0467,
   "mise": 10.0,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -10.0,
   "detecte_le": "2026-12-13T12:56:28+00:00",
   "note": "Conversion Freebet = 100.1% (DC)",
   "comparaison_books": [
@@ -5524,7 +5588,21 @@
     "cote": 9.0,
     "ev": -0.5904
    }
-  ]
+  ],
+  "resultat": {
+   "source": "LiveScore",
+   "url": "https://www.livescore.com/en/football/holland/eredivisie/fc-groningen-vs-feyenoord/1790292/",
+   "api": "https://prod-public-api.livescore.com/v1/api/app/date/soccer/20261213/0?locale=en",
+   "competition": "Netherlands · Eredivisie",
+   "evenement": "FC Groningen – Feyenoord",
+   "debut_source": "2026-12-13T13:30:00+00:00",
+   "statut_source": "FT",
+   "inverse": false,
+   "score": "6-5",
+   "detail": "Mi-temps 3-2",
+   "verifie_le": "2026-12-13T15:28:02+00:00"
+  },
+  "regle_le": "2026-12-13T15:28:02+00:00"
  },
  {
   "id": "mutualise_fdj|wina|7004302|2N22212",
