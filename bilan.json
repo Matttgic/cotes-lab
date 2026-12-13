@@ -1,11 +1,11 @@
 {
  "global": {
-  "nb_paris": 1729,
-  "nb_regles": 1413,
+  "nb_paris": 1730,
+  "nb_regles": 1414,
   "nb_en_cours": 316,
-  "mises_totales": 5710.64,
-  "gain_net": -400.32,
-  "roi": -0.0701
+  "mises_totales": 5714.77,
+  "gain_net": -404.45,
+  "roi": -0.0708
  },
  "strategies": [
   {
@@ -14,15 +14,15 @@
    "categorie": "Mutualisé",
    "description": "Grilles FDJ Loto Foot et Winamax (7/9/12) ciblées sur pactoles, reports et ratios contrariens Pinnacle vs public.",
    "limitation_anj": "Nulle (jeu mutualisé)",
-   "nb_paris": 1180,
+   "nb_paris": 1181,
    "nb_regles": 888,
    "nb_decides": 888,
-   "nb_en_cours": 292,
+   "nb_en_cours": 293,
    "mises_totales": 888.0,
    "gain_net": -270.99,
    "bankroll_actuelle": 729.01,
    "roi": -0.3052,
-   "ev_moyenne": 5.4264,
+   "ev_moyenne": 5.4235,
    "gagnes_reels": 3,
    "gagnes_attendus": 0.27,
    "brier_score": 0.0034,
@@ -6766,19 +6766,19 @@
    "description": "Détection strictement pendant les pauses de jeu (mi-temps, inter-tiers, sets) sur PMU, OlyBet et Vbet vs Pinnacle Live.",
    "limitation_anj": "Moyenne",
    "nb_paris": 98,
-   "nb_regles": 86,
-   "nb_decides": 86,
-   "nb_en_cours": 12,
-   "mises_totales": 1106.95,
-   "gain_net": -2.59,
-   "bankroll_actuelle": 997.41,
-   "roi": -0.0023,
+   "nb_regles": 87,
+   "nb_decides": 87,
+   "nb_en_cours": 11,
+   "mises_totales": 1111.08,
+   "gain_net": -6.72,
+   "bankroll_actuelle": 993.28,
+   "roi": -0.006,
    "ev_moyenne": 0.1382,
    "gagnes_reels": 33,
-   "gagnes_attendus": 41.25,
-   "brier_score": 0.205,
-   "z_score": -0.02,
-   "p_value": 0.9855,
+   "gagnes_attendus": 41.57,
+   "brier_score": 0.2039,
+   "z_score": -0.05,
+   "p_value": 0.9625,
    "clv_moyenne": null,
    "nb_clv": 0,
    "statut": "Neutre",
@@ -7217,6 +7217,11 @@
      "t": "2026-12-13T13:15",
      "bankroll": 997.41,
      "profit_cumule": -2.59
+    },
+    {
+     "t": "2026-12-13T13:56",
+     "bankroll": 993.28,
+     "profit_cumule": -6.72
     }
    ]
   },
