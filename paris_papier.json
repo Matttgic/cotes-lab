@@ -842,10 +842,20 @@
   "cote_juste": 2.05,
   "ev": 0.1001,
   "mise": 5.75,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -5.75,
   "detecte_le": "2026-12-13T10:56:10+00:00",
-  "note": "Chute Simple Placé R4 WIN 8.0->5.0 (x1.60) | Placé est ~2.26 | T-4m | Harville PMU=37.2%"
+  "note": "Chute Simple Placé R4 WIN 8.0->5.0 (x1.60) | Placé est ~2.26 | T-4m | Harville PMU=37.2%",
+  "resultat": {
+   "source": "PMU (rapports définitifs)",
+   "url": "https://www.pmu.fr/turf/13122026/R4/C2/",
+   "api": "https://online.turfinfo.api.pmu.fr/rest/client/61/programme/13122026/R4/C2/rapports-definitifs?specialisation=INTERNET",
+   "evenement": "R4C2 PAU (FRA)",
+   "score": "n°3 LEHAHIAH 5e",
+   "detail": "Arrivée officielle : 5-4-8-7-3 · Rapports Simple Placé (pour 1 €) : n°5 : 2,50 €, n°8 : 3,60 €, n°4 : 4,50 €",
+   "verifie_le": "2026-12-13T11:23:50+00:00"
+  },
+  "regle_le": "2026-12-13T11:23:50+00:00"
  },
  {
   "id": "mutualise_fdj|Loto Foot 7|155|11NNN1N",
@@ -1245,10 +1255,20 @@
   "cote_juste": 1.54,
   "ev": 0.105,
   "mise": 14.41,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -14.41,
   "detecte_le": "2026-12-13T10:51:30+00:00",
-  "note": "Chute R4 2.3->1.7 (x1.35) | GrossePrise=False | T-9m | Harville Placé=90.4%"
+  "note": "Chute R4 2.3->1.7 (x1.35) | GrossePrise=False | T-9m | Harville Placé=90.4%",
+  "resultat": {
+   "source": "PMU (rapports définitifs)",
+   "url": "https://www.pmu.fr/turf/13122026/R4/C2/",
+   "api": "https://online.turfinfo.api.pmu.fr/rest/client/61/programme/13122026/R4/C2/rapports-definitifs?specialisation=INTERNET",
+   "evenement": "R4C2 PAU (FRA)",
+   "detail": "Arrivée officielle : 5-4-8-7-3 · Rapports Simple Gagnant (pour 1 €) : n°5 : 5,00 €",
+   "score": "n°1 ZAOCHEN ENKI non classé",
+   "verifie_le": "2026-12-13T11:23:50+00:00"
+  },
+  "regle_le": "2026-12-13T11:23:50+00:00"
  },
  {
   "id": "mutualise_pmu_turf|13122026|R4C2|5|SG",
@@ -1281,12 +1301,23 @@
   "cote_juste": 4.95,
   "ev": 0.1515,
   "mise": 2.17,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "gagne",
+  "profit": 8.68,
   "detecte_le": "2026-12-13T10:51:30+00:00",
   "note": "Betfair Exchange 4.95 (liq 735 €) vs PMU 5.7 | Harville Placé=55.1%",
   "betfair_cote": 4.95,
-  "betfair_matched": 735.0
+  "betfair_matched": 735.0,
+  "cote_cloture": 5.0,
+  "resultat": {
+   "source": "PMU (rapports définitifs)",
+   "url": "https://www.pmu.fr/turf/13122026/R4/C2/",
+   "api": "https://online.turfinfo.api.pmu.fr/rest/client/61/programme/13122026/R4/C2/rapports-definitifs?specialisation=INTERNET",
+   "evenement": "R4C2 PAU (FRA)",
+   "score": "n°5 LIVERPOOL SIVOLA 1er",
+   "detail": "Arrivée officielle : 5-4-8-7-3 · Rapports Simple Gagnant (pour 1 €) : n°5 : 5,00 €",
+   "verifie_le": "2026-12-13T11:23:50+00:00"
+  },
+  "regle_le": "2026-12-13T11:23:50+00:00"
  },
  {
   "id": "mutualise_pmu_place|13122026|R3C3|12|SP",
