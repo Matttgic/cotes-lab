@@ -2107,10 +2107,24 @@
   "cote_juste": 3.22,
   "ev": 0.1025,
   "mise": 4.95,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -4.95,
   "detecte_le": "2026-12-13T12:05:28+00:00",
-  "note": "Pause=1ère mi-temps | Score=1-1 | vs Pinnacle Live"
+  "note": "Pause=1ère mi-temps | Score=1-1 | vs Pinnacle Live",
+  "resultat": {
+   "source": "LiveScore",
+   "url": "https://www.livescore.com/en/football/poland/ekstraklasa/korona-kielce-vs-jagiellonia-bialystok/1795419/",
+   "api": "https://prod-public-api.livescore.com/v1/api/app/date/soccer/20261213/0?locale=en",
+   "competition": "Poland · Ekstraklasa",
+   "evenement": "Korona Kielce – Jagiellonia Bialystok",
+   "debut_source": "2026-12-13T11:15:00+00:00",
+   "statut_source": "FT",
+   "inverse": false,
+   "score": "2-1",
+   "detail": "Mi-temps 1-1",
+   "verifie_le": "2026-12-13T13:15:01+00:00"
+  },
+  "regle_le": "2026-12-13T13:15:01+00:00"
  },
  {
   "id": "live_pauses|pinnacle|1641388587|1ère mi-temps|TOTAL|4.5|PLUS",
