@@ -511,10 +511,20 @@
   "cote_juste": 1.84,
   "ev": 0.0916,
   "mise": 6.61,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -6.61,
   "detecte_le": "2026-12-13T10:37:39+00:00",
-  "note": "Chute Simple Placé R3 WIN 9.7->5.7 (x1.70) | Placé est ~2.01 | T-8m | Harville PMU=41.9%"
+  "note": "Chute Simple Placé R3 WIN 9.7->5.7 (x1.70) | Placé est ~2.01 | T-8m | Harville PMU=41.9%",
+  "resultat": {
+   "source": "PMU (rapports définitifs)",
+   "url": "https://www.pmu.fr/turf/13122026/R3/C3/",
+   "api": "https://online.turfinfo.api.pmu.fr/rest/client/61/programme/13122026/R3/C3/rapports-definitifs?specialisation=INTERNET",
+   "evenement": "R3C3 DORTMUND (DEU)",
+   "score": "n°12 NUCATI 10e",
+   "detail": "Arrivée officielle : 1-7-2-5-4 · Rapports Simple Placé (pour 1 €) : n°7 : 2,10 €, n°1 : 2,20 €, n°2 : 4,40 €",
+   "verifie_le": "2026-12-13T11:00:44+00:00"
+  },
+  "regle_le": "2026-12-13T11:00:44+00:00"
  },
  {
   "id": "mutualise_pmu_turf|13122026|R4C1|4|SG",
