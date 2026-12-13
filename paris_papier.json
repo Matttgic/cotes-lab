@@ -1704,10 +1704,25 @@
   "cote_juste": 1.27,
   "ev": 0.0709,
   "mise": 16.8,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "gagne",
+  "profit": 6.05,
   "detecte_le": "2026-12-13T00:25:57+00:00",
-  "note": "Interpolé NegBin (fanduel@6.5,draftkings@6.5)"
+  "note": "Interpolé NegBin (fanduel@6.5,draftkings@6.5)",
+  "resultat": {
+   "source": "ESPN",
+   "url": "https://www.espn.com/nba/game/_/gameId/401910096/nuggets-jazz",
+   "api": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261212",
+   "competition": null,
+   "evenement": "Utah Jazz – Denver Nuggets",
+   "debut_source": "2026-12-13T02:30Z",
+   "statut_source": "STATUS_FINAL",
+   "inverse": false,
+   "score": "123-137",
+   "detail": "Lauri Markkanen (Utah Jazz) : 4 rebonds en 23 min",
+   "stat_joueur": 4.0,
+   "verifie_le": "2026-12-13T05:03:50+00:00"
+  },
+  "regle_le": "2026-12-13T05:03:50+00:00"
  },
  {
   "id": "props_us|basket|anunoby|o||Rebounds|6.5|MOINS",
