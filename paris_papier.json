@@ -1,5 +1,91 @@
 [
  {
+  "id": "derives_modeles|pinnacle|1641897728|WIN_TO_NIL|MATCH|None|EXT",
+  "strategie": "derives_modeles",
+  "type_pari": "simple",
+  "sport": "football",
+  "ligue": "Équateur Serie A",
+  "match_nom": "Macara - Aucas",
+  "domicile": "Macara",
+  "exterieur": "Aucas",
+  "debut": "2026-12-13T21:30:00+00:00",
+  "bookmaker": "Betclic",
+  "marche": "WIN_TO_NIL",
+  "periode": "MATCH",
+  "ligne": null,
+  "issue": "EXT",
+  "selection": "Aucas / Non",
+  "cote": 2.53,
+  "proba_juste": 0.41569,
+  "cote_juste": 2.406,
+  "ev": 0.0517,
+  "mise": 4.0,
+  "statut": "en_cours",
+  "profit": null,
+  "detecte_le": "2026-12-13T20:44:54+00:00",
+  "note": "Dixon-Coles (λ=0.66/1.65, ρ=-0.017, mae=0.0041)",
+  "comparaison_books": [
+   {
+    "bookmaker": "Betclic",
+    "cote": 2.53,
+    "ev": 0.0517
+   },
+   {
+    "bookmaker": "Winamax",
+    "cote": 2.35,
+    "ev": -0.0231
+   },
+   {
+    "bookmaker": "PMU",
+    "cote": 2.28,
+    "ev": -0.0522
+   }
+  ]
+ },
+ {
+  "id": "combo_freebets_outrights|FREEBET|pinnacle|1641897728|CS|0-3",
+  "strategie": "combo_freebets_outrights",
+  "type_pari": "simple",
+  "sport": "football",
+  "ligue": "Équateur Serie A",
+  "match_nom": "Macara - Aucas",
+  "domicile": "Macara",
+  "exterieur": "Aucas",
+  "debut": "2026-12-13T21:30:00+00:00",
+  "bookmaker": "Betclic (Freebet)",
+  "marche": "CORRECT_SCORE",
+  "periode": "MATCH",
+  "ligne": null,
+  "issue": "0-3",
+  "selection": "[Freebet 97%] Score exact 0-3",
+  "cote": 14.0,
+  "proba_juste": 0.07424,
+  "cote_juste": 13.47,
+  "ev": 0.0394,
+  "mise": 10.0,
+  "statut": "en_cours",
+  "profit": null,
+  "detecte_le": "2026-12-13T20:44:54+00:00",
+  "note": "Conversion Freebet = 96.5% (DC)",
+  "comparaison_books": [
+   {
+    "bookmaker": "Betclic (Freebet)",
+    "cote": 14.0,
+    "ev": 0.0394
+   },
+   {
+    "bookmaker": "Winamax (Freebet)",
+    "cote": 11.5,
+    "ev": -0.1462
+   },
+   {
+    "bookmaker": "PMU (Freebet)",
+    "cote": 6.0,
+    "ev": -0.5546
+   }
+  ]
+ },
+ {
   "id": "live_pauses|pinnacle|1641396002|1ère mi-temps|TOTAL|5.5|PLUS",
   "strategie": "live_pauses",
   "type_pari": "simple",
