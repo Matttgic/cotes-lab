@@ -336,8 +336,8 @@
   "cote_juste": 2.728,
   "ev": 0.0815,
   "mise": 5.28,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -5.28,
   "detecte_le": "2026-12-13T01:39:46+00:00",
   "note": "Pause=timeout | Score=1-1 | vs Pinnacle Live",
   "comparaison_books": [
@@ -351,7 +351,21 @@
     "cote": 2.7,
     "ev": -0.0101
    }
-  ]
+  ],
+  "resultat": {
+   "source": "ESPN",
+   "url": "https://www.espn.com/nhl/game/_/gameId/401892913/ducks-sabres",
+   "api": "https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/scoreboard?dates=20261212",
+   "competition": null,
+   "evenement": "Buffalo Sabres – Anaheim Ducks",
+   "debut_source": "2026-12-13T00:00Z",
+   "statut_source": "STATUS_FINAL",
+   "inverse": false,
+   "score": "3-2",
+   "detail": "Temps réglementaire 2-2",
+   "verifie_le": "2026-12-13T02:35:39+00:00"
+  },
+  "regle_le": "2026-12-13T02:35:39+00:00"
  },
  {
   "id": "props_us|basket|conwell|r||Rebounds|4.5|MOINS",
@@ -4141,10 +4155,25 @@
   "cote_juste": 1.36,
   "ev": 0.1769,
   "mise": 16.45,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "gagne",
+  "profit": 9.87,
   "detecte_le": "2026-12-12T22:29:59+00:00",
-  "note": "Interpolé NegBin (fanduel@10.5,draftkings@10.5)"
+  "note": "Interpolé NegBin (fanduel@10.5,draftkings@10.5)",
+  "resultat": {
+   "source": "ESPN",
+   "url": "https://www.espn.com/nba/game/_/gameId/401910091/hornets-wizards",
+   "api": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261212",
+   "competition": null,
+   "evenement": "Washington Wizards – Charlotte Hornets",
+   "debut_source": "2026-12-13T00:00Z",
+   "statut_source": "STATUS_FINAL",
+   "inverse": false,
+   "score": "90-96",
+   "detail": "Anthony Davis (Washington Wizards) : 11 rebonds en 32 min",
+   "stat_joueur": 11.0,
+   "verifie_le": "2026-12-13T02:35:39+00:00"
+  },
+  "regle_le": "2026-12-13T02:35:39+00:00"
  },
  {
   "id": "mutualise_fdj|Loto Foot 7|155|1112112",
@@ -6273,10 +6302,25 @@
   "cote_juste": 1.494,
   "ev": 0.0708,
   "mise": 10.36,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "gagne",
+  "profit": 6.22,
   "detecte_le": "2026-12-12T20:01:29+00:00",
-  "note": "Interpolé NegBin (fanduel@10.5,draftkings@10.5)"
+  "note": "Interpolé NegBin (fanduel@10.5,draftkings@10.5)",
+  "resultat": {
+   "source": "ESPN",
+   "url": "https://www.espn.com/nba/game/_/gameId/401910091/hornets-wizards",
+   "api": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261212",
+   "competition": null,
+   "evenement": "Washington Wizards – Charlotte Hornets",
+   "debut_source": "2026-12-13T00:00Z",
+   "statut_source": "STATUS_FINAL",
+   "inverse": false,
+   "score": "90-96",
+   "detail": "Moussa Diabate (Charlotte Hornets) : 10 rebonds en 30 min",
+   "stat_joueur": 10.0,
+   "verifie_le": "2026-12-13T02:35:39+00:00"
+  },
+  "regle_le": "2026-12-13T02:35:39+00:00"
  },
  {
   "id": "props_us|basket|reid|n||Rebounds|10.5|MOINS",
@@ -6300,10 +6344,25 @@
   "cote_juste": 1.36,
   "ev": 0.2128,
   "mise": 16.45,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -16.45,
   "detecte_le": "2026-12-12T20:01:29+00:00",
-  "note": "Interpolé NegBin (fanduel@8.5,draftkings@8.5)"
+  "note": "Interpolé NegBin (fanduel@8.5,draftkings@8.5)",
+  "resultat": {
+   "source": "ESPN",
+   "url": "https://www.espn.com/nba/game/_/gameId/401910091/hornets-wizards",
+   "api": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261212",
+   "competition": null,
+   "evenement": "Washington Wizards – Charlotte Hornets",
+   "debut_source": "2026-12-13T00:00Z",
+   "statut_source": "STATUS_FINAL",
+   "inverse": false,
+   "score": "90-96",
+   "detail": "Naz Reid (Charlotte Hornets) : 14 rebonds en 32 min",
+   "stat_joueur": 14.0,
+   "verifie_le": "2026-12-13T02:35:39+00:00"
+  },
+  "regle_le": "2026-12-13T02:35:39+00:00"
  },
  {
   "id": "props_us|basket|wells|j||Rebounds|4.5|MOINS",
