@@ -902,10 +902,21 @@
   "cote_juste": 3.55,
   "ev": 0.1537,
   "mise": 4.73,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "gagne",
+  "profit": 15.61,
   "detecte_le": "2026-12-13T17:14:31+00:00",
-  "note": "Chute R1 7.6->4.1 (x1.85) | GrossePrise=False | T--1m | Harville Placé=53.4%"
+  "note": "Chute R1 7.6->4.1 (x1.85) | GrossePrise=False | T--1m | Harville Placé=53.4%",
+  "cote_cloture": 4.3,
+  "resultat": {
+   "source": "PMU (rapports définitifs)",
+   "url": "https://www.pmu.fr/turf/13122026/R1/C9/",
+   "api": "https://online.turfinfo.api.pmu.fr/rest/client/61/programme/13122026/R1/C9/rapports-definitifs?specialisation=INTERNET",
+   "evenement": "R1C9 VINCENNES (FRA)",
+   "score": "n°8 NIOSCO RED 1er",
+   "detail": "Arrivée officielle : 8-3-12-13-11 · Rapports Simple Gagnant (pour 1 €) : n°8 : 4,30 €",
+   "verifie_le": "2026-12-13T17:28:24+00:00"
+  },
+  "regle_le": "2026-12-13T17:28:24+00:00"
  },
  {
   "id": "mutualise_pmu_place|13122026|R1C9|8|SP",
@@ -940,10 +951,21 @@
   "cote_juste": 1.48,
   "ev": 0.061,
   "mise": 7.64,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "gagne",
+  "profit": 7.64,
   "detecte_le": "2026-12-13T17:14:31+00:00",
-  "note": "Chute Simple Placé R1 WIN 7.6->4.1 (x1.85) | Placé est ~1.57 | T--1m | Harville PMU=53.4%"
+  "note": "Chute Simple Placé R1 WIN 7.6->4.1 (x1.85) | Placé est ~1.57 | T--1m | Harville PMU=53.4%",
+  "cote_cloture": 2.0,
+  "resultat": {
+   "source": "PMU (rapports définitifs)",
+   "url": "https://www.pmu.fr/turf/13122026/R1/C9/",
+   "api": "https://online.turfinfo.api.pmu.fr/rest/client/61/programme/13122026/R1/C9/rapports-definitifs?specialisation=INTERNET",
+   "evenement": "R1C9 VINCENNES (FRA)",
+   "score": "n°8 NIOSCO RED 1er",
+   "detail": "Arrivée officielle : 8-3-12-13-11 · Rapports Simple Placé (pour 1 €) : n°8 : 2,00 €, n°12 : 2,60 €, n°3 : 4,80 €",
+   "verifie_le": "2026-12-13T17:28:24+00:00"
+  },
+  "regle_le": "2026-12-13T17:28:24+00:00"
  },
  {
   "id": "props_us|basket|mccain|j||Rebounds|4.5|MOINS",
@@ -4639,10 +4661,24 @@
   "cote_juste": 1.991,
   "ev": 0.1957,
   "mise": 18.84,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "gagne",
+  "profit": 26.0,
   "detecte_le": "2026-12-13T16:18:57+00:00",
-  "note": "Pause=1ère mi-temps | Score=0-0 | vs Pinnacle Live"
+  "note": "Pause=1ère mi-temps | Score=0-0 | vs Pinnacle Live",
+  "resultat": {
+   "source": "LiveScore",
+   "url": "https://www.livescore.com/en/football/switzerland/super-league/lugano-vs-thun/1795664/",
+   "api": "https://prod-public-api.livescore.com/v1/api/app/date/soccer/20261213/0?locale=en",
+   "competition": "Switzerland · Super League",
+   "evenement": "Lugano – Thun",
+   "debut_source": "2026-12-13T15:30:00+00:00",
+   "statut_source": "FT",
+   "inverse": false,
+   "score": "2-1",
+   "detail": "Mi-temps 0-0",
+   "verifie_le": "2026-12-13T17:28:24+00:00"
+  },
+  "regle_le": "2026-12-13T17:28:24+00:00"
  },
  {
   "id": "live_pauses|pinnacle|1641834721|1ère mi-temps|TOTAL|2.5|PLUS",
@@ -4665,10 +4701,24 @@
   "cote_juste": 2.495,
   "ev": 0.1221,
   "mise": 9.02,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -9.02,
   "detecte_le": "2026-12-13T16:18:57+00:00",
-  "note": "Pause=1ère mi-temps | Score=0-0 | vs Pinnacle Live"
+  "note": "Pause=1ère mi-temps | Score=0-0 | vs Pinnacle Live",
+  "resultat": {
+   "source": "LiveScore",
+   "url": "https://www.livescore.com/en/football/united-arab-emirates/uae-league/united-fc-vs-al-jazira/1901383/",
+   "api": "https://prod-public-api.livescore.com/v1/api/app/date/soccer/20261213/0?locale=en",
+   "competition": "United Arab Emirates · Pro League",
+   "evenement": "United FC – Al-Jazira",
+   "debut_source": "2026-12-13T15:30:00+00:00",
+   "statut_source": "FT",
+   "inverse": false,
+   "score": "0-1",
+   "detail": "Mi-temps 0-0",
+   "verifie_le": "2026-12-13T17:28:24+00:00"
+  },
+  "regle_le": "2026-12-13T17:28:24+00:00"
  },
  {
   "id": "mutualise_fdj|wina|7004303|12N11NN",
