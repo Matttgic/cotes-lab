@@ -1,11 +1,11 @@
 {
  "global": {
   "nb_paris": 1869,
-  "nb_regles": 1535,
-  "nb_en_cours": 334,
-  "mises_totales": 6608.83,
-  "gain_net": -353.36,
-  "roi": -0.0535
+  "nb_regles": 1539,
+  "nb_en_cours": 330,
+  "mises_totales": 6635.23,
+  "gain_net": -317.07,
+  "roi": -0.0478
  },
  "strategies": [
   {
@@ -4716,21 +4716,21 @@
    "description": "Surcotes Betfair Exchange WIN (toutes réunions, ≥ 250 €) et chutes tardives R1–R5 (≤ 15 min avant départ).",
    "limitation_anj": "Nulle (jeu mutualisé)",
    "nb_paris": 211,
-   "nb_regles": 208,
-   "nb_decides": 208,
-   "nb_en_cours": 3,
-   "mises_totales": 1369.6,
-   "gain_net": -60.49,
-   "bankroll_actuelle": 939.51,
-   "roi": -0.0442,
+   "nb_regles": 211,
+   "nb_decides": 211,
+   "nb_en_cours": 0,
+   "mises_totales": 1391.12,
+   "gain_net": -34.94,
+   "bankroll_actuelle": 965.06,
+   "roi": -0.0251,
    "ev_moyenne": 0.2654,
-   "gagnes_reels": 55,
-   "gagnes_attendus": 63.7,
-   "brier_score": 0.1943,
-   "z_score": -0.31,
-   "p_value": 0.7572,
-   "clv_moyenne": 0.0564,
-   "nb_clv": 55,
+   "gagnes_reels": 56,
+   "gagnes_attendus": 64.74,
+   "brier_score": 0.1964,
+   "z_score": -0.18,
+   "p_value": 0.8592,
+   "clv_moyenne": 0.0602,
+   "nb_clv": 56,
    "statut": "Neutre",
    "courbe": [
     {
@@ -5777,6 +5777,21 @@
      "t": "2026-12-13T18:14",
      "bankroll": 939.51,
      "profit_cumule": -60.49
+    },
+    {
+     "t": "2026-12-13T18:47",
+     "bankroll": 935.83,
+     "profit_cumule": -64.17
+    },
+    {
+     "t": "2026-12-13T18:47",
+     "bankroll": 976.27,
+     "profit_cumule": -23.73
+    },
+    {
+     "t": "2026-12-13T18:47",
+     "bankroll": 965.06,
+     "profit_cumule": -34.94
     }
    ]
   },
@@ -5787,21 +5802,21 @@
    "description": "Croisement Betfair Exchange PLACE + modèle Harville sur le Simple Placé PMU (zéro limitation, variance réduite).",
    "limitation_anj": "Nulle (jeu mutualisé)",
    "nb_paris": 137,
-   "nb_regles": 136,
-   "nb_decides": 136,
-   "nb_en_cours": 1,
-   "mises_totales": 954.92,
-   "gain_net": -96.12,
-   "bankroll_actuelle": 903.88,
-   "roi": -0.1007,
+   "nb_regles": 137,
+   "nb_decides": 137,
+   "nb_en_cours": 0,
+   "mises_totales": 959.8,
+   "gain_net": -85.38,
+   "bankroll_actuelle": 914.62,
+   "roi": -0.089,
    "ev_moyenne": 0.1456,
-   "gagnes_reels": 59,
-   "gagnes_attendus": 69.94,
-   "brier_score": 0.2587,
-   "z_score": -0.93,
-   "p_value": 0.3513,
-   "clv_moyenne": 0.0494,
-   "nb_clv": 59,
+   "gagnes_reels": 60,
+   "gagnes_attendus": 70.35,
+   "brier_score": 0.2593,
+   "z_score": -0.83,
+   "p_value": 0.4087,
+   "clv_moyenne": 0.0461,
+   "nb_clv": 60,
    "statut": "Neutre",
    "courbe": [
     {
@@ -6488,6 +6503,11 @@
      "t": "2026-12-13T18:14",
      "bankroll": 903.88,
      "profit_cumule": -96.12
+    },
+    {
+     "t": "2026-12-13T18:47",
+     "bankroll": 914.62,
+     "profit_cumule": -85.38
     }
    ]
   },
