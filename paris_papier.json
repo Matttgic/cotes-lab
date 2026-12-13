@@ -4964,10 +4964,25 @@
   "cote_juste": 3.414,
   "ev": 0.0545,
   "mise": 2.87,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -2.87,
   "detecte_le": "2026-12-12T22:16:10+00:00",
-  "note": "Exact consensus (pinnacle)"
+  "note": "Exact consensus (pinnacle)",
+  "resultat": {
+   "source": "ESPN",
+   "url": "https://www.espn.com/nhl/game/_/gameId/401892914/golden-knights-maple-leafs",
+   "api": "https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/scoreboard?dates=20261212",
+   "competition": null,
+   "evenement": "Toronto Maple Leafs – Vegas Golden Knights",
+   "debut_source": "2026-12-13T00:00Z",
+   "statut_source": "STATUS_FINAL",
+   "inverse": false,
+   "score": "4-3",
+   "detail": "Victor Olofsson (Vegas Golden Knights) : 0 but",
+   "stat_joueur": 0.0,
+   "verifie_le": "2026-12-13T03:12:44+00:00"
+  },
+  "regle_le": "2026-12-13T03:12:44+00:00"
  },
  {
   "id": "mutualise_fdj|wina|7004302|2221112",
