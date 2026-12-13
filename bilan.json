@@ -1,11 +1,11 @@
 {
  "global": {
   "nb_paris": 1886,
-  "nb_regles": 1548,
-  "nb_en_cours": 338,
-  "mises_totales": 6778.3,
-  "gain_net": -368.29,
-  "roi": -0.0543
+  "nb_regles": 1550,
+  "nb_en_cours": 336,
+  "mises_totales": 6790.76,
+  "gain_net": -380.75,
+  "roi": -0.0561
  },
  "strategies": [
   {
@@ -6518,19 +6518,19 @@
    "description": "Comparaison multi-books FR (PMU, Winamax, Betclic, OlyBet, Vbet) sur marchés dérivés Foot & Tennis ancrés sur Pinnacle.",
    "limitation_anj": "Faible à moyenne",
    "nb_paris": 19,
-   "nb_regles": 17,
-   "nb_decides": 17,
-   "nb_en_cours": 2,
-   "mises_totales": 213.45,
-   "gain_net": -53.72,
-   "bankroll_actuelle": 946.28,
-   "roi": -0.2517,
+   "nb_regles": 18,
+   "nb_decides": 18,
+   "nb_en_cours": 1,
+   "mises_totales": 215.91,
+   "gain_net": -56.18,
+   "bankroll_actuelle": 943.82,
+   "roi": -0.2602,
    "ev_moyenne": 0.0826,
    "gagnes_reels": 7,
-   "gagnes_attendus": 9.13,
-   "brier_score": 0.2614,
-   "z_score": -1.08,
-   "p_value": 0.2811,
+   "gagnes_attendus": 9.54,
+   "brier_score": 0.2563,
+   "z_score": -1.13,
+   "p_value": 0.2605,
    "clv_moyenne": null,
    "nb_clv": 0,
    "statut": "En collecte",
@@ -6624,6 +6624,11 @@
      "t": "2026-12-13T13:51",
      "bankroll": 946.28,
      "profit_cumule": -53.72
+    },
+    {
+     "t": "2026-12-13T20:58",
+     "bankroll": 943.82,
+     "profit_cumule": -56.18
     }
    ]
   },
@@ -7928,19 +7933,19 @@
    "description": "Combo Booster dédoublonné par match actif (5 books FR), conversion Freebets Exact Score et Outrights Polymarket.",
    "limitation_anj": "Très faible (combinés) / Moyenne",
    "nb_paris": 19,
-   "nb_regles": 15,
-   "nb_decides": 15,
-   "nb_en_cours": 4,
-   "mises_totales": 112.34,
-   "gain_net": -112.34,
-   "bankroll_actuelle": 887.66,
+   "nb_regles": 16,
+   "nb_decides": 16,
+   "nb_en_cours": 3,
+   "mises_totales": 122.34,
+   "gain_net": -122.34,
+   "bankroll_actuelle": 877.66,
    "roi": -1.0,
    "ev_moyenne": 0.1497,
    "gagnes_reels": 0,
-   "gagnes_attendus": 1.21,
-   "brier_score": 0.0079,
-   "z_score": -0.82,
-   "p_value": 0.4098,
+   "gagnes_attendus": 1.26,
+   "brier_score": 0.0076,
+   "z_score": -0.86,
+   "p_value": 0.392,
    "clv_moyenne": null,
    "nb_clv": 0,
    "statut": "En collecte",
@@ -8024,6 +8029,11 @@
      "t": "2026-12-13T20:26",
      "bankroll": 887.66,
      "profit_cumule": -112.34
+    },
+    {
+     "t": "2026-12-13T20:58",
+     "bankroll": 877.66,
+     "profit_cumule": -122.34
     }
    ]
   }
