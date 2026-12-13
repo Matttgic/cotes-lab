@@ -1,5 +1,43 @@
 [
  {
+  "id": "mutualise_pmu_place|13122026|R3C3|12|SP",
+  "strategie": "mutualise_pmu_place",
+  "sous_signal": "chute_pmu",
+  "type_pari": "pmu_turf",
+  "sport": "hippisme",
+  "ligue": "DORTMUND (DEU)",
+  "match_nom": "R3C3 DORTMUND - VOM WETTSTAR.DE",
+  "domicile": "DORTMUND",
+  "exterieur": "VOM WETTSTAR.DE",
+  "debut": "2026-12-13T10:45:00+00:00",
+  "bookmaker": "PMU Turf",
+  "marche": "SIMPLE_PLACE",
+  "periode": "COURSE",
+  "ligne": null,
+  "issue": "12",
+  "selection": "#12 NUCATI (Simple Placé · Top 3)",
+  "date_pmu": "13122026",
+  "reunion": 3,
+  "course": 3,
+  "cheval_num": 12,
+  "places_payees": 3,
+  "cote": 2.01,
+  "cote_win_pmu": 5.7,
+  "cote_ref": 9.7,
+  "ratio_chute": 1.7,
+  "grosse_prise": false,
+  "minutes_avant_depart": 8.0,
+  "p_place_harville": 0.4188,
+  "proba_juste": 0.5431,
+  "cote_juste": 1.84,
+  "ev": 0.0916,
+  "mise": 6.61,
+  "statut": "en_cours",
+  "profit": null,
+  "detecte_le": "2026-12-13T10:37:39+00:00",
+  "note": "Chute Simple Placé R3 WIN 9.7->5.7 (x1.70) | Placé est ~2.01 | T-8m | Harville PMU=41.9%"
+ },
+ {
   "id": "mutualise_pmu_turf|13122026|R4C1|4|SG",
   "strategie": "mutualise_pmu_turf",
   "sous_signal": "betfair_exchange",
@@ -435,10 +473,20 @@
   "cote_juste": 4.21,
   "ev": 0.1177,
   "mise": 3.07,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -3.07,
   "detecte_le": "2026-12-13T10:14:21+00:00",
-  "note": "Chute R3 7.0->4.7 (x1.49) | GrossePrise=False | T-1m | Harville Placé=47.2%"
+  "note": "Chute R3 7.0->4.7 (x1.49) | GrossePrise=False | T-1m | Harville Placé=47.2%",
+  "resultat": {
+   "source": "PMU (rapports définitifs)",
+   "url": "https://www.pmu.fr/turf/13122026/R3/C2/",
+   "api": "https://online.turfinfo.api.pmu.fr/rest/client/61/programme/13122026/R3/C2/rapports-definitifs?specialisation=INTERNET",
+   "evenement": "R3C2 DORTMUND (DEU)",
+   "score": "n°5 WEAH KAIZEN 2e",
+   "detail": "Arrivée officielle : 3-5-4-7-6 · Rapports Simple Gagnant (pour 1 €) : n°3 : 11,60 €",
+   "verifie_le": "2026-12-13T10:37:40+00:00"
+  },
+  "regle_le": "2026-12-13T10:37:40+00:00"
  },
  {
   "id": "mutualise_pmu_place|13122026|R3C2|5|SP",
@@ -473,10 +521,21 @@
   "cote_juste": 1.66,
   "ev": 0.0741,
   "mise": 6.93,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "gagne",
+  "profit": 4.16,
   "detecte_le": "2026-12-13T10:14:21+00:00",
-  "note": "Chute Simple Placé R3 WIN 7.0->4.7 (x1.49) | Placé est ~1.78 | T-1m | Harville PMU=47.2%"
+  "note": "Chute Simple Placé R3 WIN 7.0->4.7 (x1.49) | Placé est ~1.78 | T-1m | Harville PMU=47.2%",
+  "cote_cloture": 1.6,
+  "resultat": {
+   "source": "PMU (rapports définitifs)",
+   "url": "https://www.pmu.fr/turf/13122026/R3/C2/",
+   "api": "https://online.turfinfo.api.pmu.fr/rest/client/61/programme/13122026/R3/C2/rapports-definitifs?specialisation=INTERNET",
+   "evenement": "R3C2 DORTMUND (DEU)",
+   "score": "n°5 WEAH KAIZEN 2e",
+   "detail": "Arrivée officielle : 3-5-4-7-6 · Rapports Simple Placé (pour 1 €) : n°5 : 1,60 €, n°4 : 2,60 €, n°3 : 3,20 €",
+   "verifie_le": "2026-12-13T10:37:40+00:00"
+  },
+  "regle_le": "2026-12-13T10:37:40+00:00"
  },
  {
   "id": "mutualise_fdj|Loto Foot 8|174|2N21N222",
@@ -717,10 +776,20 @@
   "cote_juste": 2.05,
   "ev": 0.1021,
   "mise": 5.91,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -5.91,
   "detecte_le": "2026-12-13T10:00:30+00:00",
-  "note": "Chute Simple Placé R3 WIN 11.0->6.5 (x1.69) | Placé est ~2.26 | T-15m | Harville PMU=37.2%"
+  "note": "Chute Simple Placé R3 WIN 11.0->6.5 (x1.69) | Placé est ~2.26 | T-15m | Harville PMU=37.2%",
+  "resultat": {
+   "source": "PMU (rapports définitifs)",
+   "url": "https://www.pmu.fr/turf/13122026/R3/C2/",
+   "api": "https://online.turfinfo.api.pmu.fr/rest/client/61/programme/13122026/R3/C2/rapports-definitifs?specialisation=INTERNET",
+   "evenement": "R3C2 DORTMUND (DEU)",
+   "score": "n°7 ALBAROLA 4e",
+   "detail": "Arrivée officielle : 3-5-4-7-6 · Rapports Simple Placé (pour 1 €) : n°5 : 1,60 €, n°4 : 2,60 €, n°3 : 3,20 €",
+   "verifie_le": "2026-12-13T10:37:40+00:00"
+  },
+  "regle_le": "2026-12-13T10:37:40+00:00"
  },
  {
   "id": "mutualise_pmu_place|13122026|R3C2|10|SP",
@@ -755,10 +824,20 @@
   "cote_juste": 2.32,
   "ev": 0.1084,
   "mise": 5.03,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -5.03,
   "detecte_le": "2026-12-13T10:00:30+00:00",
-  "note": "Chute Simple Placé R3 WIN 13.0->7.7 (x1.69) | Placé est ~2.57 | T-15m | Harville PMU=32.7%"
+  "note": "Chute Simple Placé R3 WIN 13.0->7.7 (x1.69) | Placé est ~2.57 | T-15m | Harville PMU=32.7%",
+  "resultat": {
+   "source": "PMU (rapports définitifs)",
+   "url": "https://www.pmu.fr/turf/13122026/R3/C2/",
+   "api": "https://online.turfinfo.api.pmu.fr/rest/client/61/programme/13122026/R3/C2/rapports-definitifs?specialisation=INTERNET",
+   "evenement": "R3C2 DORTMUND (DEU)",
+   "score": "n°10 TABULARASA 7e",
+   "detail": "Arrivée officielle : 3-5-4-7-6 · Rapports Simple Placé (pour 1 €) : n°5 : 1,60 €, n°4 : 2,60 €, n°3 : 3,20 €",
+   "verifie_le": "2026-12-13T10:37:40+00:00"
+  },
+  "regle_le": "2026-12-13T10:37:40+00:00"
  },
  {
   "id": "steam_tardif|pinnacle|1641812187|TOTAL|MATCH|2.5|PLUS",
