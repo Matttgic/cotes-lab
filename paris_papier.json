@@ -20,8 +20,8 @@
   "cote_juste": 2.56,
   "ev": 0.2109,
   "mise": 12.11,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -12.11,
   "detecte_le": "2026-12-13T22:49:58+00:00",
   "note": "Pause=timeout | Score=1-1 | vs Pinnacle Live",
   "comparaison_books": [
@@ -35,7 +35,21 @@
     "cote": 2.9,
     "ev": 0.1328
    }
-  ]
+  ],
+  "resultat": {
+   "source": "LiveScore",
+   "url": "https://www.livescore.com/en/hockey/usa/ahl/chicago-wolves-vs-milwaukee-admirals/1833438/",
+   "api": "https://prod-public-api.livescore.com/v1/api/app/date/hockey/20261213/0?locale=en",
+   "competition": "USA · AHL",
+   "evenement": "Chicago Wolves – Milwaukee Admirals",
+   "debut_source": "2026-12-13T21:00:00+00:00",
+   "statut_source": "AP",
+   "inverse": false,
+   "score": "1-2",
+   "detail": "Temps réglementaire 1-1 · après tirs au but",
+   "verifie_le": "2026-12-13T23:59:39+00:00"
+  },
+  "regle_le": "2026-12-13T23:59:39+00:00"
  },
  {
   "id": "live_pauses|pinnacle|1641837590|timeout|VAINQUEUR|None|EXT",
@@ -58,8 +72,8 @@
   "cote_juste": 1.762,
   "ev": 0.0443,
   "mise": 6.36,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "gagne",
+  "profit": 5.34,
   "detecte_le": "2026-12-13T22:49:58+00:00",
   "note": "Pause=timeout | Score=1-1 | vs Pinnacle Live",
   "comparaison_books": [
@@ -73,7 +87,21 @@
     "cote": 1.75,
     "ev": -0.0068
    }
-  ]
+  ],
+  "resultat": {
+   "source": "LiveScore",
+   "url": "https://www.livescore.com/en/hockey/usa/ahl/chicago-wolves-vs-milwaukee-admirals/1833438/",
+   "api": "https://prod-public-api.livescore.com/v1/api/app/date/hockey/20261213/0?locale=en",
+   "competition": "USA · AHL",
+   "evenement": "Chicago Wolves – Milwaukee Admirals",
+   "debut_source": "2026-12-13T21:00:00+00:00",
+   "statut_source": "AP",
+   "inverse": false,
+   "score": "1-2",
+   "detail": "Temps réglementaire 1-1 · après tirs au but",
+   "verifie_le": "2026-12-13T23:59:39+00:00"
+  },
+  "regle_le": "2026-12-13T23:59:39+00:00"
  },
  {
   "id": "mutualise_fdj|wina|7004304|22212N2",
