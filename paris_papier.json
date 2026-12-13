@@ -507,10 +507,24 @@
   "cote_juste": 1.64,
   "ev": 0.1096,
   "mise": 17.13,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -17.13,
   "detecte_le": "2026-12-13T19:21:17+00:00",
-  "note": "Pause=1ère mi-temps | Score=1-0 | vs Pinnacle Live"
+  "note": "Pause=1ère mi-temps | Score=1-0 | vs Pinnacle Live",
+  "resultat": {
+   "source": "ESPN",
+   "url": "https://www.espn.com/soccer/match/_/gameId/401899494/catanzaro-modena",
+   "api": "https://site.api.espn.com/apis/site/v2/sports/soccer/all/scoreboard?dates=20261213",
+   "competition": null,
+   "evenement": "Modena – Catanzaro",
+   "debut_source": "2026-12-13T18:30Z",
+   "statut_source": "STATUS_FULL_TIME",
+   "inverse": false,
+   "score": "1-0",
+   "detail": null,
+   "verifie_le": "2026-12-13T20:26:11+00:00"
+  },
+  "regle_le": "2026-12-13T20:26:11+00:00"
  },
  {
   "id": "live_pauses|pinnacle|1640978358|1ère mi-temps|TOTAL|3.5|PLUS",
@@ -533,10 +547,24 @@
   "cote_juste": 2.943,
   "ev": 0.2743,
   "mise": 12.78,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -12.78,
   "detecte_le": "2026-12-13T19:21:17+00:00",
-  "note": "Pause=1ère mi-temps | Score=1-0 | vs Pinnacle Live"
+  "note": "Pause=1ère mi-temps | Score=1-0 | vs Pinnacle Live",
+  "resultat": {
+   "source": "ESPN",
+   "url": "https://www.espn.com/soccer/match/_/gameId/401899494/catanzaro-modena",
+   "api": "https://site.api.espn.com/apis/site/v2/sports/soccer/all/scoreboard?dates=20261213",
+   "competition": null,
+   "evenement": "Modena – Catanzaro",
+   "debut_source": "2026-12-13T18:30Z",
+   "statut_source": "STATUS_FULL_TIME",
+   "inverse": false,
+   "score": "1-0",
+   "detail": null,
+   "verifie_le": "2026-12-13T20:26:11+00:00"
+  },
+  "regle_le": "2026-12-13T20:26:11+00:00"
  },
  {
   "id": "live_pauses|pinnacle|1641404071|1ère mi-temps|TOTAL|3.5|PLUS",
@@ -559,10 +587,24 @@
   "cote_juste": 2.292,
   "ev": 0.1126,
   "mise": 9.31,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -9.31,
   "detecte_le": "2026-12-13T19:21:17+00:00",
-  "note": "Pause=1ère mi-temps | Score=0-1 | vs Pinnacle Live"
+  "note": "Pause=1ère mi-temps | Score=0-1 | vs Pinnacle Live",
+  "resultat": {
+   "source": "ESPN",
+   "url": "https://www.espn.com/soccer/match/_/gameId/401884702/bayer-leverkusen-werder-bremen",
+   "api": "https://site.api.espn.com/apis/site/v2/sports/soccer/all/scoreboard?dates=20261213",
+   "competition": null,
+   "evenement": "Werder Bremen – Bayer Leverkusen",
+   "debut_source": "2026-12-13T18:30Z",
+   "statut_source": "STATUS_FULL_TIME",
+   "inverse": false,
+   "score": "0-3",
+   "detail": null,
+   "verifie_le": "2026-12-13T20:26:11+00:00"
+  },
+  "regle_le": "2026-12-13T20:26:11+00:00"
  },
  {
   "id": "live_pauses|pinnacle|1641837572|1ère mi-temps|TOTAL|3.5|MOINS",
@@ -5722,8 +5764,8 @@
   "cote_juste": 21.78,
   "ev": 0.1477,
   "mise": 10.0,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -10.0,
   "detecte_le": "2026-12-13T17:33:04+00:00",
   "note": "Conversion Freebet = 110.2% (DC)",
   "comparaison_books": [
@@ -5742,7 +5784,21 @@
     "cote": 10.0,
     "ev": -0.5409
    }
-  ]
+  ],
+  "resultat": {
+   "source": "ESPN",
+   "url": "https://www.espn.com/soccer/match/_/gameId/401884702/bayer-leverkusen-werder-bremen",
+   "api": "https://site.api.espn.com/apis/site/v2/sports/soccer/all/scoreboard?dates=20261213",
+   "competition": null,
+   "evenement": "Werder Bremen – Bayer Leverkusen",
+   "debut_source": "2026-12-13T18:30Z",
+   "statut_source": "STATUS_FULL_TIME",
+   "inverse": false,
+   "score": "0-3",
+   "detail": null,
+   "verifie_le": "2026-12-13T20:26:11+00:00"
+  },
+  "regle_le": "2026-12-13T20:26:11+00:00"
  },
  {
   "id": "mutualise_fdj|wina|7004303|N121121",
