@@ -30,10 +30,21 @@
   "cote_juste": 1.57,
   "ev": 0.1437,
   "mise": 17.03,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -17.03,
   "detecte_le": "2026-12-14T11:20:58+00:00",
-  "note": "Chute R5 2.5->1.8 (x1.39) | GrossePrise=False | T-9m | Harville Placé=84.4%"
+  "note": "Chute R5 2.5->1.8 (x1.39) | GrossePrise=False | T-9m | Harville Placé=84.4%",
+  "cote_cloture": 2.4,
+  "resultat": {
+   "source": "PMU (rapports définitifs)",
+   "url": "https://www.pmu.fr/turf/14122026/R5/C2/",
+   "api": "https://online.turfinfo.api.pmu.fr/rest/client/61/programme/14122026/R5/C2/rapports-definitifs?specialisation=INTERNET",
+   "evenement": "R5C2 NANTES (FRA)",
+   "score": "n°11 NARIANA BELLA 2e",
+   "detail": "Arrivée officielle : 6-11-9-8-15 · Rapports Simple Gagnant (pour 1 €) : n°6 : 3,30 €",
+   "verifie_le": "2026-12-14T11:44:13+00:00"
+  },
+  "regle_le": "2026-12-14T11:44:13+00:00"
  },
  {
   "id": "mutualise_pmu_place|14122026|R5C2|1|SP",
@@ -68,10 +79,20 @@
   "cote_juste": 2.14,
   "ev": 0.0948,
   "mise": 5.18,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -5.18,
   "detecte_le": "2026-12-14T11:16:15+00:00",
-  "note": "Chute Simple Placé R5 WIN 12.0->7.6 (x1.58) | Placé est ~2.34 | T-14m | Harville PMU=35.9%"
+  "note": "Chute Simple Placé R5 WIN 12.0->7.6 (x1.58) | Placé est ~2.34 | T-14m | Harville PMU=35.9%",
+  "resultat": {
+   "source": "PMU (rapports définitifs)",
+   "url": "https://www.pmu.fr/turf/14122026/R5/C2/",
+   "api": "https://online.turfinfo.api.pmu.fr/rest/client/61/programme/14122026/R5/C2/rapports-definitifs?specialisation=INTERNET",
+   "evenement": "R5C2 NANTES (FRA)",
+   "detail": "Arrivée officielle : 6-11-9-8-15 · Rapports Simple Placé (pour 1 €) : n°11 : 1,60 €, n°6 : 2,00 €, n°9 : 5,90 €",
+   "score": "n°1 NASHIRA DANOVER non classé",
+   "verifie_le": "2026-12-14T11:44:13+00:00"
+  },
+  "regle_le": "2026-12-14T11:44:13+00:00"
  },
  {
   "id": "mutualise_pmu_turf|14122026|R2C2|2|SG",
