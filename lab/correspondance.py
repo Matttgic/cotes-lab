@@ -13,8 +13,7 @@ _STOP_EQUIPES = {
     "club", "athletic", "atletico", "real",
     "saint", "st", "de", "la", "le", "les", "du", "des", "el", "al", "los",
     "las", "bk", "fk", "if", "sk", "ik", "sv", "vfb", "vfl", "tsg", "rb", "ssc",
-    "ss", "calcio", "cf", "bc", "hc", "basket", "hockey", "womens", "women",
-    "ladies", "f", "u21", "u23", "u19",
+    "ss", "calcio", "cf", "bc", "hc", "basket", "hockey",
 }
 
 _ALIAS_EQUIPES = {
@@ -247,19 +246,48 @@ def instant_utc(valeur) -> datetime | None:
         return None
 
 
+def categorie_match(dom: str | None, ext: str | None, ligue: str | None = None) -> tuple[str, ...]:
+    """Catégorie globale d'un match déduite des noms d'équipes ET du nom de la compétition."""
+    cats: set[str] = set()
+    for txt in (dom, ext, ligue):
+        if txt:
+            cats.update(categorie_equipe(txt))
+    return tuple(sorted(cats))
+
+
+def _sans_categorie(nom: str | None) -> str:
+    s = sans_accents(nom).lower().strip()
+    s = _RE_JEUNES.sub(" ", s)
+    s = _RE_FEMININ.sub(" ", s)
+    s = _RE_RESERVE.sub(" ", s)
+    return re.sub(r"\s+", " ", s).strip()
+
+
 def memes_matchs(
     dom_a: str, ext_a: str, debut_a,
     dom_b: str, ext_b: str, debut_b,
     seuil: float = 0.78,
     tolerance_heures: float = 4.0,
+    ligue_a: str | None = None,
+    ligue_b: str | None = None,
 ) -> tuple[bool, bool]:
     """Retourne (correspondance_ok, est_inverse)."""
     da, db = instant_utc(debut_a), instant_utc(debut_b)
     if da is not None and db is not None:
         if abs((da - db).total_seconds()) > tolerance_heures * 3600:
             return False, False
-    direct = min(ressemblance_equipe(dom_a, dom_b), ressemblance_equipe(ext_a, ext_b))
-    inverse = min(ressemblance_equipe(dom_a, ext_b), ressemblance_equipe(ext_a, dom_b))
+    cmp_dom_a, cmp_ext_a, cmp_dom_b, cmp_ext_b = dom_a, ext_a, dom_b, ext_b
+    if ligue_a is not None or ligue_b is not None:
+        cat_a = categorie_match(dom_a, ext_a, ligue_a)
+        cat_b = categorie_match(dom_b, ext_b, ligue_b)
+        if cat_a != cat_b:
+            return False, False
+        if cat_a:
+            # Catégorie déjà vérifiée à l'identique (ex: FR "Göztepe U19" vs Pinnacle ligue "U19 Super Lig")
+            cmp_dom_a, cmp_ext_a = _sans_categorie(dom_a), _sans_categorie(ext_a)
+            cmp_dom_b, cmp_ext_b = _sans_categorie(dom_b), _sans_categorie(ext_b)
+    direct = min(ressemblance_equipe(cmp_dom_a, cmp_dom_b), ressemblance_equipe(cmp_ext_a, cmp_ext_b))
+    inverse = min(ressemblance_equipe(cmp_dom_a, cmp_ext_b), ressemblance_equipe(cmp_ext_a, cmp_dom_b))
     if direct >= seuil and direct >= inverse:
         return True, False
     if inverse >= seuil:

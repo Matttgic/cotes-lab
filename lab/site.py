@@ -5,6 +5,7 @@ import json
 import shutil
 from pathlib import Path
 
+from .config import STRATEGIES_META
 from .pedagogie import FICHES_STRATEGIES, GUIDE_FRANCE_ANJ, enrichir_pari
 from .stats import calculer_bilans
 from .stockage import lire_json
@@ -20,7 +21,13 @@ def construire_site(dossier_donnees: Path, dossier_sortie: Path) -> Path:
     dossier_web = racine / "web"
 
     paris_raw: list[dict] = lire_json(dossier_donnees / "paris_papier.json", [])
-    bilan = lire_json(dossier_donnees / "bilan.json", None) or calculer_bilans(paris_raw)
+    bilan = lire_json(dossier_donnees / "bilan.json", None)
+    if (
+        not isinstance(bilan, dict)
+        or "comparatif_v1_v2" not in bilan
+        or len(bilan.get("strategies") or []) != len(STRATEGIES_META)
+    ):
+        bilan = calculer_bilans(paris_raw)
     opportunites_raw: list[dict] = lire_json(dossier_donnees / "opportunites_actuelles.json", [])
     grilles_fdj: list[dict] = lire_json(dossier_donnees / "grilles_fdj.json", [])
     grilles_winamax: list[dict] = lire_json(dossier_donnees / "grilles_winamax.json", [])

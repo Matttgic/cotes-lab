@@ -18,7 +18,7 @@ from typing import Any
 
 from .alertes import envoyer_alertes
 from .config import BANKROLL_INITIALE, HORIZON_HEURES
-from .correspondance import instant_utc, memes_matchs
+from .correspondance import cle_joueur, instant_utc, memes_matchs
 from .http import HttpClient
 from .sources import (
     betclic,
@@ -34,21 +34,35 @@ from .sources import (
     winamax,
 )
 from .stats import calculer_bilans
-from .stockage import ecrire_json, fusionner_paris, lire_json
+from .stockage import compacter_paris_regles, ecrire_json, fusionner_paris, lire_json
 from .strategies import STRATEGIES
 from .strategies._index import construire_cache_multi_books, construire_cache_pmu_pin
 
 logger = logging.getLogger(__name__)
 
 
-def _maj_clotures(paris: list[dict], pinnacle_prematch: list[dict]) -> int:
-    """Capture la cote juste Pinnacle comme cote de clôture pour les paris à < 25 min du départ."""
+def _maj_clotures(
+    paris: list[dict],
+    pinnacle_prematch: list[dict],
+    us_props_refs: list[dict] | None = None,
+) -> int:
+    """Capture la cote juste de clôture (Pinnacle pré-match et consensus US Props) à < 25 min du départ."""
     maintenant = datetime.now(timezone.utc)
     maj = 0
     pin_by_sport: dict[str, list[dict]] = {}
     for l in pinnacle_prematch:
         if l.get("cote_juste"):
             pin_by_sport.setdefault(str(l.get("sport")), []).append(l)
+
+    props_by_key: dict[tuple[str, str, str], list[dict]] = {}
+    for r in (us_props_refs or []):
+        pj = r.get("proba_juste")
+        if not isinstance(pj, (int, float)) or not (0.02 < float(pj) < 0.98):
+            continue
+        cj = r.get("cle_joueur") or cle_joueur(r.get("joueur"))
+        marche = str(r.get("marche") or "")
+        if cj and marche.startswith("JOUEUR:"):
+            props_by_key.setdefault((str(r.get("sport") or ""), cj, marche), []).append(r)
 
     for p in paris:
         if p.get("statut") != "en_cours" or p.get("cote_cloture") is not None:
@@ -62,12 +76,44 @@ def _maj_clotures(paris: list[dict], pinnacle_prematch: list[dict]) -> int:
         if not (-10.0 <= reste_min <= 25.0):
             continue
         sport = str(p.get("sport") or "")
+        marche_p = str(p.get("marche") or "")
+
+        # Clôture Props Joueurs (FanDuel / DraftKings / Pinnacle) sur ligne exacte
+        if marche_p.startswith("JOUEUR:") and props_by_key:
+            cj_p = cle_joueur(p.get("joueur"))
+            lg_p = p.get("ligne")
+            iss_p = str(p.get("issue") or "")
+            if cj_p and lg_p is not None:
+                cands_p = props_by_key.get((sport, cj_p, marche_p)) or []
+                probs_clot = []
+                for r in cands_p:
+                    if r.get("issue") != iss_p or r.get("ligne") is None:
+                        continue
+                    if abs(float(r["ligne"]) - float(lg_p)) >= 0.05:
+                        continue
+                    ok_p, _ = memes_matchs(
+                        str(p.get("domicile") or ""), str(p.get("exterieur") or ""), p.get("debut"),
+                        str(r.get("domicile") or ""), str(r.get("exterieur") or ""), r.get("debut"),
+                        seuil=0.72, tolerance_heures=6.0,
+                    )
+                    if ok_p:
+                        probs_clot.append(float(r["proba_juste"]))
+                if probs_clot:
+                    p_cl = sum(probs_clot) / len(probs_clot)
+                    if p_cl > 0.01:
+                        p["cote_cloture"] = round(1.0 / p_cl, 4)
+                        maj += 1
+            continue
+
         for lp in pin_by_sport.get(sport, []):
-            if lp.get("marche") != p.get("marche") or lp.get("periode") != p.get("periode"):
+            if lp.get("marche") != marche_p or lp.get("periode") != p.get("periode"):
                 continue
             ok, inv = memes_matchs(
                 str(p.get("domicile") or ""), str(p.get("exterieur") or ""), p.get("debut"),
                 str(lp.get("domicile") or ""), str(lp.get("exterieur") or ""), lp.get("debut"),
+                tolerance_heures=1.5,
+                ligue_a=p.get("ligue") or "",
+                ligue_b=lp.get("ligue") or "",
             )
             if not ok:
                 continue
@@ -170,10 +216,13 @@ def executer_cycle(dossier_donnees: Path, *, envoyer_pushover: bool = True) -> d
         for s in bilan_avant["strategies"]
     }
 
-    # Capture de cotes de clôture proches du coup d'envoi
-    _maj_clotures(existants, (contexte.get("pinnacle") or {}).get("prematch") or [])
+    # Capture de cotes de clôture proches du coup d'envoi (Pinnacle + Props US)
+    us_props_clot = list((contexte.get("fanduel_dk") or {}).get("us_refs") or []) + list(
+        (contexte.get("pinnacle") or {}).get("props") or []
+    )
+    _maj_clotures(existants, (contexte.get("pinnacle") or {}).get("prematch") or [], us_props_refs=us_props_clot)
 
-    # 3. Pré-construit l'index partagé multi-bookmakers FR <-> Pinnacle & exécute les 9 stratégies
+    # 3. Pré-construit l'index partagé multi-bookmakers FR <-> Pinnacle & exécute les stratégies (V1 + V2)
     construire_cache_multi_books(contexte)
     construire_cache_pmu_pin(contexte)
     contexte["paris_existants"] = existants
@@ -215,6 +264,9 @@ def executer_cycle(dossier_donnees: Path, *, envoyer_pushover: bool = True) -> d
         http=HttpClient(timeout=10.0),
     )
     _journaliser_corrections(dossier_donnees, rapport_reverif, maintenant_iso)
+
+    # 5c. Compactage des grilles déjà réglées (supprime events_detail redondant pour garder le JSON léger)
+    compacter_paris_regles(tous_paris)
 
     # 6. Bilans statistiques & persistance
     bilan = calculer_bilans(tous_paris)

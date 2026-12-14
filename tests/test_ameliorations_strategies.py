@@ -22,10 +22,19 @@ def _iso_offset(heures: float = 0.0, minutes: float = 0.0) -> str:
 
 
 def test_roster_9_strategies_remplacees():
+    from lab.config import STRATEGIES_META
+
     ids = [m.ID for m in STRATEGIES]
-    assert len(ids) == 9
-    assert "mutualise_pmu_place" in ids
-    assert "steam_tardif" in ids
+    assert len(ids) == 14
+    assert set(ids) == set(STRATEGIES_META.keys())
+    v1_ids = [sid for sid, m in STRATEGIES_META.items() if m.version == "v1"]
+    v2_ids = [sid for sid, m in STRATEGIES_META.items() if m.version == "v2"]
+    assert len(v1_ids) == 9
+    assert len(v2_ids) == 5
+    for sid in v2_ids:
+        assert STRATEGIES_META[sid].base_id in v1_ids
+    assert "mutualise_pmu_place" in v1_ids
+    assert "steam_tardif" in v1_ids
     assert "sgp_correlation" not in ids
     assert "news_shocks" not in ids
 

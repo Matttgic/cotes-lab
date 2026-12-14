@@ -8,6 +8,7 @@ from ..marge import esperance, mise_kelly
 from ._index import (
     choisir_meilleur_book,
     construire_cache_multi_books,
+    est_tennis_format_non_standard,
     fit_foot_pinnacle as _fit_foot_pinnacle,
     fit_tennis_pinnacle as _fit_tennis_pinnacle,
     grouper_par_match,
@@ -74,6 +75,8 @@ def detecter(contexte: dict, bankroll: float = 1000.0) -> list[dict]:
             }
             modele_note = f"Dixon-Coles (λ={fit['lam_h']:.2f}/{fit['lam_a']:.2f}, ρ={fit['rho']:.3f}, mae={fit['mae']:.4f})"
         elif sport == "tennis":
+            if est_tennis_format_non_standard(fr_m.get("ligue")) or est_tennis_format_non_standard(pin_m.get("ligue")):
+                continue
             fit = cache["fits_tennis"].get(pin_mid)
             if not fit:
                 continue

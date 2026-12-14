@@ -45,10 +45,13 @@
     { id: "regles_info", short: "Règles, Live & Steam", titre: "III · Règles FR, Live aux pauses & Steam", desc: "Avantages structurels (Early Payout +2, Abandon), pauses live et chutes Pinnacle." },
   ];
 
-  const PALETTE = ["#146346", "#c8431a", "#1d4b7a", "#8f5804", "#7b2cbf", "#0f766e", "#b45309", "#334155", "#be123c"];
+  const PALETTE = [
+    "#146346", "#c8431a", "#1d4b7a", "#8f5804", "#7b2cbf", "#0f766e", "#b45309", "#334155", "#be123c",
+    "#6b21a8", "#0369a1", "#15803d", "#a16207", "#db2777",
+  ];
 
   const state = {
-    homeChartMode: "global",
+    homeChartMode: "v1",
     homeTab: "regles",
     homeStratGroup: "all",
     homeFeedFilter: "all",
@@ -65,6 +68,7 @@
     oppsBook: "",
     oppsMinEv: 0,
     oppsZeroLimit: false,
+    oppsOnlyV2: false,
     oppsSort: "ev",
     radarFiltersOpen: false,
     guideTab: "anj",
@@ -241,6 +245,44 @@
     return OPPS.filter((o) => o.strategie === stratId).length;
   }
 
+  function baseStratId(id) {
+    return String(id || "").replace(/_v2$/, "");
+  }
+
+  function isV2Id(id) {
+    const s = STRAT_MAP[id];
+    if (s && s.version) return s.version === "v2";
+    return String(id || "").endsWith("_v2");
+  }
+
+  function isZeroLimitStrat(id) {
+    const b = baseStratId(id);
+    return b === "mutualise_fdj" || b === "mutualise_pmu_turf" || b === "mutualise_pmu_place";
+  }
+
+  function isTurfStrat(id) {
+    const b = baseStratId(id);
+    return b === "mutualise_pmu_turf" || b === "mutualise_pmu_place";
+  }
+
+  function isPlaceStrat(id) {
+    return baseStratId(id) === "mutualise_pmu_place";
+  }
+
+  function isFdjStrat(id) {
+    return baseStratId(id) === "mutualise_fdj";
+  }
+
+  function partnerStrat(s) {
+    if (!s) return null;
+    if (s.base_id && STRAT_MAP[s.base_id]) return STRAT_MAP[s.base_id];
+    return STRATS.find((x) => x.base_id === s.id) || null;
+  }
+
+  function v2BadgeHtml(id) {
+    return isV2Id(id) ? `<span class="tag tag-v2">V2</span>` : "";
+  }
+
   // ---------- Thème Papier / Encre ----------
   const mastheadEl = document.getElementById("masthead");
   const themeBtn = document.getElementById("theme-toggle");
@@ -405,6 +447,7 @@
         <div class="bet-card-top">
           <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
             ${showStrat ? `<a class="tag tag-plan" href="#/strategie/${esc(p.strategie)}">${esc(stratNom)}</a>` : ""}
+            ${showStrat ? v2BadgeHtml(p.strategie) : ""}
             <span class="tag">${esc(p.bookmaker || "—")}</span>
           </div>
           ${tagStatutHtml(p.statut)}
@@ -430,14 +473,10 @@
   function renderOppCard(o, compact = false) {
     const fiche = FICHES[o.strategie] || {};
     const stratNom = fiche.titre_court || (STRAT_MAP[o.strategie] && STRAT_MAP[o.strategie].nom) || o.strategie;
-    const zeroLimit = (
-      o.strategie === "mutualise_fdj"
-      || o.strategie === "mutualise_pmu_turf"
-      || o.strategie === "mutualise_pmu_place"
-    );
+    const zeroLimit = isZeroLimitStrat(o.strategie);
     const isEp2 = o.marche === "EARLY_PAYOUT_2BUTS";
-    const isTurf = o.strategie === "mutualise_pmu_turf" || o.strategie === "mutualise_pmu_place";
-    const isPlace = o.marche === "SIMPLE_PLACE" || o.strategie === "mutualise_pmu_place";
+    const isTurf = isTurfStrat(o.strategie);
+    const isPlace = o.marche === "SIMPLE_PLACE" || isPlaceStrat(o.strategie);
 
     let visualExtra = "";
     if (isEp2 && o.p_win != null && o.p_ep2 != null) {
@@ -472,9 +511,14 @@
         pmuBadge = `<span class="tag">PMU : ${fmtCote(o.cote)}</span>`;
       }
       const hp = o.p_place_harville ? `Harville Placé : ${(Number(o.p_place_harville) * 100).toFixed(1)} %` : "";
+      const cAtt = o.cote_attendue_slippage != null ? o.cote_attendue_slippage : o.cote_attendue;
+      const slipBadge = cAtt != null
+        ? `<span class="tag tag-v2">Attendue après gliss. : ${fmtCote(cAtt)}</span>`
+        : "";
       visualExtra = `
         <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
           ${bfBadge}
+          ${slipBadge}
           ${pmuBadge}
           ${o.places_payees ? `<span class="tag tag-turf">Top ${esc(o.places_payees)} payés</span>` : ""}
           ${o.grosse_prise ? `<span class="tag tag-terra">Grosse Prise PMU</span>` : ""}
@@ -500,6 +544,7 @@
           <div style="min-width:0;flex:1">
             <div style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:5px">
               <a class="tag tag-plan" href="#/strategie/${esc(o.strategie)}">${esc(stratNom)}</a>
+              ${v2BadgeHtml(o.strategie)}
               ${zeroLimit ? `<span class="tag tag-turf">0 lim.</span>` : ""}
               <span class="tag">${esc(o.bookmaker)}</span>
             </div>
@@ -540,8 +585,8 @@
   }
 
   // ---------- Reconstitution bulletin FDJ Loto Foot & Winamax Grilles ----------
-  function buildFdjGridGroups() {
-    const gridOpps = OPPS.filter((o) => o.strategie === "mutualise_fdj");
+  function buildFdjGridGroups(stratId = "mutualise_fdj") {
+    const gridOpps = OPPS.filter((o) => o.strategie === stratId);
     const byGrid = new Map();
     gridOpps.forEach((o) => {
       const isWina = o.type_pari === "grille_winamax" || o.operateur === "Winamax" || String(o.bookmaker || "").includes("Winamax");
@@ -611,8 +656,8 @@
     }));
   }
 
-  function renderFdjTicketExplorer() {
-    const allGroups = buildFdjGridGroups();
+  function renderFdjTicketExplorer(stratId = "mutualise_fdj") {
+    const allGroups = buildFdjGridGroups(stratId);
     if (!allGroups.length) {
       return `
         <div class="empty-state">
@@ -775,7 +820,9 @@
     const filtered = PARIS.filter((p) => {
       const st = String(p.statut || "");
       if (st !== "gagne" && st !== "perdu" && st !== "rembourse") return false;
-      if (stratFilter && p.strategie !== stratFilter) return false;
+      if (stratFilter === "v1") return !isV2Id(p.strategie);
+      if (stratFilter === "v2") return isV2Id(p.strategie);
+      if (stratFilter && stratFilter !== "global" && p.strategie !== stratFilter) return false;
       return true;
     });
     filtered.sort((a, b) => {
@@ -1044,6 +1091,7 @@
                   : ""}
                 <div class="settled-meta small muted">
                   <a href="#/strategie/${esc(p.strategie)}" class="settled-strat-link">${esc(it.stratNom)}</a>
+                  ${v2BadgeHtml(p.strategie)}
                   <span>· ${esc(p.bookmaker || "—")}</span>
                   <span class="mono">· @${fmtCote(p.cote)} (${fmtEur(p.mise, false)})</span>
                   <span class="mono">· ${esc(it.dateTxt)}</span>
@@ -1080,33 +1128,116 @@
       </section>`;
   }
 
+  function renderDuelV1V2Block() {
+    const duels = (DATA.bilan && DATA.bilan.comparatif_v1_v2) || [];
+    if (!duels.length) return "";
+    const glV1 = (DATA.bilan && DATA.bilan.global_v1) || {};
+    const glV2 = (DATA.bilan && DATA.bilan.global_v2) || {};
+
+    const rowsHtml = duels.map((d) => {
+      const f1 = FICHES[d.base_id] || {};
+      const c1 = d.v1_gain > 0 ? "pos" : (d.v1_gain < 0 ? "neg" : "muted");
+      const c2 = d.v2_gain > 0 ? "pos" : (d.v2_gain < 0 ? "neg" : "muted");
+      const hasBoth = d.v1_decides > 0 && d.v2_decides > 0;
+      const diffRoi = hasBoth ? (Number(d.v2_roi || 0) - Number(d.v1_roi || 0)) : null;
+      const diffCls = diffRoi != null ? (diffRoi > 0 ? "pos" : (diffRoi < 0 ? "neg" : "muted")) : "muted";
+      return `
+        <tr>
+          <td>
+            <div style="font-weight:700">${esc(f1.titre_court || d.nom_v1)}</div>
+            <div class="small muted">
+              <a href="#/strategie/${esc(d.base_id)}" style="text-decoration:underline">Fiche V1</a> ·
+              <a href="#/strategie/${esc(d.v2_id)}" style="text-decoration:underline;color:var(--v2);font-weight:600">Fiche V2</a>
+            </div>
+          </td>
+          <td class="num">${d.v1_decides}</td>
+          <td class="num ${c1}">${fmtEur(d.v1_gain)}</td>
+          <td class="num ${c1}">
+            <div>${d.v1_decides > 0 ? fmtPct(d.v1_roi) : "—"}</div>
+            ${d.v1_roi_fixe != null ? `<div class="small muted">fixe ${fmtPct(d.v1_roi_fixe)}</div>` : ""}
+          </td>
+          <td class="num">${d.v2_decides}</td>
+          <td class="num ${c2}">${fmtEur(d.v2_gain)}</td>
+          <td class="num ${c2}">
+            <div>${d.v2_decides > 0 ? fmtPct(d.v2_roi) : "—"}</div>
+            ${d.v2_roi_fixe != null ? `<div class="small muted">fixe ${fmtPct(d.v2_roi_fixe)}</div>` : ""}
+          </td>
+          <td class="num ${diffCls}">
+            ${diffRoi != null ? `<strong>${fmtPct(diffRoi)}</strong>` : `<span class="tag tag-ochre">En collecte</span>`}
+          </td>
+        </tr>`;
+    }).join("");
+
+    return `
+      <section class="paper-box duel-box" id="comparatif-v1-v2">
+        <div class="duel-head">
+          <div>
+            <div class="section-kicker">Expérimentation A/B en parallèle</div>
+            <h3 style="margin:2px 0 0;font-family:var(--font-serif);font-size:19px">Comparatif V1 de base vs Challengers V2</h3>
+            <p class="small soft" style="margin:4px 0 0">Les stratégies V1 conservent leurs règles et leur historique intact. Les V2 tournent en parallèle sur les mêmes cycles pour mesurer objectivement chaque amélioration.</p>
+          </div>
+          <div class="duel-summary-pills">
+            <span class="tag">Base V1 : <strong class="${(glV1.gain_net || 0) >= 0 ? "pos" : "neg"}">${fmtEur(glV1.gain_net || 0)}</strong> (${glV1.mises_totales > 0 ? fmtPct(glV1.roi || 0) : "—"})</span>
+            <span class="tag tag-v2">V2 : <strong class="${(glV2.gain_net || 0) >= 0 ? "pos" : "neg"}">${fmtEur(glV2.gain_net || 0)}</strong> (${glV2.mises_totales > 0 ? fmtPct(glV2.roi || 0) : "—"})</span>
+          </div>
+        </div>
+        <div class="table-scroll">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Paire V1 / V2</th>
+                <th class="num">V1 N</th><th class="num">V1 P&amp;L</th><th class="num">V1 ROI</th>
+                <th class="num">V2 N</th><th class="num">V2 P&amp;L</th><th class="num">V2 ROI</th>
+                <th class="num">Écart V2−V1</th>
+              </tr>
+            </thead>
+            <tbody>${rowsHtml}</tbody>
+          </table>
+        </div>
+      </section>`;
+  }
+
   function renderHomeStrategiesTab() {
-    const groupsToShow = state.homeStratGroup === "all"
+    const nbV1 = STRATS.filter((s) => !isV2Id(s.id)).length;
+    const nbV2 = STRATS.filter((s) => isV2Id(s.id)).length;
+    const isCohortFilter = state.homeStratGroup === "v1" || state.homeStratGroup === "v2";
+    const groupsToShow = (state.homeStratGroup === "all" || isCohortFilter)
       ? GROUP_ORDER
       : GROUP_ORDER.filter((g) => g.id === state.homeStratGroup);
 
     const groupFilterBar = `
       <div class="h-rail" style="margin-bottom:12px">
-        <button type="button" class="pill-btn ${state.homeStratGroup === "all" ? "active" : ""}" data-home-strat-grp="all">Toutes (9)</button>
+        <button type="button" class="pill-btn ${state.homeStratGroup === "all" ? "active" : ""}" data-home-strat-grp="all">Toutes (${STRATS.length})</button>
+        ${nbV2 > 0 ? `<button type="button" class="pill-btn ${state.homeStratGroup === "v1" ? "active" : ""}" data-home-strat-grp="v1">Base V1 (${nbV1})</button>` : ""}
+        ${nbV2 > 0 ? `<button type="button" class="pill-btn ${state.homeStratGroup === "v2" ? "active" : ""}" data-home-strat-grp="v2">Challengers V2 (${nbV2})</button>` : ""}
         ${GROUP_ORDER.map((g) => `<button type="button" class="pill-btn ${state.homeStratGroup === g.id ? "active" : ""}" data-home-strat-grp="${esc(g.id)}">${esc(g.short)}</button>`).join("")}
       </div>`;
 
     const shelvesHtml = groupsToShow.map((grp) => {
-      const cards = STRATS.filter((s) => {
+      const grpStrats = STRATS.filter((s) => {
         const f = FICHES[s.id] || {};
-        return (f.groupe || "modeles") === grp.id;
-      }).map((s) => {
+        if ((f.groupe || "modeles") !== grp.id) return false;
+        if (state.homeStratGroup === "v1") return !isV2Id(s.id);
+        if (state.homeStratGroup === "v2") return isV2Id(s.id);
+        return true;
+      });
+      if (!grpStrats.length) return "";
+      const cards = grpStrats.map((s) => {
         const f = FICHES[s.id] || {};
         const nbOpps = oppsCountFor(s.id);
         const gainCls = s.gain_net > 0 ? "pos" : (s.gain_net < 0 ? "neg" : "muted");
         const limClass = (f.risque_limitation_niveau || 2) === 1 ? "tag-turf" : ((f.risque_limitation_niveau || 2) === 2 ? "tag-plan" : "tag-ochre");
         const spark = renderMiniSparkline(s.courbe, s.gain_net);
+        const v2Cls = isV2Id(s.id) ? " is-v2" : "";
         return `
-          <a class="strat-card" href="#/strategie/${esc(s.id)}">
+          <a class="strat-card${v2Cls}" href="#/strategie/${esc(s.id)}">
             <div>
               <div class="strat-card-top">
                 <h4>${esc(s.nom)}</h4>
-                ${nbOpps > 0 ? `<span class="tag tag-turf">${nbOpps} en direct</span>` : `<span class="tag">0 en direct</span>`}
+                <div style="display:flex;gap:4px;align-items:center;flex-shrink:0">
+                  ${v2BadgeHtml(s.id)}
+                  ${nbOpps > 0 ? `<span class="tag tag-turf">${nbOpps} en direct</span>` : `<span class="tag">0 en direct</span>`}
+                </div>
               </div>
               <p class="strat-tagline">${esc(f.tagline || s.description)}</p>
             </div>
@@ -1138,35 +1269,46 @@
 
     const scoreboardRows = STRATS.map((s) => {
       const gainCls = s.gain_net > 0 ? "pos" : (s.gain_net < 0 ? "neg" : "muted");
-      const clvTxt = s.clv_moyenne != null ? `${fmtPct(s.clv_moyenne)} (${s.nb_clv})` : "—";
+      const rfCls = s.roi_fixe != null ? (s.roi_fixe > 0 ? "pos" : (s.roi_fixe < 0 ? "neg" : "muted")) : "muted";
+      let clvOrSlip = "—";
+      if (isTurfStrat(s.id)) {
+        clvOrSlip = s.glissement_pmu != null ? `Gliss. ${fmtPct(s.glissement_pmu)} (${s.nb_glissement || 0})` : "—";
+      } else if (s.clv_moyenne != null) {
+        clvOrSlip = `${fmtPct(s.clv_moyenne)} (${s.nb_clv || 0})`;
+      }
       return `
         <tr>
-          <td><a href="#/strategie/${esc(s.id)}" style="font-weight:700;text-decoration:underline">${esc(s.nom)}</a></td>
+          <td>
+            <a href="#/strategie/${esc(s.id)}" style="font-weight:700;text-decoration:underline">${esc(s.nom)}</a>
+            ${v2BadgeHtml(s.id)}
+          </td>
           <td>${esc(s.limitation_anj)}</td>
           <td class="num">${s.nb_decides} <span class="muted">(${s.nb_en_cours})</span></td>
           <td class="num">${fmtEur(s.mises_totales, false)}</td>
           <td class="num ${gainCls}">${fmtEur(s.gain_net)}</td>
           <td class="num ${gainCls}">${s.mises_totales > 0 ? fmtPct(s.roi) : "—"}</td>
+          <td class="num ${rfCls}">${s.roi_fixe != null ? fmtPct(s.roi_fixe) : "—"}</td>
           <td class="num">${s.nb_paris > 0 ? fmtPct(s.ev_moyenne) : "—"}</td>
           <td class="num">${s.gagnes_reels} / ${Number(s.gagnes_attendus || 0).toFixed(1)}</td>
           <td class="num">${s.nb_decides > 0 ? `${s.z_score.toFixed(2)} (${s.p_value.toFixed(2)})` : "—"}</td>
-          <td class="num">${clvTxt}</td>
+          <td class="num">${clvOrSlip}</td>
           <td>${tagStatutHtml(s.statut)}</td>
         </tr>`;
     }).join("");
 
     return `
+      ${renderDuelV1V2Block()}
       ${groupFilterBar}
       ${shelvesHtml}
       <details class="paper-box" style="margin-top:12px">
-        <summary style="cursor:pointer;font-weight:700">Tableau statistique complet des 9 stratégies (Z-score, Brier, CLV)</summary>
+        <summary style="cursor:pointer;font-weight:700">Tableau statistique complet des ${STRATS.length} stratégies (ROI fixe 10 €, Z-score, CLV / Glissement PMU)</summary>
         <div class="table-scroll" style="margin-top:12px">
           <table class="data-table">
             <thead>
               <tr>
                 <th>Stratégie</th><th>Limitation</th><th class="num">Décidés</th><th class="num">Mises</th>
-                <th class="num">P&amp;L</th><th class="num">ROI</th><th class="num">EV moy.</th>
-                <th class="num">Gagnés / Att.</th><th class="num">Z (p)</th><th class="num">CLV</th><th>Statut</th>
+                <th class="num">P&amp;L</th><th class="num">ROI</th><th class="num">ROI fixe</th><th class="num">EV moy.</th>
+                <th class="num">Gagnés / Att.</th><th class="num">Z (p)</th><th class="num">CLV / Gliss.</th><th>Statut</th>
               </tr>
             </thead>
             <tbody>${scoreboardRows}</tbody>
@@ -1192,11 +1334,15 @@
 
   // ---------- Vue 1 : Cockpit Bilan en direct & Vue d'ensemble ----------
   function renderHome() {
-    const gl = (DATA.bilan && DATA.bilan.global) || {};
+    const glAll = (DATA.bilan && DATA.bilan.global) || {};
+    const glV1 = (DATA.bilan && DATA.bilan.global_v1) || glAll;
+    const glV2 = (DATA.bilan && DATA.bilan.global_v2) || { nb_paris: 0, nb_regles: 0, nb_en_cours: 0, mises_totales: 0, gain_net: 0, roi: 0 };
+    const nbV1 = STRATS.filter((s) => !isV2Id(s.id)).length;
+    const nbV2 = STRATS.filter((s) => isV2Id(s.id)).length;
     const nbOk = countSourcesOk();
     const allSeries = getSettledSeries("");
-    const activeStratFilter = state.homeChartMode === "global" || state.homeChartMode === "compare" ? "" : state.homeChartMode;
-    const chartSeries = activeStratFilter ? getSettledSeries(activeStratFilter) : allSeries;
+    const activeChartFilter = state.homeChartMode === "compare" ? "" : state.homeChartMode;
+    const chartSeries = activeChartFilter ? getSettledSeries(activeChartFilter) : allSeries;
     currentCockpitSeries = state.homeChartMode === "compare" ? [] : chartSeries;
 
     const activeIdx = chartSeries.length
@@ -1205,13 +1351,24 @@
         : chartSeries.length - 1)
       : 0;
 
-    const stratObj = activeStratFilter ? STRAT_MAP[activeStratFilter] : null;
-    const displayedGain = stratObj ? Number(stratObj.gain_net || 0) : Number(gl.gain_net || 0);
-    const displayedMises = stratObj ? Number(stratObj.mises_totales || 0) : Number(gl.mises_totales || 0);
-    const displayedRoi = stratObj ? Number(stratObj.roi || 0) : Number(gl.roi || 0);
+    const stratObj = (state.homeChartMode !== "v1" && state.homeChartMode !== "v2" && state.homeChartMode !== "global" && state.homeChartMode !== "compare")
+      ? STRAT_MAP[state.homeChartMode]
+      : null;
+    const glScope = state.homeChartMode === "v2" ? glV2 : (state.homeChartMode === "global" ? glAll : glV1);
+    const displayedGain = stratObj ? Number(stratObj.gain_net || 0) : Number(glScope.gain_net || 0);
+    const displayedMises = stratObj ? Number(stratObj.mises_totales || 0) : Number(glScope.mises_totales || 0);
+    const displayedRoi = stratObj ? Number(stratObj.roi || 0) : Number(glScope.roi || 0);
     const displayedDec = stratObj ? Number(stratObj.nb_decides || 0) : chartSeries.length;
     const displayedWins = chartSeries.filter((x) => x.pari.statut === "gagne").length;
     const pnlCls = displayedGain > 0 ? "pos" : (displayedGain < 0 ? "neg" : "muted");
+
+    const scopeLabel = stratObj
+      ? stratObj.nom
+      : (state.homeChartMode === "v2"
+        ? `Challengers V2 (${nbV2} stratégies)`
+        : (state.homeChartMode === "global"
+          ? `Global V1 + V2 (${STRATS.length} stratégies)`
+          : `Base V1 (${nbV1} stratégies)`));
 
     const lastMove = allSeries.length ? allSeries[allSeries.length - 1] : null;
     const lastMoveHtml = lastMove
@@ -1224,13 +1381,17 @@
       : null;
 
     const modeButtons = [
-      `<button type="button" class="pill-btn ${state.homeChartMode === "global" ? "active" : ""}" data-home-chart="global">Global (${fmtEur(gl.gain_net || 0)})</button>`,
+      `<button type="button" class="pill-btn ${state.homeChartMode === "v1" ? "active" : ""}" data-home-chart="v1">Base V1 (${fmtEur(glV1.gain_net || 0)})</button>`,
+      ...(nbV2 > 0 ? [
+        `<button type="button" class="pill-btn ${state.homeChartMode === "v2" ? "active" : ""}" data-home-chart="v2">V2 (${fmtEur(glV2.gain_net || 0)})</button>`,
+        `<button type="button" class="pill-btn ${state.homeChartMode === "global" ? "active" : ""}" data-home-chart="global">Tout (${fmtEur(glAll.gain_net || 0)})</button>`,
+      ] : []),
       ...stratsAvecVerdicts.map((s) => {
         const fiche = FICHES[s.id] || {};
         const nomCourt = fiche.titre_court || s.nom;
         return `<button type="button" class="pill-btn ${state.homeChartMode === s.id ? "active" : ""}" data-home-chart="${esc(s.id)}">${esc(nomCourt)} (${fmtEur(s.gain_net)})</button>`;
       }),
-      `<button type="button" class="pill-btn ${state.homeChartMode === "compare" ? "active" : ""}" data-home-chart="compare">Comparer les 9</button>`,
+      `<button type="button" class="pill-btn ${state.homeChartMode === "compare" ? "active" : ""}" data-home-chart="compare">Comparer (${STRATS.length})</button>`,
     ].join("");
 
     const ribbonSeries = state.homeChartMode === "compare" ? allSeries : chartSeries;
@@ -1249,7 +1410,7 @@
       <section class="bilan-cockpit">
         <div class="cockpit-head">
           <div>
-            <div class="section-kicker">Tableau de bord en direct · P&amp;L papier</div>
+            <div class="section-kicker">Tableau de bord en direct · P&amp;L papier · ${esc(scopeLabel)}</div>
             <div class="cockpit-pnl-row">
               <div class="cockpit-pnl-big ${pnlCls}">${fmtEur(displayedGain)}</div>
               <span class="tag ${displayedGain >= 0 ? "tag-turf" : "tag-terra"}">ROI ${displayedMises > 0 ? fmtPct(displayedRoi) : "—"}</span>
@@ -1268,14 +1429,14 @@
 
         <div class="cockpit-kpis">
           <div class="kpi-cell">
-            <div class="kpi-cell-label">Paris réglés</div>
-            <div class="kpi-cell-value">${gl.nb_regles || 0} <span class="muted small">/ ${gl.nb_paris || 0}</span></div>
-            <div class="kpi-cell-sub">${gl.nb_en_cours || 0} en cours</div>
+            <div class="kpi-cell-label">Paris réglés (${state.homeChartMode === "v2" ? "V2" : (state.homeChartMode === "global" ? "V1+V2" : "V1")})</div>
+            <div class="kpi-cell-value">${glScope.nb_regles || 0} <span class="muted small">/ ${glScope.nb_paris || 0}</span></div>
+            <div class="kpi-cell-sub">${glScope.nb_en_cours || 0} en cours${nbV2 > 0 && state.homeChartMode === "v1" ? ` · V2 : ${glV2.nb_paris || 0} paris` : ""}</div>
           </div>
           <div class="kpi-cell">
             <div class="kpi-cell-label">Mises &amp; ROI</div>
-            <div class="kpi-cell-value">${fmtEur(gl.mises_totales || 0, false)}</div>
-            <div class="kpi-cell-sub">ROI : <strong class="${(gl.roi || 0) >= 0 ? "pos" : "neg"}">${(gl.mises_totales || 0) > 0 ? fmtPct(gl.roi || 0) : "—"}</strong></div>
+            <div class="kpi-cell-value">${fmtEur(glScope.mises_totales || 0, false)}</div>
+            <div class="kpi-cell-sub">ROI : <strong class="${(glScope.roi || 0) >= 0 ? "pos" : "neg"}">${(glScope.mises_totales || 0) > 0 ? fmtPct(glScope.roi || 0) : "—"}</strong></div>
           </div>
           <div class="kpi-cell">
             <div class="kpi-cell-label">Top stratégie</div>
@@ -1295,7 +1456,7 @@
           <span>Derniers réglés</span><span class="seg-count">${allSeries.length}</span>
         </button>
         <button type="button" class="seg-tab ${state.homeTab === "strategies" ? "active" : ""}" data-home-tab="strategies">
-          <span>9 stratégies</span><span class="seg-count">${STRATS.length}</span>
+          <span>Stratégies V1/V2</span><span class="seg-count">${STRATS.length}</span>
         </button>
         <button type="button" class="seg-tab ${state.homeTab === "radar" ? "active" : ""}" data-home-tab="radar">
           <span>En direct</span><span class="seg-count">${OPPS.length}</span>
@@ -1308,14 +1469,14 @@
         <summary style="cursor:pointer;font-weight:700">Mode d'emploi COTES·LAB en 30 secondes (zéro argent réel)</summary>
         <div style="margin-top:10px">
           <p class="soft" style="margin-top:0">
-            Ce laboratoire teste <strong>9 stratégies compatibles ANJ</strong> — grilles FDJ &amp; Winamax, turf PMU
-            (Simple Gagnant + Simple Placé Betfair/chutes), modèles Dixon-Coles &amp; Markov, Props US, Early Payout +2,
-            pauses live et Steam tardif Pinnacle — en comparant les 5 bookmakers français en direct.
+            Ce laboratoire teste <strong>${nbV1} stratégies de base (V1)</strong> et <strong>${nbV2} challengers optimisés (V2)</strong>
+            en comparatif A/B en direct — grilles FDJ &amp; Winamax, turf PMU (Simple Gagnant + Simple Placé Betfair/chutes),
+            modèles Dixon-Coles &amp; Markov, Props US, Early Payout +2, pauses live et Steam tardif Pinnacle.
           </p>
           <ol class="lead-steps">
-            <li><strong>Cycle automatique 5 min :</strong> 11 collecteurs scannent les cotes et grilles, détectent les meilleurs prix FR face à Pinnacle / Betfair / US et posent des paris papier.</li>
-            <li><strong>Validation objective :</strong> dès qu'une stratégie atteint <strong>30 paris réglés</strong> avec Z-score positif, on mesure si l'avantage est statistiquement réel.</li>
-            <li><strong>Référentiel France :</strong> consultez <a href="#/guide-france" style="text-decoration:underline;font-weight:600">Guide France ANJ</a> (FDJ/Unibet, grilles Winamax, EarlyWin).</li>
+            <li><strong>Cycle automatique 5 min :</strong> les collecteurs scannent les cotes et grilles, détectent les meilleurs prix FR face à Pinnacle / Betfair / US et posent des paris papier.</li>
+            <li><strong>Duel V1 vs V2 sans perte d'historique :</strong> les stratégies V1 conservent leurs stats d'origine pendant que les V2 testent les réglages affinés en parallèle.</li>
+            <li><strong>Validation objective :</strong> dès qu'une stratégie atteint <strong>30 paris réglés</strong> avec Z-score positif (et ROI fixe 10 € cohérent), on mesure si l'avantage est statistiquement réel.</li>
           </ol>
         </div>
       </details>`;
@@ -1365,8 +1526,28 @@
 
     const piegesHtml = (fiche.pieges || []).map((p) => `<li>${esc(p)}</li>`).join("");
 
+    let duelBannerHtml = "";
+    const partner = partnerStrat(s);
+    if (s && partner) {
+      const pCls = partner.gain_net > 0 ? "pos" : (partner.gain_net < 0 ? "neg" : "muted");
+      const curRole = isV2Id(sid) ? "Challenger V2" : "Base V1";
+      const partnerRole = isV2Id(partner.id) ? "Challenger V2" : "Base V1";
+      duelBannerHtml = `
+        <div class="duel-banner">
+          <div>
+            <div class="section-kicker">Duel A/B en parallèle · ${esc(curRole)} vs ${esc(partnerRole)}</div>
+            <div class="duel-banner-metrics small" style="margin-top:3px">
+              <span><strong>${esc(partner.nom)}</strong> : ${partner.nb_decides} réglés</span>
+              <span class="mono ${pCls}"><strong>${fmtEur(partner.gain_net)}</strong> (${partner.mises_totales > 0 ? fmtPct(partner.roi) : "—"})</span>
+              ${partner.roi_fixe != null ? `<span class="muted mono">ROI fixe 10€ : ${fmtPct(partner.roi_fixe)}</span>` : ""}
+            </div>
+          </div>
+          <a class="btn-outline" href="#/strategie/${esc(partner.id)}">Voir ${esc(partnerRole)} →</a>
+        </div>`;
+    }
+
     let turfSplitHtml = "";
-    if (sid === "mutualise_pmu_turf" || sid === "mutualise_pmu_place") {
+    if (isTurfStrat(sid)) {
       const calcSous = (liste) => {
         const decides = liste.filter((p) => p.statut === "gagne" || p.statut === "perdu");
         const mises = decides.reduce((acc, p) => acc + Number(p.mise || 0), 0);
@@ -1403,8 +1584,8 @@
     }
 
     let liveSectionHtml = "";
-    if (sid === "mutualise_fdj") {
-      liveSectionHtml = renderFdjTicketExplorer();
+    if (isFdjStrat(sid)) {
+      liveSectionHtml = renderFdjTicketExplorer(sid);
     } else if (stratOpps.length) {
       liveSectionHtml = `<div class="opps-list">${stratOpps.map((o) => renderOppCard(o, false)).join("")}</div>`;
     } else {
@@ -1489,13 +1670,26 @@
         ${liveSectionHtml}`;
     }
 
+    const roiSubHtml = s && s.roi_fixe != null
+      ? `<div class="kpi-cell-sub">Fixe 10€ : <strong class="${s.roi_fixe >= 0 ? "pos" : "neg"}">${fmtPct(s.roi_fixe)}</strong></div>`
+      : "";
+    let zSubTxt = `G/Att ${s ? `${s.gagnes_reels}/${Number(s.gagnes_attendus || 0).toFixed(1)}` : "0/0"}`;
+    if (s && s.nb_decides > 0) {
+      zSubTxt = `p=${s.p_value.toFixed(3)}`;
+      if (isTurfStrat(sid) && s.glissement_pmu != null) {
+        zSubTxt += ` · Gliss. ${fmtPct(s.glissement_pmu)}`;
+      } else if (!isTurfStrat(sid) && s.clv_moyenne != null) {
+        zSubTxt += ` · CLV ${fmtPct(s.clv_moyenne)}`;
+      }
+    }
+
     return `
       <div class="strat-switcher">${pillsHtml}</div>
 
       <section class="hero-strat">
         <div class="hero-strat-head">
           <div style="flex:1;min-width:240px">
-            <div class="section-kicker">${esc(fiche.groupe_label || s.categorie)} · Lim. : ${esc(fiche.risque_limitation_label || s.limitation_anj)}</div>
+            <div class="section-kicker">${esc(fiche.groupe_label || s.categorie)} · Lim. : ${esc(fiche.risque_limitation_label || s.limitation_anj)} ${v2BadgeHtml(sid)}</div>
             <h2>${esc(fiche.nom || s.nom)}</h2>
             <p style="margin:0;color:var(--ink-soft);font-size:14.5px">${esc(fiche.principe_simple || s.description)}</p>
           </div>
@@ -1513,10 +1707,12 @@
         <div class="kpi-ledger hero-strat-kpis">
           <div class="kpi-cell"><div class="kpi-cell-label">Bankroll</div><div class="kpi-cell-value">${s ? fmtEur(s.bankroll_actuelle, false) : "1000,00 €"}</div></div>
           <div class="kpi-cell"><div class="kpi-cell-label">P&amp;L net</div><div class="kpi-cell-value ${gainCls}">${s ? fmtEur(s.gain_net) : "0,00 €"}</div></div>
-          <div class="kpi-cell"><div class="kpi-cell-label">ROI réel</div><div class="kpi-cell-value ${gainCls}">${s && s.mises_totales > 0 ? fmtPct(s.roi) : "—"}</div></div>
-          <div class="kpi-cell"><div class="kpi-cell-label">Z-score (p)</div><div class="kpi-cell-value">${s && s.nb_decides > 0 ? `${s.z_score.toFixed(2)}` : "—"}</div><div class="kpi-cell-sub">${s && s.nb_decides > 0 ? `p=${s.p_value.toFixed(3)}` : `G/Att ${s ? `${s.gagnes_reels}/${Number(s.gagnes_attendus || 0).toFixed(1)}` : "0/0"}`}</div></div>
+          <div class="kpi-cell"><div class="kpi-cell-label">ROI réel</div><div class="kpi-cell-value ${gainCls}">${s && s.mises_totales > 0 ? fmtPct(s.roi) : "—"}</div>${roiSubHtml}</div>
+          <div class="kpi-cell"><div class="kpi-cell-label">Z-score (p)</div><div class="kpi-cell-value">${s && s.nb_decides > 0 ? `${s.z_score.toFixed(2)}` : "—"}</div><div class="kpi-cell-sub">${esc(zSubTxt)}</div></div>
         </div>
       </section>
+
+      ${duelBannerHtml}
 
       <div class="seg-tabs" role="tablist" aria-label="Sections de la stratégie">
         <button type="button" class="seg-tab ${state.stratTab === "live" ? "active" : ""}" data-strat-tab="live">
@@ -1541,7 +1737,8 @@
       if (state.oppsSport && o.sport !== state.oppsSport) return false;
       if (state.oppsBook && !String(o.bookmaker || "").toLowerCase().includes(state.oppsBook.toLowerCase())) return false;
       if (Number(o.ev || 0) * 100 < state.oppsMinEv) return false;
-      if (state.oppsZeroLimit && o.strategie !== "mutualise_fdj" && o.strategie !== "mutualise_pmu_turf" && o.strategie !== "mutualise_pmu_place") return false;
+      if (state.oppsZeroLimit && !isZeroLimitStrat(o.strategie)) return false;
+      if (state.oppsOnlyV2 && !isV2Id(o.strategie)) return false;
       if (q) {
         const hay = `${o.match_nom} ${o.evenement || ""} ${o.libelle || ""} ${o.selection} ${o.bookmaker} ${o.ligue} ${o.sport} ${o.note} ${o.explication_simple || ""}`.toLowerCase();
         if (!hay.includes(q)) return false;
@@ -1583,6 +1780,7 @@
         <div class="radar-quick-bar h-rail">
           <button type="button" class="pill-btn ${state.oppsZeroLimit ? "active" : ""}" id="radar-quick-zero">0 limitation</button>
           <button type="button" class="pill-btn ${state.oppsMinEv >= 5 ? "active" : ""}" id="radar-quick-ev5">EV ≥ 5 %</button>
+          <button type="button" class="pill-btn ${state.oppsOnlyV2 ? "active" : ""}" id="radar-quick-v2">Challengers V2</button>
           <button type="button" class="btn-outline mobile-only ${state.radarFiltersOpen || activeAdvCount > 0 ? "active" : ""}" id="radar-filters-toggle">
             Filtres${activeAdvCount > 0 ? ` (${activeAdvCount})` : ""}
           </button>
@@ -1872,7 +2070,7 @@
               return `
                 <tr>
                   <td class="mono small muted">${fmtDateParis(p.detecte_le)}</td>
-                  <td><a class="tag tag-plan" href="#/strategie/${esc(p.strategie)}">${esc(fiche.titre_court || p.strategie)}</a></td>
+                  <td><a class="tag tag-plan" href="#/strategie/${esc(p.strategie)}">${esc(fiche.titre_court || p.strategie)}</a> ${v2BadgeHtml(p.strategie)}</td>
                   <td><strong>${esc(titrePari(p))}</strong><div class="small muted">${fmtDateParis(p.debut)}</div></td>
                   <td>
                     <div><strong>${esc(libellePari(p))}</strong></div>
@@ -2125,7 +2323,7 @@
         });
       });
 
-      if (route.param === "mutualise_fdj" || (!route.param && STRATS[0]?.id === "mutualise_fdj")) {
+      if (isFdjStrat(route.param || (STRATS[0] && STRATS[0].id))) {
         appEl.querySelectorAll("[data-fdj-op]").forEach((btn) => {
           btn.addEventListener("click", () => {
             state.fdjOpFilter = btn.getAttribute("data-fdj-op") || "all";
@@ -2196,6 +2394,11 @@
       const qEv5 = document.getElementById("radar-quick-ev5");
       if (qEv5) qEv5.addEventListener("click", () => {
         state.oppsMinEv = state.oppsMinEv >= 5 ? 0 : 5;
+        renderPreservingFocus();
+      });
+      const qV2 = document.getElementById("radar-quick-v2");
+      if (qV2) qV2.addEventListener("click", () => {
+        state.oppsOnlyV2 = !state.oppsOnlyV2;
         renderPreservingFocus();
       });
       const fTog = document.getElementById("radar-filters-toggle");

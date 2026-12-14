@@ -224,7 +224,7 @@ def detecter(contexte: dict, bankroll: float = 1000.0) -> list[dict]:
             p_ref = float(pt_ref.get("p") or (1.0 / cote_ref))
             ratio_steam = cote_ref / cote_now
             delta_p = p_now - p_ref
-            if ratio_steam < 1.07 or delta_p < 0.035:
+            if ratio_steam < 1.05 or delta_p < 0.025:
                 continue
 
             ev = esperance(cote_fr, p_now)
@@ -250,8 +250,21 @@ def detecter(contexte: dict, bankroll: float = 1000.0) -> list[dict]:
                 "selection": _fmt_selection(l_fr, dom_fr, ext_fr),
             })
 
-    paris: list[dict] = []
+    # Inter-cycle : 1 seul pari steam_tardif actif par match Pinnacle (évite O2.5 + O3.0 + O3.5 corrélés)
+    matchs_actifs: set[str] = set()
+    for ex in (contexte.get("paris_existants") or []):
+        if ex.get("strategie") != ID or ex.get("statut") != "en_cours":
+            continue
+        ex_id = str(ex.get("id") or "")
+        parts = ex_id.split("|")
+        if len(parts) >= 3 and parts[0] == ID:
+            # Formats possibles : steam_tardif|pinnacle|12345|... ou steam_tardif|pin1|...
+            matchs_actifs.add(f"{parts[1]}|{parts[2]}" if parts[1] == "pinnacle" else parts[1])
+
+    meilleur_par_match: dict[str, tuple[float, dict]] = {}
     for (pin_mid, k_out), cands in groupes.items():
+        if pin_mid in matchs_actifs:
+            continue
         best, comp = choisir_meilleur_book(cands)
         if not best:
             continue
@@ -305,6 +318,8 @@ def detecter(contexte: dict, bankroll: float = 1000.0) -> list[dict]:
         }
         if len(comp) >= 2:
             pari["comparaison_books"] = comp
-        paris.append(pari)
+        prev = meilleur_par_match.get(pin_mid)
+        if prev is None or ev > prev[0]:
+            meilleur_par_match[pin_mid] = (ev, pari)
 
-    return paris
+    return [p for _ev, p in meilleur_par_match.values()]

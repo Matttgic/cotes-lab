@@ -401,6 +401,191 @@ FICHES_STRATEGIES: dict[str, dict[str, Any]] = {
             {"terme": "Liq Polymarket", "sens": "Montant en $ échangé sur le contrat Polymarket : plus c'est élevé, plus le prix est crédible."},
         ],
     },
+    "mutualise_fdj_v2": {
+        "id": "mutualise_fdj_v2",
+        "groupe": "mutualise",
+        "titre_court": "Grilles FDJ/Wina V2",
+        "tagline": "Challenger V2 discipliné : fenêtre finale H-2h, 4 grilles max/tirage (Hamming ≥ 2), Winamax ≥ 30 grilles publiques.",
+        "risque_limitation_niveau": 1,
+        "risque_limitation_label": "Nul (mutualisé)",
+        "verdict_terrain": "Challenger V2 issu de l'audit semaine 1 : coupe l'empilement de 50–110 tickets/grille de la V1 et filtre les grilles Winamax peu liquides.",
+        "pourquoi_ca_marche": (
+            "En V1, l'absence de plafond horaire et par tirage empilait jusqu'à 110 tickets sur la même grille dès H-36h. "
+            "La V2 attend la fenêtre de clôture (≤ 4h FDJ, ≤ 2,5h Winamax), exige au moins 30 grilles publiques sur Winamax "
+            "pour stabiliser Q_pub, et se limite à 4 combinaisons vraiment diversifiées (distance de Hamming ≥ 2)."
+        ),
+        "comment_ca_marche": [
+            "Attente de la fenêtre finale : ≤ 4 h avant fermeture (FDJ PdV) et ≤ 2,5 h (Winamax).",
+            "Seuil de liquidité publique relevé à ≥ 30 grilles sur Winamax et couverture Pinnacle ≥ 55–60 %.",
+            "Plafond strict de 4 grilles par tirage (tous cycles confondus) avec distance de Hamming ≥ 2 entre tickets.",
+            "Comparaison directe en parallèle face à la V1 sur les mêmes grilles ouvertes.",
+        ],
+        "exemple_concret": {
+            "titre": "Loto Foot 8 à H-2h : 4 combinaisons diversifiées au lieu de 99 clones",
+            "lignes": [
+                "À H-2h, les compos et tendances publiques sont stabilisées ; 4 grilles distinctes d'au moins 2 signes couvrent l'avantage contrarien pour 4 € au lieu de 99 €.",
+            ],
+            "conclusion": "Réduit drastiquement la dépense par tirage et la variance tout en captant les pactoles et reports.",
+        },
+        "ou_jouer_france": [
+            {"bookmaker": "FDJ Point de Vente", "statut": "Principal V2", "detail": "Loto Foot 7/8/12/15 validé dans les 4 dernières heures avant la fin de prise de jeu."},
+            {"bookmaker": "Winamax Grilles", "statut": "Filtré ≥ 30 pub.", "detail": "Uniquement dans les 2h30 finales quand la tendance publique est assez fournie."},
+        ],
+        "pieges": [
+            "Reste un jeu à forte variance (gains concentrés sur les grilles touchées) : juger sur plusieurs semaines.",
+        ],
+        "quand_ca_sonne": "Dans les 2,5 à 4 heures avant fermeture d'une grille FDJ/Winamax liquide (EV ≥ +12 %, max 4 tickets).",
+        "lecture_metriques": [
+            {"terme": "Hamming ≥ 2", "sens": "Chaque grille V2 diffère d'au moins 2 pronostics par rapport aux autres tickets déjà pris sur le même tirage."},
+        ],
+    },
+    "mutualise_pmu_turf_v2": {
+        "id": "mutualise_pmu_turf_v2",
+        "groupe": "mutualise",
+        "titre_court": "PMU Turf SG V2",
+        "tagline": "Challenger V2 100 % Betfair Exchange WIN avec décote slippage -22 %, timing tardif ≤ 10 min et cotes ≥ 2,60.",
+        "risque_limitation_niveau": 1,
+        "risque_limitation_label": "Nul (mutualisé)",
+        "verdict_terrain": "Challenger V2 issu de l'audit semaine 1 : la V1 Betfair WIN faisait +45 % à mise fixe mais seulement +2,3 % en Kelly à cause d'une compression PMU moyenne de -22 %.",
+        "pourquoi_ca_marche": (
+            "Au PMU pari mutuel, on touche le rapport définitif au départ, pas la cote relevée 15 min avant. "
+            "La V2 retire le signal bruité Chute PMU, applique directement la décote empirique (-22 % sur cote-1) avant le calcul "
+            "d'EV et de Kelly, attend T ≤ 10 min (pool formé) et évite les favoris écrasés < 2,60."
+        ),
+        "comment_ca_marche": [
+            "Signal 100 % Betfair Exchange WIN (liquidité ≥ 250 €), sans chutes PMU non confirmées.",
+            "Cote projetée = 1 + 0,78 × (cote PMU relevée − 1) pour intégrer la compression pari-mutuel.",
+            "Déclenchement tardif (≤ 10 min avant départ, ou ≤ 18 min si liquidité ≥ 5 000 € et EV nette ≥ +15 %) et cote ∈ [2,60 ; 12,0].",
+            "Kelly prudent (fraction 6 %, plafond 1,5 %) calculé sur la cote nette après slippage.",
+        ],
+        "exemple_concret": {
+            "titre": "Outsider à 6,00 PMU vs 3,90 Betfair à T-6 min",
+            "lignes": [
+                "Cote PMU relevée 6,00 → cote attendue après -22 % slippage = 4,90.",
+                "Face à Betfair 3,90 (25,6 %), l'EV nette reste +25,6 % → mise Kelly calibrée sans sur-miser les petits favoris.",
+            ],
+            "conclusion": "Conserve l'edge Betfair pur tout en protégeant la bankroll de la compression de fin de masse.",
+        },
+        "ou_jouer_france": [
+            {"bookmaker": "PMU.fr / PMU Point de Vente", "statut": "Principal V2", "detail": "Valider dans les 5 à 10 dernières minutes avant le départ."},
+        ],
+        "pieges": [
+            "Sur les très petits pools étrangers, même à T-6 min la cote finale peut encore bouger si une grosse mise tombe à T-1 min.",
+        ],
+        "quand_ca_sonne": "À ≤ 10 min du départ dès que Betfair WIN (≥ 250 €) dégage ≥ +8 % d'EV NETTE après décote -22 % sur cote [2,60 ; 12,0].",
+        "lecture_metriques": [
+            {"terme": "Glissement PMU", "sens": "Écart réel (rapport définitif / cote relevée − 1) mesuré sur gagnants ET perdants."},
+        ],
+    },
+    "mutualise_pmu_place_v2": {
+        "id": "mutualise_pmu_place_v2",
+        "groupe": "mutualise",
+        "titre_court": "PMU Placé V2",
+        "tagline": "Challenger V2 100 % Betfair PLACE/Harville à T ≤ 10 min avec décote slippage -18 %.",
+        "risque_limitation_niveau": 1,
+        "risque_limitation_label": "Nul (mutualisé)",
+        "verdict_terrain": "Challenger V2 issu de l'audit semaine 1 : corrige la compression PMU Placé (-19 %) et élimine la zone perdante T-12..25 min (-90 % ROI en V1).",
+        "pourquoi_ca_marche": (
+            "En V1, les paris pris entre 12 et 25 min avant le départ ont perdu -90 % et le slippage (-19 %) a fait sur-miser le Kelly. "
+            "La V2 ne joue que les signaux Betfair Exchange (PLACE direct ou WIN→Harville), strictement à T ≤ 10 min, "
+            "avec une décote de -18 % appliquée à la cote placée estimée avant le calcul d'EV et de mise."
+        ),
+        "comment_ca_marche": [
+            "Signal 100 % Betfair Exchange (PLACE direct ≥ 150 € ou WIN ≥ 250 € projeté via Harville).",
+            "Fenêtre stricte T ≤ 10 min avant le départ (pool PMU quasi stabilisé).",
+            "Cote placée attendue = 1 + 0,82 × (cote placée estimée − 1), EV nette ≥ +8 % et Kelly prudent (6 %, cap 1,5 %).",
+        ],
+        "exemple_concret": {
+            "titre": "Simple Placé à T-5 min après décote slippage",
+            "lignes": [
+                "PMU Placé estimé 2,50 → attendu 2,23 après -18 % slippage ; Betfair PLACE 1,90 (52,6 %) → EV nette +17,3 %.",
+            ],
+            "conclusion": "Évite les faux signaux précoces tout en gardant la faible variance du Simple Placé.",
+        },
+        "ou_jouer_france": [
+            {"bookmaker": "PMU.fr / PMU Point de Vente", "statut": "Principal V2", "detail": "Simple Placé (Top 2 ou Top 3 selon partants), validé à ≤ 10 min du départ."},
+        ],
+        "pieges": [
+            "Le rapport Placé PMU dépend aussi de la cote des autres chevaux sur le podium : surveiller le glissement moyen.",
+        ],
+        "quand_ca_sonne": "À ≤ 10 min du départ quand Betfair PLACE ou WIN→Harville dégage ≥ +8–10 % d'EV nette post-slippage.",
+        "lecture_metriques": [
+            {"terme": "Slippage -18 %", "sens": "Décote conservatrice intégrée à l'estimation PMU Placé avant de dimensionner la mise Kelly."},
+        ],
+    },
+    "props_us_v2": {
+        "id": "props_us_v2",
+        "groupe": "modeles",
+        "titre_court": "Props US V2",
+        "tagline": "Challenger V2 : NegBin recalibré (Rebonds d=1,60), rétraction sur sauts ≥ 1,5 et EV ≥ 6 % interpolé.",
+        "risque_limitation_niveau": 2,
+        "risque_limitation_label": "Faible à moyen",
+        "verdict_terrain": "Challenger V2 issu de l'audit semaine 1 : la V1 gagne +121 € (+9,1 % ROI) mais annonçait +16,4 % d'EV sur les Rebonds +2 (sur-optimisme ~2×).",
+        "pourquoi_ca_marche": (
+            "L'audit des 88 paris V1 montre un vrai edge sur les lignes alternatives PMU (notamment Rebonds MOINS), "
+            "mais la sur-dispersion NegBin d=1,40 sous-estimait légèrement la variance des rebonds NBA sur un saut de +2 paliers. "
+            "La V2 relève les dispersions (Rebonds 1,60, Points 1,85, Assists 1,45), applique une rétraction de 15 % sur les sauts ≥ 1,5 "
+            "et exige EV ≥ +6 % avec un Kelly plus prudent."
+        ),
+        "comment_ca_marche": [
+            "Consensus US identique (FanDuel + DraftKings + Pinnacle) face aux lignes FR.",
+            "Interpolation Binomiale Négative recalibrée (Rebonds d=1,60 vs 1,40 en V1) + rétraction 15 % vers l'implicite sur sauts ≥ 1,5.",
+            "Seuil EV ≥ +6 % sur lignes interpolées (≥ +4 % sur lignes exactes) et Kelly 6 % plafonné à 1,5 %.",
+        ],
+        "exemple_concret": {
+            "titre": "Rebounds MOINS 5,5 (PMU) interpolé depuis FanDuel 3,5",
+            "lignes": [
+                "V1 estimait +16 % d'EV ; la V2 recalibrée estime +8–9 % d'EV (proche du +7,6 % réalisé) et évite de sur-miser les écarts marginaux.",
+            ],
+            "conclusion": "Meilleur Brier score et drawdown réduit à espérance comparable.",
+        },
+        "ou_jouer_france": [
+            {"bookmaker": "PMU / Winamax / Unibet", "statut": "Comparés en direct", "detail": "Privilégier les paliers Under/Over décalés de 1 à 2 unités par rapport aux lignes US."},
+        ],
+        "pieges": [
+            "Surveiller le risque de limitation PMU si les mises réelles sur Rebonds NBA deviennent trop répétitives.",
+        ],
+        "quand_ca_sonne": "Dès qu'une prop US exacte (EV ≥ +4 %) ou interpolée NegBin V2 (EV ≥ +6 %) dépasse le prix FR.",
+        "lecture_metriques": [
+            {"terme": "Dispersion V2", "sens": "Rapport Variance/Moyenne relevé (Rebonds 1,60) pour éviter de surestimer l'edge lors des sauts de paliers."},
+        ],
+    },
+    "live_pauses_v2": {
+        "id": "live_pauses_v2",
+        "groupe": "regles_info",
+        "titre_court": "Live Pauses V2",
+        "tagline": "Challenger V2 : seuil EV ≥ 10 % (≥ 14 % Foot Over), max 1 pari/match et filtrage strict par ligue.",
+        "risque_limitation_niveau": 3,
+        "risque_limitation_label": "Moyen",
+        "verdict_terrain": "Challenger V2 issu de l'audit semaine 1 : la tranche EV 4–10 % a perdu -90 € (-21,7 % ROI), tandis que EV ≥ 10 % est à +47,5 € et le Hockey à +7,9 %.",
+        "pourquoi_ca_marche": (
+            "En live, un écart apparent de 4 à 9 % est absorbé par la latence de collecte et le délai d'acceptation bookmaker. "
+            "La V2 coupe tout signal sous +10 % d'EV (+14 % sur Football TOTAL PLUS), limite à 1 seul pari par match "
+            "pour supprimer la corrélation multi-totaux, et sécurise l'appariement par catégorie de ligue (2h max)."
+        ),
+        "comment_ca_marche": [
+            "Détection strictement pendant une pause confirmée (mi-temps, inter-tiers Hockey, fin de set).",
+            "Seuil relevé à EV ≥ +10 % (et ≥ +14 % sur Football TOTAL PLUS, segment le plus bruité en V1).",
+            "Dédoublonnage strict intra- et inter-cycle : au maximum 1 pari actif (meilleure EV) par match.",
+        ],
+        "exemple_concret": {
+            "titre": "Inter-tiers Hockey (18 min) ou mi-temps Foot à grosse décote",
+            "lignes": [
+                "OlyBet/Vbet ou PMU reste en retard de +12 % à +20 % sur Pinnacle Live pendant la pause : seul le meilleur marché du match est retenu.",
+            ],
+            "conclusion": "Filtre le bruit de latence et concentre le capital sur les vraies anomalies de pause.",
+        },
+        "ou_jouer_france": [
+            {"bookmaker": "OlyBet Live / Vbet Live / PMU Live", "statut": "Comparés en pause", "detail": "Les inter-tiers Hockey (18 min) offrent le meilleur confort d'exécution manuelle."},
+        ],
+        "pieges": [
+            "Toujours vérifier que le jeu n'a pas repris avant de valider manuellement.",
+        ],
+        "quand_ca_sonne": "Uniquement en pause confirmée avec EV ≥ +10 % (≥ +14 % Foot Over) et aucun autre pari V2 déjà ouvert sur le match.",
+        "lecture_metriques": [
+            {"terme": "1 pari / match", "sens": "Élimine l'empilement de 2–3 totaux corrélés (O2.5 + O3.5) sur la même mi-temps."},
+        ],
+    },
 }
 
 
@@ -600,24 +785,27 @@ def enrichir_pari(pari: dict) -> dict:
     """Retourne une copie du pari avec ``explication_simple`` et ``comment_jouer`` en français clair."""
     p = dict(pari)
     strat = str(p.get("strategie") or "")
+    est_v2 = strat.endswith("_v2")
+    strat_base = strat[:-3] if est_v2 else strat
     marche = str(p.get("marche") or "")
     cote = float(p.get("cote") or 0.0)
     ev = float(p.get("ev") or 0.0)
     ev_txt = f"+{ev*100:.1f} %" if ev >= 0 else f"{ev*100:.1f} %"
     bk = str(p.get("bookmaker") or "Bookmaker FR")
 
-    if strat == "mutualise_fdj":
+    if strat_base == "mutualise_fdj":
         rpq = p.get("ratio_pq")
         pact = p.get("pactole_eur")
         rpq_txt = f" ({rpq:.2f}× plus probable que sa popularité)" if rpq else ""
         pact_txt = f" avec cagnotte de {int(pact):,} €".replace(",", " ") if pact else ""
+        tag_v2 = " [V2 discipliné]" if est_v2 else ""
         if p.get("type_pari") == "grille_winamax" or "Winamax" in bk:
             rep = float(p.get("report_eur") or 0.0)
             rep_txt = f" et report de +{int(rep):,} €".replace(",", " ") if rep > 0 else ""
             nb_pub = int(p.get("nb_grilles_pub") or 0)
             src_txt = f" ({nb_pub} grilles collectives observées)" if nb_pub > 0 else ""
             p["explication_simple"] = (
-                f"Grille Winamax optimisée contre le public{src_txt}{rpq_txt}{rep_txt}{pact_txt} → EV estimée {ev_txt}."
+                f"Grille Winamax{tag_v2} optimisée contre le public{src_txt}{rpq_txt}{rep_txt}{pact_txt} → EV estimée {ev_txt}."
             )
             p["comment_jouer"] = (
                 f"Ouvrir {p.get('produit') or 'Grilles'} n°{p.get('grid_number') or ''} sur Winamax (section Paris sportifs → Grilles), "
@@ -625,19 +813,21 @@ def enrichir_pari(pari: dict) -> dict:
             )
         else:
             p["explication_simple"] = (
-                f"Combinaison construite contre les biais du public FDJ{rpq_txt}{pact_txt} → EV estimée {ev_txt}."
+                f"Combinaison{tag_v2} construite contre les biais du public FDJ{rpq_txt}{pact_txt} → EV estimée {ev_txt}."
             )
             p["comment_jouer"] = (
                 f"Ouvrir {p.get('produit') or 'Loto Foot'} #{p.get('grid_number') or ''} sur Parions Sport Point de Vente, "
                 "cocher les signes du bulletin ci-dessous et scanner le QR code en tabac (1 € la grille simple)."
             )
-    elif strat in ("mutualise_pmu_turf", "mutualise_pmu_place"):
+    elif strat_base in ("mutualise_pmu_turf", "mutualise_pmu_place"):
         cote_ref = p.get("cote_ref")
         ratio = p.get("ratio_chute")
-        est_place = strat == "mutualise_pmu_place" or marche == "SIMPLE_PLACE"
+        est_place = strat_base == "mutualise_pmu_place" or marche == "SIMPLE_PLACE"
         label_type = "Simple Placé" if est_place else "Simple Gagnant"
         places_n = p.get("places_payees")
         places_txt = f" (Top {places_n})" if est_place and places_n else ""
+        slip_c = p.get("cote_attendue_slippage")
+        slip_txt = f" (cote nette attendue {float(slip_c):.2f} après slippage)" if isinstance(slip_c, (int, float)) else ""
         if p.get("betfair_cote") is not None:
             bf_c = float(p["betfair_cote"])
             liq = p.get("betfair_matched")
@@ -651,7 +841,7 @@ def enrichir_pari(pari: dict) -> dict:
                     evol_txt = f" (cote PMU passée de {cref_val:.2f} à {cote:.2f})"
             p["explication_simple"] = (
                 f"Surcote {label_type} PMU{places_txt} face à Betfair Exchange : juste prix estimé {bf_c:.2f}{liq_txt} "
-                f"contre {cote:.2f} au PMU{evol_txt} → EV estimée {ev_txt}."
+                f"contre {cote:.2f} au PMU{slip_txt}{evol_txt} → EV estimée {ev_txt}."
             )
             p["comment_jouer"] = (
                 f"Signal Betfair Exchange ({label_type}, pas une chute PMU) : sur PMU Turf ({p.get('match_nom')}), "
@@ -674,7 +864,7 @@ def enrichir_pari(pari: dict) -> dict:
             p["comment_jouer"] = (
                 f"Sur PMU Turf ({p.get('match_nom')}), jouer {p.get('selection')}."
             )
-    elif strat == "regles_speciales":
+    elif strat_base == "regles_speciales":
         if marche == "EARLY_PAYOUT_2BUTS":
             pw = p.get("p_win")
             pe = p.get("p_ep2") or p.get("proba_juste")
@@ -706,18 +896,19 @@ def enrichir_pari(pari: dict) -> dict:
                 f"Cote tennis légèrement au-dessus de Pinnacle avec avantage supplémentaire si l'adversaire abandonne ({ev_txt} d'EV)."
             )
             p["comment_jouer"] = f"Jouer Vainqueur match sur {bk} ({p.get('selection')}) à cote ≥ {cote:.2f}."
-    elif strat == "derives_modeles":
+    elif strat_base == "derives_modeles":
         p["explication_simple"] = (
             f"Le modèle calibré sur Pinnacle estime la cote juste à {p.get('cote_juste') or '—'}, contre {cote:.2f} sur {bk} ({ev_txt} d'EV)."
         )
         p["comment_jouer"] = f"Jouer en priorité sur {bk} à ≥ {cote:.2f} ({p.get('selection')})."
-    elif strat == "props_us":
+    elif strat_base == "props_us":
         choc_txt = " (avec bonus usage forfait NBA détecté)" if "[Choc NBA" in str(p.get("note") or "") or "[Choc NBA" in str(p.get("selection") or "") else ""
+        v2_txt = " [NegBin V2 recalibré]" if est_v2 else ""
         p["explication_simple"] = (
-            f"Écart détecté face au consensus américain FanDuel + DraftKings + Pinnacle{choc_txt} (EV {ev_txt})."
+            f"Écart détecté face au consensus américain FanDuel + DraftKings + Pinnacle{v2_txt}{choc_txt} (EV {ev_txt})."
         )
         p["comment_jouer"] = f"Vérifier la ligne {p.get('selection')} sur {bk} avant l'ajustement."
-    elif strat == "steam_tardif":
+    elif strat_base == "steam_tardif":
         c_av = p.get("cote_pin_avant")
         c_ap = p.get("cote_pin_actuelle")
         fen = p.get("steam_fenetre_min")
@@ -732,9 +923,10 @@ def enrichir_pari(pari: dict) -> dict:
                 f"Mouvement tardif net sur Pinnacle non absorbé par {bk} à {cote:.2f} ({ev_txt} d'EV)."
             )
         p["comment_jouer"] = f"Valider rapidement sur {bk} ({p.get('selection')}) tant que la cote reste ≥ {cote:.2f}."
-    elif strat == "live_pauses":
+    elif strat_base == "live_pauses":
+        v2_txt = " [V2 EV≥10%, 1/match]" if est_v2 else ""
         p["explication_simple"] = (
-            f"Cote capturée pendant une pause de match (chrono bloqué) en retard sur Pinnacle Live ({ev_txt} d'EV)."
+            f"Cote capturée pendant une pause de match (chrono bloqué) en retard sur Pinnacle Live{v2_txt} ({ev_txt} d'EV)."
         )
         p["comment_jouer"] = f"Valider rapidement pendant la pause sur {bk} tant que la cote reste ≥ {cote:.2f}."
     elif strat == "sgp_correlation":

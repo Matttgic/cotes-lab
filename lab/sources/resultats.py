@@ -1108,7 +1108,10 @@ def _regler_turf(p: dict, ctx: _Contexte) -> dict | None:
         }
     if not preuve.get("score"):
         preuve["score"] = f"n°{num_s} {nom_cheval} non classé".replace("  ", " ")
-    return {"statut": "perdu", "profit": round(-float(p["mise"]), 2), "resultat": preuve, "maj": {}}
+    maj_perdu: dict[str, Any] = {}
+    if est_sg and isinstance(info.get("cote_depart"), (int, float)) and float(info["cote_depart"]) > 1.0:
+        maj_perdu["cote_cloture"] = float(info["cote_depart"])
+    return {"statut": "perdu", "profit": round(-float(p["mise"]), 2), "resultat": preuve, "maj": maj_perdu}
 
 
 def _regler_combo(p: dict, ctx: _Contexte, ignorer_delai: bool) -> dict | None:

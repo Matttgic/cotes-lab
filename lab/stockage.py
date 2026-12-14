@@ -55,3 +55,19 @@ def fusionner_paris(existants: list[dict], nouveaux: list[dict]) -> tuple[list[d
         ajouts += 1
     tous = sorted(par_id.values(), key=lambda x: str(x.get("detecte_le") or ""), reverse=True)
     return tous, ajouts
+
+
+def compacter_paris_regles(paris: list[dict]) -> int:
+    """Allège les grilles FDJ/Winamax déjà réglées en retirant ``events_detail`` redondant.
+
+    Les grilles ``en_cours`` conservent intégralement ``events_detail`` pour l'explorateur de bulletins.
+    Retourne le nombre d'entrées compactées.
+    """
+    nb = 0
+    for p in paris:
+        if p.get("statut") not in ("gagne", "perdu", "rembourse"):
+            continue
+        if p.get("type_pari") in ("grille_fdj", "grille_winamax") and "events_detail" in p:
+            del p["events_detail"]
+            nb += 1
+    return nb

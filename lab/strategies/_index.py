@@ -75,7 +75,28 @@ def fit_foot_pinnacle(pin_match: dict) -> dict | None:
     return fit
 
 
+_MOTIFS_TENNIS_NON_STANDARD = (
+    "next gen",
+    "fast4",
+    "fast 4",
+    "uts",
+    "utr",
+    "exhibition",
+    "laver cup",
+    "tie break tens",
+    "short set",
+)
+
+
+def est_tennis_format_non_standard(ligue: str | None) -> bool:
+    """Détecte les tournois tennis hors format classique 6 jeux (Next Gen Fast4, Exhibition, UTR...)."""
+    txt = str(ligue or "").lower()
+    return any(m in txt for m in _MOTIFS_TENNIS_NON_STANDARD)
+
+
 def fit_tennis_pinnacle(pin_match: dict) -> dict | None:
+    if est_tennis_format_non_standard(pin_match.get("ligue")):
+        return None
     lignes = pin_match["lignes"]
     p_a = None
     meilleur_tot = None
@@ -90,23 +111,37 @@ def fit_tennis_pinnacle(pin_match: dict) -> dict | None:
                 meilleur_tot = (float(l["ligne"]), p_o)
     if p_a is None or meilleur_tot is None:
         return None
+    # Un total de jeux < 17.5 sur un match complet trahit souvent un format court (Fast4 / sets à 4 jeux)
+    if meilleur_tot[0] < 17.5:
+        return None
     return calibrer_markov_tennis(p_a, meilleur_tot[0], meilleur_tot[1], best_of=3)
 
 
 def _match_pin_pour_fr(fr_m: dict, pin_par_sport: dict[str, list[dict]]) -> tuple[dict, bool] | None:
     sport = str(fr_m.get("sport") or "")
-    da = fr_m.get("debut_dt")
+    da = fr_m.get("debut_dt") or instant_utc(fr_m.get("debut"))
+    ligue_fr = fr_m.get("ligue") or ""
+    meilleur: tuple[float, dict, bool] | None = None
     for cand in pin_par_sport.get(sport, ()):
-        db = cand.get("debut_dt")
-        if da is not None and db is not None and abs((da - db).total_seconds()) > 14400.0:
+        db = cand.get("debut_dt") or instant_utc(cand.get("debut"))
+        ecart_s = abs((da - db).total_seconds()) if (da is not None and db is not None) else 0.0
+        if da is not None and db is not None and ecart_s > 5400.0:
             continue
         ok, inv = memes_matchs(
             fr_m["domicile"], fr_m["exterieur"], da or fr_m.get("debut"),
             cand["domicile"], cand["exterieur"], db or cand.get("debut"),
+            tolerance_heures=1.5,
+            ligue_a=ligue_fr,
+            ligue_b=cand.get("ligue") or "",
         )
         if ok:
-            return cand, inv
-    return None
+            if meilleur is None or ecart_s < meilleur[0]:
+                meilleur = (ecart_s, cand, inv)
+                if ecart_s <= 60.0:
+                    break
+    if meilleur is None:
+        return None
+    return meilleur[1], meilleur[2]
 
 
 def construire_cache_pmu_pin(contexte: dict) -> dict:

@@ -232,11 +232,19 @@ def lire_participants(
         if not isinstance(x, dict) or x.get("numPmu") is None:
             continue
         ordre = x.get("ordreArrivee")
+        rd = x.get("dernierRapportDirect") or {}
+        cote_dep = rd.get("rapport") if isinstance(rd, dict) else None
+        cote_dep_val = (
+            round(float(cote_dep), 2)
+            if isinstance(cote_dep, (int, float)) and not isinstance(cote_dep, bool) and float(cote_dep) > 1.0
+            else None
+        )
         out[str(x.get("numPmu"))] = {
             "nom": _nettoyer_nom_cheval(x.get("nom")),
             "statut": str(x.get("statut") or "").upper(),
             "ordre": int(ordre) if isinstance(ordre, (int, float)) and not isinstance(ordre, bool) else None,
             "incident": x.get("incident"),
+            "cote_depart": cote_dep_val,
         }
     return out or None
 

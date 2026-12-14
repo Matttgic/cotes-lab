@@ -334,8 +334,17 @@ def parser_detail_match_winamax(
         "bookmaker": "Winamax",
     }
 
+    raw_mid = str(match_meta.get("raw_match_id") or "")
+    if not raw_mid:
+        mid_norm = str(match_meta.get("match_id") or "")
+        if mid_norm.startswith("wina:"):
+            raw_mid = mid_norm.split(":", 1)[1]
+
     for b in bets_raw.values():
         if not isinstance(b, dict) or b.get("available") is False or b.get("betTypeIsLive"):
+            continue
+        bet_mid = b.get("matchId")
+        if raw_mid and bet_mid is not None and str(bet_mid) != raw_mid:
             continue
         mkt_id = int(b.get("marketId") or 0)
         spec = str(b.get("specialBetValue") or "")
@@ -668,16 +677,37 @@ def _envoyer_grids(ws: Any, cmd: dict[str, Any], fin_req: float, expect_key: str
 def _ouvrir_ws_winamax(timeout_connect: float = 8.0, fin: float = 0.0) -> tuple[Any, Any]:
     from curl_cffi.requests import Session
 
-    sess = Session(impersonate="chrome")
-    ws = sess.ws_connect(URL_WS, headers={"Origin": ORIGIN}, timeout=timeout_connect)
-    msg_open = recevoir_borne(ws, min(fin, time.monotonic() + 6.0))
-    if not msg_open.startswith("0"):
-        raise OSError("handshake Engine.IO inattendu")
-    ws.send_str("40")
-    msg_ns = recevoir_borne(ws, min(fin, time.monotonic() + 6.0))
-    if not msg_ns.startswith("40"):
-        raise OSError("namespace Socket.IO refusé")
-    return sess, ws
+    derniere_exc: Exception | None = None
+    for idx, profil in enumerate(("chrome", "chrome124")):
+        ws = None
+        try:
+            sess = Session(impersonate=profil)
+            ws = sess.ws_connect(
+                URL_WS,
+                headers={"Origin": ORIGIN, "Accept-Language": "fr-FR,fr;q=0.9,en;q=0.8"},
+                timeout=timeout_connect,
+            )
+            msg_open = recevoir_borne(ws, min(fin, time.monotonic() + 6.0))
+            if not msg_open.startswith("0"):
+                raise OSError("handshake Engine.IO inattendu")
+            ws.send_str("40")
+            msg_ns = recevoir_borne(ws, min(fin, time.monotonic() + 6.0))
+            if not msg_ns.startswith("40"):
+                raise OSError("namespace Socket.IO refusé")
+            return sess, ws
+        except Exception as exc:  # noqa: BLE001
+            derniere_exc = exc
+            try:
+                if ws is not None:
+                    ws.close()
+            except Exception:  # noqa: BLE001
+                pass
+            if idx == 0 and (fin <= 0 or time.monotonic() < fin - 4.0):
+                time.sleep(0.6)
+                continue
+            raise
+    assert derniere_exc is not None
+    raise derniere_exc
 
 
 def lire_grilles_terminees(pool_ids: list[int], timeout_s: float = 12.0) -> list[dict[str, Any]]:

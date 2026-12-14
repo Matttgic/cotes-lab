@@ -125,6 +125,24 @@ def test_app_js_rendu_toutes_vues(tmp_path):
             "profit": None,
             "detecte_le": "2026-12-05T20:00:00+00:00",
         },
+        {
+            "id": "t4",
+            "strategie": "mutualise_pmu_turf_v2",
+            "sous_signal": "betfair_exchange",
+            "match_nom": "R4C5 PORNICHET - DR. ROGER SIMON",
+            "selection": "#1 MARIA JOANA (Simple Gagnant)",
+            "bookmaker": "PMU Turf",
+            "cote": 5.5,
+            "cote_attendue_slippage": 4.51,
+            "cote_cloture": 4.6,
+            "proba_juste": 0.33,
+            "ev": 0.4883,
+            "mise": 7.5,
+            "statut": "gagne",
+            "profit": 27.0,
+            "detecte_le": "2026-12-05T17:58:00+00:00",
+            "regle_le": "2026-12-05T19:47:05+00:00",
+        },
     ]
     opps = [
         {
@@ -154,6 +172,27 @@ def test_app_js_rendu_toutes_vues(tmp_path):
             "ev": 0.2414,
             "mise": 4.02,
             "betfair_cote": 5.8,
+            "betfair_matched": 2281.0,
+            "p_place_harville": 0.2895,
+            "minutes_avant_depart": 4.0,
+            "sport": "hippisme",
+        },
+        {
+            "id": "o2v2",
+            "strategie": "mutualise_pmu_turf_v2",
+            "sous_signal": "betfair_exchange",
+            "match_nom": "R4C3 AUTEUIL - MORGEX",
+            "selection": "#1 MISTRAL MORIVIERE (Simple Gagnant)",
+            "bookmaker": "PMU Turf",
+            "cote": 7.2,
+            "cote_attendue_slippage": 5.84,
+            "cote_ref": 6.2,
+            "ratio_chute": 0.86,
+            "proba_juste": 0.22,
+            "cote_juste": 4.55,
+            "ev": 0.2848,
+            "mise": 3.5,
+            "betfair_cote": 4.55,
             "betfair_matched": 2281.0,
             "p_place_harville": 0.2895,
             "minutes_avant_depart": 4.0,
@@ -349,8 +388,13 @@ const routes = [
   "#/sante",
   "#/",
   "#/strategie/mutualise_fdj",
+  "#/strategie/mutualise_fdj_v2",
   "#/strategie/mutualise_pmu_turf",
+  "#/strategie/mutualise_pmu_turf_v2",
   "#/strategie/mutualise_pmu_place",
+  "#/strategie/mutualise_pmu_place_v2",
+  "#/strategie/props_us_v2",
+  "#/strategie/live_pauses_v2",
   "#/strategie/steam_tardif",
   "#/opportunites",
   "#/guide-france",
@@ -365,14 +409,14 @@ for (const h of routes) {
     throw new Error(`Contenu vide pour la route ${h}`);
   }
   if (h === "#/") {
-    for (const marker of ["bilan-cockpit", "cockpit-inspector", "settled-feed", "2 / 2"]) {
+    for (const marker of ["bilan-cockpit", "cockpit-inspector", "settled-feed", "2 / 2", "Base V1"]) {
       if (!html.includes(marker)) {
         throw new Error(`Marqueur manquant sur #/: ${marker}`);
       }
     }
   }
   if (h === "#/strategie/mutualise_pmu_turf") {
-    for (const marker of ["Betfair Exchange : 5.80 vs PMU 7.20", "PMU en hausse : 6.20 → 7.20", "Répartition par sous-signal : Betfair Exchange vs Chute PMU"]) {
+    for (const marker of ["Betfair Exchange : 5.80 vs PMU 7.20", "PMU en hausse : 6.20 → 7.20", "Répartition par sous-signal : Betfair Exchange vs Chute PMU", "duel-banner"]) {
       if (!html.includes(marker)) {
         throw new Error(`Marqueur turf manquant sur ${h}: ${marker}`);
       }
@@ -389,6 +433,13 @@ for (const h of routes) {
     clickTab("[data-strat-tab]", "data-strat-tab", "guide");
     if (!byId.app.innerHTML.includes("pedago-card")) {
       throw new Error("Onglet comprendre stratégie non rendu");
+    }
+  }
+  if (h === "#/strategie/mutualise_pmu_turf_v2") {
+    for (const marker of ["duel-banner", "Attendue après gliss. : 5.84", "tag-v2", "Gliss."]) {
+      if (!html.includes(marker)) {
+        throw new Error(`Marqueur V2 turf manquant sur ${h}: ${marker}`);
+      }
     }
   }
   if (h === "#/strategie/mutualise_pmu_place") {
@@ -417,10 +468,12 @@ for (const h of routes) {
   }
 }
 
-// Vérifie aussi les 2 sous-onglets de #/
+// Vérifie aussi les 2 sous-onglets de #/ dont le comparatif V1 vs V2
 clickTab("[data-home-tab]", "data-home-tab", "strategies");
-if (!byId.app.innerHTML.includes("strat-grid") || !byId.app.innerHTML.includes("strat-card")) {
-  throw new Error("Onglet 9 stratégies de la home non rendu");
+for (const marker of ["strat-grid", "strat-card", "comparatif-v1-v2", "Comparatif V1 de base vs Challengers V2", "ROI fixe"]) {
+  if (!byId.app.innerHTML.includes(marker)) {
+    throw new Error(`Marqueur manquant sur l'onglet stratégies: ${marker}`);
+  }
 }
 clickTab("[data-home-tab]", "data-home-tab", "radar");
 if (!byId.app.innerHTML.includes("opp-card")) {
