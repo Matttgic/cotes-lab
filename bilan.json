@@ -1,19 +1,19 @@
 {
  "global": {
-  "nb_paris": 1964,
-  "nb_regles": 1852,
-  "nb_en_cours": 112,
-  "mises_totales": 7445.9,
-  "gain_net": -631.82,
-  "roi": -0.0849
+  "nb_paris": 1965,
+  "nb_regles": 1854,
+  "nb_en_cours": 111,
+  "mises_totales": 7466.73,
+  "gain_net": -652.65,
+  "roi": -0.0874
  },
  "global_v1": {
-  "nb_paris": 1945,
-  "nb_regles": 1850,
-  "nb_en_cours": 95,
-  "mises_totales": 7440.98,
-  "gain_net": -626.9,
-  "roi": -0.0842
+  "nb_paris": 1946,
+  "nb_regles": 1852,
+  "nb_en_cours": 94,
+  "mises_totales": 7461.81,
+  "gain_net": -647.73,
+  "roi": -0.0868
  },
  "global_v2": {
   "nb_paris": 19,
@@ -45,15 +45,15 @@
    "v2_id": "mutualise_pmu_turf_v2",
    "nom_v1": "PMU Hippique — Simple Gagnant",
    "nom_v2": "PMU Hippique SG V2 (Betfair · Slippage -22%)",
-   "v1_decides": 223,
+   "v1_decides": 225,
    "v2_decides": 2,
-   "v1_gain": -83.35,
+   "v1_gain": -104.18,
    "v2_gain": -4.92,
-   "v1_roi": -0.0571,
+   "v1_roi": -0.0704,
    "v2_roi": -1.0,
-   "v1_roi_fixe": 0.0596,
+   "v1_roi_fixe": 0.0502,
    "v2_roi_fixe": -1.0,
-   "v1_z": -0.42,
+   "v1_z": -0.52,
    "v2_z": -0.41
   },
   {
@@ -6173,26 +6173,26 @@
    "limitation_anj": "Nulle (jeu mutualisé)",
    "version": "v1",
    "base_id": null,
-   "nb_paris": 226,
-   "nb_regles": 223,
-   "nb_decides": 223,
-   "nb_en_cours": 3,
-   "mises_totales": 1458.63,
-   "gain_net": -83.35,
-   "bankroll_actuelle": 916.65,
-   "roi": -0.0571,
-   "roi_fixe": 0.0596,
-   "z_score_fixe": 0.46,
-   "ev_moyenne": 0.2587,
+   "nb_paris": 227,
+   "nb_regles": 225,
+   "nb_decides": 225,
+   "nb_en_cours": 2,
+   "mises_totales": 1479.46,
+   "gain_net": -104.18,
+   "bankroll_actuelle": 895.82,
+   "roi": -0.0704,
+   "roi_fixe": 0.0502,
+   "z_score_fixe": 0.39,
+   "ev_moyenne": 0.2579,
    "gagnes_reels": 57,
-   "gagnes_attendus": 68.57,
-   "brier_score": 0.194,
-   "z_score": -0.42,
-   "p_value": 0.6761,
+   "gagnes_attendus": 69.59,
+   "brier_score": 0.1948,
+   "z_score": -0.52,
+   "p_value": 0.6026,
    "clv_moyenne": null,
    "nb_clv": 0,
-   "glissement_pmu": 0.0262,
-   "nb_glissement": 67,
+   "glissement_pmu": 0.0417,
+   "nb_glissement": 69,
    "statut": "Neutre",
    "courbe": [
     {
@@ -7314,6 +7314,16 @@
      "t": "2026-12-14T13:07",
      "bankroll": 916.65,
      "profit_cumule": -83.35
+    },
+    {
+     "t": "2026-12-14T13:21",
+     "bankroll": 909.62,
+     "profit_cumule": -90.38
+    },
+    {
+     "t": "2026-12-14T13:21",
+     "bankroll": 895.82,
+     "profit_cumule": -104.18
     }
    ]
   },
