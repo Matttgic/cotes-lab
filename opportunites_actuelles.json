@@ -1,5 +1,41 @@
 [
  {
+  "id": "mutualise_pmu_turf|14122026|R3C2|7|SG",
+  "strategie": "mutualise_pmu_turf",
+  "sous_signal": "chute_pmu",
+  "type_pari": "pmu_turf",
+  "sport": "hippisme",
+  "ligue": "LE CROISE LAROCHE (FRA)",
+  "match_nom": "R3C2 LE CROISE LAROCHE - MONT DES CATS",
+  "domicile": "LE CROISE LAROCHE",
+  "exterieur": "MONT DES CATS",
+  "debut": "2026-12-14T16:09:00+00:00",
+  "bookmaker": "PMU Turf",
+  "marche": "SIMPLE_GAGNANT",
+  "periode": "COURSE",
+  "ligne": null,
+  "issue": "7",
+  "selection": "#7 LIBERTY JIEL (Simple Gagnant)",
+  "date_pmu": "14122026",
+  "reunion": 3,
+  "course": 2,
+  "cheval_num": 7,
+  "cote": 2.2,
+  "cote_ref": 3.1,
+  "ratio_chute": 1.41,
+  "grosse_prise": false,
+  "minutes_avant_depart": 14.0,
+  "p_place_harville": 0.7837,
+  "proba_juste": 0.51495,
+  "cote_juste": 1.94,
+  "ev": 0.1329,
+  "mise": 9.81,
+  "statut": "en_cours",
+  "profit": null,
+  "detecte_le": "2026-12-14T15:55:07+00:00",
+  "note": "Chute R3 3.1->2.2 (x1.41) | GrossePrise=False | T-14m | Harville Placé=78.4%"
+ },
+ {
   "id": "props_us|basket|walter|j||Rebounds|5.5|MOINS",
   "strategie": "props_us",
   "type_pari": "simple",
@@ -23,7 +59,7 @@
   "mise": 16.97,
   "statut": "en_cours",
   "profit": null,
-  "detecte_le": "2026-12-14T15:50:22+00:00",
+  "detecte_le": "2026-12-14T15:55:07+00:00",
   "note": "Interpolé NegBin (fanduel@3.5,draftkings@3.5)"
  },
  {
@@ -50,7 +86,7 @@
   "mise": 16.97,
   "statut": "en_cours",
   "profit": null,
-  "detecte_le": "2026-12-14T15:50:22+00:00",
+  "detecte_le": "2026-12-14T15:55:07+00:00",
   "note": "Interpolé NegBin (fanduel@8.5)"
  },
  {
@@ -77,7 +113,7 @@
   "mise": 16.97,
   "statut": "en_cours",
   "profit": null,
-  "detecte_le": "2026-12-14T15:50:22+00:00",
+  "detecte_le": "2026-12-14T15:55:07+00:00",
   "note": "Interpolé NegBin (fanduel@8.5,draftkings@8.5)"
  },
  {
@@ -104,8 +140,35 @@
   "mise": 16.97,
   "statut": "en_cours",
   "profit": null,
-  "detecte_le": "2026-12-14T15:50:22+00:00",
+  "detecte_le": "2026-12-14T15:55:07+00:00",
   "note": "Interpolé NegBin (fanduel@10.5,draftkings@10.5)"
+ },
+ {
+  "id": "props_us|basket|kuzma|k||Rebounds|6.5|MOINS",
+  "strategie": "props_us",
+  "type_pari": "simple",
+  "sport": "basket",
+  "ligue": "NBA",
+  "match_nom": "Dallas Mavericks - Milwaukee Bucks",
+  "domicile": "Dallas Mavericks",
+  "exterieur": "Milwaukee Bucks",
+  "debut": "2026-12-15T01:00:00+00:00",
+  "bookmaker": "PMU",
+  "marche": "JOUEUR:Rebounds",
+  "periode": "MATCH",
+  "ligne": 6.5,
+  "issue": "MOINS",
+  "joueur": "Kyle Kuzma",
+  "selection": "Kyle Kuzma · Rebounds MOINS 6.5",
+  "cote": 1.37,
+  "proba_juste": 0.84567,
+  "cote_juste": 1.182,
+  "ev": 0.1586,
+  "mise": 16.97,
+  "statut": "en_cours",
+  "profit": null,
+  "detecte_le": "2026-12-14T15:55:07+00:00",
+  "note": "Interpolé NegBin (fanduel@4.5)"
  },
  {
   "id": "props_us|basket|wells|j||Rebounds|4.5|MOINS",
@@ -131,7 +194,7 @@
   "mise": 16.97,
   "statut": "en_cours",
   "profit": null,
-  "detecte_le": "2026-12-14T15:50:22+00:00",
+  "detecte_le": "2026-12-14T15:55:07+00:00",
   "note": "Interpolé NegBin (fanduel@2.5,draftkings@3.5)"
  },
  {
@@ -158,35 +221,8 @@
   "mise": 16.97,
   "statut": "en_cours",
   "profit": null,
-  "detecte_le": "2026-12-14T15:50:22+00:00",
+  "detecte_le": "2026-12-14T15:55:07+00:00",
   "note": "Interpolé NegBin (fanduel@3.5,draftkings@3.5)"
- },
- {
-  "id": "props_us|basket|kuzma|k||Rebounds|6.5|MOINS",
-  "strategie": "props_us",
-  "type_pari": "simple",
-  "sport": "basket",
-  "ligue": "NBA",
-  "match_nom": "Dallas Mavericks - Milwaukee Bucks",
-  "domicile": "Dallas Mavericks",
-  "exterieur": "Milwaukee Bucks",
-  "debut": "2026-12-15T01:00:00+00:00",
-  "bookmaker": "PMU",
-  "marche": "JOUEUR:Rebounds",
-  "periode": "MATCH",
-  "ligne": 6.5,
-  "issue": "MOINS",
-  "joueur": "Kyle Kuzma",
-  "selection": "Kyle Kuzma · Rebounds MOINS 6.5",
-  "cote": 1.37,
-  "proba_juste": 0.84567,
-  "cote_juste": 1.182,
-  "ev": 0.1586,
-  "mise": 16.97,
-  "statut": "en_cours",
-  "profit": null,
-  "detecte_le": "2026-12-14T15:50:22+00:00",
-  "note": "Interpolé NegBin (fanduel@4.5)"
  },
  {
   "id": "props_us|basket|okoro|i||Rebounds|4.5|MOINS",
@@ -205,14 +241,14 @@
   "issue": "MOINS",
   "joueur": "Isaac Okoro",
   "selection": "Isaac Okoro · Rebounds MOINS 4.5",
-  "cote": 1.66,
+  "cote": 1.67,
   "proba_juste": 0.75612,
   "cote_juste": 1.323,
-  "ev": 0.2552,
+  "ev": 0.2627,
   "mise": 16.97,
   "statut": "en_cours",
   "profit": null,
-  "detecte_le": "2026-12-14T15:50:22+00:00",
+  "detecte_le": "2026-12-14T15:55:07+00:00",
   "note": "Interpolé NegBin (draftkings@2.5)"
  },
  {
@@ -239,7 +275,7 @@
   "mise": 16.97,
   "statut": "en_cours",
   "profit": null,
-  "detecte_le": "2026-12-14T15:50:22+00:00",
+  "detecte_le": "2026-12-14T15:55:07+00:00",
   "note": "Interpolé NegBin (draftkings@2.5)"
  },
  {
@@ -266,7 +302,7 @@
   "mise": 13.27,
   "statut": "en_cours",
   "profit": null,
-  "detecte_le": "2026-12-14T15:50:22+00:00",
+  "detecte_le": "2026-12-14T15:55:07+00:00",
   "note": "Interpolé NegBin (draftkings@7.5)"
  },
  {
@@ -293,7 +329,7 @@
   "mise": 16.97,
   "statut": "en_cours",
   "profit": null,
-  "detecte_le": "2026-12-14T15:50:22+00:00",
+  "detecte_le": "2026-12-14T15:55:07+00:00",
   "note": "Interpolé NegBin (draftkings@5.5)"
  },
  {
@@ -313,14 +349,14 @@
   "issue": "MOINS",
   "joueur": "Norman Powell",
   "selection": "Norman Powell · Rebounds MOINS 4.5",
-  "cote": 1.44,
+  "cote": 1.43,
   "proba_juste": 0.8497,
   "cote_juste": 1.177,
-  "ev": 0.2236,
+  "ev": 0.2151,
   "mise": 16.97,
   "statut": "en_cours",
   "profit": null,
-  "detecte_le": "2026-12-14T15:50:22+00:00",
+  "detecte_le": "2026-12-14T15:55:07+00:00",
   "note": "Interpolé NegBin (draftkings@2.5)"
  },
  {
@@ -347,7 +383,7 @@
   "mise": 16.97,
   "statut": "en_cours",
   "profit": null,
-  "detecte_le": "2026-12-14T15:50:22+00:00",
+  "detecte_le": "2026-12-14T15:55:07+00:00",
   "note": "Interpolé NegBin (fanduel@4.5,draftkings@4.5)"
  }
 ]
