@@ -104,12 +104,23 @@
   "cote_juste": 4.5,
   "ev": 0.3333,
   "mise": 4.18,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -4.18,
   "detecte_le": "2026-12-14T14:03:37+00:00",
   "note": "Betfair Exchange 4.50 (liq 977 €) vs PMU 6.0 | Harville Placé=39.2%",
   "betfair_cote": 4.5,
-  "betfair_matched": 978.0
+  "betfair_matched": 978.0,
+  "cote_cloture": 3.9,
+  "resultat": {
+   "source": "PMU (rapports définitifs)",
+   "url": "https://www.pmu.fr/turf/14122026/R1/C7/",
+   "api": "https://online.turfinfo.api.pmu.fr/rest/client/61/programme/14122026/R1/C7/rapports-definitifs?specialisation=INTERNET",
+   "evenement": "R1C7 CHANTILLY (FRA)",
+   "score": "n°15 MISTER GAN 4e",
+   "detail": "Arrivée officielle : 10-16-8-15-3 · Rapports Simple Gagnant (pour 1 €) : n°10 : 7,40 €",
+   "verifie_le": "2026-12-14T14:17:29+00:00"
+  },
+  "regle_le": "2026-12-14T14:17:29+00:00"
  },
  {
   "id": "mutualise_pmu_turf_v2|14122026|R1C7|15|SG",
@@ -143,12 +154,23 @@
   "cote_juste": 4.5,
   "ev": 0.0889,
   "mise": 1.81,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -1.81,
   "detecte_le": "2026-12-14T14:03:37+00:00",
   "betfair_cote": 4.5,
   "note": "V2 Betfair 4.50 (liq 977 €) vs PMU 6.00 (attendue 4.90 après -22% slippage) | T-2m",
-  "betfair_matched": 978.0
+  "betfair_matched": 978.0,
+  "cote_cloture": 3.9,
+  "resultat": {
+   "source": "PMU (rapports définitifs)",
+   "url": "https://www.pmu.fr/turf/14122026/R1/C7/",
+   "api": "https://online.turfinfo.api.pmu.fr/rest/client/61/programme/14122026/R1/C7/rapports-definitifs?specialisation=INTERNET",
+   "evenement": "R1C7 CHANTILLY (FRA)",
+   "score": "n°15 MISTER GAN 4e",
+   "detail": "Arrivée officielle : 10-16-8-15-3 · Rapports Simple Gagnant (pour 1 €) : n°10 : 7,40 €",
+   "verifie_le": "2026-12-14T14:17:29+00:00"
+  },
+  "regle_le": "2026-12-14T14:17:29+00:00"
  },
  {
   "id": "mutualise_pmu_place|14122026|R1C7|15|SP",
@@ -183,10 +205,20 @@
   "cote_juste": 1.95,
   "ev": 0.0971,
   "mise": 6.15,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -6.15,
   "detecte_le": "2026-12-14T14:03:37+00:00",
-  "note": "Chute Simple Placé R1 WIN 10.0->6.0 (x1.67) | Placé est ~2.14 | T-2m | Harville PMU=39.2%"
+  "note": "Chute Simple Placé R1 WIN 10.0->6.0 (x1.67) | Placé est ~2.14 | T-2m | Harville PMU=39.2%",
+  "resultat": {
+   "source": "PMU (rapports définitifs)",
+   "url": "https://www.pmu.fr/turf/14122026/R1/C7/",
+   "api": "https://online.turfinfo.api.pmu.fr/rest/client/61/programme/14122026/R1/C7/rapports-definitifs?specialisation=INTERNET",
+   "evenement": "R1C7 CHANTILLY (FRA)",
+   "score": "n°15 MISTER GAN 4e",
+   "detail": "Arrivée officielle : 10-16-8-15-3 · Rapports Simple Placé (pour 1 €) : n°16 : 2,20 €, n°8 : 2,30 €, n°10 : 2,50 €",
+   "verifie_le": "2026-12-14T14:17:29+00:00"
+  },
+  "regle_le": "2026-12-14T14:17:29+00:00"
  },
  {
   "id": "mutualise_pmu_turf|14122026|R1C7|2|SG",
@@ -219,10 +251,21 @@
   "cote_juste": 3.43,
   "ev": 0.1384,
   "mise": 4.28,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -4.28,
   "detecte_le": "2026-12-14T13:58:54+00:00",
-  "note": "Chute R1 5.7->3.9 (x1.46) | GrossePrise=False | T-6m | Harville Placé=51.7%"
+  "note": "Chute R1 5.7->3.9 (x1.46) | GrossePrise=False | T-6m | Harville Placé=51.7%",
+  "cote_cloture": 5.4,
+  "resultat": {
+   "source": "PMU (rapports définitifs)",
+   "url": "https://www.pmu.fr/turf/14122026/R1/C7/",
+   "api": "https://online.turfinfo.api.pmu.fr/rest/client/61/programme/14122026/R1/C7/rapports-definitifs?specialisation=INTERNET",
+   "evenement": "R1C7 CHANTILLY (FRA)",
+   "score": "n°2 EL KRAKEN 15e",
+   "detail": "Arrivée officielle : 10-16-8-15-3 · Rapports Simple Gagnant (pour 1 €) : n°10 : 7,40 €",
+   "verifie_le": "2026-12-14T14:17:29+00:00"
+  },
+  "regle_le": "2026-12-14T14:17:29+00:00"
  },
  {
   "id": "mutualise_pmu_turf|14122026|R1C8|12|SG",
@@ -295,10 +338,21 @@
   "cote_juste": 2.21,
   "ev": 0.0612,
   "mise": 3.27,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "gagne",
+  "profit": 3.92,
   "detecte_le": "2026-12-14T13:58:54+00:00",
-  "note": "Chute Simple Placé R1 WIN 9.3->6.6 (x1.41) | Placé est ~2.35 | T-6m | Harville PMU=35.8%"
+  "note": "Chute Simple Placé R1 WIN 9.3->6.6 (x1.41) | Placé est ~2.35 | T-6m | Harville PMU=35.8%",
+  "cote_cloture": 2.2,
+  "resultat": {
+   "source": "PMU (rapports définitifs)",
+   "url": "https://www.pmu.fr/turf/14122026/R1/C7/",
+   "api": "https://online.turfinfo.api.pmu.fr/rest/client/61/programme/14122026/R1/C7/rapports-definitifs?specialisation=INTERNET",
+   "evenement": "R1C7 CHANTILLY (FRA)",
+   "score": "n°16 LORD ASRIEL D ALME 2e",
+   "detail": "Arrivée officielle : 10-16-8-15-3 · Rapports Simple Placé (pour 1 €) : n°16 : 2,20 €, n°8 : 2,30 €, n°10 : 2,50 €",
+   "verifie_le": "2026-12-14T14:17:29+00:00"
+  },
+  "regle_le": "2026-12-14T14:17:29+00:00"
  },
  {
   "id": "props_us_v2|basket|davis|a||Rebounds|12.5|MOINS",
