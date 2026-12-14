@@ -3418,10 +3418,25 @@
   "cote_juste": 1.217,
   "ev": 0.2495,
   "mise": 17.16,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -17.16,
   "detecte_le": "2026-12-13T18:33:13+00:00",
-  "note": "Interpolé NegBin (draftkings@4.5)"
+  "note": "Interpolé NegBin (draftkings@4.5)",
+  "resultat": {
+   "source": "ESPN",
+   "url": "https://www.espn.com/nba/game/_/gameId/401910102/clippers-spurs",
+   "api": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261213",
+   "competition": null,
+   "evenement": "San Antonio Spurs – LA Clippers",
+   "debut_source": "2026-12-14T00:00Z",
+   "statut_source": "STATUS_FINAL",
+   "inverse": false,
+   "score": "111-106",
+   "detail": "Max Strus (LA Clippers) : 9 rebonds en 24 min",
+   "stat_joueur": 9.0,
+   "verifie_le": "2026-12-14T02:51:12+00:00"
+  },
+  "regle_le": "2026-12-14T02:51:12+00:00"
  },
  {
   "id": "props_us|basket|kornet|l||Rebounds|8.5|MOINS",
@@ -3445,10 +3460,25 @@
   "cote_juste": 1.372,
   "ev": 0.1447,
   "mise": 17.16,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "gagne",
+  "profit": 9.78,
   "detecte_le": "2026-12-13T18:33:13+00:00",
-  "note": "Interpolé NegBin (fanduel@6.5,draftkings@6.5)"
+  "note": "Interpolé NegBin (fanduel@6.5,draftkings@6.5)",
+  "resultat": {
+   "source": "ESPN",
+   "url": "https://www.espn.com/nba/game/_/gameId/401910102/clippers-spurs",
+   "api": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261213",
+   "competition": null,
+   "evenement": "San Antonio Spurs – LA Clippers",
+   "debut_source": "2026-12-14T00:00Z",
+   "statut_source": "STATUS_FINAL",
+   "inverse": false,
+   "score": "111-106",
+   "detail": "Luke Kornet (San Antonio Spurs) : 0 rebond en 11 min",
+   "stat_joueur": 0.0,
+   "verifie_le": "2026-12-14T02:51:12+00:00"
+  },
+  "regle_le": "2026-12-14T02:51:12+00:00"
  },
  {
   "id": "mutualise_fdj|wina|7004303|2N22221",
