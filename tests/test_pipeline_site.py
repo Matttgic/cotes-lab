@@ -409,14 +409,14 @@ for (const h of routes) {
     throw new Error(`Contenu vide pour la route ${h}`);
   }
   if (h === "#/") {
-    for (const marker of ["bilan-cockpit", "cockpit-inspector", "settled-feed", "2 / 2", "Base V1"]) {
+    for (const marker of ["bilan-cockpit", "cockpit-inspector", "settled-feed", "2 / 2", "Actives (10"]) {
       if (!html.includes(marker)) {
         throw new Error(`Marqueur manquant sur #/: ${marker}`);
       }
     }
   }
   if (h === "#/strategie/mutualise_pmu_turf") {
-    for (const marker of ["Betfair Exchange : 5.80 vs PMU 7.20", "PMU en hausse : 6.20 → 7.20", "Répartition par sous-signal : Betfair Exchange vs Chute PMU", "duel-banner"]) {
+    for (const marker of ["archived-banner", "Betfair Exchange : 5.80 vs PMU 7.20", "PMU en hausse : 6.20 → 7.20", "Répartition par sous-signal : Betfair Exchange vs Chute PMU", "duel-banner"]) {
       if (!html.includes(marker)) {
         throw new Error(`Marqueur turf manquant sur ${h}: ${marker}`);
       }
@@ -443,7 +443,7 @@ for (const h of routes) {
     }
   }
   if (h === "#/strategie/mutualise_pmu_place") {
-    for (const marker of ["Répartition par sous-signal : Betfair Exchange vs Chute PMU", "Top 3 payés", "IDAO DE TILLARD"]) {
+    for (const marker of ["archived-banner", "Répartition par sous-signal : Betfair Exchange vs Chute PMU", "Top 3 payés", "IDAO DE TILLARD"]) {
       if (!html.includes(marker)) {
         throw new Error(`Marqueur Simple Placé manquant sur ${h}: ${marker}`);
       }
@@ -468,9 +468,9 @@ for (const h of routes) {
   }
 }
 
-// Vérifie aussi les 2 sous-onglets de #/ dont le comparatif V1 vs V2
+// Vérifie aussi les 2 sous-onglets de #/ dont le comparatif V1 vs V2 et le tiroir Archives
 clickTab("[data-home-tab]", "data-home-tab", "strategies");
-for (const marker of ["strat-grid", "strat-card", "comparatif-v1-v2", "Comparatif V1 de base vs Challengers V2", "ROI fixe"]) {
+for (const marker of ["strat-grid", "strat-card", "comparatif-v1-v2", "archives-strategies", "V1 coupée → V2", "Duel actif", "ROI fixe"]) {
   if (!byId.app.innerHTML.includes(marker)) {
     throw new Error(`Marqueur manquant sur l'onglet stratégies: ${marker}`);
   }

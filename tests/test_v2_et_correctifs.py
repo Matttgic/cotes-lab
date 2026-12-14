@@ -659,9 +659,21 @@ def test_stats_roi_fixe_glissement_pmu_fdj_et_comparatif_v1_v2():
     assert fdj["roi_fixe"] is None
     assert fdj["z_score"] > 0.5  # Z-score empirique (en binaire @120 il serait ~0.04)
 
+    assert t1["statut"] == "Archivée"
+    assert t1["active"] is False
+    assert t1["remplacee_par"] == "mutualise_pmu_turf_v2"
+    assert par_id["mutualise_pmu_turf_v2"]["active"] is True
+
     assert len(bilan["comparatif_v1_v2"]) == 5
     assert bilan["global_v1"]["nb_paris"] == 5
     assert bilan["global_v2"]["nb_paris"] == 1
+    assert bilan["global_actives"]["nb_paris"] == 1
+    assert bilan["global_archives"]["nb_paris"] == 5
     duel_turf = next(d for d in bilan["comparatif_v1_v2"] if d["base_id"] == "mutualise_pmu_turf")
+    assert duel_turf["v1_active"] is False
+    assert duel_turf["v2_active"] is True
     assert duel_turf["v1_gain"] == -6.0
     assert duel_turf["v2_gain"] == 24.0
+    duel_props = next(d for d in bilan["comparatif_v1_v2"] if d["base_id"] == "props_us")
+    assert duel_props["v1_active"] is True
+    assert duel_props["v2_active"] is True

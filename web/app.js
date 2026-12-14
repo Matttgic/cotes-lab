@@ -51,14 +51,14 @@
   ];
 
   const state = {
-    homeChartMode: "v1",
+    homeChartMode: "actives",
     homeTab: "regles",
     homeStratGroup: "all",
     homeFeedFilter: "all",
     homeFeedLimit: 6,
     homeActivePoint: null,
     stratTab: "live",
-    lastStratId: "mutualise_pmu_turf",
+    lastStratId: "mutualise_pmu_turf_v2",
     fdjOpFilter: "all",
     fdjGridKey: null,
     fdjComboIdx: 0,
@@ -154,6 +154,9 @@
     if (st === "Sous-performant" || st === "perdu" || st.startsWith("ARRÊTÉ")) {
       return `<span class="tag tag-terra">${esc(statut)}</span>`;
     }
+    if (st === "Archivée") {
+      return `<span class="tag tag-archive">${esc(st)}</span>`;
+    }
     if (st === "En collecte" || st === "en_cours") {
       return `<span class="tag tag-ochre">${esc(st === "en_cours" ? "En cours" : st)}</span>`;
     }
@@ -246,13 +249,32 @@
   }
 
   function baseStratId(id) {
-    return String(id || "").replace(/_v2$/, "");
+    return String(id || "").replace(/_v\d+$/, "");
+  }
+
+  function isActiveStrat(id) {
+    const s = STRAT_MAP[id];
+    if (s && typeof s.active === "boolean") return s.active;
+    return true;
+  }
+
+  function activeStrats() {
+    return STRATS.filter((s) => s.active !== false);
+  }
+
+  function archivedStrats() {
+    return STRATS.filter((s) => s.active === false);
+  }
+
+  function stratVersionLabel(id) {
+    const s = STRAT_MAP[id];
+    if (s && s.version && s.version !== "v1") return String(s.version).toUpperCase();
+    const m = /_(v\d+)$/i.exec(String(id || ""));
+    return m ? m[1].toUpperCase() : "";
   }
 
   function isV2Id(id) {
-    const s = STRAT_MAP[id];
-    if (s && s.version) return s.version === "v2";
-    return String(id || "").endsWith("_v2");
+    return Boolean(stratVersionLabel(id));
   }
 
   function isZeroLimitStrat(id) {
@@ -275,12 +297,14 @@
 
   function partnerStrat(s) {
     if (!s) return null;
+    if (s.remplacee_par && STRAT_MAP[s.remplacee_par]) return STRAT_MAP[s.remplacee_par];
     if (s.base_id && STRAT_MAP[s.base_id]) return STRAT_MAP[s.base_id];
     return STRATS.find((x) => x.base_id === s.id) || null;
   }
 
   function v2BadgeHtml(id) {
-    return isV2Id(id) ? `<span class="tag tag-v2">V2</span>` : "";
+    const lbl = stratVersionLabel(id);
+    return lbl ? `<span class="tag tag-v2">${esc(lbl)}</span>` : "";
   }
 
   // ---------- Thème Papier / Encre ----------
@@ -820,6 +844,8 @@
     const filtered = PARIS.filter((p) => {
       const st = String(p.statut || "");
       if (st !== "gagne" && st !== "perdu" && st !== "rembourse") return false;
+      if (stratFilter === "actives") return isActiveStrat(p.strategie);
+      if (stratFilter === "archives") return !isActiveStrat(p.strategie);
       if (stratFilter === "v1") return !isV2Id(p.strategie);
       if (stratFilter === "v2") return isV2Id(p.strategie);
       if (stratFilter && stratFilter !== "global" && p.strategie !== stratFilter) return false;
@@ -904,7 +930,7 @@
 
   function renderCockpitChart(series, mode) {
     if (mode === "compare") {
-      return `<div class="cockpit-chart-box"><div class="cockpit-chart-area">${renderCurvesSvg(STRATS)}</div></div>`;
+      return `<div class="cockpit-chart-box"><div class="cockpit-chart-area">${renderCurvesSvg(activeStrats())}</div></div>`;
     }
     if (!series.length) {
       return `
@@ -1131,7 +1157,7 @@
   function renderDuelV1V2Block() {
     const duels = (DATA.bilan && DATA.bilan.comparatif_v1_v2) || [];
     if (!duels.length) return "";
-    const glV1 = (DATA.bilan && DATA.bilan.global_v1) || {};
+    const glAct = (DATA.bilan && DATA.bilan.global_actives) || (DATA.bilan && DATA.bilan.global) || {};
     const glV2 = (DATA.bilan && DATA.bilan.global_v2) || {};
 
     const rowsHtml = duels.map((d) => {
@@ -1141,12 +1167,18 @@
       const hasBoth = d.v1_decides > 0 && d.v2_decides > 0;
       const diffRoi = hasBoth ? (Number(d.v2_roi || 0) - Number(d.v1_roi || 0)) : null;
       const diffCls = diffRoi != null ? (diffRoi > 0 ? "pos" : (diffRoi < 0 ? "neg" : "muted")) : "muted";
+      const modeTag = d.v1_active === false
+        ? `<span class="tag tag-archive">V1 coupée → V2</span>`
+        : `<span class="tag tag-turf">Duel actif</span>`;
       return `
         <tr>
           <td>
-            <div style="font-weight:700">${esc(f1.titre_court || d.nom_v1)}</div>
+            <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
+              <strong style="font-weight:700">${esc(f1.titre_court || d.nom_v1)}</strong>
+              ${modeTag}
+            </div>
             <div class="small muted">
-              <a href="#/strategie/${esc(d.base_id)}" style="text-decoration:underline">Fiche V1</a> ·
+              <a href="#/strategie/${esc(d.base_id)}" style="text-decoration:underline">${d.v1_active === false ? "Archive V1" : "Fiche V1"}</a> ·
               <a href="#/strategie/${esc(d.v2_id)}" style="text-decoration:underline;color:var(--v2);font-weight:600">Fiche V2</a>
             </div>
           </td>
@@ -1172,12 +1204,12 @@
       <section class="paper-box duel-box" id="comparatif-v1-v2">
         <div class="duel-head">
           <div>
-            <div class="section-kicker">Expérimentation A/B en parallèle</div>
+            <div class="section-kicker">Évolution des versions · Historique conservé</div>
             <h3 style="margin:2px 0 0;font-family:var(--font-serif);font-size:19px">Comparatif V1 de base vs Challengers V2</h3>
-            <p class="small soft" style="margin:4px 0 0">Les stratégies V1 conservent leurs règles et leur historique intact. Les V2 tournent en parallèle sur les mêmes cycles pour mesurer objectivement chaque amélioration.</p>
+            <p class="small soft" style="margin:4px 0 0">Les V1 déficitaires ont été coupées (archivées sans perdre leurs stats) au profit de leur V2. Seule <strong>Props US V1</strong> (+9,4 % ROI) continue en duel actif face à sa V2.</p>
           </div>
           <div class="duel-summary-pills">
-            <span class="tag">Base V1 : <strong class="${(glV1.gain_net || 0) >= 0 ? "pos" : "neg"}">${fmtEur(glV1.gain_net || 0)}</strong> (${glV1.mises_totales > 0 ? fmtPct(glV1.roi || 0) : "—"})</span>
+            <span class="tag">Actives : <strong class="${(glAct.gain_net || 0) >= 0 ? "pos" : "neg"}">${fmtEur(glAct.gain_net || 0)}</strong> (${glAct.mises_totales > 0 ? fmtPct(glAct.roi || 0) : "—"})</span>
             <span class="tag tag-v2">V2 : <strong class="${(glV2.gain_net || 0) >= 0 ? "pos" : "neg"}">${fmtEur(glV2.gain_net || 0)}</strong> (${glV2.mises_totales > 0 ? fmtPct(glV2.roi || 0) : "—"})</span>
           </div>
         </div>
@@ -1185,7 +1217,7 @@
           <table class="data-table">
             <thead>
               <tr>
-                <th>Paire V1 / V2</th>
+                <th>Évolution V1 → V2</th>
                 <th class="num">V1 N</th><th class="num">V1 P&amp;L</th><th class="num">V1 ROI</th>
                 <th class="num">V2 N</th><th class="num">V2 P&amp;L</th><th class="num">V2 ROI</th>
                 <th class="num">Écart V2−V1</th>
@@ -1197,65 +1229,68 @@
       </section>`;
   }
 
+  function renderStratCard(s) {
+    const f = FICHES[s.id] || {};
+    const nbOpps = oppsCountFor(s.id);
+    const gainCls = s.gain_net > 0 ? "pos" : (s.gain_net < 0 ? "neg" : "muted");
+    const limClass = (f.risque_limitation_niveau || 2) === 1 ? "tag-turf" : ((f.risque_limitation_niveau || 2) === 2 ? "tag-plan" : "tag-ochre");
+    const spark = renderMiniSparkline(s.courbe, s.gain_net);
+    const extraCls = `${isV2Id(s.id) ? " is-v2" : ""}${s.active === false ? " is-archived" : ""}`;
+    return `
+      <a class="strat-card${extraCls}" href="#/strategie/${esc(s.id)}">
+        <div>
+          <div class="strat-card-top">
+            <h4>${esc(s.nom)}</h4>
+            <div style="display:flex;gap:4px;align-items:center;flex-shrink:0">
+              ${v2BadgeHtml(s.id)}
+              ${s.active === false
+                ? `<span class="tag tag-archive">Coupée</span>`
+                : (nbOpps > 0 ? `<span class="tag tag-turf">${nbOpps} en direct</span>` : `<span class="tag">0 en direct</span>`)}
+            </div>
+          </div>
+          <p class="strat-tagline">${esc(s.active === false && s.motif_arret ? s.motif_arret : (f.tagline || s.description))}</p>
+        </div>
+        <div class="strat-card-meta">
+          <span class="tag ${limClass}">Lim. : ${esc(f.risque_limitation_label || s.limitation_anj)}</span>
+          ${tagStatutHtml(s.statut)}
+        </div>
+        <div class="strat-card-stats">
+          <div><div class="mini-stat-label">Réglés / 30</div><div class="mini-stat-val">${s.nb_decides} <span class="muted small">(${s.nb_en_cours})</span></div></div>
+          <div><div class="mini-stat-label">P&amp;L papier</div><div class="mini-stat-val ${gainCls}">${fmtEur(s.gain_net)}</div></div>
+          <div><div class="mini-stat-label">ROI réel</div><div class="mini-stat-val ${gainCls}">${s.mises_totales > 0 ? fmtPct(s.roi) : "—"}</div></div>
+        </div>
+        <div class="strat-card-foot">
+          <span class="small muted">Bankroll : <strong class="mono">${fmtEur(s.bankroll_actuelle, false)}</strong></span>
+          ${spark || `<span class="strat-open-link">Ouvrir la fiche ›</span>`}
+        </div>
+      </a>`;
+  }
+
   function renderHomeStrategiesTab() {
-    const nbV1 = STRATS.filter((s) => !isV2Id(s.id)).length;
-    const nbV2 = STRATS.filter((s) => isV2Id(s.id)).length;
-    const isCohortFilter = state.homeStratGroup === "v1" || state.homeStratGroup === "v2";
+    const actives = activeStrats();
+    const archives = archivedStrats();
+    const nbV2 = actives.filter((s) => isV2Id(s.id)).length;
+    const isCohortFilter = state.homeStratGroup === "v2";
     const groupsToShow = (state.homeStratGroup === "all" || isCohortFilter)
       ? GROUP_ORDER
       : GROUP_ORDER.filter((g) => g.id === state.homeStratGroup);
 
     const groupFilterBar = `
       <div class="h-rail" style="margin-bottom:12px">
-        <button type="button" class="pill-btn ${state.homeStratGroup === "all" ? "active" : ""}" data-home-strat-grp="all">Toutes (${STRATS.length})</button>
-        ${nbV2 > 0 ? `<button type="button" class="pill-btn ${state.homeStratGroup === "v1" ? "active" : ""}" data-home-strat-grp="v1">Base V1 (${nbV1})</button>` : ""}
-        ${nbV2 > 0 ? `<button type="button" class="pill-btn ${state.homeStratGroup === "v2" ? "active" : ""}" data-home-strat-grp="v2">Challengers V2 (${nbV2})</button>` : ""}
+        <button type="button" class="pill-btn ${state.homeStratGroup === "all" ? "active" : ""}" data-home-strat-grp="all">Actives (${actives.length})</button>
+        ${nbV2 > 0 ? `<button type="button" class="pill-btn ${state.homeStratGroup === "v2" ? "active" : ""}" data-home-strat-grp="v2">Versions V2+ (${nbV2})</button>` : ""}
         ${GROUP_ORDER.map((g) => `<button type="button" class="pill-btn ${state.homeStratGroup === g.id ? "active" : ""}" data-home-strat-grp="${esc(g.id)}">${esc(g.short)}</button>`).join("")}
       </div>`;
 
     const shelvesHtml = groupsToShow.map((grp) => {
-      const grpStrats = STRATS.filter((s) => {
+      const grpStrats = actives.filter((s) => {
         const f = FICHES[s.id] || {};
         if ((f.groupe || "modeles") !== grp.id) return false;
-        if (state.homeStratGroup === "v1") return !isV2Id(s.id);
         if (state.homeStratGroup === "v2") return isV2Id(s.id);
         return true;
       });
       if (!grpStrats.length) return "";
-      const cards = grpStrats.map((s) => {
-        const f = FICHES[s.id] || {};
-        const nbOpps = oppsCountFor(s.id);
-        const gainCls = s.gain_net > 0 ? "pos" : (s.gain_net < 0 ? "neg" : "muted");
-        const limClass = (f.risque_limitation_niveau || 2) === 1 ? "tag-turf" : ((f.risque_limitation_niveau || 2) === 2 ? "tag-plan" : "tag-ochre");
-        const spark = renderMiniSparkline(s.courbe, s.gain_net);
-        const v2Cls = isV2Id(s.id) ? " is-v2" : "";
-        return `
-          <a class="strat-card${v2Cls}" href="#/strategie/${esc(s.id)}">
-            <div>
-              <div class="strat-card-top">
-                <h4>${esc(s.nom)}</h4>
-                <div style="display:flex;gap:4px;align-items:center;flex-shrink:0">
-                  ${v2BadgeHtml(s.id)}
-                  ${nbOpps > 0 ? `<span class="tag tag-turf">${nbOpps} en direct</span>` : `<span class="tag">0 en direct</span>`}
-                </div>
-              </div>
-              <p class="strat-tagline">${esc(f.tagline || s.description)}</p>
-            </div>
-            <div class="strat-card-meta">
-              <span class="tag ${limClass}">Lim. : ${esc(f.risque_limitation_label || s.limitation_anj)}</span>
-              ${tagStatutHtml(s.statut)}
-            </div>
-            <div class="strat-card-stats">
-              <div><div class="mini-stat-label">Réglés / 30</div><div class="mini-stat-val">${s.nb_decides} <span class="muted small">(${s.nb_en_cours})</span></div></div>
-              <div><div class="mini-stat-label">P&amp;L papier</div><div class="mini-stat-val ${gainCls}">${fmtEur(s.gain_net)}</div></div>
-              <div><div class="mini-stat-label">ROI réel</div><div class="mini-stat-val ${gainCls}">${s.mises_totales > 0 ? fmtPct(s.roi) : "—"}</div></div>
-            </div>
-            <div class="strat-card-foot">
-              <span class="small muted">Bankroll : <strong class="mono">${fmtEur(s.bankroll_actuelle, false)}</strong></span>
-              ${spark || `<span class="strat-open-link">Ouvrir la fiche ›</span>`}
-            </div>
-          </a>`;
-      }).join("");
+      const cards = grpStrats.map(renderStratCard).join("");
 
       return `
         <div class="shelf-block">
@@ -1267,7 +1302,7 @@
         </div>`;
     }).join("");
 
-    const scoreboardRows = STRATS.map((s) => {
+    const makeScoreRow = (s) => {
       const gainCls = s.gain_net > 0 ? "pos" : (s.gain_net < 0 ? "neg" : "muted");
       const rfCls = s.roi_fixe != null ? (s.roi_fixe > 0 ? "pos" : (s.roi_fixe < 0 ? "neg" : "muted")) : "muted";
       let clvOrSlip = "—";
@@ -1277,7 +1312,7 @@
         clvOrSlip = `${fmtPct(s.clv_moyenne)} (${s.nb_clv || 0})`;
       }
       return `
-        <tr>
+        <tr${s.active === false ? ` style="opacity:0.72"` : ""}>
           <td>
             <a href="#/strategie/${esc(s.id)}" style="font-weight:700;text-decoration:underline">${esc(s.nom)}</a>
             ${v2BadgeHtml(s.id)}
@@ -1294,14 +1329,23 @@
           <td class="num">${clvOrSlip}</td>
           <td>${tagStatutHtml(s.statut)}</td>
         </tr>`;
-    }).join("");
+    };
+    const scoreboardRows = actives.concat(archives).map(makeScoreRow).join("");
+
+    const archivesBlock = archives.length ? `
+      <details class="paper-box" id="archives-strategies" style="margin-top:12px">
+        <summary style="cursor:pointer;font-weight:700">Anciennes versions coupées &amp; archivées (${archives.length}) — historique conservé</summary>
+        <p class="small soft" style="margin:8px 0 12px">Ces stratégies ne posent plus aucun nouveau pari. Leurs tickets déjà ouverts se règlent automatiquement et leurs statistiques historiques restent consultables.</p>
+        <div class="strat-grid">${archives.map(renderStratCard).join("")}</div>
+      </details>` : "";
 
     return `
       ${renderDuelV1V2Block()}
       ${groupFilterBar}
       ${shelvesHtml}
+      ${archivesBlock}
       <details class="paper-box" style="margin-top:12px">
-        <summary style="cursor:pointer;font-weight:700">Tableau statistique complet des ${STRATS.length} stratégies (ROI fixe 10 €, Z-score, CLV / Glissement PMU)</summary>
+        <summary style="cursor:pointer;font-weight:700">Tableau statistique complet (${actives.length} actives${archives.length ? ` + ${archives.length} archivées` : ""} · ROI fixe 10 €, Z-score, CLV / Glissement PMU)</summary>
         <div class="table-scroll" style="margin-top:12px">
           <table class="data-table">
             <thead>
@@ -1335,13 +1379,15 @@
   // ---------- Vue 1 : Cockpit Bilan en direct & Vue d'ensemble ----------
   function renderHome() {
     const glAll = (DATA.bilan && DATA.bilan.global) || {};
-    const glV1 = (DATA.bilan && DATA.bilan.global_v1) || glAll;
+    const glAct = (DATA.bilan && DATA.bilan.global_actives) || glAll;
+    const glArch = (DATA.bilan && DATA.bilan.global_archives) || { nb_paris: 0, nb_regles: 0, nb_en_cours: 0, mises_totales: 0, gain_net: 0, roi: 0 };
     const glV2 = (DATA.bilan && DATA.bilan.global_v2) || { nb_paris: 0, nb_regles: 0, nb_en_cours: 0, mises_totales: 0, gain_net: 0, roi: 0 };
-    const nbV1 = STRATS.filter((s) => !isV2Id(s.id)).length;
-    const nbV2 = STRATS.filter((s) => isV2Id(s.id)).length;
+    const actives = activeStrats();
+    const archives = archivedStrats();
+    const nbV2 = actives.filter((s) => isV2Id(s.id)).length;
     const nbOk = countSourcesOk();
     const allSeries = getSettledSeries("");
-    const activeChartFilter = state.homeChartMode === "compare" ? "" : state.homeChartMode;
+    const activeChartFilter = state.homeChartMode === "compare" ? "actives" : state.homeChartMode;
     const chartSeries = activeChartFilter ? getSettledSeries(activeChartFilter) : allSeries;
     currentCockpitSeries = state.homeChartMode === "compare" ? [] : chartSeries;
 
@@ -1351,10 +1397,13 @@
         : chartSeries.length - 1)
       : 0;
 
-    const stratObj = (state.homeChartMode !== "v1" && state.homeChartMode !== "v2" && state.homeChartMode !== "global" && state.homeChartMode !== "compare")
-      ? STRAT_MAP[state.homeChartMode]
-      : null;
-    const glScope = state.homeChartMode === "v2" ? glV2 : (state.homeChartMode === "global" ? glAll : glV1);
+    const cohortModes = new Set(["actives", "archives", "v1", "v2", "global", "compare"]);
+    const stratObj = !cohortModes.has(state.homeChartMode) ? STRAT_MAP[state.homeChartMode] : null;
+    const glScope = state.homeChartMode === "v2"
+      ? glV2
+      : (state.homeChartMode === "global"
+        ? glAll
+        : (state.homeChartMode === "archives" ? glArch : glAct));
     const displayedGain = stratObj ? Number(stratObj.gain_net || 0) : Number(glScope.gain_net || 0);
     const displayedMises = stratObj ? Number(stratObj.mises_totales || 0) : Number(glScope.mises_totales || 0);
     const displayedRoi = stratObj ? Number(stratObj.roi || 0) : Number(glScope.roi || 0);
@@ -1365,37 +1414,41 @@
     const scopeLabel = stratObj
       ? stratObj.nom
       : (state.homeChartMode === "v2"
-        ? `Challengers V2 (${nbV2} stratégies)`
+        ? `Versions V2+ (${nbV2} stratégies)`
         : (state.homeChartMode === "global"
-          ? `Global V1 + V2 (${STRATS.length} stratégies)`
-          : `Base V1 (${nbV1} stratégies)`));
+          ? `Historique complet (${actives.length} actives + ${archives.length} archivées)`
+          : (state.homeChartMode === "archives"
+            ? `Archives V1 coupées (${archives.length})`
+            : `Portefeuille actif (${actives.length} stratégies)`)));
 
     const lastMove = allSeries.length ? allSeries[allSeries.length - 1] : null;
     const lastMoveHtml = lastMove
       ? `<span class="cockpit-last-move mono ${lastMove.delta >= 0 ? "pos" : "neg"}">Dernier : ${lastMove.delta >= 0 ? "▲" : "▼"} ${fmtEur(lastMove.delta)} · ${esc((libellePari(lastMove.pari) || titrePari(lastMove.pari)).slice(0, 40))}</span>`
       : `<span class="cockpit-last-move muted mono">En attente du 1er règlement</span>`;
 
-    const stratsAvecVerdicts = STRATS.filter((s) => (s.nb_decides || 0) > 0);
-    const bestStrat = stratsAvecVerdicts.length
-      ? [...stratsAvecVerdicts].sort((a, b) => Number(b.gain_net || 0) - Number(a.gain_net || 0))[0]
+    const activesAvecVerdicts = actives.filter((s) => (s.nb_decides || 0) > 0);
+    const bestStrat = activesAvecVerdicts.length
+      ? [...activesAvecVerdicts].sort((a, b) => Number(b.gain_net || 0) - Number(a.gain_net || 0))[0]
       : null;
 
     const modeButtons = [
-      `<button type="button" class="pill-btn ${state.homeChartMode === "v1" ? "active" : ""}" data-home-chart="v1">Base V1 (${fmtEur(glV1.gain_net || 0)})</button>`,
+      `<button type="button" class="pill-btn ${state.homeChartMode === "actives" ? "active" : ""}" data-home-chart="actives">Actives (${actives.length} · ${fmtEur(glAct.gain_net || 0)})</button>`,
       ...(nbV2 > 0 ? [
-        `<button type="button" class="pill-btn ${state.homeChartMode === "v2" ? "active" : ""}" data-home-chart="v2">V2 (${fmtEur(glV2.gain_net || 0)})</button>`,
-        `<button type="button" class="pill-btn ${state.homeChartMode === "global" ? "active" : ""}" data-home-chart="global">Tout (${fmtEur(glAll.gain_net || 0)})</button>`,
+        `<button type="button" class="pill-btn ${state.homeChartMode === "v2" ? "active" : ""}" data-home-chart="v2">V2+ (${fmtEur(glV2.gain_net || 0)})</button>`,
       ] : []),
-      ...stratsAvecVerdicts.map((s) => {
+      ...(archives.length > 0 ? [
+        `<button type="button" class="pill-btn ${state.homeChartMode === "global" ? "active" : ""}" data-home-chart="global">Tout + Archives (${fmtEur(glAll.gain_net || 0)})</button>`,
+      ] : []),
+      ...activesAvecVerdicts.map((s) => {
         const fiche = FICHES[s.id] || {};
         const nomCourt = fiche.titre_court || s.nom;
         return `<button type="button" class="pill-btn ${state.homeChartMode === s.id ? "active" : ""}" data-home-chart="${esc(s.id)}">${esc(nomCourt)} (${fmtEur(s.gain_net)})</button>`;
       }),
-      `<button type="button" class="pill-btn ${state.homeChartMode === "compare" ? "active" : ""}" data-home-chart="compare">Comparer (${STRATS.length})</button>`,
+      `<button type="button" class="pill-btn ${state.homeChartMode === "compare" ? "active" : ""}" data-home-chart="compare">Comparer (${actives.length})</button>`,
     ].join("");
 
-    const ribbonSeries = state.homeChartMode === "compare" ? allSeries : chartSeries;
-    const ribbonActiveIdx = state.homeChartMode === "compare" ? (allSeries.length - 1) : activeIdx;
+    const ribbonSeries = state.homeChartMode === "compare" ? getSettledSeries("actives") : chartSeries;
+    const ribbonActiveIdx = state.homeChartMode === "compare" ? Math.max(0, ribbonSeries.length - 1) : activeIdx;
 
     let homeTabHtml = "";
     if (state.homeTab === "strategies") {
@@ -1405,6 +1458,10 @@
     } else {
       homeTabHtml = renderSettledFeed(allSeries);
     }
+
+    const kpiScopeTag = state.homeChartMode === "v2"
+      ? "V2+"
+      : (state.homeChartMode === "global" ? "Tout" : (state.homeChartMode === "archives" ? "Archives" : "Actives"));
 
     return `
       <section class="bilan-cockpit">
@@ -1429,9 +1486,9 @@
 
         <div class="cockpit-kpis">
           <div class="kpi-cell">
-            <div class="kpi-cell-label">Paris réglés (${state.homeChartMode === "v2" ? "V2" : (state.homeChartMode === "global" ? "V1+V2" : "V1")})</div>
+            <div class="kpi-cell-label">Paris réglés (${kpiScopeTag})</div>
             <div class="kpi-cell-value">${glScope.nb_regles || 0} <span class="muted small">/ ${glScope.nb_paris || 0}</span></div>
-            <div class="kpi-cell-sub">${glScope.nb_en_cours || 0} en cours${nbV2 > 0 && state.homeChartMode === "v1" ? ` · V2 : ${glV2.nb_paris || 0} paris` : ""}</div>
+            <div class="kpi-cell-sub">${glScope.nb_en_cours || 0} en cours${archives.length > 0 && state.homeChartMode === "actives" ? ` · ${archives.length} V1 archivées` : ""}</div>
           </div>
           <div class="kpi-cell">
             <div class="kpi-cell-label">Mises &amp; ROI</div>
@@ -1439,7 +1496,7 @@
             <div class="kpi-cell-sub">ROI : <strong class="${(glScope.roi || 0) >= 0 ? "pos" : "neg"}">${(glScope.mises_totales || 0) > 0 ? fmtPct(glScope.roi || 0) : "—"}</strong></div>
           </div>
           <div class="kpi-cell">
-            <div class="kpi-cell-label">Top stratégie</div>
+            <div class="kpi-cell-label">Top stratégie active</div>
             <div class="kpi-cell-value" style="font-size:18px">${bestStrat ? `<a href="#/strategie/${esc(bestStrat.id)}" style="text-decoration:underline">${esc((FICHES[bestStrat.id] && FICHES[bestStrat.id].titre_court) || bestStrat.nom)}</a>` : "—"}</div>
             <div class="kpi-cell-sub">${bestStrat ? `<strong class="${bestStrat.gain_net >= 0 ? "pos" : "neg"}">${fmtEur(bestStrat.gain_net)}</strong> · ${bestStrat.nb_decides} réglés` : "Aucun verdict"}</div>
           </div>
@@ -1456,7 +1513,7 @@
           <span>Derniers réglés</span><span class="seg-count">${allSeries.length}</span>
         </button>
         <button type="button" class="seg-tab ${state.homeTab === "strategies" ? "active" : ""}" data-home-tab="strategies">
-          <span>Stratégies V1/V2</span><span class="seg-count">${STRATS.length}</span>
+          <span>Stratégies actives</span><span class="seg-count">${actives.length}</span>
         </button>
         <button type="button" class="seg-tab ${state.homeTab === "radar" ? "active" : ""}" data-home-tab="radar">
           <span>En direct</span><span class="seg-count">${OPPS.length}</span>
@@ -1469,13 +1526,14 @@
         <summary style="cursor:pointer;font-weight:700">Mode d'emploi COTES·LAB en 30 secondes (zéro argent réel)</summary>
         <div style="margin-top:10px">
           <p class="soft" style="margin-top:0">
-            Ce laboratoire teste <strong>${nbV1} stratégies de base (V1)</strong> et <strong>${nbV2} challengers optimisés (V2)</strong>
-            en comparatif A/B en direct — grilles FDJ &amp; Winamax, turf PMU (Simple Gagnant + Simple Placé Betfair/chutes),
-            modèles Dixon-Coles &amp; Markov, Props US, Early Payout +2, pauses live et Steam tardif Pinnacle.
+            Ce laboratoire fait tourner <strong>${actives.length} stratégies actives</strong> compatibles ANJ
+            (${archives.length} anciennes versions V1 coupées et archivées sans perte d'historique) :
+            grilles FDJ &amp; Winamax V2, turf PMU Betfair V2 (Gagnant + Placé), Dixon-Coles &amp; Markov,
+            Props US (duel V1 vs V2), Early Payout +2, Live aux pauses V2, Steam tardif et Combo/Outrights.
           </p>
           <ol class="lead-steps">
-            <li><strong>Cycle automatique 5 min :</strong> les collecteurs scannent les cotes et grilles, détectent les meilleurs prix FR face à Pinnacle / Betfair / US et posent des paris papier.</li>
-            <li><strong>Duel V1 vs V2 sans perte d'historique :</strong> les stratégies V1 conservent leurs stats d'origine pendant que les V2 testent les réglages affinés en parallèle.</li>
+            <li><strong>Cycle automatique 5 min :</strong> les collecteurs scannent les cotes et grilles, détectent les meilleurs prix FR face à Pinnacle / Betfair / US et posent des paris papier uniquement sur les stratégies actives.</li>
+            <li><strong>Sélection naturelle par versions (V1 → V2 → …) :</strong> les versions déficitaires sont coupées et archivées ; seules les versions performantes ou en test A/B restent actives.</li>
             <li><strong>Validation objective :</strong> dès qu'une stratégie atteint <strong>30 paris réglés</strong> avec Z-score positif (et ROI fixe 10 € cohérent), on mesure si l'avantage est statistiquement réel.</li>
           </ol>
         </div>
@@ -1484,8 +1542,9 @@
 
   // ---------- Vue 2 : Page dédiée par stratégie ----------
   function renderStrategie(stratId) {
-    const s = STRAT_MAP[stratId] || STRATS[0];
-    const sid = s ? s.id : "mutualise_fdj";
+    const actives = activeStrats();
+    const s = STRAT_MAP[stratId] || actives[0] || STRATS[0];
+    const sid = s ? s.id : "mutualise_fdj_v2";
     state.lastStratId = sid;
     if (mobileStratLinkEl) {
       mobileStratLinkEl.setAttribute("href", `#/strategie/${encodeURIComponent(sid)}`);
@@ -1495,14 +1554,15 @@
     const stratOpps = OPPS.filter((o) => o.strategie === sid);
     const stratParis = PARIS.filter((p) => p.strategie === sid);
 
-    const pillsHtml = STRATS.map((st) => {
+    const pillsList = (s && s.active === false) ? actives.concat([s]) : actives;
+    const pillsHtml = pillsList.map((st) => {
       const f = FICHES[st.id] || {};
       const cnt = oppsCountFor(st.id);
       const dotCls = st.gain_net > 0 ? "pos" : (st.gain_net < 0 ? "neg" : "");
       return `<a class="strat-pill ${st.id === sid ? "active" : ""}" href="#/strategie/${esc(st.id)}">
         <span class="pnl-dot ${dotCls}" aria-hidden="true"></span>
         <span>${esc(f.titre_court || st.nom)}</span>
-        ${cnt > 0 ? `<span class="mono" style="opacity:0.8">(${cnt})</span>` : ""}
+        ${st.active === false ? `<span class="small muted">(archive)</span>` : (cnt > 0 ? `<span class="mono" style="opacity:0.8">(${cnt})</span>` : "")}
       </a>`;
     }).join("");
 
@@ -1526,16 +1586,32 @@
 
     const piegesHtml = (fiche.pieges || []).map((p) => `<li>${esc(p)}</li>`).join("");
 
+    let archivedBannerHtml = "";
+    if (s && s.active === false) {
+      const remp = s.remplacee_par ? STRAT_MAP[s.remplacee_par] : null;
+      archivedBannerHtml = `
+        <div class="archived-banner">
+          <div style="flex:1;min-width:220px">
+            <div class="section-kicker">Version coupée &amp; archivée · Aucun nouveau pari posé</div>
+            <div class="small" style="margin-top:3px">${esc(s.motif_arret || "Cette version a été remplacée par une version plus récente. Ses statistiques historiques restent conservées.")}</div>
+          </div>
+          ${remp ? `<a class="btn-outline" href="#/strategie/${esc(remp.id)}">Ouvrir la version active →</a>` : ""}
+        </div>`;
+    }
+
     let duelBannerHtml = "";
     const partner = partnerStrat(s);
     if (s && partner) {
       const pCls = partner.gain_net > 0 ? "pos" : (partner.gain_net < 0 ? "neg" : "muted");
-      const curRole = isV2Id(sid) ? "Challenger V2" : "Base V1";
-      const partnerRole = isV2Id(partner.id) ? "Challenger V2" : "Base V1";
+      const curRole = stratVersionLabel(sid) || "V1";
+      const partnerRole = stratVersionLabel(partner.id) || "V1";
+      const kickerTxt = (s.active === false || partner.active === false)
+        ? `Référence historique · ${curRole}${s.active === false ? " (archivée)" : ""} vs ${partnerRole}${partner.active === false ? " (archivée)" : ""}`
+        : `Duel A/B actif · ${curRole} vs ${partnerRole}`;
       duelBannerHtml = `
         <div class="duel-banner">
           <div>
-            <div class="section-kicker">Duel A/B en parallèle · ${esc(curRole)} vs ${esc(partnerRole)}</div>
+            <div class="section-kicker">${esc(kickerTxt)}</div>
             <div class="duel-banner-metrics small" style="margin-top:3px">
               <span><strong>${esc(partner.nom)}</strong> : ${partner.nb_decides} réglés</span>
               <span class="mono ${pCls}"><strong>${fmtEur(partner.gain_net)}</strong> (${partner.mises_totales > 0 ? fmtPct(partner.roi) : "—"})</span>
@@ -1686,6 +1762,8 @@
     return `
       <div class="strat-switcher">${pillsHtml}</div>
 
+      ${archivedBannerHtml}
+
       <section class="hero-strat">
         <div class="hero-strat-head">
           <div style="flex:1;min-width:240px">
@@ -1757,7 +1835,7 @@
     const filtered = getFilteredOpps();
 
     const activeAdvCount = (state.oppsStrat ? 1 : 0) + (state.oppsSport ? 1 : 0) + (state.oppsBook ? 1 : 0) + (state.oppsMinEv > 0 ? 1 : 0);
-    const stratOpts = STRATS.map((s) => `<option value="${esc(s.id)}" ${state.oppsStrat === s.id ? "selected" : ""}>${esc(s.nom)} (${oppsCountFor(s.id)})</option>`).join("");
+    const stratOpts = activeStrats().map((s) => `<option value="${esc(s.id)}" ${state.oppsStrat === s.id ? "selected" : ""}>${esc(s.nom)} (${oppsCountFor(s.id)})</option>`).join("");
     const sportOpts = sports.map((sp) => `<option value="${esc(sp)}" ${state.oppsSport === sp ? "selected" : ""}>${esc(sp)}</option>`).join("");
     const bookOpts = books.map((bk) => `<option value="${esc(bk)}" ${state.oppsBook === bk ? "selected" : ""}>${esc(bk)}</option>`).join("");
 
@@ -2010,7 +2088,12 @@
     const nbG = PARIS.filter((p) => p.statut === "gagne").length;
     const nbP = PARIS.filter((p) => p.statut === "perdu").length;
     const nbR = PARIS.filter((p) => p.statut === "rembourse").length;
-    const stratOpts = STRATS.map((s) => `<option value="${esc(s.id)}" ${state.journalStrat === s.id ? "selected" : ""}>${esc(s.nom)}</option>`).join("");
+    const optOf = (s) => `<option value="${esc(s.id)}" ${state.journalStrat === s.id ? "selected" : ""}>${esc(s.nom)}</option>`;
+    const actOpts = activeStrats().map(optOf).join("");
+    const archOpts = archivedStrats().map(optOf).join("");
+    const stratOpts = archOpts
+      ? `<optgroup label="Stratégies actives">${actOpts}</optgroup><optgroup label="Archives (versions coupées)">${archOpts}</optgroup>`
+      : actOpts;
 
     return `
       <div class="section-header" style="margin-top:0">

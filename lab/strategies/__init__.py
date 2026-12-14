@@ -1,6 +1,7 @@
-"""Registre des stratégies simulées du laboratoire (9 V1 de base + 5 challengers V2 en comparatif)."""
+"""Registre des stratégies simulées du laboratoire (actives uniquement dans STRATEGIES ; anciennes versions archivées)."""
 from __future__ import annotations
 
+from ..config import STRATEGIES_META
 from . import (
     combo_freebets_outrights,
     derives_modeles,
@@ -18,7 +19,7 @@ from . import (
     steam_tardif,
 )
 
-STRATEGIES = [
+STRATEGIES_TOUTES = [
     mutualise_fdj,
     mutualise_fdj_v2,
     mutualise_pmu_turf,
@@ -34,3 +35,5 @@ STRATEGIES = [
     steam_tardif,
     combo_freebets_outrights,
 ]
+
+STRATEGIES = [m for m in STRATEGIES_TOUTES if STRATEGIES_META[m.ID].active]

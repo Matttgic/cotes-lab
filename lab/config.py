@@ -37,16 +37,22 @@ class MetaStrategie:
     mise_mode: str = "kelly_1_8"
     version: str = "v1"
     base_id: str | None = None
+    active: bool = True
+    remplacee_par: str | None = None
+    motif_arret: str | None = None
 
 
 STRATEGIES_META: dict[str, MetaStrategie] = {
     "mutualise_fdj": MetaStrategie(
         id="mutualise_fdj",
-        nom="Grilles Mutualisées (FDJ & Winamax)",
+        nom="Grilles Mutualisées V1 (FDJ & Winamax)",
         categorie="Mutualisé",
-        description="Grilles FDJ Loto Foot et Winamax (7/9/12) ciblées sur pactoles, reports et ratios contrariens Pinnacle vs public.",
+        description="Version V1 archivée : grilles FDJ Loto Foot et Winamax sans plafond par tirage ni fenêtre finale stricte.",
         limitation_anj="Nulle (jeu mutualisé)",
         mise_mode="grille_unitaire",
+        active=False,
+        remplacee_par="mutualise_fdj_v2",
+        motif_arret="Coupée après 1 197 grilles (-580 €, -48,4 % ROI) : sur-exposition par tirage et entrées trop précoces sur pools Winamax quasi vides. Remplacée par V2.",
     ),
     "mutualise_fdj_v2": MetaStrategie(
         id="mutualise_fdj_v2",
@@ -60,11 +66,14 @@ STRATEGIES_META: dict[str, MetaStrategie] = {
     ),
     "mutualise_pmu_turf": MetaStrategie(
         id="mutualise_pmu_turf",
-        nom="PMU Hippique — Simple Gagnant",
+        nom="PMU Hippique SG V1",
         categorie="Mutualisé",
-        description="Surcotes Betfair Exchange WIN (toutes réunions, ≥ 250 €) et chutes tardives R1–R5 (≤ 15 min avant départ).",
+        description="Version V1 archivée : Betfair WIN + chutes PMU sans décote slippage pari-mutuel.",
         limitation_anj="Nulle (jeu mutualisé)",
         mise_mode="kelly_1_8",
+        active=False,
+        remplacee_par="mutualise_pmu_turf_v2",
+        motif_arret="Coupée après 237 paris (-114 €, -7,5 % ROI) : glissement pari-mutuel (-22 %) non anticipé et chutes PMU seules déficitaires. Remplacée par V2.",
     ),
     "mutualise_pmu_turf_v2": MetaStrategie(
         id="mutualise_pmu_turf_v2",
@@ -78,11 +87,14 @@ STRATEGIES_META: dict[str, MetaStrategie] = {
     ),
     "mutualise_pmu_place": MetaStrategie(
         id="mutualise_pmu_place",
-        nom="PMU Hippique — Simple Placé",
+        nom="PMU Hippique Placé V1",
         categorie="Mutualisé",
-        description="Croisement Betfair Exchange PLACE + modèle Harville sur le Simple Placé PMU (zéro limitation, variance réduite).",
+        description="Version V1 archivée : Betfair PLACE / Harville + chutes PMU sans décote slippage ni fenêtre stricte.",
         limitation_anj="Nulle (jeu mutualisé)",
         mise_mode="kelly_1_8",
+        active=False,
+        remplacee_par="mutualise_pmu_place_v2",
+        motif_arret="Coupée après 151 paris (-82 €, -7,9 % ROI) : glissement Placé (-19 %) non anticipé et entrées trop précoces. Remplacée par V2.",
     ),
     "mutualise_pmu_place_v2": MetaStrategie(
         id="mutualise_pmu_place_v2",
@@ -114,7 +126,7 @@ STRATEGIES_META: dict[str, MetaStrategie] = {
         id="props_us_v2",
         nom="Props Joueurs V2 (NegBin recalibré)",
         categorie="Props",
-        description="Version V2 avec sur-dispersion NegBin relevée (Rebonds 1,60), rétraction sur sauts ≥ 1,5, seuil EV ≥ 6 % interpolé et Kelly prudent.",
+        description="Version V2 en duel A/B contre V1 : sur-dispersion NegBin relevée (Rebonds 1,60), rétraction sauts ≥ 1,5, EV ≥ 6 % interpolé et Kelly prudent.",
         limitation_anj="Faible à moyenne",
         mise_mode="kelly_1_8",
         version="v2",
@@ -130,11 +142,14 @@ STRATEGIES_META: dict[str, MetaStrategie] = {
     ),
     "live_pauses": MetaStrategie(
         id="live_pauses",
-        nom="Live aux Pauses (Zero-Latency)",
+        nom="Live aux Pauses V1",
         categorie="Live",
-        description="Détection strictement pendant les pauses de jeu (mi-temps, inter-tiers, sets) sur PMU, OlyBet et Vbet vs Pinnacle Live.",
+        description="Version V1 archivée : détection aux pauses dès +4 % EV avec paris multiples par match.",
         limitation_anj="Moyenne",
         mise_mode="kelly_1_8",
+        active=False,
+        remplacee_par="live_pauses_v2",
+        motif_arret="Coupée après 149 paris (-42 €, -2,2 % ROI / -8,1 % fixe) : la tranche EV 4–10 % est déficitaire (-14,4 %) et les paris multiples par match doublent la variance. Remplacée par V2.",
     ),
     "live_pauses_v2": MetaStrategie(
         id="live_pauses_v2",

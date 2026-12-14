@@ -2096,3 +2096,29 @@ button, input, select {
   align-items: center;
 }
 
+.tag-archive {
+  background: var(--bg-tint);
+  color: var(--ink-muted);
+  border-color: var(--rule);
+}
+
+.strat-card.is-archived {
+  opacity: 0.78;
+  border-style: dashed;
+}
+
+.archived-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 12px 14px;
+  margin-bottom: 14px;
+  background: var(--ochre-bg);
+  border: 1px solid var(--rule);
+  border-left: 3px solid var(--ochre);
+  border-radius: var(--radius);
+}
+
+

@@ -25,6 +25,7 @@ def construire_site(dossier_donnees: Path, dossier_sortie: Path) -> Path:
     if (
         not isinstance(bilan, dict)
         or "comparatif_v1_v2" not in bilan
+        or "global_actives" not in bilan
         or len(bilan.get("strategies") or []) != len(STRATEGIES_META)
     ):
         bilan = calculer_bilans(paris_raw)

@@ -120,7 +120,9 @@ def calculer_bilan_strategie(strat_id: str, paris: list[dict]) -> dict[str, Any]
         })
 
     n_dec = len(decides)
-    if n_dec < SEUIL_N_JUGEABLE:
+    if not meta.active:
+        statut = "Archivée"
+    elif n_dec < SEUIL_N_JUGEABLE:
         statut = "En collecte"
     elif roi > 0 and z_score >= SEUIL_Z_PROMETTEUR:
         statut = "Prometteur"
@@ -137,6 +139,9 @@ def calculer_bilan_strategie(strat_id: str, paris: list[dict]) -> dict[str, Any]
         "limitation_anj": meta.limitation_anj,
         "version": meta.version,
         "base_id": meta.base_id,
+        "active": meta.active,
+        "remplacee_par": meta.remplacee_par,
+        "motif_arret": meta.motif_arret,
         "nb_paris": len(tous),
         "nb_regles": len(regles),
         "nb_decides": n_dec,
@@ -178,8 +183,10 @@ def _agreger_global(liste: list[dict[str, Any]]) -> dict[str, Any]:
 def calculer_bilans(paris: list[dict]) -> dict[str, Any]:
     par_strat = [calculer_bilan_strategie(sid, paris) for sid in STRATEGIES_META]
     par_id = {s["id"]: s for s in par_strat}
-    strats_v1 = [s for s in par_strat if s.get("version") != "v2"]
-    strats_v2 = [s for s in par_strat if s.get("version") == "v2"]
+    strats_actives = [s for s in par_strat if s.get("active", True)]
+    strats_archives = [s for s in par_strat if not s.get("active", True)]
+    strats_v1 = [s for s in par_strat if s.get("version") == "v1"]
+    strats_v2 = [s for s in par_strat if s.get("version") != "v1"]
 
     comparatif_v1_v2 = []
     for s2 in strats_v2:
@@ -191,6 +198,8 @@ def calculer_bilans(paris: list[dict]) -> dict[str, Any]:
                 "v2_id": s2["id"],
                 "nom_v1": s1["nom"],
                 "nom_v2": s2["nom"],
+                "v1_active": bool(s1.get("active", True)),
+                "v2_active": bool(s2.get("active", True)),
                 "v1_decides": s1["nb_decides"],
                 "v2_decides": s2["nb_decides"],
                 "v1_gain": s1["gain_net"],
@@ -208,6 +217,8 @@ def calculer_bilans(paris: list[dict]) -> dict[str, Any]:
 
     return {
         "global": gl_all,
+        "global_actives": _agreger_global(strats_actives),
+        "global_archives": _agreger_global(strats_archives),
         "global_v1": _agreger_global(strats_v1),
         "global_v2": _agreger_global(strats_v2),
         "comparatif_v1_v2": comparatif_v1_v2,
