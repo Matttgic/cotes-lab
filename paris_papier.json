@@ -1,5 +1,32 @@
 [
  {
+  "id": "props_us_v2|basket|poeltl|j||Rebounds|10.5|MOINS",
+  "strategie": "props_us_v2",
+  "type_pari": "simple",
+  "sport": "basket",
+  "ligue": "NBA",
+  "match_nom": "Charlotte Hornets - Toronto Raptors",
+  "domicile": "Charlotte Hornets",
+  "exterieur": "Toronto Raptors",
+  "debut": "2026-12-15T00:00:00+00:00",
+  "bookmaker": "PMU",
+  "marche": "JOUEUR:Rebounds",
+  "periode": "MATCH",
+  "ligne": 10.5,
+  "issue": "MOINS",
+  "joueur": "Jakob Poeltl",
+  "selection": "Jakob Poeltl · Rebounds MOINS 10.5",
+  "cote": 1.48,
+  "proba_juste": 0.71911,
+  "cote_juste": 1.391,
+  "ev": 0.0643,
+  "mise": 8.03,
+  "statut": "en_cours",
+  "profit": null,
+  "detecte_le": "2026-12-14T12:16:48+00:00",
+  "note": "V2 NegBin d=1.60 (fanduel@8.5)"
+ },
+ {
   "id": "mutualise_pmu_turf|14122026|R1C4|6|SG",
   "strategie": "mutualise_pmu_turf",
   "sous_signal": "betfair_exchange",
@@ -1033,10 +1060,21 @@
   "cote_juste": 3.64,
   "ev": 0.0988,
   "mise": 3.02,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -3.02,
   "detecte_le": "2026-12-14T11:48:48+00:00",
-  "note": "Chute R5 5.7->4.0 (x1.43) | GrossePrise=False | T-11m | Harville Placé=54.3%"
+  "note": "Chute R5 5.7->4.0 (x1.43) | GrossePrise=False | T-11m | Harville Placé=54.3%",
+  "cote_cloture": 4.2,
+  "resultat": {
+   "source": "PMU (rapports définitifs)",
+   "url": "https://www.pmu.fr/turf/14122026/R5/C3/",
+   "api": "https://online.turfinfo.api.pmu.fr/rest/client/61/programme/14122026/R5/C3/rapports-definitifs?specialisation=INTERNET",
+   "evenement": "R5C3 NANTES (FRA)",
+   "detail": "Arrivée officielle : 14-3-8-10-13 · Rapports Simple Gagnant (pour 1 €) : n°14 : 8,90 €",
+   "score": "n°12 MALICE DU GERS non classé",
+   "verifie_le": "2026-12-14T12:16:48+00:00"
+  },
+  "regle_le": "2026-12-14T12:16:48+00:00"
  },
  {
   "id": "mutualise_pmu_turf|14122026|R5C2|11|SG",
