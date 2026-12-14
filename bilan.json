@@ -1,19 +1,19 @@
 {
  "global": {
   "nb_paris": 1941,
-  "nb_regles": 1840,
-  "nb_en_cours": 101,
-  "mises_totales": 7384.65,
-  "gain_net": -589.67,
-  "roi": -0.0799
+  "nb_regles": 1841,
+  "nb_en_cours": 100,
+  "mises_totales": 7391.13,
+  "gain_net": -596.15,
+  "roi": -0.0807
  },
  "global_v1": {
   "nb_paris": 1929,
-  "nb_regles": 1840,
-  "nb_en_cours": 89,
-  "mises_totales": 7384.65,
-  "gain_net": -589.67,
-  "roi": -0.0799
+  "nb_regles": 1841,
+  "nb_en_cours": 88,
+  "mises_totales": 7391.13,
+  "gain_net": -596.15,
+  "roi": -0.0807
  },
  "global_v2": {
   "nb_paris": 12,
@@ -45,15 +45,15 @@
    "v2_id": "mutualise_pmu_turf_v2",
    "nom_v1": "PMU Hippique — Simple Gagnant",
    "nom_v2": "PMU Hippique SG V2 (Betfair · Slippage -22%)",
-   "v1_decides": 215,
+   "v1_decides": 216,
    "v2_decides": 0,
-   "v1_gain": -59.82,
+   "v1_gain": -66.3,
    "v2_gain": 0,
-   "v1_roi": -0.0422,
+   "v1_roi": -0.0466,
    "v2_roi": 0.0,
-   "v1_roi_fixe": 0.0702,
+   "v1_roi_fixe": 0.0653,
    "v2_roi_fixe": null,
-   "v1_z": -0.3,
+   "v1_z": -0.33,
    "v2_z": 0.0
   },
   {
@@ -6174,25 +6174,25 @@
    "version": "v1",
    "base_id": null,
    "nb_paris": 217,
-   "nb_regles": 215,
-   "nb_decides": 215,
-   "nb_en_cours": 2,
-   "mises_totales": 1416.0,
-   "gain_net": -59.82,
-   "bankroll_actuelle": 940.18,
-   "roi": -0.0422,
-   "roi_fixe": 0.0702,
-   "z_score_fixe": 0.53,
+   "nb_regles": 216,
+   "nb_decides": 216,
+   "nb_en_cours": 1,
+   "mises_totales": 1422.48,
+   "gain_net": -66.3,
+   "bankroll_actuelle": 933.7,
+   "roi": -0.0466,
+   "roi_fixe": 0.0653,
+   "z_score_fixe": 0.49,
    "ev_moyenne": 0.2623,
    "gagnes_reels": 56,
-   "gagnes_attendus": 66.15,
-   "brier_score": 0.1952,
-   "z_score": -0.3,
-   "p_value": 0.7625,
+   "gagnes_attendus": 66.51,
+   "brier_score": 0.1949,
+   "z_score": -0.33,
+   "p_value": 0.738,
    "clv_moyenne": null,
    "nb_clv": 0,
-   "glissement_pmu": 0.0058,
-   "nb_glissement": 59,
+   "glissement_pmu": 0.0153,
+   "nb_glissement": 60,
    "statut": "Neutre",
    "courbe": [
     {
@@ -7274,6 +7274,11 @@
      "t": "2026-12-14T11:20",
      "bankroll": 940.18,
      "profit_cumule": -59.82
+    },
+    {
+     "t": "2026-12-14T11:34",
+     "bankroll": 933.7,
+     "profit_cumule": -66.3
     }
    ]
   },

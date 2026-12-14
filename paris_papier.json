@@ -104,10 +104,21 @@
   "cote_juste": 2.85,
   "ev": 0.1566,
   "mise": 6.48,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -6.48,
   "detecte_le": "2026-12-14T11:07:02+00:00",
-  "note": "Chute R2 4.9->3.3 (x1.48) | GrossePrise=False | T-10m | Harville Placé=59.2%"
+  "note": "Chute R2 4.9->3.3 (x1.48) | GrossePrise=False | T-10m | Harville Placé=59.2%",
+  "cote_cloture": 5.2,
+  "resultat": {
+   "source": "PMU (rapports définitifs)",
+   "url": "https://www.pmu.fr/turf/14122026/R2/C2/",
+   "api": "https://online.turfinfo.api.pmu.fr/rest/client/61/programme/14122026/R2/C2/rapports-definitifs?specialisation=INTERNET",
+   "evenement": "R2C2 LE MANS (FRA)",
+   "score": "n°2 LOVAK DE HOUELLE 8e",
+   "detail": "Arrivée officielle : 15-14-13-7-3 · Rapports Simple Gagnant (pour 1 €) : n°15 : 9,90 €",
+   "verifie_le": "2026-12-14T11:34:58+00:00"
+  },
+  "regle_le": "2026-12-14T11:34:58+00:00"
  },
  {
   "id": "mutualise_pmu_turf|14122026|R5C1|3|SG",
