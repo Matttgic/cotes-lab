@@ -181,10 +181,24 @@
   "cote_juste": 4.821,
   "ev": 0.2653,
   "mise": 5.2,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -5.2,
   "detecte_le": "2026-12-14T18:47:42+00:00",
-  "note": "V2 (EV>=10%, 1/match) | Pause=1ère mi-temps | Score=2-1 | vs Pinnacle Live"
+  "note": "V2 (EV>=10%, 1/match) | Pause=1ère mi-temps | Score=2-1 | vs Pinnacle Live",
+  "resultat": {
+   "source": "LiveScore",
+   "url": "https://www.livescore.com/en/football/denmark/dbu-pokalen/fc-nordsjaelland-vs-lyngby/1913524/",
+   "api": "https://prod-public-api.livescore.com/v1/api/app/date/soccer/20261214/0?locale=en",
+   "competition": "Denmark · DBU Pokalen",
+   "evenement": "FC Nordsjaelland – Lyngby",
+   "debut_source": "2026-12-14T18:00:00+00:00",
+   "statut_source": "FT",
+   "inverse": false,
+   "score": "2-3",
+   "detail": "Mi-temps 2-1",
+   "verifie_le": "2026-12-14T19:52:37+00:00"
+  },
+  "regle_le": "2026-12-14T19:52:37+00:00"
  },
  {
   "id": "props_us_v2|basket|queta|n||Rebounds|10.5|MOINS",
