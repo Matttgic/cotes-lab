@@ -3499,177 +3499,26 @@
   "pactole_eur": 0.0,
   "ratio_pq": 5.22,
   "heures_restantes": 0.9,
-  "events_detail": [
-   {
-    "num": 1,
-    "domicile": "Sochaux",
-    "exterieur": "Montpellier",
-    "debut": "2026-12-14T19:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.2333,
-     "2": 0.4805,
-     "N": 0.2861
-    },
-    "q_pub": {
-     "1": 0.2,
-     "N": 0.26,
-     "2": 0.54
-    },
-    "choix": "N",
-    "ratio_choix": 1.1
-   },
-   {
-    "num": 2,
-    "domicile": "Juventus Turin",
-    "exterieur": "AC Monza",
-    "debut": "2026-12-14T19:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.7037,
-     "2": 0.1089,
-     "N": 0.1873
-    },
-    "q_pub": {
-     "1": 0.8,
-     "N": 0.12,
-     "2": 0.08
-    },
-    "choix": "N",
-    "ratio_choix": 1.56
-   },
-   {
-    "num": 3,
-    "domicile": "Atalanta",
-    "exterieur": "Genoa",
-    "debut": "2026-12-14T17:30:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.5397,
-     "2": 0.2174,
-     "N": 0.2429
-    },
-    "q_pub": {
-     "1": 0.68,
-     "N": 0.19,
-     "2": 0.13
-    },
-    "choix": "N",
-    "ratio_choix": 1.28
-   },
-   {
-    "num": 4,
-    "domicile": "Benfica",
-    "exterieur": "Braga",
-    "debut": "2026-12-14T20:15:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.7062,
-     "2": 0.1208,
-     "N": 0.1729
-    },
-    "q_pub": {
-     "1": 0.75,
-     "N": 0.15,
-     "2": 0.1
-    },
-    "choix": "1",
-    "ratio_choix": 0.94
-   },
-   {
-    "num": 5,
-    "domicile": "FC Felgueiras",
-    "exterieur": "Torreense",
-    "debut": "2026-12-14T18:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.3787,
-     "2": 0.3409,
-     "N": 0.2804
-    },
-    "q_pub": {
-     "1": 0.32,
-     "N": 0.34,
-     "2": 0.34
-    },
-    "choix": "1",
-    "ratio_choix": 1.18
-   },
-   {
-    "num": 6,
-    "domicile": "Club Eldense",
-    "exterieur": "FC Andorra",
-    "debut": "2026-12-14T19:30:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.3642,
-     "2": 0.3382,
-     "N": 0.2976
-    },
-    "q_pub": {
-     "1": 0.46,
-     "N": 0.28,
-     "2": 0.26
-    },
-    "choix": "2",
-    "ratio_choix": 1.3
-   },
-   {
-    "num": 7,
-    "domicile": "Espanyol",
-    "exterieur": "Celta Vigo",
-    "debut": "2026-12-14T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.3581,
-     "2": 0.3366,
-     "N": 0.3053
-    },
-    "q_pub": {
-     "1": 0.5,
-     "N": 0.28,
-     "2": 0.22
-    },
-    "choix": "2",
-    "ratio_choix": 1.53
-   },
-   {
-    "num": 8,
-    "domicile": "Hull City",
-    "exterieur": "Tottenham",
-    "debut": "2026-12-14T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.2083,
-     "2": 0.5251,
-     "N": 0.2667
-    },
-    "q_pub": {
-     "1": 0.25,
-     "N": 0.26,
-     "2": 0.49
-    },
-    "choix": "2",
-    "ratio_choix": 1.07
-   }
-  ],
   "cote": 8415.86,
   "proba_juste": 0.00020815,
   "cote_juste": 4804.11,
   "ev": 0.7518,
   "mise": 1.0,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -1.0,
   "detecte_le": "2026-12-14T16:32:33+00:00",
-  "note": "P/Q=5.22x | Couverture Pin=8/8 | Pactole=0€ | H-0.9h"
+  "note": "P/Q=5.22x | Couverture Pin=8/8 | Pactole=0€ | H-0.9h",
+  "bonnes_reponses": 3,
+  "resultat": {
+   "source": "FDJ (résultats officiels)",
+   "url": "https://www.pointdevente.parionssport.fdj.fr/grilles/resultats",
+   "api": "https://www.pointdevente.parionssport.fdj.fr/grilles/resultats",
+   "evenement": "Loto Foot 8 n°174",
+   "score": "3/8 bons pronostics",
+   "detail": "Résultats : N-2-1-1-N-2-N-1 · Rangs payés : aucun · Sochaux–Montpellier N ✓ · Juventus Turin–AC Monza 2 ✗ · Atalanta–Genoa 1 ✗ · Benfica–Braga 1 ✓ · FC Felgueiras–Torreense N ✗ · Club Eldense–FC Andorra 2 ✓ · Espanyol–Celta Vigo N ✗ · Hull City–Tottenham 1 ✗",
+   "verifie_le": "2026-12-14T22:25:59+00:00"
+  },
+  "regle_le": "2026-12-14T22:25:59+00:00"
  },
  {
   "id": "mutualise_fdj|wina|7004304|12122N1",
@@ -5023,177 +4872,26 @@
   "pactole_eur": 0.0,
   "ratio_pq": 5.52,
   "heures_restantes": 0.9,
-  "events_detail": [
-   {
-    "num": 1,
-    "domicile": "Sochaux",
-    "exterieur": "Montpellier",
-    "debut": "2026-12-14T19:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.2333,
-     "2": 0.4805,
-     "N": 0.2861
-    },
-    "q_pub": {
-     "1": 0.2,
-     "N": 0.26,
-     "2": 0.54
-    },
-    "choix": "2",
-    "ratio_choix": 0.89
-   },
-   {
-    "num": 2,
-    "domicile": "Juventus Turin",
-    "exterieur": "AC Monza",
-    "debut": "2026-12-14T19:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.7037,
-     "2": 0.1089,
-     "N": 0.1873
-    },
-    "q_pub": {
-     "1": 0.8,
-     "N": 0.12,
-     "2": 0.08
-    },
-    "choix": "N",
-    "ratio_choix": 1.56
-   },
-   {
-    "num": 3,
-    "domicile": "Atalanta",
-    "exterieur": "Genoa",
-    "debut": "2026-12-14T17:30:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.5397,
-     "2": 0.2174,
-     "N": 0.2429
-    },
-    "q_pub": {
-     "1": 0.68,
-     "N": 0.19,
-     "2": 0.13
-    },
-    "choix": "2",
-    "ratio_choix": 1.67
-   },
-   {
-    "num": 4,
-    "domicile": "Benfica",
-    "exterieur": "Braga",
-    "debut": "2026-12-14T20:15:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.7062,
-     "2": 0.1208,
-     "N": 0.1729
-    },
-    "q_pub": {
-     "1": 0.75,
-     "N": 0.15,
-     "2": 0.1
-    },
-    "choix": "1",
-    "ratio_choix": 0.94
-   },
-   {
-    "num": 5,
-    "domicile": "FC Felgueiras",
-    "exterieur": "Torreense",
-    "debut": "2026-12-14T18:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.3787,
-     "2": 0.3409,
-     "N": 0.2804
-    },
-    "q_pub": {
-     "1": 0.32,
-     "N": 0.34,
-     "2": 0.34
-    },
-    "choix": "1",
-    "ratio_choix": 1.18
-   },
-   {
-    "num": 6,
-    "domicile": "Club Eldense",
-    "exterieur": "FC Andorra",
-    "debut": "2026-12-14T19:30:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.3642,
-     "2": 0.3382,
-     "N": 0.2976
-    },
-    "q_pub": {
-     "1": 0.46,
-     "N": 0.28,
-     "2": 0.26
-    },
-    "choix": "2",
-    "ratio_choix": 1.3
-   },
-   {
-    "num": 7,
-    "domicile": "Espanyol",
-    "exterieur": "Celta Vigo",
-    "debut": "2026-12-14T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.3581,
-     "2": 0.3366,
-     "N": 0.3053
-    },
-    "q_pub": {
-     "1": 0.5,
-     "N": 0.28,
-     "2": 0.22
-    },
-    "choix": "2",
-    "ratio_choix": 1.53
-   },
-   {
-    "num": 8,
-    "domicile": "Hull City",
-    "exterieur": "Tottenham",
-    "debut": "2026-12-14T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.2083,
-     "2": 0.5251,
-     "N": 0.2667
-    },
-    "q_pub": {
-     "1": 0.25,
-     "N": 0.26,
-     "2": 0.49
-    },
-    "choix": "2",
-    "ratio_choix": 1.07
-   }
-  ],
   "cote": 6110.19,
   "proba_juste": 0.00031282,
   "cote_juste": 3196.77,
   "ev": 0.9114,
   "mise": 1.0,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -1.0,
   "detecte_le": "2026-12-14T16:32:33+00:00",
-  "note": "V2 discipliné (cap 4, H-0.9h) | P/Q=5.52x | Pin=8/8 | Pactole=0€"
+  "note": "V2 discipliné (cap 4, H-0.9h) | P/Q=5.52x | Pin=8/8 | Pactole=0€",
+  "bonnes_reponses": 2,
+  "resultat": {
+   "source": "FDJ (résultats officiels)",
+   "url": "https://www.pointdevente.parionssport.fdj.fr/grilles/resultats",
+   "api": "https://www.pointdevente.parionssport.fdj.fr/grilles/resultats",
+   "evenement": "Loto Foot 8 n°174",
+   "score": "2/8 bons pronostics",
+   "detail": "Résultats : N-2-1-1-N-2-N-1 · Rangs payés : aucun · Sochaux–Montpellier N ✗ · Juventus Turin–AC Monza 2 ✗ · Atalanta–Genoa 1 ✗ · Benfica–Braga 1 ✓ · FC Felgueiras–Torreense N ✗ · Club Eldense–FC Andorra 2 ✓ · Espanyol–Celta Vigo N ✗ · Hull City–Tottenham 1 ✗",
+   "verifie_le": "2026-12-14T22:25:59+00:00"
+  },
+  "regle_le": "2026-12-14T22:25:59+00:00"
  },
  {
   "id": "mutualise_fdj_v2|Loto Foot 8|174|NNN11222",
@@ -5229,177 +4927,26 @@
   "pactole_eur": 0.0,
   "ratio_pq": 5.22,
   "heures_restantes": 0.9,
-  "events_detail": [
-   {
-    "num": 1,
-    "domicile": "Sochaux",
-    "exterieur": "Montpellier",
-    "debut": "2026-12-14T19:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.2333,
-     "2": 0.4805,
-     "N": 0.2861
-    },
-    "q_pub": {
-     "1": 0.2,
-     "N": 0.26,
-     "2": 0.54
-    },
-    "choix": "N",
-    "ratio_choix": 1.1
-   },
-   {
-    "num": 2,
-    "domicile": "Juventus Turin",
-    "exterieur": "AC Monza",
-    "debut": "2026-12-14T19:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.7037,
-     "2": 0.1089,
-     "N": 0.1873
-    },
-    "q_pub": {
-     "1": 0.8,
-     "N": 0.12,
-     "2": 0.08
-    },
-    "choix": "N",
-    "ratio_choix": 1.56
-   },
-   {
-    "num": 3,
-    "domicile": "Atalanta",
-    "exterieur": "Genoa",
-    "debut": "2026-12-14T17:30:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.5397,
-     "2": 0.2174,
-     "N": 0.2429
-    },
-    "q_pub": {
-     "1": 0.68,
-     "N": 0.19,
-     "2": 0.13
-    },
-    "choix": "N",
-    "ratio_choix": 1.28
-   },
-   {
-    "num": 4,
-    "domicile": "Benfica",
-    "exterieur": "Braga",
-    "debut": "2026-12-14T20:15:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.7062,
-     "2": 0.1208,
-     "N": 0.1729
-    },
-    "q_pub": {
-     "1": 0.75,
-     "N": 0.15,
-     "2": 0.1
-    },
-    "choix": "1",
-    "ratio_choix": 0.94
-   },
-   {
-    "num": 5,
-    "domicile": "FC Felgueiras",
-    "exterieur": "Torreense",
-    "debut": "2026-12-14T18:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.3787,
-     "2": 0.3409,
-     "N": 0.2804
-    },
-    "q_pub": {
-     "1": 0.32,
-     "N": 0.34,
-     "2": 0.34
-    },
-    "choix": "1",
-    "ratio_choix": 1.18
-   },
-   {
-    "num": 6,
-    "domicile": "Club Eldense",
-    "exterieur": "FC Andorra",
-    "debut": "2026-12-14T19:30:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.3642,
-     "2": 0.3382,
-     "N": 0.2976
-    },
-    "q_pub": {
-     "1": 0.46,
-     "N": 0.28,
-     "2": 0.26
-    },
-    "choix": "2",
-    "ratio_choix": 1.3
-   },
-   {
-    "num": 7,
-    "domicile": "Espanyol",
-    "exterieur": "Celta Vigo",
-    "debut": "2026-12-14T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.3581,
-     "2": 0.3366,
-     "N": 0.3053
-    },
-    "q_pub": {
-     "1": 0.5,
-     "N": 0.28,
-     "2": 0.22
-    },
-    "choix": "2",
-    "ratio_choix": 1.53
-   },
-   {
-    "num": 8,
-    "domicile": "Hull City",
-    "exterieur": "Tottenham",
-    "debut": "2026-12-14T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.2083,
-     "2": 0.5251,
-     "N": 0.2667
-    },
-    "q_pub": {
-     "1": 0.25,
-     "N": 0.26,
-     "2": 0.49
-    },
-    "choix": "2",
-    "ratio_choix": 1.07
-   }
-  ],
   "cote": 8415.86,
   "proba_juste": 0.00020815,
   "cote_juste": 4804.11,
   "ev": 0.7518,
   "mise": 1.0,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -1.0,
   "detecte_le": "2026-12-14T16:32:33+00:00",
-  "note": "V2 discipliné (cap 4, H-0.9h) | P/Q=5.22x | Pin=8/8 | Pactole=0€"
+  "note": "V2 discipliné (cap 4, H-0.9h) | P/Q=5.22x | Pin=8/8 | Pactole=0€",
+  "bonnes_reponses": 3,
+  "resultat": {
+   "source": "FDJ (résultats officiels)",
+   "url": "https://www.pointdevente.parionssport.fdj.fr/grilles/resultats",
+   "api": "https://www.pointdevente.parionssport.fdj.fr/grilles/resultats",
+   "evenement": "Loto Foot 8 n°174",
+   "score": "3/8 bons pronostics",
+   "detail": "Résultats : N-2-1-1-N-2-N-1 · Rangs payés : aucun · Sochaux–Montpellier N ✓ · Juventus Turin–AC Monza 2 ✗ · Atalanta–Genoa 1 ✗ · Benfica–Braga 1 ✓ · FC Felgueiras–Torreense N ✗ · Club Eldense–FC Andorra 2 ✓ · Espanyol–Celta Vigo N ✗ · Hull City–Tottenham 1 ✗",
+   "verifie_le": "2026-12-14T22:25:59+00:00"
+  },
+  "regle_le": "2026-12-14T22:25:59+00:00"
  },
  {
   "id": "mutualise_fdj_v2|Loto Foot 8|174|NN211122",
@@ -5435,177 +4982,26 @@
   "pactole_eur": 0.0,
   "ratio_pq": 4.16,
   "heures_restantes": 0.9,
-  "events_detail": [
-   {
-    "num": 1,
-    "domicile": "Sochaux",
-    "exterieur": "Montpellier",
-    "debut": "2026-12-14T19:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.2333,
-     "2": 0.4805,
-     "N": 0.2861
-    },
-    "q_pub": {
-     "1": 0.2,
-     "N": 0.26,
-     "2": 0.54
-    },
-    "choix": "N",
-    "ratio_choix": 1.1
-   },
-   {
-    "num": 2,
-    "domicile": "Juventus Turin",
-    "exterieur": "AC Monza",
-    "debut": "2026-12-14T19:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.7037,
-     "2": 0.1089,
-     "N": 0.1873
-    },
-    "q_pub": {
-     "1": 0.8,
-     "N": 0.12,
-     "2": 0.08
-    },
-    "choix": "N",
-    "ratio_choix": 1.56
-   },
-   {
-    "num": 3,
-    "domicile": "Atalanta",
-    "exterieur": "Genoa",
-    "debut": "2026-12-14T17:30:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.5397,
-     "2": 0.2174,
-     "N": 0.2429
-    },
-    "q_pub": {
-     "1": 0.68,
-     "N": 0.19,
-     "2": 0.13
-    },
-    "choix": "2",
-    "ratio_choix": 1.67
-   },
-   {
-    "num": 4,
-    "domicile": "Benfica",
-    "exterieur": "Braga",
-    "debut": "2026-12-14T20:15:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.7062,
-     "2": 0.1208,
-     "N": 0.1729
-    },
-    "q_pub": {
-     "1": 0.75,
-     "N": 0.15,
-     "2": 0.1
-    },
-    "choix": "1",
-    "ratio_choix": 0.94
-   },
-   {
-    "num": 5,
-    "domicile": "FC Felgueiras",
-    "exterieur": "Torreense",
-    "debut": "2026-12-14T18:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.3787,
-     "2": 0.3409,
-     "N": 0.2804
-    },
-    "q_pub": {
-     "1": 0.32,
-     "N": 0.34,
-     "2": 0.34
-    },
-    "choix": "1",
-    "ratio_choix": 1.18
-   },
-   {
-    "num": 6,
-    "domicile": "Club Eldense",
-    "exterieur": "FC Andorra",
-    "debut": "2026-12-14T19:30:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.3642,
-     "2": 0.3382,
-     "N": 0.2976
-    },
-    "q_pub": {
-     "1": 0.46,
-     "N": 0.28,
-     "2": 0.26
-    },
-    "choix": "1",
-    "ratio_choix": 0.79
-   },
-   {
-    "num": 7,
-    "domicile": "Espanyol",
-    "exterieur": "Celta Vigo",
-    "debut": "2026-12-14T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.3581,
-     "2": 0.3366,
-     "N": 0.3053
-    },
-    "q_pub": {
-     "1": 0.5,
-     "N": 0.28,
-     "2": 0.22
-    },
-    "choix": "2",
-    "ratio_choix": 1.53
-   },
-   {
-    "num": 8,
-    "domicile": "Hull City",
-    "exterieur": "Tottenham",
-    "debut": "2026-12-14T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.2083,
-     "2": 0.5251,
-     "N": 0.2667
-    },
-    "q_pub": {
-     "1": 0.25,
-     "N": 0.26,
-     "2": 0.49
-    },
-    "choix": "2",
-    "ratio_choix": 1.07
-   }
-  ],
   "cote": 7098.24,
   "proba_juste": 0.00020062,
   "cote_juste": 4984.47,
   "ev": 0.4241,
   "mise": 1.0,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -1.0,
   "detecte_le": "2026-12-14T16:32:33+00:00",
-  "note": "V2 discipliné (cap 4, H-0.9h) | P/Q=4.16x | Pin=8/8 | Pactole=0€"
+  "note": "V2 discipliné (cap 4, H-0.9h) | P/Q=4.16x | Pin=8/8 | Pactole=0€",
+  "bonnes_reponses": 2,
+  "resultat": {
+   "source": "FDJ (résultats officiels)",
+   "url": "https://www.pointdevente.parionssport.fdj.fr/grilles/resultats",
+   "api": "https://www.pointdevente.parionssport.fdj.fr/grilles/resultats",
+   "evenement": "Loto Foot 8 n°174",
+   "score": "2/8 bons pronostics",
+   "detail": "Résultats : N-2-1-1-N-2-N-1 · Rangs payés : aucun · Sochaux–Montpellier N ✓ · Juventus Turin–AC Monza 2 ✗ · Atalanta–Genoa 1 ✗ · Benfica–Braga 1 ✓ · FC Felgueiras–Torreense N ✗ · Club Eldense–FC Andorra 2 ✗ · Espanyol–Celta Vigo N ✗ · Hull City–Tottenham 1 ✗",
+   "verifie_le": "2026-12-14T22:25:59+00:00"
+  },
+  "regle_le": "2026-12-14T22:25:59+00:00"
  },
  {
   "id": "mutualise_fdj_v2|Loto Foot 8|174|11211222",
@@ -5641,177 +5037,26 @@
   "pactole_eur": 0.0,
   "ratio_pq": 4.08,
   "heures_restantes": 0.9,
-  "events_detail": [
-   {
-    "num": 1,
-    "domicile": "Sochaux",
-    "exterieur": "Montpellier",
-    "debut": "2026-12-14T19:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.2333,
-     "2": 0.4805,
-     "N": 0.2861
-    },
-    "q_pub": {
-     "1": 0.2,
-     "N": 0.26,
-     "2": 0.54
-    },
-    "choix": "1",
-    "ratio_choix": 1.17
-   },
-   {
-    "num": 2,
-    "domicile": "Juventus Turin",
-    "exterieur": "AC Monza",
-    "debut": "2026-12-14T19:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.7037,
-     "2": 0.1089,
-     "N": 0.1873
-    },
-    "q_pub": {
-     "1": 0.8,
-     "N": 0.12,
-     "2": 0.08
-    },
-    "choix": "1",
-    "ratio_choix": 0.88
-   },
-   {
-    "num": 3,
-    "domicile": "Atalanta",
-    "exterieur": "Genoa",
-    "debut": "2026-12-14T17:30:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.5397,
-     "2": 0.2174,
-     "N": 0.2429
-    },
-    "q_pub": {
-     "1": 0.68,
-     "N": 0.19,
-     "2": 0.13
-    },
-    "choix": "2",
-    "ratio_choix": 1.67
-   },
-   {
-    "num": 4,
-    "domicile": "Benfica",
-    "exterieur": "Braga",
-    "debut": "2026-12-14T20:15:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.7062,
-     "2": 0.1208,
-     "N": 0.1729
-    },
-    "q_pub": {
-     "1": 0.75,
-     "N": 0.15,
-     "2": 0.1
-    },
-    "choix": "1",
-    "ratio_choix": 0.94
-   },
-   {
-    "num": 5,
-    "domicile": "FC Felgueiras",
-    "exterieur": "Torreense",
-    "debut": "2026-12-14T18:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.3787,
-     "2": 0.3409,
-     "N": 0.2804
-    },
-    "q_pub": {
-     "1": 0.32,
-     "N": 0.34,
-     "2": 0.34
-    },
-    "choix": "1",
-    "ratio_choix": 1.18
-   },
-   {
-    "num": 6,
-    "domicile": "Club Eldense",
-    "exterieur": "FC Andorra",
-    "debut": "2026-12-14T19:30:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.3642,
-     "2": 0.3382,
-     "N": 0.2976
-    },
-    "q_pub": {
-     "1": 0.46,
-     "N": 0.28,
-     "2": 0.26
-    },
-    "choix": "2",
-    "ratio_choix": 1.3
-   },
-   {
-    "num": 7,
-    "domicile": "Espanyol",
-    "exterieur": "Celta Vigo",
-    "debut": "2026-12-14T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.3581,
-     "2": 0.3366,
-     "N": 0.3053
-    },
-    "q_pub": {
-     "1": 0.5,
-     "N": 0.28,
-     "2": 0.22
-    },
-    "choix": "2",
-    "ratio_choix": 1.53
-   },
-   {
-    "num": 8,
-    "domicile": "Hull City",
-    "exterieur": "Tottenham",
-    "debut": "2026-12-14T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.2083,
-     "2": 0.5251,
-     "N": 0.2667
-    },
-    "q_pub": {
-     "1": 0.25,
-     "N": 0.26,
-     "2": 0.49
-    },
-    "choix": "2",
-    "ratio_choix": 1.07
-   }
-  ],
   "cote": 2501.47,
   "proba_juste": 0.00057056,
   "cote_juste": 1752.68,
   "ev": 0.4272,
   "mise": 1.0,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -1.0,
   "detecte_le": "2026-12-14T16:32:33+00:00",
-  "note": "V2 discipliné (cap 4, H-0.9h) | P/Q=4.08x | Pin=8/8 | Pactole=0€"
+  "note": "V2 discipliné (cap 4, H-0.9h) | P/Q=4.08x | Pin=8/8 | Pactole=0€",
+  "bonnes_reponses": 2,
+  "resultat": {
+   "source": "FDJ (résultats officiels)",
+   "url": "https://www.pointdevente.parionssport.fdj.fr/grilles/resultats",
+   "api": "https://www.pointdevente.parionssport.fdj.fr/grilles/resultats",
+   "evenement": "Loto Foot 8 n°174",
+   "score": "2/8 bons pronostics",
+   "detail": "Résultats : N-2-1-1-N-2-N-1 · Rangs payés : aucun · Sochaux–Montpellier N ✗ · Juventus Turin–AC Monza 2 ✗ · Atalanta–Genoa 1 ✗ · Benfica–Braga 1 ✓ · FC Felgueiras–Torreense N ✗ · Club Eldense–FC Andorra 2 ✓ · Espanyol–Celta Vigo N ✗ · Hull City–Tottenham 1 ✗",
+   "verifie_le": "2026-12-14T22:25:59+00:00"
+  },
+  "regle_le": "2026-12-14T22:25:59+00:00"
  },
  {
   "id": "mutualise_pmu_turf|14122026|R4C2|5|SG",
@@ -8569,177 +7814,26 @@
   "pactole_eur": 0.0,
   "ratio_pq": 10.83,
   "heures_restantes": 5.6,
-  "events_detail": [
-   {
-    "num": 1,
-    "domicile": "Sochaux",
-    "exterieur": "Montpellier",
-    "debut": "2026-12-14T19:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.2412,
-     "2": 0.4829,
-     "N": 0.2758
-    },
-    "q_pub": {
-     "1": 0.21,
-     "N": 0.24,
-     "2": 0.55
-    },
-    "choix": "2",
-    "ratio_choix": 0.88
-   },
-   {
-    "num": 2,
-    "domicile": "Juventus Turin",
-    "exterieur": "AC Monza",
-    "debut": "2026-12-14T19:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.6961,
-     "2": 0.1175,
-     "N": 0.1864
-    },
-    "q_pub": {
-     "1": 0.85,
-     "N": 0.09,
-     "2": 0.06
-    },
-    "choix": "2",
-    "ratio_choix": 1.96
-   },
-   {
-    "num": 3,
-    "domicile": "Atalanta",
-    "exterieur": "Genoa",
-    "debut": "2026-12-14T17:30:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.5316,
-     "2": 0.2277,
-     "N": 0.2407
-    },
-    "q_pub": {
-     "1": 0.73,
-     "N": 0.17,
-     "2": 0.1
-    },
-    "choix": "2",
-    "ratio_choix": 2.28
-   },
-   {
-    "num": 4,
-    "domicile": "Benfica",
-    "exterieur": "Braga",
-    "debut": "2026-12-14T20:15:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.7077,
-     "2": 0.1215,
-     "N": 0.1707
-    },
-    "q_pub": {
-     "1": 0.78,
-     "N": 0.14,
-     "2": 0.08
-    },
-    "choix": "1",
-    "ratio_choix": 0.91
-   },
-   {
-    "num": 5,
-    "domicile": "FC Felgueiras",
-    "exterieur": "Torreense",
-    "debut": "2026-12-14T18:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.3739,
-     "2": 0.3459,
-     "N": 0.2802
-    },
-    "q_pub": {
-     "1": 0.31,
-     "N": 0.35,
-     "2": 0.34
-    },
-    "choix": "1",
-    "ratio_choix": 1.21
-   },
-   {
-    "num": 6,
-    "domicile": "Club Eldense",
-    "exterieur": "FC Andorra",
-    "debut": "2026-12-14T19:30:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.366,
-     "2": 0.3361,
-     "N": 0.2979
-    },
-    "q_pub": {
-     "1": 0.48,
-     "N": 0.28,
-     "2": 0.24
-    },
-    "choix": "2",
-    "ratio_choix": 1.4
-   },
-   {
-    "num": 7,
-    "domicile": "Espanyol",
-    "exterieur": "Celta Vigo",
-    "debut": "2026-12-14T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.3543,
-     "2": 0.3381,
-     "N": 0.3076
-    },
-    "q_pub": {
-     "1": 0.53,
-     "N": 0.27,
-     "2": 0.2
-    },
-    "choix": "2",
-    "ratio_choix": 1.69
-   },
-   {
-    "num": 8,
-    "domicile": "Hull City",
-    "exterieur": "Tottenham",
-    "debut": "2026-12-14T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.2128,
-     "2": 0.5232,
-     "N": 0.264
-    },
-    "q_pub": {
-     "1": 0.26,
-     "N": 0.25,
-     "2": 0.49
-    },
-    "choix": "2",
-    "ratio_choix": 1.07
-   }
-  ],
   "cote": 14493.85,
   "proba_juste": 0.00020328,
   "cote_juste": 4919.26,
   "ev": 1.9463,
   "mise": 1.0,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -1.0,
   "detecte_le": "2026-12-14T11:48:48+00:00",
-  "note": "P/Q=10.83x | Couverture Pin=8/8 | Pactole=0€ | H-5.6h"
+  "note": "P/Q=10.83x | Couverture Pin=8/8 | Pactole=0€ | H-5.6h",
+  "bonnes_reponses": 3,
+  "resultat": {
+   "source": "FDJ (résultats officiels)",
+   "url": "https://www.pointdevente.parionssport.fdj.fr/grilles/resultats",
+   "api": "https://www.pointdevente.parionssport.fdj.fr/grilles/resultats",
+   "evenement": "Loto Foot 8 n°174",
+   "score": "3/8 bons pronostics",
+   "detail": "Résultats : N-2-1-1-N-2-N-1 · Rangs payés : aucun · Sochaux–Montpellier N ✗ · Juventus Turin–AC Monza 2 ✓ · Atalanta–Genoa 1 ✗ · Benfica–Braga 1 ✓ · FC Felgueiras–Torreense N ✗ · Club Eldense–FC Andorra 2 ✓ · Espanyol–Celta Vigo N ✗ · Hull City–Tottenham 1 ✗",
+   "verifie_le": "2026-12-14T22:25:59+00:00"
+  },
+  "regle_le": "2026-12-14T22:25:59+00:00"
  },
  {
   "id": "mutualise_pmu_turf|14122026|R5C3|12|SG",
@@ -9477,177 +8571,26 @@
   "pactole_eur": 0.0,
   "ratio_pq": 6.46,
   "heures_restantes": 7.2,
-  "events_detail": [
-   {
-    "num": 1,
-    "domicile": "Sochaux",
-    "exterieur": "Montpellier",
-    "debut": "2026-12-14T19:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.2465,
-     "2": 0.4758,
-     "N": 0.2777
-    },
-    "q_pub": {
-     "1": 0.21,
-     "N": 0.24,
-     "2": 0.55
-    },
-    "choix": "2",
-    "ratio_choix": 0.87
-   },
-   {
-    "num": 2,
-    "domicile": "Juventus Turin",
-    "exterieur": "AC Monza",
-    "debut": "2026-12-14T19:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.7055,
-     "2": 0.1106,
-     "N": 0.1839
-    },
-    "q_pub": {
-     "1": 0.84,
-     "N": 0.1,
-     "2": 0.06
-    },
-    "choix": "N",
-    "ratio_choix": 1.84
-   },
-   {
-    "num": 3,
-    "domicile": "Atalanta",
-    "exterieur": "Genoa",
-    "debut": "2026-12-14T17:30:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.5318,
-     "2": 0.2274,
-     "N": 0.2408
-    },
-    "q_pub": {
-     "1": 0.72,
-     "N": 0.18,
-     "2": 0.1
-    },
-    "choix": "2",
-    "ratio_choix": 2.27
-   },
-   {
-    "num": 4,
-    "domicile": "Benfica",
-    "exterieur": "Braga",
-    "debut": "2026-12-14T20:15:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.7038,
-     "2": 0.1241,
-     "N": 0.172
-    },
-    "q_pub": {
-     "1": 0.77,
-     "N": 0.14,
-     "2": 0.09
-    },
-    "choix": "1",
-    "ratio_choix": 0.91
-   },
-   {
-    "num": 5,
-    "domicile": "FC Felgueiras",
-    "exterieur": "Torreense",
-    "debut": "2026-12-14T18:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.3597,
-     "2": 0.3597,
-     "N": 0.2806
-    },
-    "q_pub": {
-     "1": 0.32,
-     "N": 0.34,
-     "2": 0.34
-    },
-    "choix": "1",
-    "ratio_choix": 1.12
-   },
-   {
-    "num": 6,
-    "domicile": "Club Eldense",
-    "exterieur": "FC Andorra",
-    "debut": "2026-12-14T19:30:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.366,
-     "2": 0.3361,
-     "N": 0.2979
-    },
-    "q_pub": {
-     "1": 0.49,
-     "N": 0.27,
-     "2": 0.24
-    },
-    "choix": "2",
-    "ratio_choix": 1.4
-   },
-   {
-    "num": 7,
-    "domicile": "Espanyol",
-    "exterieur": "Celta Vigo",
-    "debut": "2026-12-14T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.375,
-     "2": 0.3176,
-     "N": 0.3074
-    },
-    "q_pub": {
-     "1": 0.52,
-     "N": 0.27,
-     "2": 0.21
-    },
-    "choix": "N",
-    "ratio_choix": 1.14
-   },
-   {
-    "num": 8,
-    "domicile": "Hull City",
-    "exterieur": "Tottenham",
-    "debut": "2026-12-14T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.2038,
-     "2": 0.5338,
-     "N": 0.2624
-    },
-    "q_pub": {
-     "1": 0.26,
-     "N": 0.25,
-     "2": 0.49
-    },
-    "choix": "2",
-    "ratio_choix": 1.09
-   }
-  ],
   "cote": 7873.63,
   "proba_juste": 0.00027785,
   "cote_juste": 3599.11,
   "ev": 1.1877,
   "mise": 1.0,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -1.0,
   "detecte_le": "2026-12-14T10:15:56+00:00",
-  "note": "P/Q=6.46x | Couverture Pin=8/8 | Pactole=0€ | H-7.2h"
+  "note": "P/Q=6.46x | Couverture Pin=8/8 | Pactole=0€ | H-7.2h",
+  "bonnes_reponses": 3,
+  "resultat": {
+   "source": "FDJ (résultats officiels)",
+   "url": "https://www.pointdevente.parionssport.fdj.fr/grilles/resultats",
+   "api": "https://www.pointdevente.parionssport.fdj.fr/grilles/resultats",
+   "evenement": "Loto Foot 8 n°174",
+   "score": "3/8 bons pronostics",
+   "detail": "Résultats : N-2-1-1-N-2-N-1 · Rangs payés : aucun · Sochaux–Montpellier N ✗ · Juventus Turin–AC Monza 2 ✗ · Atalanta–Genoa 1 ✗ · Benfica–Braga 1 ✓ · FC Felgueiras–Torreense N ✗ · Club Eldense–FC Andorra 2 ✓ · Espanyol–Celta Vigo N ✓ · Hull City–Tottenham 1 ✗",
+   "verifie_le": "2026-12-14T22:25:59+00:00"
+  },
+  "regle_le": "2026-12-14T22:25:59+00:00"
  },
  {
   "id": "mutualise_pmu_turf|14122026|R1C1|5|SG",
@@ -12771,169 +11714,26 @@
   "pactole_eur": 0.0,
   "ratio_pq": 7.6,
   "heures_restantes": 10.4,
-  "events_detail": [
-   {
-    "num": 1,
-    "domicile": "Sochaux",
-    "exterieur": "Montpellier",
-    "debut": "2026-12-14T19:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.2379,
-     "2": 0.4908,
-     "N": 0.2713
-    },
-    "q_pub": {
-     "1": 0.22,
-     "N": 0.24,
-     "2": 0.54
-    },
-    "choix": "2",
-    "ratio_choix": 0.91
-   },
-   {
-    "num": 2,
-    "domicile": "Juventus Turin",
-    "exterieur": "AC Monza",
-    "debut": "2026-12-14T19:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": false,
-    "p_pin": null,
-    "q_pub": {
-     "1": 0.86,
-     "N": 0.08,
-     "2": 0.06
-    },
-    "choix": "1",
-    "ratio_choix": 1.0
-   },
-   {
-    "num": 3,
-    "domicile": "Atalanta",
-    "exterieur": "Genoa",
-    "debut": "2026-12-14T17:30:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.5305,
-     "2": 0.2249,
-     "N": 0.2446
-    },
-    "q_pub": {
-     "1": 0.74,
-     "N": 0.17,
-     "2": 0.09
-    },
-    "choix": "2",
-    "ratio_choix": 2.5
-   },
-   {
-    "num": 4,
-    "domicile": "Benfica",
-    "exterieur": "Braga",
-    "debut": "2026-12-14T20:15:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.697,
-     "2": 0.1284,
-     "N": 0.1746
-    },
-    "q_pub": {
-     "1": 0.76,
-     "N": 0.14,
-     "2": 0.1
-    },
-    "choix": "2",
-    "ratio_choix": 1.28
-   },
-   {
-    "num": 5,
-    "domicile": "FC Felgueiras",
-    "exterieur": "Torreense",
-    "debut": "2026-12-14T18:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.3583,
-     "2": 0.3611,
-     "N": 0.2806
-    },
-    "q_pub": {
-     "1": 0.33,
-     "N": 0.33,
-     "2": 0.34
-    },
-    "choix": "1",
-    "ratio_choix": 1.09
-   },
-   {
-    "num": 6,
-    "domicile": "Club Eldense",
-    "exterieur": "FC Andorra",
-    "debut": "2026-12-14T19:30:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.3629,
-     "2": 0.338,
-     "N": 0.2991
-    },
-    "q_pub": {
-     "1": 0.52,
-     "N": 0.25,
-     "2": 0.23
-    },
-    "choix": "2",
-    "ratio_choix": 1.47
-   },
-   {
-    "num": 7,
-    "domicile": "Espanyol",
-    "exterieur": "Celta Vigo",
-    "debut": "2026-12-14T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.3671,
-     "2": 0.3265,
-     "N": 0.3064
-    },
-    "q_pub": {
-     "1": 0.53,
-     "N": 0.27,
-     "2": 0.2
-    },
-    "choix": "2",
-    "ratio_choix": 1.63
-   },
-   {
-    "num": 8,
-    "domicile": "Hull City",
-    "exterieur": "Tottenham",
-    "debut": "2026-12-14T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": false,
-    "p_pin": null,
-    "q_pub": {
-     "1": 0.28,
-     "N": 0.23,
-     "2": 0.49
-    },
-    "choix": "2",
-    "ratio_choix": 1.0
-   }
-  ],
   "cote": 10321.99,
   "proba_juste": 0.00023621,
   "cote_juste": 4233.49,
   "ev": 1.4382,
   "mise": 1.0,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -1.0,
   "detecte_le": "2026-12-14T07:00:36+00:00",
-  "note": "P/Q=7.60x | Couverture Pin=6/8 | Pactole=0€ | H-10.4h"
+  "note": "P/Q=7.60x | Couverture Pin=6/8 | Pactole=0€ | H-10.4h",
+  "bonnes_reponses": 1,
+  "resultat": {
+   "source": "FDJ (résultats officiels)",
+   "url": "https://www.pointdevente.parionssport.fdj.fr/grilles/resultats",
+   "api": "https://www.pointdevente.parionssport.fdj.fr/grilles/resultats",
+   "evenement": "Loto Foot 8 n°174",
+   "score": "1/8 bons pronostics",
+   "detail": "Résultats : N-2-1-1-N-2-N-1 · Rangs payés : aucun · Sochaux–Montpellier N ✗ · Juventus Turin–AC Monza 2 ✗ · Atalanta–Genoa 1 ✗ · Benfica–Braga 1 ✗ · FC Felgueiras–Torreense N ✗ · Club Eldense–FC Andorra 2 ✓ · Espanyol–Celta Vigo N ✗ · Hull City–Tottenham 1 ✗",
+   "verifie_le": "2026-12-14T22:25:59+00:00"
+  },
+  "regle_le": "2026-12-14T22:25:59+00:00"
  },
  {
   "id": "mutualise_fdj|Loto Foot 8|174|21222222",
@@ -12969,169 +11769,26 @@
   "pactole_eur": 0.0,
   "ratio_pq": 7.43,
   "heures_restantes": 10.4,
-  "events_detail": [
-   {
-    "num": 1,
-    "domicile": "Sochaux",
-    "exterieur": "Montpellier",
-    "debut": "2026-12-14T19:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.2379,
-     "2": 0.4908,
-     "N": 0.2713
-    },
-    "q_pub": {
-     "1": 0.22,
-     "N": 0.24,
-     "2": 0.54
-    },
-    "choix": "2",
-    "ratio_choix": 0.91
-   },
-   {
-    "num": 2,
-    "domicile": "Juventus Turin",
-    "exterieur": "AC Monza",
-    "debut": "2026-12-14T19:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": false,
-    "p_pin": null,
-    "q_pub": {
-     "1": 0.86,
-     "N": 0.08,
-     "2": 0.06
-    },
-    "choix": "1",
-    "ratio_choix": 1.0
-   },
-   {
-    "num": 3,
-    "domicile": "Atalanta",
-    "exterieur": "Genoa",
-    "debut": "2026-12-14T17:30:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.5305,
-     "2": 0.2249,
-     "N": 0.2446
-    },
-    "q_pub": {
-     "1": 0.74,
-     "N": 0.17,
-     "2": 0.09
-    },
-    "choix": "2",
-    "ratio_choix": 2.5
-   },
-   {
-    "num": 4,
-    "domicile": "Benfica",
-    "exterieur": "Braga",
-    "debut": "2026-12-14T20:15:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.697,
-     "2": 0.1284,
-     "N": 0.1746
-    },
-    "q_pub": {
-     "1": 0.76,
-     "N": 0.14,
-     "2": 0.1
-    },
-    "choix": "2",
-    "ratio_choix": 1.28
-   },
-   {
-    "num": 5,
-    "domicile": "FC Felgueiras",
-    "exterieur": "Torreense",
-    "debut": "2026-12-14T18:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.3583,
-     "2": 0.3611,
-     "N": 0.2806
-    },
-    "q_pub": {
-     "1": 0.33,
-     "N": 0.33,
-     "2": 0.34
-    },
-    "choix": "2",
-    "ratio_choix": 1.06
-   },
-   {
-    "num": 6,
-    "domicile": "Club Eldense",
-    "exterieur": "FC Andorra",
-    "debut": "2026-12-14T19:30:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.3629,
-     "2": 0.338,
-     "N": 0.2991
-    },
-    "q_pub": {
-     "1": 0.52,
-     "N": 0.25,
-     "2": 0.23
-    },
-    "choix": "2",
-    "ratio_choix": 1.47
-   },
-   {
-    "num": 7,
-    "domicile": "Espanyol",
-    "exterieur": "Celta Vigo",
-    "debut": "2026-12-14T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.3671,
-     "2": 0.3265,
-     "N": 0.3064
-    },
-    "q_pub": {
-     "1": 0.53,
-     "N": 0.27,
-     "2": 0.2
-    },
-    "choix": "2",
-    "ratio_choix": 1.63
-   },
-   {
-    "num": 8,
-    "domicile": "Hull City",
-    "exterieur": "Tottenham",
-    "debut": "2026-12-14T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": false,
-    "p_pin": null,
-    "q_pub": {
-     "1": 0.28,
-     "N": 0.23,
-     "2": 0.49
-    },
-    "choix": "2",
-    "ratio_choix": 1.0
-   }
-  ],
   "cote": 10084.36,
   "proba_juste": 0.00023806,
   "cote_juste": 4200.6,
   "ev": 1.4007,
   "mise": 1.0,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -1.0,
   "detecte_le": "2026-12-14T07:00:36+00:00",
-  "note": "P/Q=7.43x | Couverture Pin=6/8 | Pactole=0€ | H-10.4h"
+  "note": "P/Q=7.43x | Couverture Pin=6/8 | Pactole=0€ | H-10.4h",
+  "bonnes_reponses": 1,
+  "resultat": {
+   "source": "FDJ (résultats officiels)",
+   "url": "https://www.pointdevente.parionssport.fdj.fr/grilles/resultats",
+   "api": "https://www.pointdevente.parionssport.fdj.fr/grilles/resultats",
+   "evenement": "Loto Foot 8 n°174",
+   "score": "1/8 bons pronostics",
+   "detail": "Résultats : N-2-1-1-N-2-N-1 · Rangs payés : aucun · Sochaux–Montpellier N ✗ · Juventus Turin–AC Monza 2 ✗ · Atalanta–Genoa 1 ✗ · Benfica–Braga 1 ✗ · FC Felgueiras–Torreense N ✗ · Club Eldense–FC Andorra 2 ✓ · Espanyol–Celta Vigo N ✗ · Hull City–Tottenham 1 ✗",
+   "verifie_le": "2026-12-14T22:25:59+00:00"
+  },
+  "regle_le": "2026-12-14T22:25:59+00:00"
  },
  {
   "id": "mutualise_fdj|Loto Foot 8|174|212N1222",
@@ -13167,169 +11824,26 @@
   "pactole_eur": 0.0,
   "ratio_pq": 7.38,
   "heures_restantes": 10.4,
-  "events_detail": [
-   {
-    "num": 1,
-    "domicile": "Sochaux",
-    "exterieur": "Montpellier",
-    "debut": "2026-12-14T19:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.2379,
-     "2": 0.4908,
-     "N": 0.2713
-    },
-    "q_pub": {
-     "1": 0.22,
-     "N": 0.24,
-     "2": 0.54
-    },
-    "choix": "2",
-    "ratio_choix": 0.91
-   },
-   {
-    "num": 2,
-    "domicile": "Juventus Turin",
-    "exterieur": "AC Monza",
-    "debut": "2026-12-14T19:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": false,
-    "p_pin": null,
-    "q_pub": {
-     "1": 0.86,
-     "N": 0.08,
-     "2": 0.06
-    },
-    "choix": "1",
-    "ratio_choix": 1.0
-   },
-   {
-    "num": 3,
-    "domicile": "Atalanta",
-    "exterieur": "Genoa",
-    "debut": "2026-12-14T17:30:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.5305,
-     "2": 0.2249,
-     "N": 0.2446
-    },
-    "q_pub": {
-     "1": 0.74,
-     "N": 0.17,
-     "2": 0.09
-    },
-    "choix": "2",
-    "ratio_choix": 2.5
-   },
-   {
-    "num": 4,
-    "domicile": "Benfica",
-    "exterieur": "Braga",
-    "debut": "2026-12-14T20:15:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.697,
-     "2": 0.1284,
-     "N": 0.1746
-    },
-    "q_pub": {
-     "1": 0.76,
-     "N": 0.14,
-     "2": 0.1
-    },
-    "choix": "N",
-    "ratio_choix": 1.25
-   },
-   {
-    "num": 5,
-    "domicile": "FC Felgueiras",
-    "exterieur": "Torreense",
-    "debut": "2026-12-14T18:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.3583,
-     "2": 0.3611,
-     "N": 0.2806
-    },
-    "q_pub": {
-     "1": 0.33,
-     "N": 0.33,
-     "2": 0.34
-    },
-    "choix": "1",
-    "ratio_choix": 1.09
-   },
-   {
-    "num": 6,
-    "domicile": "Club Eldense",
-    "exterieur": "FC Andorra",
-    "debut": "2026-12-14T19:30:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.3629,
-     "2": 0.338,
-     "N": 0.2991
-    },
-    "q_pub": {
-     "1": 0.52,
-     "N": 0.25,
-     "2": 0.23
-    },
-    "choix": "2",
-    "ratio_choix": 1.47
-   },
-   {
-    "num": 7,
-    "domicile": "Espanyol",
-    "exterieur": "Celta Vigo",
-    "debut": "2026-12-14T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.3671,
-     "2": 0.3265,
-     "N": 0.3064
-    },
-    "q_pub": {
-     "1": 0.53,
-     "N": 0.27,
-     "2": 0.2
-    },
-    "choix": "2",
-    "ratio_choix": 1.63
-   },
-   {
-    "num": 8,
-    "domicile": "Hull City",
-    "exterieur": "Tottenham",
-    "debut": "2026-12-14T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": false,
-    "p_pin": null,
-    "q_pub": {
-     "1": 0.28,
-     "N": 0.23,
-     "2": 0.49
-    },
-    "choix": "2",
-    "ratio_choix": 1.0
-   }
-  ],
   "cote": 7794.25,
   "proba_juste": 0.00032137,
   "cote_juste": 3111.67,
   "ev": 1.5048,
   "mise": 1.0,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -1.0,
   "detecte_le": "2026-12-14T07:00:36+00:00",
-  "note": "P/Q=7.38x | Couverture Pin=6/8 | Pactole=0€ | H-10.4h"
+  "note": "P/Q=7.38x | Couverture Pin=6/8 | Pactole=0€ | H-10.4h",
+  "bonnes_reponses": 1,
+  "resultat": {
+   "source": "FDJ (résultats officiels)",
+   "url": "https://www.pointdevente.parionssport.fdj.fr/grilles/resultats",
+   "api": "https://www.pointdevente.parionssport.fdj.fr/grilles/resultats",
+   "evenement": "Loto Foot 8 n°174",
+   "score": "1/8 bons pronostics",
+   "detail": "Résultats : N-2-1-1-N-2-N-1 · Rangs payés : aucun · Sochaux–Montpellier N ✗ · Juventus Turin–AC Monza 2 ✗ · Atalanta–Genoa 1 ✗ · Benfica–Braga 1 ✗ · FC Felgueiras–Torreense N ✗ · Club Eldense–FC Andorra 2 ✓ · Espanyol–Celta Vigo N ✗ · Hull City–Tottenham 1 ✗",
+   "verifie_le": "2026-12-14T22:25:59+00:00"
+  },
+  "regle_le": "2026-12-14T22:25:59+00:00"
  },
  {
   "id": "mutualise_fdj|Loto Foot 8|174|212N2222",
@@ -13365,169 +11879,26 @@
   "pactole_eur": 0.0,
   "ratio_pq": 7.22,
   "heures_restantes": 10.4,
-  "events_detail": [
-   {
-    "num": 1,
-    "domicile": "Sochaux",
-    "exterieur": "Montpellier",
-    "debut": "2026-12-14T19:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.2379,
-     "2": 0.4908,
-     "N": 0.2713
-    },
-    "q_pub": {
-     "1": 0.22,
-     "N": 0.24,
-     "2": 0.54
-    },
-    "choix": "2",
-    "ratio_choix": 0.91
-   },
-   {
-    "num": 2,
-    "domicile": "Juventus Turin",
-    "exterieur": "AC Monza",
-    "debut": "2026-12-14T19:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": false,
-    "p_pin": null,
-    "q_pub": {
-     "1": 0.86,
-     "N": 0.08,
-     "2": 0.06
-    },
-    "choix": "1",
-    "ratio_choix": 1.0
-   },
-   {
-    "num": 3,
-    "domicile": "Atalanta",
-    "exterieur": "Genoa",
-    "debut": "2026-12-14T17:30:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.5305,
-     "2": 0.2249,
-     "N": 0.2446
-    },
-    "q_pub": {
-     "1": 0.74,
-     "N": 0.17,
-     "2": 0.09
-    },
-    "choix": "2",
-    "ratio_choix": 2.5
-   },
-   {
-    "num": 4,
-    "domicile": "Benfica",
-    "exterieur": "Braga",
-    "debut": "2026-12-14T20:15:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.697,
-     "2": 0.1284,
-     "N": 0.1746
-    },
-    "q_pub": {
-     "1": 0.76,
-     "N": 0.14,
-     "2": 0.1
-    },
-    "choix": "N",
-    "ratio_choix": 1.25
-   },
-   {
-    "num": 5,
-    "domicile": "FC Felgueiras",
-    "exterieur": "Torreense",
-    "debut": "2026-12-14T18:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.3583,
-     "2": 0.3611,
-     "N": 0.2806
-    },
-    "q_pub": {
-     "1": 0.33,
-     "N": 0.33,
-     "2": 0.34
-    },
-    "choix": "2",
-    "ratio_choix": 1.06
-   },
-   {
-    "num": 6,
-    "domicile": "Club Eldense",
-    "exterieur": "FC Andorra",
-    "debut": "2026-12-14T19:30:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.3629,
-     "2": 0.338,
-     "N": 0.2991
-    },
-    "q_pub": {
-     "1": 0.52,
-     "N": 0.25,
-     "2": 0.23
-    },
-    "choix": "2",
-    "ratio_choix": 1.47
-   },
-   {
-    "num": 7,
-    "domicile": "Espanyol",
-    "exterieur": "Celta Vigo",
-    "debut": "2026-12-14T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.3671,
-     "2": 0.3265,
-     "N": 0.3064
-    },
-    "q_pub": {
-     "1": 0.53,
-     "N": 0.27,
-     "2": 0.2
-    },
-    "choix": "2",
-    "ratio_choix": 1.63
-   },
-   {
-    "num": 8,
-    "domicile": "Hull City",
-    "exterieur": "Tottenham",
-    "debut": "2026-12-14T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": false,
-    "p_pin": null,
-    "q_pub": {
-     "1": 0.28,
-     "N": 0.23,
-     "2": 0.49
-    },
-    "choix": "2",
-    "ratio_choix": 1.0
-   }
-  ],
   "cote": 7589.04,
   "proba_juste": 0.00032389,
   "cote_juste": 3087.49,
   "ev": 1.458,
   "mise": 1.0,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -1.0,
   "detecte_le": "2026-12-14T07:00:36+00:00",
-  "note": "P/Q=7.22x | Couverture Pin=6/8 | Pactole=0€ | H-10.4h"
+  "note": "P/Q=7.22x | Couverture Pin=6/8 | Pactole=0€ | H-10.4h",
+  "bonnes_reponses": 1,
+  "resultat": {
+   "source": "FDJ (résultats officiels)",
+   "url": "https://www.pointdevente.parionssport.fdj.fr/grilles/resultats",
+   "api": "https://www.pointdevente.parionssport.fdj.fr/grilles/resultats",
+   "evenement": "Loto Foot 8 n°174",
+   "score": "1/8 bons pronostics",
+   "detail": "Résultats : N-2-1-1-N-2-N-1 · Rangs payés : aucun · Sochaux–Montpellier N ✗ · Juventus Turin–AC Monza 2 ✗ · Atalanta–Genoa 1 ✗ · Benfica–Braga 1 ✗ · FC Felgueiras–Torreense N ✗ · Club Eldense–FC Andorra 2 ✓ · Espanyol–Celta Vigo N ✗ · Hull City–Tottenham 1 ✗",
+   "verifie_le": "2026-12-14T22:25:59+00:00"
+  },
+  "regle_le": "2026-12-14T22:25:59+00:00"
  },
  {
   "id": "props_us|basket|sarr|a||Rebounds|6.5|MOINS",
@@ -25898,177 +24269,26 @@
   "pactole_eur": 0.0,
   "ratio_pq": 8.04,
   "heures_restantes": 29.4,
-  "events_detail": [
-   {
-    "num": 1,
-    "domicile": "Sochaux",
-    "exterieur": "Montpellier",
-    "debut": "2026-12-14T19:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.2449,
-     "2": 0.4849,
-     "N": 0.2702
-    },
-    "q_pub": {
-     "1": 0.28,
-     "N": 0.26,
-     "2": 0.46
-    },
-    "choix": "2",
-    "ratio_choix": 1.05
-   },
-   {
-    "num": 2,
-    "domicile": "Juventus Turin",
-    "exterieur": "AC Monza",
-    "debut": "2026-12-14T19:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.7055,
-     "2": 0.115,
-     "N": 0.1796
-    },
-    "q_pub": {
-     "1": 0.85,
-     "N": 0.08,
-     "2": 0.07
-    },
-    "choix": "N",
-    "ratio_choix": 2.25
-   },
-   {
-    "num": 3,
-    "domicile": "Atalanta",
-    "exterieur": "Genoa",
-    "debut": "2026-12-14T17:30:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.5389,
-     "2": 0.2191,
-     "N": 0.242
-    },
-    "q_pub": {
-     "1": 0.7,
-     "N": 0.18,
-     "2": 0.12
-    },
-    "choix": "2",
-    "ratio_choix": 1.83
-   },
-   {
-    "num": 4,
-    "domicile": "Benfica",
-    "exterieur": "Braga",
-    "debut": "2026-12-14T20:15:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.676,
-     "2": 0.1354,
-     "N": 0.1886
-    },
-    "q_pub": {
-     "1": 0.73,
-     "N": 0.16,
-     "2": 0.11
-    },
-    "choix": "1",
-    "ratio_choix": 0.93
-   },
-   {
-    "num": 5,
-    "domicile": "FC Felgueiras",
-    "exterieur": "Torreense",
-    "debut": "2026-12-14T18:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.3584,
-     "2": 0.3613,
-     "N": 0.2804
-    },
-    "q_pub": {
-     "1": 0.38,
-     "N": 0.3,
-     "2": 0.32
-    },
-    "choix": "1",
-    "ratio_choix": 0.94
-   },
-   {
-    "num": 6,
-    "domicile": "Club Eldense",
-    "exterieur": "FC Andorra",
-    "debut": "2026-12-14T19:30:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.3815,
-     "2": 0.326,
-     "N": 0.2926
-    },
-    "q_pub": {
-     "1": 0.51,
-     "N": 0.23,
-     "2": 0.26
-    },
-    "choix": "N",
-    "ratio_choix": 1.27
-   },
-   {
-    "num": 7,
-    "domicile": "Espanyol",
-    "exterieur": "Celta Vigo",
-    "debut": "2026-12-14T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.3657,
-     "2": 0.3299,
-     "N": 0.3044
-    },
-    "q_pub": {
-     "1": 0.47,
-     "N": 0.28,
-     "2": 0.25
-    },
-    "choix": "2",
-    "ratio_choix": 1.32
-   },
-   {
-    "num": 8,
-    "domicile": "Hull City",
-    "exterieur": "Tottenham",
-    "debut": "2026-12-14T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.2076,
-     "2": 0.533,
-     "N": 0.2593
-    },
-    "q_pub": {
-     "1": 0.32,
-     "N": 0.26,
-     "2": 0.42
-    },
-    "choix": "2",
-    "ratio_choix": 1.27
-   }
-  ],
   "cote": 10721.22,
   "proba_juste": 0.00023779,
   "cote_juste": 4205.35,
   "ev": 1.5494,
   "mise": 1.0,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -1.0,
   "detecte_le": "2026-12-13T12:00:44+00:00",
-  "note": "P/Q=8.04x | Couverture Pin=8/8 | Pactole=0€ | H-29.4h"
+  "note": "P/Q=8.04x | Couverture Pin=8/8 | Pactole=0€ | H-29.4h",
+  "bonnes_reponses": 1,
+  "resultat": {
+   "source": "FDJ (résultats officiels)",
+   "url": "https://www.pointdevente.parionssport.fdj.fr/grilles/resultats",
+   "api": "https://www.pointdevente.parionssport.fdj.fr/grilles/resultats",
+   "evenement": "Loto Foot 8 n°174",
+   "score": "1/8 bons pronostics",
+   "detail": "Résultats : N-2-1-1-N-2-N-1 · Rangs payés : aucun · Sochaux–Montpellier N ✗ · Juventus Turin–AC Monza 2 ✗ · Atalanta–Genoa 1 ✗ · Benfica–Braga 1 ✓ · FC Felgueiras–Torreense N ✗ · Club Eldense–FC Andorra 2 ✗ · Espanyol–Celta Vigo N ✗ · Hull City–Tottenham 1 ✗",
+   "verifie_le": "2026-12-14T22:25:59+00:00"
+  },
+  "regle_le": "2026-12-14T22:25:59+00:00"
  },
  {
   "id": "mutualise_pmu_place|13122026|R4C4|8|SP",
@@ -26877,177 +25097,26 @@
   "pactole_eur": 0.0,
   "ratio_pq": 7.97,
   "heures_restantes": 30.1,
-  "events_detail": [
-   {
-    "num": 1,
-    "domicile": "Sochaux",
-    "exterieur": "Montpellier",
-    "debut": "2026-12-14T19:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.2449,
-     "2": 0.4849,
-     "N": 0.2702
-    },
-    "q_pub": {
-     "1": 0.29,
-     "N": 0.26,
-     "2": 0.45
-    },
-    "choix": "2",
-    "ratio_choix": 1.08
-   },
-   {
-    "num": 2,
-    "domicile": "Juventus Turin",
-    "exterieur": "AC Monza",
-    "debut": "2026-12-14T19:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.7055,
-     "2": 0.115,
-     "N": 0.1796
-    },
-    "q_pub": {
-     "1": 0.85,
-     "N": 0.08,
-     "2": 0.07
-    },
-    "choix": "N",
-    "ratio_choix": 2.25
-   },
-   {
-    "num": 3,
-    "domicile": "Atalanta",
-    "exterieur": "Genoa",
-    "debut": "2026-12-14T17:30:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.5389,
-     "2": 0.2191,
-     "N": 0.242
-    },
-    "q_pub": {
-     "1": 0.7,
-     "N": 0.18,
-     "2": 0.12
-    },
-    "choix": "2",
-    "ratio_choix": 1.83
-   },
-   {
-    "num": 4,
-    "domicile": "Benfica",
-    "exterieur": "Braga",
-    "debut": "2026-12-14T20:15:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.676,
-     "2": 0.1354,
-     "N": 0.1886
-    },
-    "q_pub": {
-     "1": 0.74,
-     "N": 0.16,
-     "2": 0.1
-    },
-    "choix": "1",
-    "ratio_choix": 0.91
-   },
-   {
-    "num": 5,
-    "domicile": "FC Felgueiras",
-    "exterieur": "Torreense",
-    "debut": "2026-12-14T18:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.3374,
-     "2": 0.3771,
-     "N": 0.2855
-    },
-    "q_pub": {
-     "1": 0.37,
-     "N": 0.3,
-     "2": 0.33
-    },
-    "choix": "2",
-    "ratio_choix": 1.14
-   },
-   {
-    "num": 6,
-    "domicile": "Club Eldense",
-    "exterieur": "FC Andorra",
-    "debut": "2026-12-14T19:30:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.3815,
-     "2": 0.326,
-     "N": 0.2926
-    },
-    "q_pub": {
-     "1": 0.5,
-     "N": 0.24,
-     "2": 0.26
-    },
-    "choix": "2",
-    "ratio_choix": 1.25
-   },
-   {
-    "num": 7,
-    "domicile": "Espanyol",
-    "exterieur": "Celta Vigo",
-    "debut": "2026-12-14T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.3657,
-     "2": 0.3299,
-     "N": 0.3044
-    },
-    "q_pub": {
-     "1": 0.47,
-     "N": 0.28,
-     "2": 0.25
-    },
-    "choix": "N",
-    "ratio_choix": 1.09
-   },
-   {
-    "num": 8,
-    "domicile": "Hull City",
-    "exterieur": "Tottenham",
-    "debut": "2026-12-14T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.2076,
-     "2": 0.533,
-     "N": 0.2593
-    },
-    "q_pub": {
-     "1": 0.32,
-     "N": 0.26,
-     "2": 0.42
-    },
-    "choix": "2",
-    "ratio_choix": 1.27
-   }
-  ],
   "cote": 10028.9,
   "proba_juste": 0.00025716,
   "cote_juste": 3888.68,
   "ev": 1.579,
   "mise": 1.0,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -1.0,
   "detecte_le": "2026-12-13T11:19:18+00:00",
-  "note": "P/Q=7.97x | Couverture Pin=8/8 | Pactole=0€ | H-30.1h"
+  "note": "P/Q=7.97x | Couverture Pin=8/8 | Pactole=0€ | H-30.1h",
+  "bonnes_reponses": 3,
+  "resultat": {
+   "source": "FDJ (résultats officiels)",
+   "url": "https://www.pointdevente.parionssport.fdj.fr/grilles/resultats",
+   "api": "https://www.pointdevente.parionssport.fdj.fr/grilles/resultats",
+   "evenement": "Loto Foot 8 n°174",
+   "score": "3/8 bons pronostics",
+   "detail": "Résultats : N-2-1-1-N-2-N-1 · Rangs payés : aucun · Sochaux–Montpellier N ✗ · Juventus Turin–AC Monza 2 ✗ · Atalanta–Genoa 1 ✗ · Benfica–Braga 1 ✓ · FC Felgueiras–Torreense N ✗ · Club Eldense–FC Andorra 2 ✓ · Espanyol–Celta Vigo N ✓ · Hull City–Tottenham 1 ✗",
+   "verifie_le": "2026-12-14T22:25:59+00:00"
+  },
+  "regle_le": "2026-12-14T22:25:59+00:00"
  },
  {
   "id": "mutualise_fdj|Loto Foot 7|155|11N2N1N",
@@ -27237,177 +25306,26 @@
   "pactole_eur": 0.0,
   "ratio_pq": 8.26,
   "heures_restantes": 30.3,
-  "events_detail": [
-   {
-    "num": 1,
-    "domicile": "Sochaux",
-    "exterieur": "Montpellier",
-    "debut": "2026-12-14T19:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.2449,
-     "2": 0.4849,
-     "N": 0.2702
-    },
-    "q_pub": {
-     "1": 0.29,
-     "N": 0.26,
-     "2": 0.45
-    },
-    "choix": "2",
-    "ratio_choix": 1.08
-   },
-   {
-    "num": 2,
-    "domicile": "Juventus Turin",
-    "exterieur": "AC Monza",
-    "debut": "2026-12-14T19:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.7055,
-     "2": 0.115,
-     "N": 0.1796
-    },
-    "q_pub": {
-     "1": 0.85,
-     "N": 0.08,
-     "2": 0.07
-    },
-    "choix": "N",
-    "ratio_choix": 2.25
-   },
-   {
-    "num": 3,
-    "domicile": "Atalanta",
-    "exterieur": "Genoa",
-    "debut": "2026-12-14T17:30:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.5389,
-     "2": 0.2191,
-     "N": 0.242
-    },
-    "q_pub": {
-     "1": 0.69,
-     "N": 0.19,
-     "2": 0.12
-    },
-    "choix": "2",
-    "ratio_choix": 1.83
-   },
-   {
-    "num": 4,
-    "domicile": "Benfica",
-    "exterieur": "Braga",
-    "debut": "2026-12-14T20:15:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.676,
-     "2": 0.1354,
-     "N": 0.1886
-    },
-    "q_pub": {
-     "1": 0.74,
-     "N": 0.16,
-     "2": 0.1
-    },
-    "choix": "1",
-    "ratio_choix": 0.91
-   },
-   {
-    "num": 5,
-    "domicile": "FC Felgueiras",
-    "exterieur": "Torreense",
-    "debut": "2026-12-14T18:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.3374,
-     "2": 0.3771,
-     "N": 0.2855
-    },
-    "q_pub": {
-     "1": 0.36,
-     "N": 0.31,
-     "2": 0.33
-    },
-    "choix": "1",
-    "ratio_choix": 0.94
-   },
-   {
-    "num": 6,
-    "domicile": "Club Eldense",
-    "exterieur": "FC Andorra",
-    "debut": "2026-12-14T19:30:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.3815,
-     "2": 0.326,
-     "N": 0.2926
-    },
-    "q_pub": {
-     "1": 0.51,
-     "N": 0.24,
-     "2": 0.25
-    },
-    "choix": "2",
-    "ratio_choix": 1.3
-   },
-   {
-    "num": 7,
-    "domicile": "Espanyol",
-    "exterieur": "Celta Vigo",
-    "debut": "2026-12-14T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.3657,
-     "2": 0.3299,
-     "N": 0.3044
-    },
-    "q_pub": {
-     "1": 0.46,
-     "N": 0.29,
-     "2": 0.25
-    },
-    "choix": "2",
-    "ratio_choix": 1.32
-   },
-   {
-    "num": 8,
-    "domicile": "Hull City",
-    "exterieur": "Tottenham",
-    "debut": "2026-12-14T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.2076,
-     "2": 0.533,
-     "N": 0.2593
-    },
-    "q_pub": {
-     "1": 0.31,
-     "N": 0.27,
-     "2": 0.42
-    },
-    "choix": "2",
-    "ratio_choix": 1.27
-   }
-  ],
   "cote": 10552.12,
   "proba_juste": 0.00024943,
   "cote_juste": 4009.07,
   "ev": 1.6321,
   "mise": 1.0,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -1.0,
   "detecte_le": "2026-12-13T11:05:21+00:00",
-  "note": "P/Q=8.26x | Couverture Pin=8/8 | Pactole=0€ | H-30.3h"
+  "note": "P/Q=8.26x | Couverture Pin=8/8 | Pactole=0€ | H-30.3h",
+  "bonnes_reponses": 2,
+  "resultat": {
+   "source": "FDJ (résultats officiels)",
+   "url": "https://www.pointdevente.parionssport.fdj.fr/grilles/resultats",
+   "api": "https://www.pointdevente.parionssport.fdj.fr/grilles/resultats",
+   "evenement": "Loto Foot 8 n°174",
+   "score": "2/8 bons pronostics",
+   "detail": "Résultats : N-2-1-1-N-2-N-1 · Rangs payés : aucun · Sochaux–Montpellier N ✗ · Juventus Turin–AC Monza 2 ✗ · Atalanta–Genoa 1 ✗ · Benfica–Braga 1 ✓ · FC Felgueiras–Torreense N ✗ · Club Eldense–FC Andorra 2 ✓ · Espanyol–Celta Vigo N ✗ · Hull City–Tottenham 1 ✗",
+   "verifie_le": "2026-12-14T22:25:59+00:00"
+  },
+  "regle_le": "2026-12-14T22:25:59+00:00"
  },
  {
   "id": "mutualise_pmu_place|13122026|R4C2|3|SP",
@@ -28003,177 +25921,26 @@
   "pactole_eur": 0.0,
   "ratio_pq": 8.44,
   "heures_restantes": 31.4,
-  "events_detail": [
-   {
-    "num": 1,
-    "domicile": "Sochaux",
-    "exterieur": "Montpellier",
-    "debut": "2026-12-14T19:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.2449,
-     "2": 0.4849,
-     "N": 0.2702
-    },
-    "q_pub": {
-     "1": 0.28,
-     "N": 0.26,
-     "2": 0.46
-    },
-    "choix": "2",
-    "ratio_choix": 1.05
-   },
-   {
-    "num": 2,
-    "domicile": "Juventus Turin",
-    "exterieur": "AC Monza",
-    "debut": "2026-12-14T19:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.7055,
-     "2": 0.115,
-     "N": 0.1796
-    },
-    "q_pub": {
-     "1": 0.82,
-     "N": 0.1,
-     "2": 0.08
-    },
-    "choix": "N",
-    "ratio_choix": 1.8
-   },
-   {
-    "num": 3,
-    "domicile": "Atalanta",
-    "exterieur": "Genoa",
-    "debut": "2026-12-14T17:30:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.5389,
-     "2": 0.2191,
-     "N": 0.242
-    },
-    "q_pub": {
-     "1": 0.66,
-     "N": 0.22,
-     "2": 0.12
-    },
-    "choix": "2",
-    "ratio_choix": 1.83
-   },
-   {
-    "num": 4,
-    "domicile": "Benfica",
-    "exterieur": "Braga",
-    "debut": "2026-12-14T20:15:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.676,
-     "2": 0.1354,
-     "N": 0.1886
-    },
-    "q_pub": {
-     "1": 0.71,
-     "N": 0.18,
-     "2": 0.11
-    },
-    "choix": "1",
-    "ratio_choix": 0.95
-   },
-   {
-    "num": 5,
-    "domicile": "FC Felgueiras",
-    "exterieur": "Torreense",
-    "debut": "2026-12-14T18:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.3374,
-     "2": 0.3771,
-     "N": 0.2855
-    },
-    "q_pub": {
-     "1": 0.4,
-     "N": 0.29,
-     "2": 0.31
-    },
-    "choix": "N",
-    "ratio_choix": 0.98
-   },
-   {
-    "num": 6,
-    "domicile": "Club Eldense",
-    "exterieur": "FC Andorra",
-    "debut": "2026-12-14T19:30:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.3815,
-     "2": 0.326,
-     "N": 0.2926
-    },
-    "q_pub": {
-     "1": 0.52,
-     "N": 0.23,
-     "2": 0.25
-    },
-    "choix": "2",
-    "ratio_choix": 1.3
-   },
-   {
-    "num": 7,
-    "domicile": "Espanyol",
-    "exterieur": "Celta Vigo",
-    "debut": "2026-12-14T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.3657,
-     "2": 0.3299,
-     "N": 0.3044
-    },
-    "q_pub": {
-     "1": 0.5,
-     "N": 0.28,
-     "2": 0.22
-    },
-    "choix": "2",
-    "ratio_choix": 1.5
-   },
-   {
-    "num": 8,
-    "domicile": "Hull City",
-    "exterieur": "Tottenham",
-    "debut": "2026-12-14T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.2076,
-     "2": 0.533,
-     "N": 0.2593
-    },
-    "q_pub": {
-     "1": 0.32,
-     "N": 0.28,
-     "2": 0.4
-    },
-    "choix": "2",
-    "ratio_choix": 1.33
-   }
-  ],
   "cote": 12103.81,
   "proba_juste": 0.00021108,
   "cote_juste": 4737.56,
   "ev": 1.5549,
   "mise": 1.0,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -1.0,
   "detecte_le": "2026-12-13T10:00:30+00:00",
-  "note": "P/Q=8.44x | Couverture Pin=8/8 | Pactole=0€ | H-31.4h"
+  "note": "P/Q=8.44x | Couverture Pin=8/8 | Pactole=0€ | H-31.4h",
+  "bonnes_reponses": 3,
+  "resultat": {
+   "source": "FDJ (résultats officiels)",
+   "url": "https://www.pointdevente.parionssport.fdj.fr/grilles/resultats",
+   "api": "https://www.pointdevente.parionssport.fdj.fr/grilles/resultats",
+   "evenement": "Loto Foot 8 n°174",
+   "score": "3/8 bons pronostics",
+   "detail": "Résultats : N-2-1-1-N-2-N-1 · Rangs payés : aucun · Sochaux–Montpellier N ✗ · Juventus Turin–AC Monza 2 ✗ · Atalanta–Genoa 1 ✗ · Benfica–Braga 1 ✓ · FC Felgueiras–Torreense N ✓ · Club Eldense–FC Andorra 2 ✓ · Espanyol–Celta Vigo N ✗ · Hull City–Tottenham 1 ✗",
+   "verifie_le": "2026-12-14T22:25:59+00:00"
+  },
+  "regle_le": "2026-12-14T22:25:59+00:00"
  },
  {
   "id": "mutualise_pmu_place|13122026|R3C2|7|SP",
@@ -28535,177 +26302,26 @@
   "pactole_eur": 0.0,
   "ratio_pq": 11.7,
   "heures_restantes": 32.1,
-  "events_detail": [
-   {
-    "num": 1,
-    "domicile": "Sochaux",
-    "exterieur": "Montpellier",
-    "debut": "2026-12-14T19:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.2449,
-     "2": 0.4849,
-     "N": 0.2702
-    },
-    "q_pub": {
-     "1": 0.26,
-     "N": 0.28,
-     "2": 0.46
-    },
-    "choix": "2",
-    "ratio_choix": 1.05
-   },
-   {
-    "num": 2,
-    "domicile": "Juventus Turin",
-    "exterieur": "AC Monza",
-    "debut": "2026-12-14T19:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.7055,
-     "2": 0.115,
-     "N": 0.1796
-    },
-    "q_pub": {
-     "1": 0.82,
-     "N": 0.11,
-     "2": 0.07
-    },
-    "choix": "2",
-    "ratio_choix": 1.64
-   },
-   {
-    "num": 3,
-    "domicile": "Atalanta",
-    "exterieur": "Genoa",
-    "debut": "2026-12-14T17:30:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.5389,
-     "2": 0.2191,
-     "N": 0.242
-    },
-    "q_pub": {
-     "1": 0.66,
-     "N": 0.24,
-     "2": 0.1
-    },
-    "choix": "2",
-    "ratio_choix": 2.19
-   },
-   {
-    "num": 4,
-    "domicile": "Benfica",
-    "exterieur": "Braga",
-    "debut": "2026-12-14T20:15:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.676,
-     "2": 0.1354,
-     "N": 0.1886
-    },
-    "q_pub": {
-     "1": 0.71,
-     "N": 0.19,
-     "2": 0.1
-    },
-    "choix": "1",
-    "ratio_choix": 0.95
-   },
-   {
-    "num": 5,
-    "domicile": "FC Felgueiras",
-    "exterieur": "Torreense",
-    "debut": "2026-12-14T18:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.3374,
-     "2": 0.3771,
-     "N": 0.2855
-    },
-    "q_pub": {
-     "1": 0.41,
-     "N": 0.28,
-     "2": 0.31
-    },
-    "choix": "2",
-    "ratio_choix": 1.22
-   },
-   {
-    "num": 6,
-    "domicile": "Club Eldense",
-    "exterieur": "FC Andorra",
-    "debut": "2026-12-14T19:30:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.3815,
-     "2": 0.326,
-     "N": 0.2926
-    },
-    "q_pub": {
-     "1": 0.52,
-     "N": 0.23,
-     "2": 0.25
-    },
-    "choix": "N",
-    "ratio_choix": 1.27
-   },
-   {
-    "num": 7,
-    "domicile": "Espanyol",
-    "exterieur": "Celta Vigo",
-    "debut": "2026-12-14T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.3657,
-     "2": 0.3299,
-     "N": 0.3044
-    },
-    "q_pub": {
-     "1": 0.5,
-     "N": 0.29,
-     "2": 0.21
-    },
-    "choix": "2",
-    "ratio_choix": 1.57
-   },
-   {
-    "num": 8,
-    "domicile": "Hull City",
-    "exterieur": "Tottenham",
-    "debut": "2026-12-14T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.2076,
-     "2": 0.533,
-     "N": 0.2593
-    },
-    "q_pub": {
-     "1": 0.32,
-     "N": 0.28,
-     "2": 0.4
-    },
-    "choix": "2",
-    "ratio_choix": 1.33
-   }
-  ],
   "cote": 17013.54,
   "proba_juste": 0.00016019,
   "cote_juste": 6242.49,
   "ev": 1.7254,
   "mise": 1.0,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -1.0,
   "detecte_le": "2026-12-13T09:18:45+00:00",
-  "note": "P/Q=11.70x | Couverture Pin=8/8 | Pactole=0€ | H-32.1h"
+  "note": "P/Q=11.70x | Couverture Pin=8/8 | Pactole=0€ | H-32.1h",
+  "bonnes_reponses": 2,
+  "resultat": {
+   "source": "FDJ (résultats officiels)",
+   "url": "https://www.pointdevente.parionssport.fdj.fr/grilles/resultats",
+   "api": "https://www.pointdevente.parionssport.fdj.fr/grilles/resultats",
+   "evenement": "Loto Foot 8 n°174",
+   "score": "2/8 bons pronostics",
+   "detail": "Résultats : N-2-1-1-N-2-N-1 · Rangs payés : aucun · Sochaux–Montpellier N ✗ · Juventus Turin–AC Monza 2 ✓ · Atalanta–Genoa 1 ✗ · Benfica–Braga 1 ✓ · FC Felgueiras–Torreense N ✗ · Club Eldense–FC Andorra 2 ✗ · Espanyol–Celta Vigo N ✗ · Hull City–Tottenham 1 ✗",
+   "verifie_le": "2026-12-14T22:25:59+00:00"
+  },
+  "regle_le": "2026-12-14T22:25:59+00:00"
  },
  {
   "id": "mutualise_fdj|Loto Foot 8|174|22212222",
@@ -28741,177 +26357,26 @@
   "pactole_eur": 0.0,
   "ratio_pq": 15.91,
   "heures_restantes": 32.3,
-  "events_detail": [
-   {
-    "num": 1,
-    "domicile": "Sochaux",
-    "exterieur": "Montpellier",
-    "debut": "2026-12-14T19:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.2449,
-     "2": 0.4849,
-     "N": 0.2702
-    },
-    "q_pub": {
-     "1": 0.28,
-     "N": 0.27,
-     "2": 0.45
-    },
-    "choix": "2",
-    "ratio_choix": 1.08
-   },
-   {
-    "num": 2,
-    "domicile": "Juventus Turin",
-    "exterieur": "AC Monza",
-    "debut": "2026-12-14T19:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.7055,
-     "2": 0.115,
-     "N": 0.1796
-    },
-    "q_pub": {
-     "1": 0.83,
-     "N": 0.11,
-     "2": 0.06
-    },
-    "choix": "2",
-    "ratio_choix": 1.92
-   },
-   {
-    "num": 3,
-    "domicile": "Atalanta",
-    "exterieur": "Genoa",
-    "debut": "2026-12-14T17:30:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.5387,
-     "2": 0.2189,
-     "N": 0.2425
-    },
-    "q_pub": {
-     "1": 0.68,
-     "N": 0.24,
-     "2": 0.08
-    },
-    "choix": "2",
-    "ratio_choix": 2.74
-   },
-   {
-    "num": 4,
-    "domicile": "Benfica",
-    "exterieur": "Braga",
-    "debut": "2026-12-14T20:15:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.676,
-     "2": 0.1354,
-     "N": 0.1886
-    },
-    "q_pub": {
-     "1": 0.71,
-     "N": 0.19,
-     "2": 0.1
-    },
-    "choix": "1",
-    "ratio_choix": 0.95
-   },
-   {
-    "num": 5,
-    "domicile": "FC Felgueiras",
-    "exterieur": "Torreense",
-    "debut": "2026-12-14T18:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.3374,
-     "2": 0.3771,
-     "N": 0.2855
-    },
-    "q_pub": {
-     "1": 0.43,
-     "N": 0.27,
-     "2": 0.3
-    },
-    "choix": "2",
-    "ratio_choix": 1.26
-   },
-   {
-    "num": 6,
-    "domicile": "Club Eldense",
-    "exterieur": "FC Andorra",
-    "debut": "2026-12-14T19:30:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.3815,
-     "2": 0.326,
-     "N": 0.2926
-    },
-    "q_pub": {
-     "1": 0.5,
-     "N": 0.23,
-     "2": 0.27
-    },
-    "choix": "2",
-    "ratio_choix": 1.21
-   },
-   {
-    "num": 7,
-    "domicile": "Espanyol",
-    "exterieur": "Celta Vigo",
-    "debut": "2026-12-14T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.3657,
-     "2": 0.3299,
-     "N": 0.3044
-    },
-    "q_pub": {
-     "1": 0.51,
-     "N": 0.27,
-     "2": 0.22
-    },
-    "choix": "2",
-    "ratio_choix": 1.5
-   },
-   {
-    "num": 8,
-    "domicile": "Hull City",
-    "exterieur": "Tottenham",
-    "debut": "2026-12-14T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.2076,
-     "2": 0.533,
-     "N": 0.2593
-    },
-    "q_pub": {
-     "1": 0.32,
-     "N": 0.27,
-     "2": 0.41
-    },
-    "choix": "2",
-    "ratio_choix": 1.3
-   }
-  ],
   "cote": 18490.76,
   "proba_juste": 0.00017831,
   "cote_juste": 5608.31,
   "ev": 2.297,
   "mise": 1.0,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -1.0,
   "detecte_le": "2026-12-13T09:04:43+00:00",
-  "note": "P/Q=15.91x | Couverture Pin=8/8 | Pactole=0€ | H-32.3h"
+  "note": "P/Q=15.91x | Couverture Pin=8/8 | Pactole=0€ | H-32.3h",
+  "bonnes_reponses": 3,
+  "resultat": {
+   "source": "FDJ (résultats officiels)",
+   "url": "https://www.pointdevente.parionssport.fdj.fr/grilles/resultats",
+   "api": "https://www.pointdevente.parionssport.fdj.fr/grilles/resultats",
+   "evenement": "Loto Foot 8 n°174",
+   "score": "3/8 bons pronostics",
+   "detail": "Résultats : N-2-1-1-N-2-N-1 · Rangs payés : aucun · Sochaux–Montpellier N ✗ · Juventus Turin–AC Monza 2 ✓ · Atalanta–Genoa 1 ✗ · Benfica–Braga 1 ✓ · FC Felgueiras–Torreense N ✗ · Club Eldense–FC Andorra 2 ✓ · Espanyol–Celta Vigo N ✗ · Hull City–Tottenham 1 ✗",
+   "verifie_le": "2026-12-14T22:25:59+00:00"
+  },
+  "regle_le": "2026-12-14T22:25:59+00:00"
  },
  {
   "id": "mutualise_fdj|Loto Foot 7|155|1112N1N",
@@ -29109,177 +26574,26 @@
   "pactole_eur": 0.0,
   "ratio_pq": 19.97,
   "heures_restantes": 32.8,
-  "events_detail": [
-   {
-    "num": 1,
-    "domicile": "Sochaux",
-    "exterieur": "Montpellier",
-    "debut": "2026-12-14T19:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.2449,
-     "2": 0.4849,
-     "N": 0.2702
-    },
-    "q_pub": {
-     "1": 0.3,
-     "N": 0.28,
-     "2": 0.42
-    },
-    "choix": "2",
-    "ratio_choix": 1.15
-   },
-   {
-    "num": 2,
-    "domicile": "Juventus Turin",
-    "exterieur": "AC Monza",
-    "debut": "2026-12-14T19:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.7055,
-     "2": 0.115,
-     "N": 0.1796
-    },
-    "q_pub": {
-     "1": 0.87,
-     "N": 0.07,
-     "2": 0.06
-    },
-    "choix": "N",
-    "ratio_choix": 2.57
-   },
-   {
-    "num": 3,
-    "domicile": "Atalanta",
-    "exterieur": "Genoa",
-    "debut": "2026-12-14T17:30:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.5387,
-     "2": 0.2189,
-     "N": 0.2425
-    },
-    "q_pub": {
-     "1": 0.68,
-     "N": 0.24,
-     "2": 0.08
-    },
-    "choix": "2",
-    "ratio_choix": 2.74
-   },
-   {
-    "num": 4,
-    "domicile": "Benfica",
-    "exterieur": "Braga",
-    "debut": "2026-12-14T20:15:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.676,
-     "2": 0.1354,
-     "N": 0.1886
-    },
-    "q_pub": {
-     "1": 0.72,
-     "N": 0.19,
-     "2": 0.09
-    },
-    "choix": "1",
-    "ratio_choix": 0.94
-   },
-   {
-    "num": 5,
-    "domicile": "FC Felgueiras",
-    "exterieur": "Torreense",
-    "debut": "2026-12-14T18:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.3374,
-     "2": 0.3771,
-     "N": 0.2855
-    },
-    "q_pub": {
-     "1": 0.43,
-     "N": 0.26,
-     "2": 0.31
-    },
-    "choix": "2",
-    "ratio_choix": 1.22
-   },
-   {
-    "num": 6,
-    "domicile": "Club Eldense",
-    "exterieur": "FC Andorra",
-    "debut": "2026-12-14T19:30:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.3815,
-     "2": 0.326,
-     "N": 0.2926
-    },
-    "q_pub": {
-     "1": 0.53,
-     "N": 0.2,
-     "2": 0.27
-    },
-    "choix": "2",
-    "ratio_choix": 1.21
-   },
-   {
-    "num": 7,
-    "domicile": "Espanyol",
-    "exterieur": "Celta Vigo",
-    "debut": "2026-12-14T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.3657,
-     "2": 0.3299,
-     "N": 0.3044
-    },
-    "q_pub": {
-     "1": 0.5,
-     "N": 0.26,
-     "2": 0.24
-    },
-    "choix": "2",
-    "ratio_choix": 1.37
-   },
-   {
-    "num": 8,
-    "domicile": "Hull City",
-    "exterieur": "Tottenham",
-    "debut": "2026-12-14T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.2076,
-     "2": 0.533,
-     "N": 0.2593
-    },
-    "q_pub": {
-     "1": 0.33,
-     "N": 0.26,
-     "2": 0.41
-    },
-    "choix": "2",
-    "ratio_choix": 1.3
-   }
-  ],
   "cote": 16872.05,
   "proba_juste": 0.0002785,
   "cote_juste": 3590.66,
   "ev": 3.6989,
   "mise": 1.0,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -1.0,
   "detecte_le": "2026-12-13T08:36:58+00:00",
-  "note": "P/Q=19.97x | Couverture Pin=8/8 | Pactole=0€ | H-32.8h"
+  "note": "P/Q=19.97x | Couverture Pin=8/8 | Pactole=0€ | H-32.8h",
+  "bonnes_reponses": 2,
+  "resultat": {
+   "source": "FDJ (résultats officiels)",
+   "url": "https://www.pointdevente.parionssport.fdj.fr/grilles/resultats",
+   "api": "https://www.pointdevente.parionssport.fdj.fr/grilles/resultats",
+   "evenement": "Loto Foot 8 n°174",
+   "score": "2/8 bons pronostics",
+   "detail": "Résultats : N-2-1-1-N-2-N-1 · Rangs payés : aucun · Sochaux–Montpellier N ✗ · Juventus Turin–AC Monza 2 ✗ · Atalanta–Genoa 1 ✗ · Benfica–Braga 1 ✓ · FC Felgueiras–Torreense N ✗ · Club Eldense–FC Andorra 2 ✓ · Espanyol–Celta Vigo N ✗ · Hull City–Tottenham 1 ✗",
+   "verifie_le": "2026-12-14T22:25:59+00:00"
+  },
+  "regle_le": "2026-12-14T22:25:59+00:00"
  },
  {
   "id": "mutualise_fdj|Loto Foot 7|155|111N21N",
@@ -29711,177 +27025,26 @@
   "pactole_eur": 0.0,
   "ratio_pq": 15.12,
   "heures_restantes": 33.8,
-  "events_detail": [
-   {
-    "num": 1,
-    "domicile": "Sochaux",
-    "exterieur": "Montpellier",
-    "debut": "2026-12-14T19:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.2449,
-     "2": 0.4849,
-     "N": 0.2702
-    },
-    "q_pub": {
-     "1": 0.38,
-     "N": 0.28,
-     "2": 0.34
-    },
-    "choix": "2",
-    "ratio_choix": 1.43
-   },
-   {
-    "num": 2,
-    "domicile": "Juventus Turin",
-    "exterieur": "AC Monza",
-    "debut": "2026-12-14T19:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.7055,
-     "2": 0.115,
-     "N": 0.1796
-    },
-    "q_pub": {
-     "1": 0.85,
-     "N": 0.09,
-     "2": 0.06
-    },
-    "choix": "N",
-    "ratio_choix": 2.0
-   },
-   {
-    "num": 3,
-    "domicile": "Atalanta",
-    "exterieur": "Genoa",
-    "debut": "2026-12-14T17:30:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.5387,
-     "2": 0.2189,
-     "N": 0.2425
-    },
-    "q_pub": {
-     "1": 0.65,
-     "N": 0.24,
-     "2": 0.11
-    },
-    "choix": "2",
-    "ratio_choix": 1.99
-   },
-   {
-    "num": 4,
-    "domicile": "Benfica",
-    "exterieur": "Braga",
-    "debut": "2026-12-14T20:15:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.6731,
-     "2": 0.1366,
-     "N": 0.1904
-    },
-    "q_pub": {
-     "1": 0.71,
-     "N": 0.19,
-     "2": 0.1
-    },
-    "choix": "1",
-    "ratio_choix": 0.95
-   },
-   {
-    "num": 5,
-    "domicile": "FC Felgueiras",
-    "exterieur": "Torreense",
-    "debut": "2026-12-14T18:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.3374,
-     "2": 0.3771,
-     "N": 0.2855
-    },
-    "q_pub": {
-     "1": 0.46,
-     "N": 0.2,
-     "2": 0.34
-    },
-    "choix": "2",
-    "ratio_choix": 1.11
-   },
-   {
-    "num": 6,
-    "domicile": "Club Eldense",
-    "exterieur": "FC Andorra",
-    "debut": "2026-12-14T19:30:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.3815,
-     "2": 0.326,
-     "N": 0.2926
-    },
-    "q_pub": {
-     "1": 0.55,
-     "N": 0.14,
-     "2": 0.31
-    },
-    "choix": "N",
-    "ratio_choix": 2.09
-   },
-   {
-    "num": 7,
-    "domicile": "Espanyol",
-    "exterieur": "Celta Vigo",
-    "debut": "2026-12-14T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.367,
-     "2": 0.3287,
-     "N": 0.3043
-    },
-    "q_pub": {
-     "1": 0.43,
-     "N": 0.22,
-     "2": 0.35
-    },
-    "choix": "2",
-    "ratio_choix": 0.94
-   },
-   {
-    "num": 8,
-    "domicile": "Hull City",
-    "exterieur": "Tottenham",
-    "debut": "2026-12-14T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.2091,
-     "2": 0.5305,
-     "N": 0.2604
-    },
-    "q_pub": {
-     "1": 0.39,
-     "N": 0.2,
-     "2": 0.41
-    },
-    "choix": "2",
-    "ratio_choix": 1.29
-   }
-  ],
   "cote": 15631.92,
   "proba_juste": 0.00024676,
   "cote_juste": 4052.55,
   "ev": 2.8573,
   "mise": 1.0,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -1.0,
   "detecte_le": "2026-12-13T07:36:38+00:00",
-  "note": "P/Q=15.12x | Couverture Pin=8/8 | Pactole=0€ | H-33.8h"
+  "note": "P/Q=15.12x | Couverture Pin=8/8 | Pactole=0€ | H-33.8h",
+  "bonnes_reponses": 1,
+  "resultat": {
+   "source": "FDJ (résultats officiels)",
+   "url": "https://www.pointdevente.parionssport.fdj.fr/grilles/resultats",
+   "api": "https://www.pointdevente.parionssport.fdj.fr/grilles/resultats",
+   "evenement": "Loto Foot 8 n°174",
+   "score": "1/8 bons pronostics",
+   "detail": "Résultats : N-2-1-1-N-2-N-1 · Rangs payés : aucun · Sochaux–Montpellier N ✗ · Juventus Turin–AC Monza 2 ✗ · Atalanta–Genoa 1 ✗ · Benfica–Braga 1 ✓ · FC Felgueiras–Torreense N ✗ · Club Eldense–FC Andorra 2 ✗ · Espanyol–Celta Vigo N ✗ · Hull City–Tottenham 1 ✗",
+   "verifie_le": "2026-12-14T22:25:59+00:00"
+  },
+  "regle_le": "2026-12-14T22:25:59+00:00"
  },
  {
   "id": "regles_speciales|pinnacle|1641809843|EP2|EXT",
@@ -30064,177 +27227,26 @@
   "pactole_eur": 0.0,
   "ratio_pq": 560.98,
   "heures_restantes": 34.7,
-  "events_detail": [
-   {
-    "num": 1,
-    "domicile": "Sochaux",
-    "exterieur": "Montpellier",
-    "debut": "2026-12-14T19:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.2473,
-     "2": 0.4795,
-     "N": 0.2732
-    },
-    "q_pub": {
-     "1": 0.39,
-     "N": 0.28,
-     "2": 0.33
-    },
-    "choix": "2",
-    "ratio_choix": 1.45
-   },
-   {
-    "num": 2,
-    "domicile": "Juventus Turin",
-    "exterieur": "AC Monza",
-    "debut": "2026-12-14T19:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.7055,
-     "2": 0.115,
-     "N": 0.1796
-    },
-    "q_pub": {
-     "1": 0.98,
-     "N": 0.01,
-     "2": 0.01
-    },
-    "choix": "N",
-    "ratio_choix": 11.97
-   },
-   {
-    "num": 3,
-    "domicile": "Atalanta",
-    "exterieur": "Genoa",
-    "debut": "2026-12-14T17:30:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.5371,
-     "2": 0.2193,
-     "N": 0.2436
-    },
-    "q_pub": {
-     "1": 0.71,
-     "N": 0.25,
-     "2": 0.04
-    },
-    "choix": "2",
-    "ratio_choix": 5.48
-   },
-   {
-    "num": 4,
-    "domicile": "Benfica",
-    "exterieur": "Braga",
-    "debut": "2026-12-14T20:15:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.6731,
-     "2": 0.1366,
-     "N": 0.1904
-    },
-    "q_pub": {
-     "1": 0.67,
-     "N": 0.24,
-     "2": 0.09
-    },
-    "choix": "1",
-    "ratio_choix": 1.0
-   },
-   {
-    "num": 5,
-    "domicile": "FC Felgueiras",
-    "exterieur": "Torreense",
-    "debut": "2026-12-14T18:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.3374,
-     "2": 0.3771,
-     "N": 0.2855
-    },
-    "q_pub": {
-     "1": 0.41,
-     "N": 0.14,
-     "2": 0.45
-    },
-    "choix": "N",
-    "ratio_choix": 2.04
-   },
-   {
-    "num": 6,
-    "domicile": "Club Eldense",
-    "exterieur": "FC Andorra",
-    "debut": "2026-12-14T19:30:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.3815,
-     "2": 0.326,
-     "N": 0.2926
-    },
-    "q_pub": {
-     "1": 0.51,
-     "N": 0.11,
-     "2": 0.38
-    },
-    "choix": "N",
-    "ratio_choix": 2.66
-   },
-   {
-    "num": 7,
-    "domicile": "Espanyol",
-    "exterieur": "Celta Vigo",
-    "debut": "2026-12-14T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.367,
-     "2": 0.3287,
-     "N": 0.3043
-    },
-    "q_pub": {
-     "1": 0.44,
-     "N": 0.14,
-     "2": 0.42
-    },
-    "choix": "1",
-    "ratio_choix": 0.83
-   },
-   {
-    "num": 8,
-    "domicile": "Hull City",
-    "exterieur": "Tottenham",
-    "debut": "2026-12-14T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.2091,
-     "2": 0.5305,
-     "N": 0.2604
-    },
-    "q_pub": {
-     "1": 0.35,
-     "N": 0.24,
-     "2": 0.41
-    },
-    "choix": "2",
-    "ratio_choix": 1.29
-   }
-  ],
   "cote": 25000.0,
   "proba_juste": 0.00020675,
   "cote_juste": 4836.73,
   "ev": 4.7045,
   "mise": 1.0,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -1.0,
   "detecte_le": "2026-12-13T06:45:37+00:00",
-  "note": "P/Q=560.98x | Couverture Pin=8/8 | Pactole=0€ | H-34.7h"
+  "note": "P/Q=560.98x | Couverture Pin=8/8 | Pactole=0€ | H-34.7h",
+  "bonnes_reponses": 2,
+  "resultat": {
+   "source": "FDJ (résultats officiels)",
+   "url": "https://www.pointdevente.parionssport.fdj.fr/grilles/resultats",
+   "api": "https://www.pointdevente.parionssport.fdj.fr/grilles/resultats",
+   "evenement": "Loto Foot 8 n°174",
+   "score": "2/8 bons pronostics",
+   "detail": "Résultats : N-2-1-1-N-2-N-1 · Rangs payés : aucun · Sochaux–Montpellier N ✗ · Juventus Turin–AC Monza 2 ✗ · Atalanta–Genoa 1 ✗ · Benfica–Braga 1 ✓ · FC Felgueiras–Torreense N ✓ · Club Eldense–FC Andorra 2 ✗ · Espanyol–Celta Vigo N ✗ · Hull City–Tottenham 1 ✗",
+   "verifie_le": "2026-12-14T22:25:59+00:00"
+  },
+  "regle_le": "2026-12-14T22:25:59+00:00"
  },
  {
   "id": "mutualise_fdj|wina|7004302|2222121",
@@ -30388,177 +27400,26 @@
   "pactole_eur": 0.0,
   "ratio_pq": 1116.49,
   "heures_restantes": 35.0,
-  "events_detail": [
-   {
-    "num": 1,
-    "domicile": "Sochaux",
-    "exterieur": "Montpellier",
-    "debut": "2026-12-14T19:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.2473,
-     "2": 0.4795,
-     "N": 0.2732
-    },
-    "q_pub": {
-     "1": 0.39,
-     "N": 0.28,
-     "2": 0.33
-    },
-    "choix": "2",
-    "ratio_choix": 1.45
-   },
-   {
-    "num": 2,
-    "domicile": "Juventus Turin",
-    "exterieur": "AC Monza",
-    "debut": "2026-12-14T19:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.7055,
-     "2": 0.115,
-     "N": 0.1796
-    },
-    "q_pub": {
-     "1": 0.98,
-     "N": 0.01,
-     "2": 0.01
-    },
-    "choix": "N",
-    "ratio_choix": 11.97
-   },
-   {
-    "num": 3,
-    "domicile": "Atalanta",
-    "exterieur": "Genoa",
-    "debut": "2026-12-14T17:30:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.5371,
-     "2": 0.2193,
-     "N": 0.2436
-    },
-    "q_pub": {
-     "1": 0.72,
-     "N": 0.26,
-     "2": 0.02
-    },
-    "choix": "2",
-    "ratio_choix": 10.96
-   },
-   {
-    "num": 4,
-    "domicile": "Benfica",
-    "exterieur": "Braga",
-    "debut": "2026-12-14T20:15:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.6731,
-     "2": 0.1366,
-     "N": 0.1904
-    },
-    "q_pub": {
-     "1": 0.64,
-     "N": 0.29,
-     "2": 0.07
-    },
-    "choix": "1",
-    "ratio_choix": 1.05
-   },
-   {
-    "num": 5,
-    "domicile": "FC Felgueiras",
-    "exterieur": "Torreense",
-    "debut": "2026-12-14T18:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.3374,
-     "2": 0.3771,
-     "N": 0.2855
-    },
-    "q_pub": {
-     "1": 0.42,
-     "N": 0.14,
-     "2": 0.44
-    },
-    "choix": "N",
-    "ratio_choix": 2.04
-   },
-   {
-    "num": 6,
-    "domicile": "Club Eldense",
-    "exterieur": "FC Andorra",
-    "debut": "2026-12-14T19:30:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.3815,
-     "2": 0.326,
-     "N": 0.2926
-    },
-    "q_pub": {
-     "1": 0.48,
-     "N": 0.12,
-     "2": 0.4
-    },
-    "choix": "N",
-    "ratio_choix": 2.44
-   },
-   {
-    "num": 7,
-    "domicile": "Espanyol",
-    "exterieur": "Celta Vigo",
-    "debut": "2026-12-14T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.367,
-     "2": 0.3287,
-     "N": 0.3043
-    },
-    "q_pub": {
-     "1": 0.46,
-     "N": 0.13,
-     "2": 0.41
-    },
-    "choix": "2",
-    "ratio_choix": 0.8
-   },
-   {
-    "num": 8,
-    "domicile": "Hull City",
-    "exterieur": "Tottenham",
-    "debut": "2026-12-14T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.2091,
-     "2": 0.5305,
-     "N": 0.2604
-    },
-    "q_pub": {
-     "1": 0.38,
-     "N": 0.24,
-     "2": 0.38
-    },
-    "choix": "2",
-    "ratio_choix": 1.4
-   }
-  ],
   "cote": 25000.0,
   "proba_juste": 0.00018516,
   "cote_juste": 5400.76,
   "ev": 4.1502,
   "mise": 1.0,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -1.0,
   "detecte_le": "2026-12-13T06:27:08+00:00",
-  "note": "P/Q=1116.49x | Couverture Pin=8/8 | Pactole=0€ | H-35.0h"
+  "note": "P/Q=1116.49x | Couverture Pin=8/8 | Pactole=0€ | H-35.0h",
+  "bonnes_reponses": 2,
+  "resultat": {
+   "source": "FDJ (résultats officiels)",
+   "url": "https://www.pointdevente.parionssport.fdj.fr/grilles/resultats",
+   "api": "https://www.pointdevente.parionssport.fdj.fr/grilles/resultats",
+   "evenement": "Loto Foot 8 n°174",
+   "score": "2/8 bons pronostics",
+   "detail": "Résultats : N-2-1-1-N-2-N-1 · Rangs payés : aucun · Sochaux–Montpellier N ✗ · Juventus Turin–AC Monza 2 ✗ · Atalanta–Genoa 1 ✗ · Benfica–Braga 1 ✓ · FC Felgueiras–Torreense N ✓ · Club Eldense–FC Andorra 2 ✗ · Espanyol–Celta Vigo N ✗ · Hull City–Tottenham 1 ✗",
+   "verifie_le": "2026-12-14T22:25:59+00:00"
+  },
+  "regle_le": "2026-12-14T22:25:59+00:00"
  },
  {
   "id": "mutualise_fdj|wina|7004303|22N12N2",
@@ -30653,177 +27514,26 @@
   "pactole_eur": 0.0,
   "ratio_pq": 4183.59,
   "heures_restantes": 35.1,
-  "events_detail": [
-   {
-    "num": 1,
-    "domicile": "Sochaux",
-    "exterieur": "Montpellier",
-    "debut": "2026-12-14T19:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.2473,
-     "2": 0.4795,
-     "N": 0.2732
-    },
-    "q_pub": {
-     "1": 0.36,
-     "N": 0.29,
-     "2": 0.35
-    },
-    "choix": "2",
-    "ratio_choix": 1.37
-   },
-   {
-    "num": 2,
-    "domicile": "Juventus Turin",
-    "exterieur": "AC Monza",
-    "debut": "2026-12-14T19:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.7055,
-     "2": 0.115,
-     "N": 0.1796
-    },
-    "q_pub": {
-     "1": 0.98,
-     "N": 0.01,
-     "2": 0.01
-    },
-    "choix": "N",
-    "ratio_choix": 11.97
-   },
-   {
-    "num": 3,
-    "domicile": "Atalanta",
-    "exterieur": "Genoa",
-    "debut": "2026-12-14T17:30:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.5371,
-     "2": 0.2193,
-     "N": 0.2436
-    },
-    "q_pub": {
-     "1": 0.71,
-     "N": 0.29,
-     "2": 0.01
-    },
-    "choix": "2",
-    "ratio_choix": 14.62
-   },
-   {
-    "num": 4,
-    "domicile": "Benfica",
-    "exterieur": "Braga",
-    "debut": "2026-12-14T20:15:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.6731,
-     "2": 0.1366,
-     "N": 0.1904
-    },
-    "q_pub": {
-     "1": 0.64,
-     "N": 0.31,
-     "2": 0.05
-    },
-    "choix": "1",
-    "ratio_choix": 1.05
-   },
-   {
-    "num": 5,
-    "domicile": "FC Felgueiras",
-    "exterieur": "Torreense",
-    "debut": "2026-12-14T18:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.3374,
-     "2": 0.3771,
-     "N": 0.2855
-    },
-    "q_pub": {
-     "1": 0.4,
-     "N": 0.13,
-     "2": 0.47
-    },
-    "choix": "N",
-    "ratio_choix": 2.2
-   },
-   {
-    "num": 6,
-    "domicile": "Club Eldense",
-    "exterieur": "FC Andorra",
-    "debut": "2026-12-14T19:30:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.3815,
-     "2": 0.326,
-     "N": 0.2926
-    },
-    "q_pub": {
-     "1": 0.48,
-     "N": 0.13,
-     "2": 0.39
-    },
-    "choix": "N",
-    "ratio_choix": 2.25
-   },
-   {
-    "num": 7,
-    "domicile": "Espanyol",
-    "exterieur": "Celta Vigo",
-    "debut": "2026-12-14T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.367,
-     "2": 0.3287,
-     "N": 0.3043
-    },
-    "q_pub": {
-     "1": 0.44,
-     "N": 0.13,
-     "2": 0.43
-    },
-    "choix": "N",
-    "ratio_choix": 2.34
-   },
-   {
-    "num": 8,
-    "domicile": "Hull City",
-    "exterieur": "Tottenham",
-    "debut": "2026-12-14T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.2091,
-     "2": 0.5305,
-     "N": 0.2604
-    },
-    "q_pub": {
-     "1": 0.37,
-     "N": 0.26,
-     "2": 0.37
-    },
-    "choix": "2",
-    "ratio_choix": 1.43
-   }
-  ],
   "cote": 25000.0,
   "proba_juste": 0.0001714,
   "cote_juste": 5834.3,
   "ev": 3.7913,
   "mise": 1.0,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -1.0,
   "detecte_le": "2026-12-13T06:17:52+00:00",
-  "note": "P/Q=4183.59x | Couverture Pin=8/8 | Pactole=0€ | H-35.1h"
+  "note": "P/Q=4183.59x | Couverture Pin=8/8 | Pactole=0€ | H-35.1h",
+  "bonnes_reponses": 3,
+  "resultat": {
+   "source": "FDJ (résultats officiels)",
+   "url": "https://www.pointdevente.parionssport.fdj.fr/grilles/resultats",
+   "api": "https://www.pointdevente.parionssport.fdj.fr/grilles/resultats",
+   "evenement": "Loto Foot 8 n°174",
+   "score": "3/8 bons pronostics",
+   "detail": "Résultats : N-2-1-1-N-2-N-1 · Rangs payés : aucun · Sochaux–Montpellier N ✗ · Juventus Turin–AC Monza 2 ✗ · Atalanta–Genoa 1 ✗ · Benfica–Braga 1 ✓ · FC Felgueiras–Torreense N ✓ · Club Eldense–FC Andorra 2 ✗ · Espanyol–Celta Vigo N ✓ · Hull City–Tottenham 1 ✗",
+   "verifie_le": "2026-12-14T22:25:59+00:00"
+  },
+  "regle_le": "2026-12-14T22:25:59+00:00"
  },
  {
   "id": "mutualise_fdj|Loto Foot 8|174|2N211NN2",
@@ -30859,177 +27569,26 @@
   "pactole_eur": 0.0,
   "ratio_pq": 1606.73,
   "heures_restantes": 35.1,
-  "events_detail": [
-   {
-    "num": 1,
-    "domicile": "Sochaux",
-    "exterieur": "Montpellier",
-    "debut": "2026-12-14T19:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.2473,
-     "2": 0.4795,
-     "N": 0.2732
-    },
-    "q_pub": {
-     "1": 0.36,
-     "N": 0.29,
-     "2": 0.35
-    },
-    "choix": "2",
-    "ratio_choix": 1.37
-   },
-   {
-    "num": 2,
-    "domicile": "Juventus Turin",
-    "exterieur": "AC Monza",
-    "debut": "2026-12-14T19:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.7055,
-     "2": 0.115,
-     "N": 0.1796
-    },
-    "q_pub": {
-     "1": 0.98,
-     "N": 0.01,
-     "2": 0.01
-    },
-    "choix": "N",
-    "ratio_choix": 11.97
-   },
-   {
-    "num": 3,
-    "domicile": "Atalanta",
-    "exterieur": "Genoa",
-    "debut": "2026-12-14T17:30:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.5371,
-     "2": 0.2193,
-     "N": 0.2436
-    },
-    "q_pub": {
-     "1": 0.71,
-     "N": 0.29,
-     "2": 0.01
-    },
-    "choix": "2",
-    "ratio_choix": 14.62
-   },
-   {
-    "num": 4,
-    "domicile": "Benfica",
-    "exterieur": "Braga",
-    "debut": "2026-12-14T20:15:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.6731,
-     "2": 0.1366,
-     "N": 0.1904
-    },
-    "q_pub": {
-     "1": 0.64,
-     "N": 0.31,
-     "2": 0.05
-    },
-    "choix": "1",
-    "ratio_choix": 1.05
-   },
-   {
-    "num": 5,
-    "domicile": "FC Felgueiras",
-    "exterieur": "Torreense",
-    "debut": "2026-12-14T18:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.3374,
-     "2": 0.3771,
-     "N": 0.2855
-    },
-    "q_pub": {
-     "1": 0.4,
-     "N": 0.13,
-     "2": 0.47
-    },
-    "choix": "1",
-    "ratio_choix": 0.84
-   },
-   {
-    "num": 6,
-    "domicile": "Club Eldense",
-    "exterieur": "FC Andorra",
-    "debut": "2026-12-14T19:30:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.3815,
-     "2": 0.326,
-     "N": 0.2926
-    },
-    "q_pub": {
-     "1": 0.48,
-     "N": 0.13,
-     "2": 0.39
-    },
-    "choix": "N",
-    "ratio_choix": 2.25
-   },
-   {
-    "num": 7,
-    "domicile": "Espanyol",
-    "exterieur": "Celta Vigo",
-    "debut": "2026-12-14T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.367,
-     "2": 0.3287,
-     "N": 0.3043
-    },
-    "q_pub": {
-     "1": 0.44,
-     "N": 0.13,
-     "2": 0.43
-    },
-    "choix": "N",
-    "ratio_choix": 2.34
-   },
-   {
-    "num": 8,
-    "domicile": "Hull City",
-    "exterieur": "Tottenham",
-    "debut": "2026-12-14T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.2091,
-     "2": 0.5305,
-     "N": 0.2604
-    },
-    "q_pub": {
-     "1": 0.37,
-     "N": 0.26,
-     "2": 0.37
-    },
-    "choix": "2",
-    "ratio_choix": 1.43
-   }
-  ],
   "cote": 25000.0,
   "proba_juste": 0.00020255,
   "cote_juste": 4937.16,
   "ev": 4.6428,
   "mise": 1.0,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -1.0,
   "detecte_le": "2026-12-13T06:17:52+00:00",
-  "note": "P/Q=1606.73x | Couverture Pin=8/8 | Pactole=0€ | H-35.1h"
+  "note": "P/Q=1606.73x | Couverture Pin=8/8 | Pactole=0€ | H-35.1h",
+  "bonnes_reponses": 2,
+  "resultat": {
+   "source": "FDJ (résultats officiels)",
+   "url": "https://www.pointdevente.parionssport.fdj.fr/grilles/resultats",
+   "api": "https://www.pointdevente.parionssport.fdj.fr/grilles/resultats",
+   "evenement": "Loto Foot 8 n°174",
+   "score": "2/8 bons pronostics",
+   "detail": "Résultats : N-2-1-1-N-2-N-1 · Rangs payés : aucun · Sochaux–Montpellier N ✗ · Juventus Turin–AC Monza 2 ✗ · Atalanta–Genoa 1 ✗ · Benfica–Braga 1 ✓ · FC Felgueiras–Torreense N ✗ · Club Eldense–FC Andorra 2 ✗ · Espanyol–Celta Vigo N ✓ · Hull City–Tottenham 1 ✗",
+   "verifie_le": "2026-12-14T22:25:59+00:00"
+  },
+  "regle_le": "2026-12-14T22:25:59+00:00"
  },
  {
   "id": "mutualise_fdj|Loto Foot 8|174|2N21N2N2",
@@ -31065,177 +27624,26 @@
   "pactole_eur": 0.0,
   "ratio_pq": 1553.7,
   "heures_restantes": 35.1,
-  "events_detail": [
-   {
-    "num": 1,
-    "domicile": "Sochaux",
-    "exterieur": "Montpellier",
-    "debut": "2026-12-14T19:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.2473,
-     "2": 0.4795,
-     "N": 0.2732
-    },
-    "q_pub": {
-     "1": 0.36,
-     "N": 0.29,
-     "2": 0.35
-    },
-    "choix": "2",
-    "ratio_choix": 1.37
-   },
-   {
-    "num": 2,
-    "domicile": "Juventus Turin",
-    "exterieur": "AC Monza",
-    "debut": "2026-12-14T19:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.7055,
-     "2": 0.115,
-     "N": 0.1796
-    },
-    "q_pub": {
-     "1": 0.98,
-     "N": 0.01,
-     "2": 0.01
-    },
-    "choix": "N",
-    "ratio_choix": 11.97
-   },
-   {
-    "num": 3,
-    "domicile": "Atalanta",
-    "exterieur": "Genoa",
-    "debut": "2026-12-14T17:30:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.5371,
-     "2": 0.2193,
-     "N": 0.2436
-    },
-    "q_pub": {
-     "1": 0.71,
-     "N": 0.29,
-     "2": 0.01
-    },
-    "choix": "2",
-    "ratio_choix": 14.62
-   },
-   {
-    "num": 4,
-    "domicile": "Benfica",
-    "exterieur": "Braga",
-    "debut": "2026-12-14T20:15:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.6731,
-     "2": 0.1366,
-     "N": 0.1904
-    },
-    "q_pub": {
-     "1": 0.64,
-     "N": 0.31,
-     "2": 0.05
-    },
-    "choix": "1",
-    "ratio_choix": 1.05
-   },
-   {
-    "num": 5,
-    "domicile": "FC Felgueiras",
-    "exterieur": "Torreense",
-    "debut": "2026-12-14T18:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.3374,
-     "2": 0.3771,
-     "N": 0.2855
-    },
-    "q_pub": {
-     "1": 0.4,
-     "N": 0.13,
-     "2": 0.47
-    },
-    "choix": "N",
-    "ratio_choix": 2.2
-   },
-   {
-    "num": 6,
-    "domicile": "Club Eldense",
-    "exterieur": "FC Andorra",
-    "debut": "2026-12-14T19:30:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.3815,
-     "2": 0.326,
-     "N": 0.2926
-    },
-    "q_pub": {
-     "1": 0.48,
-     "N": 0.13,
-     "2": 0.39
-    },
-    "choix": "2",
-    "ratio_choix": 0.84
-   },
-   {
-    "num": 7,
-    "domicile": "Espanyol",
-    "exterieur": "Celta Vigo",
-    "debut": "2026-12-14T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.367,
-     "2": 0.3287,
-     "N": 0.3043
-    },
-    "q_pub": {
-     "1": 0.44,
-     "N": 0.13,
-     "2": 0.43
-    },
-    "choix": "N",
-    "ratio_choix": 2.34
-   },
-   {
-    "num": 8,
-    "domicile": "Hull City",
-    "exterieur": "Tottenham",
-    "debut": "2026-12-14T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.2091,
-     "2": 0.5305,
-     "N": 0.2604
-    },
-    "q_pub": {
-     "1": 0.37,
-     "N": 0.26,
-     "2": 0.37
-    },
-    "choix": "2",
-    "ratio_choix": 1.43
-   }
-  ],
   "cote": 25000.0,
   "proba_juste": 0.00019096,
   "cote_juste": 5236.59,
   "ev": 4.3208,
   "mise": 1.0,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -1.0,
   "detecte_le": "2026-12-13T06:17:52+00:00",
-  "note": "P/Q=1553.70x | Couverture Pin=8/8 | Pactole=0€ | H-35.1h"
+  "note": "P/Q=1553.70x | Couverture Pin=8/8 | Pactole=0€ | H-35.1h",
+  "bonnes_reponses": 4,
+  "resultat": {
+   "source": "FDJ (résultats officiels)",
+   "url": "https://www.pointdevente.parionssport.fdj.fr/grilles/resultats",
+   "api": "https://www.pointdevente.parionssport.fdj.fr/grilles/resultats",
+   "evenement": "Loto Foot 8 n°174",
+   "score": "4/8 bons pronostics",
+   "detail": "Résultats : N-2-1-1-N-2-N-1 · Rangs payés : aucun · Sochaux–Montpellier N ✗ · Juventus Turin–AC Monza 2 ✗ · Atalanta–Genoa 1 ✗ · Benfica–Braga 1 ✓ · FC Felgueiras–Torreense N ✓ · Club Eldense–FC Andorra 2 ✓ · Espanyol–Celta Vigo N ✓ · Hull City–Tottenham 1 ✗",
+   "verifie_le": "2026-12-14T22:25:59+00:00"
+  },
+  "regle_le": "2026-12-14T22:25:59+00:00"
  },
  {
   "id": "mutualise_fdj|Loto Foot 8|174|2N212NN2",
@@ -31271,177 +27679,26 @@
   "pactole_eur": 0.0,
   "ratio_pq": 1528.23,
   "heures_restantes": 35.1,
-  "events_detail": [
-   {
-    "num": 1,
-    "domicile": "Sochaux",
-    "exterieur": "Montpellier",
-    "debut": "2026-12-14T19:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.2473,
-     "2": 0.4795,
-     "N": 0.2732
-    },
-    "q_pub": {
-     "1": 0.36,
-     "N": 0.29,
-     "2": 0.35
-    },
-    "choix": "2",
-    "ratio_choix": 1.37
-   },
-   {
-    "num": 2,
-    "domicile": "Juventus Turin",
-    "exterieur": "AC Monza",
-    "debut": "2026-12-14T19:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.7055,
-     "2": 0.115,
-     "N": 0.1796
-    },
-    "q_pub": {
-     "1": 0.98,
-     "N": 0.01,
-     "2": 0.01
-    },
-    "choix": "N",
-    "ratio_choix": 11.97
-   },
-   {
-    "num": 3,
-    "domicile": "Atalanta",
-    "exterieur": "Genoa",
-    "debut": "2026-12-14T17:30:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.5371,
-     "2": 0.2193,
-     "N": 0.2436
-    },
-    "q_pub": {
-     "1": 0.71,
-     "N": 0.29,
-     "2": 0.01
-    },
-    "choix": "2",
-    "ratio_choix": 14.62
-   },
-   {
-    "num": 4,
-    "domicile": "Benfica",
-    "exterieur": "Braga",
-    "debut": "2026-12-14T20:15:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.6731,
-     "2": 0.1366,
-     "N": 0.1904
-    },
-    "q_pub": {
-     "1": 0.64,
-     "N": 0.31,
-     "2": 0.05
-    },
-    "choix": "1",
-    "ratio_choix": 1.05
-   },
-   {
-    "num": 5,
-    "domicile": "FC Felgueiras",
-    "exterieur": "Torreense",
-    "debut": "2026-12-14T18:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.3374,
-     "2": 0.3771,
-     "N": 0.2855
-    },
-    "q_pub": {
-     "1": 0.4,
-     "N": 0.13,
-     "2": 0.47
-    },
-    "choix": "2",
-    "ratio_choix": 0.8
-   },
-   {
-    "num": 6,
-    "domicile": "Club Eldense",
-    "exterieur": "FC Andorra",
-    "debut": "2026-12-14T19:30:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.3815,
-     "2": 0.326,
-     "N": 0.2926
-    },
-    "q_pub": {
-     "1": 0.48,
-     "N": 0.13,
-     "2": 0.39
-    },
-    "choix": "N",
-    "ratio_choix": 2.25
-   },
-   {
-    "num": 7,
-    "domicile": "Espanyol",
-    "exterieur": "Celta Vigo",
-    "debut": "2026-12-14T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.367,
-     "2": 0.3287,
-     "N": 0.3043
-    },
-    "q_pub": {
-     "1": 0.44,
-     "N": 0.13,
-     "2": 0.43
-    },
-    "choix": "N",
-    "ratio_choix": 2.34
-   },
-   {
-    "num": 8,
-    "domicile": "Hull City",
-    "exterieur": "Tottenham",
-    "debut": "2026-12-14T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.2091,
-     "2": 0.5305,
-     "N": 0.2604
-    },
-    "q_pub": {
-     "1": 0.37,
-     "N": 0.26,
-     "2": 0.37
-    },
-    "choix": "2",
-    "ratio_choix": 1.43
-   }
-  ],
   "cote": 25000.0,
   "proba_juste": 0.00022636,
   "cote_juste": 4417.68,
   "ev": 5.3008,
   "mise": 1.0,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -1.0,
   "detecte_le": "2026-12-13T06:17:52+00:00",
-  "note": "P/Q=1528.23x | Couverture Pin=8/8 | Pactole=0€ | H-35.1h"
+  "note": "P/Q=1528.23x | Couverture Pin=8/8 | Pactole=0€ | H-35.1h",
+  "bonnes_reponses": 2,
+  "resultat": {
+   "source": "FDJ (résultats officiels)",
+   "url": "https://www.pointdevente.parionssport.fdj.fr/grilles/resultats",
+   "api": "https://www.pointdevente.parionssport.fdj.fr/grilles/resultats",
+   "evenement": "Loto Foot 8 n°174",
+   "score": "2/8 bons pronostics",
+   "detail": "Résultats : N-2-1-1-N-2-N-1 · Rangs payés : aucun · Sochaux–Montpellier N ✗ · Juventus Turin–AC Monza 2 ✗ · Atalanta–Genoa 1 ✗ · Benfica–Braga 1 ✓ · FC Felgueiras–Torreense N ✗ · Club Eldense–FC Andorra 2 ✗ · Espanyol–Celta Vigo N ✓ · Hull City–Tottenham 1 ✗",
+   "verifie_le": "2026-12-14T22:25:59+00:00"
+  },
+  "regle_le": "2026-12-14T22:25:59+00:00"
  },
  {
   "id": "mutualise_fdj|Loto Foot 8|174|2221NNNN",
@@ -31477,177 +27734,26 @@
   "pactole_eur": 0.0,
   "ratio_pq": 250314.75,
   "heures_restantes": 35.3,
-  "events_detail": [
-   {
-    "num": 1,
-    "domicile": "Sochaux",
-    "exterieur": "Montpellier",
-    "debut": "2026-12-14T19:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.2473,
-     "2": 0.4795,
-     "N": 0.2732
-    },
-    "q_pub": {
-     "1": 0.31,
-     "N": 0.23,
-     "2": 0.46
-    },
-    "choix": "2",
-    "ratio_choix": 1.04
-   },
-   {
-    "num": 2,
-    "domicile": "Juventus Turin",
-    "exterieur": "AC Monza",
-    "debut": "2026-12-14T19:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.7055,
-     "2": 0.115,
-     "N": 0.1796
-    },
-    "q_pub": {
-     "1": 0.92,
-     "N": 0.08,
-     "2": 0.01
-    },
-    "choix": "2",
-    "ratio_choix": 7.67
-   },
-   {
-    "num": 3,
-    "domicile": "Atalanta",
-    "exterieur": "Genoa",
-    "debut": "2026-12-14T17:30:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.5371,
-     "2": 0.2193,
-     "N": 0.2436
-    },
-    "q_pub": {
-     "1": 0.85,
-     "N": 0.15,
-     "2": 0.01
-    },
-    "choix": "2",
-    "ratio_choix": 14.62
-   },
-   {
-    "num": 4,
-    "domicile": "Benfica",
-    "exterieur": "Braga",
-    "debut": "2026-12-14T20:15:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.6731,
-     "2": 0.1366,
-     "N": 0.1904
-    },
-    "q_pub": {
-     "1": 0.77,
-     "N": 0.08,
-     "2": 0.15
-    },
-    "choix": "1",
-    "ratio_choix": 0.87
-   },
-   {
-    "num": 5,
-    "domicile": "FC Felgueiras",
-    "exterieur": "Torreense",
-    "debut": "2026-12-14T18:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.3374,
-     "2": 0.3771,
-     "N": 0.2855
-    },
-    "q_pub": {
-     "1": 0.31,
-     "N": 0.15,
-     "2": 0.54
-    },
-    "choix": "N",
-    "ratio_choix": 1.9
-   },
-   {
-    "num": 6,
-    "domicile": "Club Eldense",
-    "exterieur": "FC Andorra",
-    "debut": "2026-12-14T19:30:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.3815,
-     "2": 0.326,
-     "N": 0.2926
-    },
-    "q_pub": {
-     "1": 0.69,
-     "N": 0.08,
-     "2": 0.23
-    },
-    "choix": "N",
-    "ratio_choix": 3.66
-   },
-   {
-    "num": 7,
-    "domicile": "Espanyol",
-    "exterieur": "Celta Vigo",
-    "debut": "2026-12-14T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.367,
-     "2": 0.3287,
-     "N": 0.3043
-    },
-    "q_pub": {
-     "1": 0.69,
-     "N": 0.01,
-     "2": 0.31
-    },
-    "choix": "N",
-    "ratio_choix": 20.29
-   },
-   {
-    "num": 8,
-    "domicile": "Hull City",
-    "exterieur": "Tottenham",
-    "debut": "2026-12-14T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.2091,
-     "2": 0.5305,
-     "N": 0.2604
-    },
-    "q_pub": {
-     "1": 0.62,
-     "N": 0.01,
-     "2": 0.38
-    },
-    "choix": "N",
-    "ratio_choix": 17.36
-   }
-  ],
   "cote": 25000.0,
   "proba_juste": 5.386e-05,
   "cote_juste": 18566.02,
   "ev": 0.5081,
   "mise": 1.0,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -1.0,
   "detecte_le": "2026-12-13T06:04:08+00:00",
-  "note": "P/Q=250314.75x | Couverture Pin=8/8 | Pactole=0€ | H-35.3h"
+  "note": "P/Q=250314.75x | Couverture Pin=8/8 | Pactole=0€ | H-35.3h",
+  "bonnes_reponses": 4,
+  "resultat": {
+   "source": "FDJ (résultats officiels)",
+   "url": "https://www.pointdevente.parionssport.fdj.fr/grilles/resultats",
+   "api": "https://www.pointdevente.parionssport.fdj.fr/grilles/resultats",
+   "evenement": "Loto Foot 8 n°174",
+   "score": "4/8 bons pronostics",
+   "detail": "Résultats : N-2-1-1-N-2-N-1 · Rangs payés : aucun · Sochaux–Montpellier N ✗ · Juventus Turin–AC Monza 2 ✓ · Atalanta–Genoa 1 ✗ · Benfica–Braga 1 ✓ · FC Felgueiras–Torreense N ✓ · Club Eldense–FC Andorra 2 ✗ · Espanyol–Celta Vigo N ✓ · Hull City–Tottenham 1 ✗",
+   "verifie_le": "2026-12-14T22:25:59+00:00"
+  },
+  "regle_le": "2026-12-14T22:25:59+00:00"
  },
  {
   "id": "live_pauses|pinnacle|1641805422|1ère mi-temps|TOTAL|2.5|MOINS",
@@ -31723,177 +27829,26 @@
   "pactole_eur": 0.0,
   "ratio_pq": 258691.54,
   "heures_restantes": 35.7,
-  "events_detail": [
-   {
-    "num": 1,
-    "domicile": "Sochaux",
-    "exterieur": "Montpellier",
-    "debut": "2026-12-14T19:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.2473,
-     "2": 0.4795,
-     "N": 0.2732
-    },
-    "q_pub": {
-     "1": 0.33,
-     "N": 0.17,
-     "2": 0.5
-    },
-    "choix": "N",
-    "ratio_choix": 1.61
-   },
-   {
-    "num": 2,
-    "domicile": "Juventus Turin",
-    "exterieur": "AC Monza",
-    "debut": "2026-12-14T19:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.7055,
-     "2": 0.115,
-     "N": 0.1796
-    },
-    "q_pub": {
-     "1": 0.83,
-     "N": 0.17,
-     "2": 0.01
-    },
-    "choix": "1",
-    "ratio_choix": 0.85
-   },
-   {
-    "num": 3,
-    "domicile": "Atalanta",
-    "exterieur": "Genoa",
-    "debut": "2026-12-14T17:30:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.5409,
-     "2": 0.2196,
-     "N": 0.2395
-    },
-    "q_pub": {
-     "1": 0.67,
-     "N": 0.33,
-     "2": 0.01
-    },
-    "choix": "2",
-    "ratio_choix": 14.64
-   },
-   {
-    "num": 4,
-    "domicile": "Benfica",
-    "exterieur": "Braga",
-    "debut": "2026-12-14T20:15:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.6731,
-     "2": 0.1366,
-     "N": 0.1904
-    },
-    "q_pub": {
-     "1": 0.83,
-     "N": 0.17,
-     "2": 0.01
-    },
-    "choix": "2",
-    "ratio_choix": 9.11
-   },
-   {
-    "num": 5,
-    "domicile": "FC Felgueiras",
-    "exterieur": "Torreense",
-    "debut": "2026-12-14T18:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.3374,
-     "2": 0.3771,
-     "N": 0.2855
-    },
-    "q_pub": {
-     "1": 0.17,
-     "N": 0.33,
-     "2": 0.5
-    },
-    "choix": "1",
-    "ratio_choix": 1.98
-   },
-   {
-    "num": 6,
-    "domicile": "Club Eldense",
-    "exterieur": "FC Andorra",
-    "debut": "2026-12-14T19:30:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.3815,
-     "2": 0.326,
-     "N": 0.2926
-    },
-    "q_pub": {
-     "1": 0.66,
-     "N": 0.17,
-     "2": 0.17
-    },
-    "choix": "2",
-    "ratio_choix": 1.92
-   },
-   {
-    "num": 7,
-    "domicile": "Espanyol",
-    "exterieur": "Celta Vigo",
-    "debut": "2026-12-14T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.367,
-     "2": 0.3287,
-     "N": 0.3043
-    },
-    "q_pub": {
-     "1": 1.0,
-     "N": 0.01,
-     "2": 0.01
-    },
-    "choix": "2",
-    "ratio_choix": 21.91
-   },
-   {
-    "num": 8,
-    "domicile": "Hull City",
-    "exterieur": "Tottenham",
-    "debut": "2026-12-14T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.2094,
-     "2": 0.535,
-     "N": 0.2556
-    },
-    "q_pub": {
-     "1": 0.5,
-     "N": 0.01,
-     "2": 0.5
-    },
-    "choix": "N",
-    "ratio_choix": 17.04
-   }
-  ],
   "cote": 25000.0,
   "proba_juste": 5.34e-05,
   "cote_juste": 18725.26,
   "ev": 0.4953,
   "mise": 1.0,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -1.0,
   "detecte_le": "2026-12-13T05:45:31+00:00",
-  "note": "P/Q=258691.54x | Couverture Pin=8/8 | Pactole=0€ | H-35.7h"
+  "note": "P/Q=258691.54x | Couverture Pin=8/8 | Pactole=0€ | H-35.7h",
+  "bonnes_reponses": 2,
+  "resultat": {
+   "source": "FDJ (résultats officiels)",
+   "url": "https://www.pointdevente.parionssport.fdj.fr/grilles/resultats",
+   "api": "https://www.pointdevente.parionssport.fdj.fr/grilles/resultats",
+   "evenement": "Loto Foot 8 n°174",
+   "score": "2/8 bons pronostics",
+   "detail": "Résultats : N-2-1-1-N-2-N-1 · Rangs payés : aucun · Sochaux–Montpellier N ✓ · Juventus Turin–AC Monza 2 ✗ · Atalanta–Genoa 1 ✗ · Benfica–Braga 1 ✗ · FC Felgueiras–Torreense N ✗ · Club Eldense–FC Andorra 2 ✓ · Espanyol–Celta Vigo N ✗ · Hull City–Tottenham 1 ✗",
+   "verifie_le": "2026-12-14T22:25:59+00:00"
+  },
+  "regle_le": "2026-12-14T22:25:59+00:00"
  },
  {
   "id": "mutualise_fdj|Loto Foot 8|174|N12212NN",
@@ -31929,177 +27884,26 @@
   "pactole_eur": 0.0,
   "ratio_pq": 239468.61,
   "heures_restantes": 35.7,
-  "events_detail": [
-   {
-    "num": 1,
-    "domicile": "Sochaux",
-    "exterieur": "Montpellier",
-    "debut": "2026-12-14T19:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.2473,
-     "2": 0.4795,
-     "N": 0.2732
-    },
-    "q_pub": {
-     "1": 0.33,
-     "N": 0.17,
-     "2": 0.5
-    },
-    "choix": "N",
-    "ratio_choix": 1.61
-   },
-   {
-    "num": 2,
-    "domicile": "Juventus Turin",
-    "exterieur": "AC Monza",
-    "debut": "2026-12-14T19:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.7055,
-     "2": 0.115,
-     "N": 0.1796
-    },
-    "q_pub": {
-     "1": 0.83,
-     "N": 0.17,
-     "2": 0.01
-    },
-    "choix": "1",
-    "ratio_choix": 0.85
-   },
-   {
-    "num": 3,
-    "domicile": "Atalanta",
-    "exterieur": "Genoa",
-    "debut": "2026-12-14T17:30:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.5409,
-     "2": 0.2196,
-     "N": 0.2395
-    },
-    "q_pub": {
-     "1": 0.67,
-     "N": 0.33,
-     "2": 0.01
-    },
-    "choix": "2",
-    "ratio_choix": 14.64
-   },
-   {
-    "num": 4,
-    "domicile": "Benfica",
-    "exterieur": "Braga",
-    "debut": "2026-12-14T20:15:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.6731,
-     "2": 0.1366,
-     "N": 0.1904
-    },
-    "q_pub": {
-     "1": 0.83,
-     "N": 0.17,
-     "2": 0.01
-    },
-    "choix": "2",
-    "ratio_choix": 9.11
-   },
-   {
-    "num": 5,
-    "domicile": "FC Felgueiras",
-    "exterieur": "Torreense",
-    "debut": "2026-12-14T18:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.3374,
-     "2": 0.3771,
-     "N": 0.2855
-    },
-    "q_pub": {
-     "1": 0.17,
-     "N": 0.33,
-     "2": 0.5
-    },
-    "choix": "1",
-    "ratio_choix": 1.98
-   },
-   {
-    "num": 6,
-    "domicile": "Club Eldense",
-    "exterieur": "FC Andorra",
-    "debut": "2026-12-14T19:30:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.3815,
-     "2": 0.326,
-     "N": 0.2926
-    },
-    "q_pub": {
-     "1": 0.66,
-     "N": 0.17,
-     "2": 0.17
-    },
-    "choix": "2",
-    "ratio_choix": 1.92
-   },
-   {
-    "num": 7,
-    "domicile": "Espanyol",
-    "exterieur": "Celta Vigo",
-    "debut": "2026-12-14T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.367,
-     "2": 0.3287,
-     "N": 0.3043
-    },
-    "q_pub": {
-     "1": 1.0,
-     "N": 0.01,
-     "2": 0.01
-    },
-    "choix": "N",
-    "ratio_choix": 20.29
-   },
-   {
-    "num": 8,
-    "domicile": "Hull City",
-    "exterieur": "Tottenham",
-    "debut": "2026-12-14T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.2094,
-     "2": 0.535,
-     "N": 0.2556
-    },
-    "q_pub": {
-     "1": 0.5,
-     "N": 0.01,
-     "2": 0.5
-    },
-    "choix": "N",
-    "ratio_choix": 17.04
-   }
-  ],
   "cote": 25000.0,
   "proba_juste": 4.944e-05,
   "cote_juste": 20228.4,
   "ev": 0.3842,
   "mise": 1.0,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -1.0,
   "detecte_le": "2026-12-13T05:45:31+00:00",
-  "note": "P/Q=239468.61x | Couverture Pin=8/8 | Pactole=0€ | H-35.7h"
+  "note": "P/Q=239468.61x | Couverture Pin=8/8 | Pactole=0€ | H-35.7h",
+  "bonnes_reponses": 3,
+  "resultat": {
+   "source": "FDJ (résultats officiels)",
+   "url": "https://www.pointdevente.parionssport.fdj.fr/grilles/resultats",
+   "api": "https://www.pointdevente.parionssport.fdj.fr/grilles/resultats",
+   "evenement": "Loto Foot 8 n°174",
+   "score": "3/8 bons pronostics",
+   "detail": "Résultats : N-2-1-1-N-2-N-1 · Rangs payés : aucun · Sochaux–Montpellier N ✓ · Juventus Turin–AC Monza 2 ✗ · Atalanta–Genoa 1 ✗ · Benfica–Braga 1 ✗ · FC Felgueiras–Torreense N ✗ · Club Eldense–FC Andorra 2 ✓ · Espanyol–Celta Vigo N ✓ · Hull City–Tottenham 1 ✗",
+   "verifie_le": "2026-12-14T22:25:59+00:00"
+  },
+  "regle_le": "2026-12-14T22:25:59+00:00"
  },
  {
   "id": "mutualise_fdj|Loto Foot 8|174|N1221N2N",
@@ -32135,177 +27939,26 @@
   "pactole_eur": 0.0,
   "ratio_pq": 1972538.25,
   "heures_restantes": 35.9,
-  "events_detail": [
-   {
-    "num": 1,
-    "domicile": "Sochaux",
-    "exterieur": "Montpellier",
-    "debut": "2026-12-14T19:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.2473,
-     "2": 0.4795,
-     "N": 0.2732
-    },
-    "q_pub": {
-     "1": 0.2,
-     "N": 0.2,
-     "2": 0.6
-    },
-    "choix": "N",
-    "ratio_choix": 1.37
-   },
-   {
-    "num": 2,
-    "domicile": "Juventus Turin",
-    "exterieur": "AC Monza",
-    "debut": "2026-12-14T19:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.7055,
-     "2": 0.115,
-     "N": 0.1796
-    },
-    "q_pub": {
-     "1": 0.8,
-     "N": 0.2,
-     "2": 0.01
-    },
-    "choix": "1",
-    "ratio_choix": 0.88
-   },
-   {
-    "num": 3,
-    "domicile": "Atalanta",
-    "exterieur": "Genoa",
-    "debut": "2026-12-14T17:30:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.5409,
-     "2": 0.2196,
-     "N": 0.2395
-    },
-    "q_pub": {
-     "1": 0.8,
-     "N": 0.2,
-     "2": 0.01
-    },
-    "choix": "2",
-    "ratio_choix": 14.64
-   },
-   {
-    "num": 4,
-    "domicile": "Benfica",
-    "exterieur": "Braga",
-    "debut": "2026-12-14T20:15:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.6731,
-     "2": 0.1366,
-     "N": 0.1904
-    },
-    "q_pub": {
-     "1": 0.8,
-     "N": 0.2,
-     "2": 0.01
-    },
-    "choix": "2",
-    "ratio_choix": 9.11
-   },
-   {
-    "num": 5,
-    "domicile": "FC Felgueiras",
-    "exterieur": "Torreense",
-    "debut": "2026-12-14T18:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.3374,
-     "2": 0.3771,
-     "N": 0.2855
-    },
-    "q_pub": {
-     "1": 0.2,
-     "N": 0.2,
-     "2": 0.6
-    },
-    "choix": "1",
-    "ratio_choix": 1.69
-   },
-   {
-    "num": 6,
-    "domicile": "Club Eldense",
-    "exterieur": "FC Andorra",
-    "debut": "2026-12-14T19:30:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.3815,
-     "2": 0.326,
-     "N": 0.2926
-    },
-    "q_pub": {
-     "1": 0.8,
-     "N": 0.01,
-     "2": 0.2
-    },
-    "choix": "N",
-    "ratio_choix": 19.51
-   },
-   {
-    "num": 7,
-    "domicile": "Espanyol",
-    "exterieur": "Celta Vigo",
-    "debut": "2026-12-14T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.367,
-     "2": 0.3287,
-     "N": 0.3043
-    },
-    "q_pub": {
-     "1": 1.0,
-     "N": 0.01,
-     "2": 0.01
-    },
-    "choix": "2",
-    "ratio_choix": 21.91
-   },
-   {
-    "num": 8,
-    "domicile": "Hull City",
-    "exterieur": "Tottenham",
-    "debut": "2026-12-14T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.2094,
-     "2": 0.535,
-     "N": 0.2556
-    },
-    "q_pub": {
-     "1": 0.4,
-     "N": 0.01,
-     "2": 0.6
-    },
-    "choix": "N",
-    "ratio_choix": 17.04
-   }
-  ],
   "cote": 25000.0,
   "proba_juste": 4.793e-05,
   "cote_juste": 20862.59,
   "ev": 0.3421,
   "mise": 1.0,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -1.0,
   "detecte_le": "2026-12-13T05:31:32+00:00",
-  "note": "P/Q=1972538.25x | Couverture Pin=8/8 | Pactole=0€ | H-35.9h"
+  "note": "P/Q=1972538.25x | Couverture Pin=8/8 | Pactole=0€ | H-35.9h",
+  "bonnes_reponses": 1,
+  "resultat": {
+   "source": "FDJ (résultats officiels)",
+   "url": "https://www.pointdevente.parionssport.fdj.fr/grilles/resultats",
+   "api": "https://www.pointdevente.parionssport.fdj.fr/grilles/resultats",
+   "evenement": "Loto Foot 8 n°174",
+   "score": "1/8 bons pronostics",
+   "detail": "Résultats : N-2-1-1-N-2-N-1 · Rangs payés : aucun · Sochaux–Montpellier N ✓ · Juventus Turin–AC Monza 2 ✗ · Atalanta–Genoa 1 ✗ · Benfica–Braga 1 ✗ · FC Felgueiras–Torreense N ✗ · Club Eldense–FC Andorra 2 ✗ · Espanyol–Celta Vigo N ✗ · Hull City–Tottenham 1 ✗",
+   "verifie_le": "2026-12-14T22:25:59+00:00"
+  },
+  "regle_le": "2026-12-14T22:25:59+00:00"
  },
  {
   "id": "mutualise_fdj|Loto Foot 8|174|N1221NNN",
@@ -32341,177 +27994,26 @@
   "pactole_eur": 0.0,
   "ratio_pq": 1825962.22,
   "heures_restantes": 35.9,
-  "events_detail": [
-   {
-    "num": 1,
-    "domicile": "Sochaux",
-    "exterieur": "Montpellier",
-    "debut": "2026-12-14T19:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.2473,
-     "2": 0.4795,
-     "N": 0.2732
-    },
-    "q_pub": {
-     "1": 0.2,
-     "N": 0.2,
-     "2": 0.6
-    },
-    "choix": "N",
-    "ratio_choix": 1.37
-   },
-   {
-    "num": 2,
-    "domicile": "Juventus Turin",
-    "exterieur": "AC Monza",
-    "debut": "2026-12-14T19:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.7055,
-     "2": 0.115,
-     "N": 0.1796
-    },
-    "q_pub": {
-     "1": 0.8,
-     "N": 0.2,
-     "2": 0.01
-    },
-    "choix": "1",
-    "ratio_choix": 0.88
-   },
-   {
-    "num": 3,
-    "domicile": "Atalanta",
-    "exterieur": "Genoa",
-    "debut": "2026-12-14T17:30:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.5409,
-     "2": 0.2196,
-     "N": 0.2395
-    },
-    "q_pub": {
-     "1": 0.8,
-     "N": 0.2,
-     "2": 0.01
-    },
-    "choix": "2",
-    "ratio_choix": 14.64
-   },
-   {
-    "num": 4,
-    "domicile": "Benfica",
-    "exterieur": "Braga",
-    "debut": "2026-12-14T20:15:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.6731,
-     "2": 0.1366,
-     "N": 0.1904
-    },
-    "q_pub": {
-     "1": 0.8,
-     "N": 0.2,
-     "2": 0.01
-    },
-    "choix": "2",
-    "ratio_choix": 9.11
-   },
-   {
-    "num": 5,
-    "domicile": "FC Felgueiras",
-    "exterieur": "Torreense",
-    "debut": "2026-12-14T18:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.3374,
-     "2": 0.3771,
-     "N": 0.2855
-    },
-    "q_pub": {
-     "1": 0.2,
-     "N": 0.2,
-     "2": 0.6
-    },
-    "choix": "1",
-    "ratio_choix": 1.69
-   },
-   {
-    "num": 6,
-    "domicile": "Club Eldense",
-    "exterieur": "FC Andorra",
-    "debut": "2026-12-14T19:30:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.3815,
-     "2": 0.326,
-     "N": 0.2926
-    },
-    "q_pub": {
-     "1": 0.8,
-     "N": 0.01,
-     "2": 0.2
-    },
-    "choix": "N",
-    "ratio_choix": 19.51
-   },
-   {
-    "num": 7,
-    "domicile": "Espanyol",
-    "exterieur": "Celta Vigo",
-    "debut": "2026-12-14T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.367,
-     "2": 0.3287,
-     "N": 0.3043
-    },
-    "q_pub": {
-     "1": 1.0,
-     "N": 0.01,
-     "2": 0.01
-    },
-    "choix": "N",
-    "ratio_choix": 20.29
-   },
-   {
-    "num": 8,
-    "domicile": "Hull City",
-    "exterieur": "Tottenham",
-    "debut": "2026-12-14T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.2094,
-     "2": 0.535,
-     "N": 0.2556
-    },
-    "q_pub": {
-     "1": 0.4,
-     "N": 0.01,
-     "2": 0.6
-    },
-    "choix": "N",
-    "ratio_choix": 17.04
-   }
-  ],
   "cote": 25000.0,
   "proba_juste": 4.437e-05,
   "cote_juste": 22537.3,
   "ev": 0.2424,
   "mise": 1.0,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -1.0,
   "detecte_le": "2026-12-13T05:31:32+00:00",
-  "note": "P/Q=1825962.22x | Couverture Pin=8/8 | Pactole=0€ | H-35.9h"
+  "note": "P/Q=1825962.22x | Couverture Pin=8/8 | Pactole=0€ | H-35.9h",
+  "bonnes_reponses": 2,
+  "resultat": {
+   "source": "FDJ (résultats officiels)",
+   "url": "https://www.pointdevente.parionssport.fdj.fr/grilles/resultats",
+   "api": "https://www.pointdevente.parionssport.fdj.fr/grilles/resultats",
+   "evenement": "Loto Foot 8 n°174",
+   "score": "2/8 bons pronostics",
+   "detail": "Résultats : N-2-1-1-N-2-N-1 · Rangs payés : aucun · Sochaux–Montpellier N ✓ · Juventus Turin–AC Monza 2 ✗ · Atalanta–Genoa 1 ✗ · Benfica–Braga 1 ✗ · FC Felgueiras–Torreense N ✗ · Club Eldense–FC Andorra 2 ✗ · Espanyol–Celta Vigo N ✓ · Hull City–Tottenham 1 ✗",
+   "verifie_le": "2026-12-14T22:25:59+00:00"
+  },
+  "regle_le": "2026-12-14T22:25:59+00:00"
  },
  {
   "id": "mutualise_fdj|Loto Foot 8|174|11221N2N",
@@ -32547,177 +28049,26 @@
   "pactole_eur": 0.0,
   "ratio_pq": 1785711.73,
   "heures_restantes": 35.9,
-  "events_detail": [
-   {
-    "num": 1,
-    "domicile": "Sochaux",
-    "exterieur": "Montpellier",
-    "debut": "2026-12-14T19:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.2473,
-     "2": 0.4795,
-     "N": 0.2732
-    },
-    "q_pub": {
-     "1": 0.2,
-     "N": 0.2,
-     "2": 0.6
-    },
-    "choix": "1",
-    "ratio_choix": 1.24
-   },
-   {
-    "num": 2,
-    "domicile": "Juventus Turin",
-    "exterieur": "AC Monza",
-    "debut": "2026-12-14T19:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.7055,
-     "2": 0.115,
-     "N": 0.1796
-    },
-    "q_pub": {
-     "1": 0.8,
-     "N": 0.2,
-     "2": 0.01
-    },
-    "choix": "1",
-    "ratio_choix": 0.88
-   },
-   {
-    "num": 3,
-    "domicile": "Atalanta",
-    "exterieur": "Genoa",
-    "debut": "2026-12-14T17:30:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.5409,
-     "2": 0.2196,
-     "N": 0.2395
-    },
-    "q_pub": {
-     "1": 0.8,
-     "N": 0.2,
-     "2": 0.01
-    },
-    "choix": "2",
-    "ratio_choix": 14.64
-   },
-   {
-    "num": 4,
-    "domicile": "Benfica",
-    "exterieur": "Braga",
-    "debut": "2026-12-14T20:15:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.6731,
-     "2": 0.1366,
-     "N": 0.1904
-    },
-    "q_pub": {
-     "1": 0.8,
-     "N": 0.2,
-     "2": 0.01
-    },
-    "choix": "2",
-    "ratio_choix": 9.11
-   },
-   {
-    "num": 5,
-    "domicile": "FC Felgueiras",
-    "exterieur": "Torreense",
-    "debut": "2026-12-14T18:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.3374,
-     "2": 0.3771,
-     "N": 0.2855
-    },
-    "q_pub": {
-     "1": 0.2,
-     "N": 0.2,
-     "2": 0.6
-    },
-    "choix": "1",
-    "ratio_choix": 1.69
-   },
-   {
-    "num": 6,
-    "domicile": "Club Eldense",
-    "exterieur": "FC Andorra",
-    "debut": "2026-12-14T19:30:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.3815,
-     "2": 0.326,
-     "N": 0.2926
-    },
-    "q_pub": {
-     "1": 0.8,
-     "N": 0.01,
-     "2": 0.2
-    },
-    "choix": "N",
-    "ratio_choix": 19.51
-   },
-   {
-    "num": 7,
-    "domicile": "Espanyol",
-    "exterieur": "Celta Vigo",
-    "debut": "2026-12-14T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.367,
-     "2": 0.3287,
-     "N": 0.3043
-    },
-    "q_pub": {
-     "1": 1.0,
-     "N": 0.01,
-     "2": 0.01
-    },
-    "choix": "2",
-    "ratio_choix": 21.91
-   },
-   {
-    "num": 8,
-    "domicile": "Hull City",
-    "exterieur": "Tottenham",
-    "debut": "2026-12-14T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.2094,
-     "2": 0.535,
-     "N": 0.2556
-    },
-    "q_pub": {
-     "1": 0.4,
-     "N": 0.01,
-     "2": 0.6
-    },
-    "choix": "N",
-    "ratio_choix": 17.04
-   }
-  ],
   "cote": 25000.0,
   "proba_juste": 4.339e-05,
   "cote_juste": 23045.3,
   "ev": 0.215,
   "mise": 1.0,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -1.0,
   "detecte_le": "2026-12-13T05:31:32+00:00",
-  "note": "P/Q=1785711.73x | Couverture Pin=8/8 | Pactole=0€ | H-35.9h"
+  "note": "P/Q=1785711.73x | Couverture Pin=8/8 | Pactole=0€ | H-35.9h",
+  "bonnes_reponses": 0,
+  "resultat": {
+   "source": "FDJ (résultats officiels)",
+   "url": "https://www.pointdevente.parionssport.fdj.fr/grilles/resultats",
+   "api": "https://www.pointdevente.parionssport.fdj.fr/grilles/resultats",
+   "evenement": "Loto Foot 8 n°174",
+   "score": "0/8 bons pronostics",
+   "detail": "Résultats : N-2-1-1-N-2-N-1 · Rangs payés : aucun · Sochaux–Montpellier N ✗ · Juventus Turin–AC Monza 2 ✗ · Atalanta–Genoa 1 ✗ · Benfica–Braga 1 ✗ · FC Felgueiras–Torreense N ✗ · Club Eldense–FC Andorra 2 ✗ · Espanyol–Celta Vigo N ✗ · Hull City–Tottenham 1 ✗",
+   "verifie_le": "2026-12-14T22:25:59+00:00"
+  },
+  "regle_le": "2026-12-14T22:25:59+00:00"
  },
  {
   "id": "mutualise_fdj|Loto Foot 8|174|N122NN2N",
@@ -32753,177 +28104,26 @@
   "pactole_eur": 0.0,
   "ratio_pq": 1669222.83,
   "heures_restantes": 35.9,
-  "events_detail": [
-   {
-    "num": 1,
-    "domicile": "Sochaux",
-    "exterieur": "Montpellier",
-    "debut": "2026-12-14T19:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.2473,
-     "2": 0.4795,
-     "N": 0.2732
-    },
-    "q_pub": {
-     "1": 0.2,
-     "N": 0.2,
-     "2": 0.6
-    },
-    "choix": "N",
-    "ratio_choix": 1.37
-   },
-   {
-    "num": 2,
-    "domicile": "Juventus Turin",
-    "exterieur": "AC Monza",
-    "debut": "2026-12-14T19:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.7055,
-     "2": 0.115,
-     "N": 0.1796
-    },
-    "q_pub": {
-     "1": 0.8,
-     "N": 0.2,
-     "2": 0.01
-    },
-    "choix": "1",
-    "ratio_choix": 0.88
-   },
-   {
-    "num": 3,
-    "domicile": "Atalanta",
-    "exterieur": "Genoa",
-    "debut": "2026-12-14T17:30:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.5409,
-     "2": 0.2196,
-     "N": 0.2395
-    },
-    "q_pub": {
-     "1": 0.8,
-     "N": 0.2,
-     "2": 0.01
-    },
-    "choix": "2",
-    "ratio_choix": 14.64
-   },
-   {
-    "num": 4,
-    "domicile": "Benfica",
-    "exterieur": "Braga",
-    "debut": "2026-12-14T20:15:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.6731,
-     "2": 0.1366,
-     "N": 0.1904
-    },
-    "q_pub": {
-     "1": 0.8,
-     "N": 0.2,
-     "2": 0.01
-    },
-    "choix": "2",
-    "ratio_choix": 9.11
-   },
-   {
-    "num": 5,
-    "domicile": "FC Felgueiras",
-    "exterieur": "Torreense",
-    "debut": "2026-12-14T18:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.3374,
-     "2": 0.3771,
-     "N": 0.2855
-    },
-    "q_pub": {
-     "1": 0.2,
-     "N": 0.2,
-     "2": 0.6
-    },
-    "choix": "N",
-    "ratio_choix": 1.43
-   },
-   {
-    "num": 6,
-    "domicile": "Club Eldense",
-    "exterieur": "FC Andorra",
-    "debut": "2026-12-14T19:30:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.3815,
-     "2": 0.326,
-     "N": 0.2926
-    },
-    "q_pub": {
-     "1": 0.8,
-     "N": 0.01,
-     "2": 0.2
-    },
-    "choix": "N",
-    "ratio_choix": 19.51
-   },
-   {
-    "num": 7,
-    "domicile": "Espanyol",
-    "exterieur": "Celta Vigo",
-    "debut": "2026-12-14T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.367,
-     "2": 0.3287,
-     "N": 0.3043
-    },
-    "q_pub": {
-     "1": 1.0,
-     "N": 0.01,
-     "2": 0.01
-    },
-    "choix": "2",
-    "ratio_choix": 21.91
-   },
-   {
-    "num": 8,
-    "domicile": "Hull City",
-    "exterieur": "Tottenham",
-    "debut": "2026-12-14T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.2094,
-     "2": 0.535,
-     "N": 0.2556
-    },
-    "q_pub": {
-     "1": 0.4,
-     "N": 0.01,
-     "2": 0.6
-    },
-    "choix": "N",
-    "ratio_choix": 17.04
-   }
-  ],
   "cote": 25000.0,
   "proba_juste": 4.056e-05,
   "cote_juste": 24653.55,
   "ev": 0.1357,
   "mise": 1.0,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -1.0,
   "detecte_le": "2026-12-13T05:31:32+00:00",
-  "note": "P/Q=1669222.83x | Couverture Pin=8/8 | Pactole=0€ | H-35.9h"
+  "note": "P/Q=1669222.83x | Couverture Pin=8/8 | Pactole=0€ | H-35.9h",
+  "bonnes_reponses": 2,
+  "resultat": {
+   "source": "FDJ (résultats officiels)",
+   "url": "https://www.pointdevente.parionssport.fdj.fr/grilles/resultats",
+   "api": "https://www.pointdevente.parionssport.fdj.fr/grilles/resultats",
+   "evenement": "Loto Foot 8 n°174",
+   "score": "2/8 bons pronostics",
+   "detail": "Résultats : N-2-1-1-N-2-N-1 · Rangs payés : aucun · Sochaux–Montpellier N ✓ · Juventus Turin–AC Monza 2 ✗ · Atalanta–Genoa 1 ✗ · Benfica–Braga 1 ✗ · FC Felgueiras–Torreense N ✓ · Club Eldense–FC Andorra 2 ✗ · Espanyol–Celta Vigo N ✗ · Hull City–Tottenham 1 ✗",
+   "verifie_le": "2026-12-14T22:25:59+00:00"
+  },
+  "regle_le": "2026-12-14T22:25:59+00:00"
  },
  {
   "id": "regles_speciales|pinnacle|1641897754|EP2|DOM",
@@ -32988,177 +28188,26 @@
   "pactole_eur": 0.0,
   "ratio_pq": 61679470.12,
   "heures_restantes": 36.2,
-  "events_detail": [
-   {
-    "num": 1,
-    "domicile": "Sochaux",
-    "exterieur": "Montpellier",
-    "debut": "2026-12-14T19:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.2473,
-     "2": 0.4795,
-     "N": 0.2732
-    },
-    "q_pub": {
-     "1": 0.25,
-     "N": 0.01,
-     "2": 0.75
-    },
-    "choix": "N",
-    "ratio_choix": 18.21
-   },
-   {
-    "num": 2,
-    "domicile": "Juventus Turin",
-    "exterieur": "AC Monza",
-    "debut": "2026-12-14T19:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.7055,
-     "2": 0.115,
-     "N": 0.1796
-    },
-    "q_pub": {
-     "1": 1.0,
-     "N": 0.01,
-     "2": 0.01
-    },
-    "choix": "1",
-    "ratio_choix": 0.71
-   },
-   {
-    "num": 3,
-    "domicile": "Atalanta",
-    "exterieur": "Genoa",
-    "debut": "2026-12-14T17:30:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.5409,
-     "2": 0.2196,
-     "N": 0.2395
-    },
-    "q_pub": {
-     "1": 1.0,
-     "N": 0.01,
-     "2": 0.01
-    },
-    "choix": "N",
-    "ratio_choix": 15.97
-   },
-   {
-    "num": 4,
-    "domicile": "Benfica",
-    "exterieur": "Braga",
-    "debut": "2026-12-14T20:15:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.6731,
-     "2": 0.1366,
-     "N": 0.1904
-    },
-    "q_pub": {
-     "1": 1.0,
-     "N": 0.01,
-     "2": 0.01
-    },
-    "choix": "N",
-    "ratio_choix": 12.69
-   },
-   {
-    "num": 5,
-    "domicile": "FC Felgueiras",
-    "exterieur": "Torreense",
-    "debut": "2026-12-14T18:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.3374,
-     "2": 0.3771,
-     "N": 0.2855
-    },
-    "q_pub": {
-     "1": 0.25,
-     "N": 0.01,
-     "2": 0.75
-    },
-    "choix": "N",
-    "ratio_choix": 19.03
-   },
-   {
-    "num": 6,
-    "domicile": "Club Eldense",
-    "exterieur": "FC Andorra",
-    "debut": "2026-12-14T19:30:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.3815,
-     "2": 0.326,
-     "N": 0.2926
-    },
-    "q_pub": {
-     "1": 0.75,
-     "N": 0.01,
-     "2": 0.25
-    },
-    "choix": "N",
-    "ratio_choix": 19.51
-   },
-   {
-    "num": 7,
-    "domicile": "Espanyol",
-    "exterieur": "Celta Vigo",
-    "debut": "2026-12-14T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.367,
-     "2": 0.3287,
-     "N": 0.3043
-    },
-    "q_pub": {
-     "1": 1.0,
-     "N": 0.01,
-     "2": 0.01
-    },
-    "choix": "2",
-    "ratio_choix": 21.91
-   },
-   {
-    "num": 8,
-    "domicile": "Hull City",
-    "exterieur": "Tottenham",
-    "debut": "2026-12-14T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.2094,
-     "2": 0.535,
-     "N": 0.2556
-    },
-    "q_pub": {
-     "1": 0.25,
-     "N": 0.01,
-     "2": 0.75
-    },
-    "choix": "N",
-    "ratio_choix": 17.04
-   }
-  ],
   "cote": 25000.0,
   "proba_juste": 6.168e-05,
   "cote_juste": 16212.85,
   "ev": 0.727,
   "mise": 1.0,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -1.0,
   "detecte_le": "2026-12-13T05:12:53+00:00",
-  "note": "P/Q=61679470.12x | Couverture Pin=8/8 | Pactole=0€ | H-36.2h"
+  "note": "P/Q=61679470.12x | Couverture Pin=8/8 | Pactole=0€ | H-36.2h",
+  "bonnes_reponses": 2,
+  "resultat": {
+   "source": "FDJ (résultats officiels)",
+   "url": "https://www.pointdevente.parionssport.fdj.fr/grilles/resultats",
+   "api": "https://www.pointdevente.parionssport.fdj.fr/grilles/resultats",
+   "evenement": "Loto Foot 8 n°174",
+   "score": "2/8 bons pronostics",
+   "detail": "Résultats : N-2-1-1-N-2-N-1 · Rangs payés : aucun · Sochaux–Montpellier N ✓ · Juventus Turin–AC Monza 2 ✗ · Atalanta–Genoa 1 ✗ · Benfica–Braga 1 ✗ · FC Felgueiras–Torreense N ✓ · Club Eldense–FC Andorra 2 ✗ · Espanyol–Celta Vigo N ✗ · Hull City–Tottenham 1 ✗",
+   "verifie_le": "2026-12-14T22:25:59+00:00"
+  },
+  "regle_le": "2026-12-14T22:25:59+00:00"
  },
  {
   "id": "mutualise_fdj|Loto Foot 8|174|N1NNNNNN",
@@ -33194,177 +28243,26 @@
   "pactole_eur": 0.0,
   "ratio_pq": 57096171.6,
   "heures_restantes": 36.2,
-  "events_detail": [
-   {
-    "num": 1,
-    "domicile": "Sochaux",
-    "exterieur": "Montpellier",
-    "debut": "2026-12-14T19:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.2473,
-     "2": 0.4795,
-     "N": 0.2732
-    },
-    "q_pub": {
-     "1": 0.25,
-     "N": 0.01,
-     "2": 0.75
-    },
-    "choix": "N",
-    "ratio_choix": 18.21
-   },
-   {
-    "num": 2,
-    "domicile": "Juventus Turin",
-    "exterieur": "AC Monza",
-    "debut": "2026-12-14T19:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.7055,
-     "2": 0.115,
-     "N": 0.1796
-    },
-    "q_pub": {
-     "1": 1.0,
-     "N": 0.01,
-     "2": 0.01
-    },
-    "choix": "1",
-    "ratio_choix": 0.71
-   },
-   {
-    "num": 3,
-    "domicile": "Atalanta",
-    "exterieur": "Genoa",
-    "debut": "2026-12-14T17:30:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.5409,
-     "2": 0.2196,
-     "N": 0.2395
-    },
-    "q_pub": {
-     "1": 1.0,
-     "N": 0.01,
-     "2": 0.01
-    },
-    "choix": "N",
-    "ratio_choix": 15.97
-   },
-   {
-    "num": 4,
-    "domicile": "Benfica",
-    "exterieur": "Braga",
-    "debut": "2026-12-14T20:15:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.6731,
-     "2": 0.1366,
-     "N": 0.1904
-    },
-    "q_pub": {
-     "1": 1.0,
-     "N": 0.01,
-     "2": 0.01
-    },
-    "choix": "N",
-    "ratio_choix": 12.69
-   },
-   {
-    "num": 5,
-    "domicile": "FC Felgueiras",
-    "exterieur": "Torreense",
-    "debut": "2026-12-14T18:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.3374,
-     "2": 0.3771,
-     "N": 0.2855
-    },
-    "q_pub": {
-     "1": 0.25,
-     "N": 0.01,
-     "2": 0.75
-    },
-    "choix": "N",
-    "ratio_choix": 19.03
-   },
-   {
-    "num": 6,
-    "domicile": "Club Eldense",
-    "exterieur": "FC Andorra",
-    "debut": "2026-12-14T19:30:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.3815,
-     "2": 0.326,
-     "N": 0.2926
-    },
-    "q_pub": {
-     "1": 0.75,
-     "N": 0.01,
-     "2": 0.25
-    },
-    "choix": "N",
-    "ratio_choix": 19.51
-   },
-   {
-    "num": 7,
-    "domicile": "Espanyol",
-    "exterieur": "Celta Vigo",
-    "debut": "2026-12-14T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.367,
-     "2": 0.3287,
-     "N": 0.3043
-    },
-    "q_pub": {
-     "1": 1.0,
-     "N": 0.01,
-     "2": 0.01
-    },
-    "choix": "N",
-    "ratio_choix": 20.29
-   },
-   {
-    "num": 8,
-    "domicile": "Hull City",
-    "exterieur": "Tottenham",
-    "debut": "2026-12-14T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.2094,
-     "2": 0.535,
-     "N": 0.2556
-    },
-    "q_pub": {
-     "1": 0.25,
-     "N": 0.01,
-     "2": 0.75
-    },
-    "choix": "N",
-    "ratio_choix": 17.04
-   }
-  ],
   "cote": 25000.0,
   "proba_juste": 5.71e-05,
   "cote_juste": 17514.31,
   "ev": 0.5987,
   "mise": 1.0,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -1.0,
   "detecte_le": "2026-12-13T05:12:53+00:00",
-  "note": "P/Q=57096171.60x | Couverture Pin=8/8 | Pactole=0€ | H-36.2h"
+  "note": "P/Q=57096171.60x | Couverture Pin=8/8 | Pactole=0€ | H-36.2h",
+  "bonnes_reponses": 3,
+  "resultat": {
+   "source": "FDJ (résultats officiels)",
+   "url": "https://www.pointdevente.parionssport.fdj.fr/grilles/resultats",
+   "api": "https://www.pointdevente.parionssport.fdj.fr/grilles/resultats",
+   "evenement": "Loto Foot 8 n°174",
+   "score": "3/8 bons pronostics",
+   "detail": "Résultats : N-2-1-1-N-2-N-1 · Rangs payés : aucun · Sochaux–Montpellier N ✓ · Juventus Turin–AC Monza 2 ✗ · Atalanta–Genoa 1 ✗ · Benfica–Braga 1 ✗ · FC Felgueiras–Torreense N ✓ · Club Eldense–FC Andorra 2 ✗ · Espanyol–Celta Vigo N ✓ · Hull City–Tottenham 1 ✗",
+   "verifie_le": "2026-12-14T22:25:59+00:00"
+  },
+  "regle_le": "2026-12-14T22:25:59+00:00"
  },
  {
   "id": "mutualise_fdj|Loto Foot 8|174|N12NNN2N",
@@ -33400,177 +28298,26 @@
   "pactole_eur": 0.0,
   "ratio_pq": 56548978.47,
   "heures_restantes": 36.2,
-  "events_detail": [
-   {
-    "num": 1,
-    "domicile": "Sochaux",
-    "exterieur": "Montpellier",
-    "debut": "2026-12-14T19:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.2473,
-     "2": 0.4795,
-     "N": 0.2732
-    },
-    "q_pub": {
-     "1": 0.25,
-     "N": 0.01,
-     "2": 0.75
-    },
-    "choix": "N",
-    "ratio_choix": 18.21
-   },
-   {
-    "num": 2,
-    "domicile": "Juventus Turin",
-    "exterieur": "AC Monza",
-    "debut": "2026-12-14T19:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.7055,
-     "2": 0.115,
-     "N": 0.1796
-    },
-    "q_pub": {
-     "1": 1.0,
-     "N": 0.01,
-     "2": 0.01
-    },
-    "choix": "1",
-    "ratio_choix": 0.71
-   },
-   {
-    "num": 3,
-    "domicile": "Atalanta",
-    "exterieur": "Genoa",
-    "debut": "2026-12-14T17:30:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.5409,
-     "2": 0.2196,
-     "N": 0.2395
-    },
-    "q_pub": {
-     "1": 1.0,
-     "N": 0.01,
-     "2": 0.01
-    },
-    "choix": "2",
-    "ratio_choix": 14.64
-   },
-   {
-    "num": 4,
-    "domicile": "Benfica",
-    "exterieur": "Braga",
-    "debut": "2026-12-14T20:15:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.6731,
-     "2": 0.1366,
-     "N": 0.1904
-    },
-    "q_pub": {
-     "1": 1.0,
-     "N": 0.01,
-     "2": 0.01
-    },
-    "choix": "N",
-    "ratio_choix": 12.69
-   },
-   {
-    "num": 5,
-    "domicile": "FC Felgueiras",
-    "exterieur": "Torreense",
-    "debut": "2026-12-14T18:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.3374,
-     "2": 0.3771,
-     "N": 0.2855
-    },
-    "q_pub": {
-     "1": 0.25,
-     "N": 0.01,
-     "2": 0.75
-    },
-    "choix": "N",
-    "ratio_choix": 19.03
-   },
-   {
-    "num": 6,
-    "domicile": "Club Eldense",
-    "exterieur": "FC Andorra",
-    "debut": "2026-12-14T19:30:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.3815,
-     "2": 0.326,
-     "N": 0.2926
-    },
-    "q_pub": {
-     "1": 0.75,
-     "N": 0.01,
-     "2": 0.25
-    },
-    "choix": "N",
-    "ratio_choix": 19.51
-   },
-   {
-    "num": 7,
-    "domicile": "Espanyol",
-    "exterieur": "Celta Vigo",
-    "debut": "2026-12-14T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.367,
-     "2": 0.3287,
-     "N": 0.3043
-    },
-    "q_pub": {
-     "1": 1.0,
-     "N": 0.01,
-     "2": 0.01
-    },
-    "choix": "2",
-    "ratio_choix": 21.91
-   },
-   {
-    "num": 8,
-    "domicile": "Hull City",
-    "exterieur": "Tottenham",
-    "debut": "2026-12-14T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.2094,
-     "2": 0.535,
-     "N": 0.2556
-    },
-    "q_pub": {
-     "1": 0.25,
-     "N": 0.01,
-     "2": 0.75
-    },
-    "choix": "N",
-    "ratio_choix": 17.04
-   }
-  ],
   "cote": 25000.0,
   "proba_juste": 5.655e-05,
   "cote_juste": 17683.79,
   "ev": 0.5834,
   "mise": 1.0,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -1.0,
   "detecte_le": "2026-12-13T05:12:53+00:00",
-  "note": "P/Q=56548978.47x | Couverture Pin=8/8 | Pactole=0€ | H-36.2h"
+  "note": "P/Q=56548978.47x | Couverture Pin=8/8 | Pactole=0€ | H-36.2h",
+  "bonnes_reponses": 2,
+  "resultat": {
+   "source": "FDJ (résultats officiels)",
+   "url": "https://www.pointdevente.parionssport.fdj.fr/grilles/resultats",
+   "api": "https://www.pointdevente.parionssport.fdj.fr/grilles/resultats",
+   "evenement": "Loto Foot 8 n°174",
+   "score": "2/8 bons pronostics",
+   "detail": "Résultats : N-2-1-1-N-2-N-1 · Rangs payés : aucun · Sochaux–Montpellier N ✓ · Juventus Turin–AC Monza 2 ✗ · Atalanta–Genoa 1 ✗ · Benfica–Braga 1 ✗ · FC Felgueiras–Torreense N ✓ · Club Eldense–FC Andorra 2 ✗ · Espanyol–Celta Vigo N ✗ · Hull City–Tottenham 1 ✗",
+   "verifie_le": "2026-12-14T22:25:59+00:00"
+  },
+  "regle_le": "2026-12-14T22:25:59+00:00"
  },
  {
   "id": "mutualise_fdj|Loto Foot 8|174|NNN1NN2N",
@@ -33606,177 +28353,26 @@
   "pactole_eur": 0.0,
   "ratio_pq": 55503990.35,
   "heures_restantes": 36.2,
-  "events_detail": [
-   {
-    "num": 1,
-    "domicile": "Sochaux",
-    "exterieur": "Montpellier",
-    "debut": "2026-12-14T19:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.2473,
-     "2": 0.4795,
-     "N": 0.2732
-    },
-    "q_pub": {
-     "1": 0.25,
-     "N": 0.01,
-     "2": 0.75
-    },
-    "choix": "N",
-    "ratio_choix": 18.21
-   },
-   {
-    "num": 2,
-    "domicile": "Juventus Turin",
-    "exterieur": "AC Monza",
-    "debut": "2026-12-14T19:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.7055,
-     "2": 0.115,
-     "N": 0.1796
-    },
-    "q_pub": {
-     "1": 1.0,
-     "N": 0.01,
-     "2": 0.01
-    },
-    "choix": "N",
-    "ratio_choix": 11.97
-   },
-   {
-    "num": 3,
-    "domicile": "Atalanta",
-    "exterieur": "Genoa",
-    "debut": "2026-12-14T17:30:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.5409,
-     "2": 0.2196,
-     "N": 0.2395
-    },
-    "q_pub": {
-     "1": 1.0,
-     "N": 0.01,
-     "2": 0.01
-    },
-    "choix": "N",
-    "ratio_choix": 15.97
-   },
-   {
-    "num": 4,
-    "domicile": "Benfica",
-    "exterieur": "Braga",
-    "debut": "2026-12-14T20:15:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.6731,
-     "2": 0.1366,
-     "N": 0.1904
-    },
-    "q_pub": {
-     "1": 1.0,
-     "N": 0.01,
-     "2": 0.01
-    },
-    "choix": "1",
-    "ratio_choix": 0.67
-   },
-   {
-    "num": 5,
-    "domicile": "FC Felgueiras",
-    "exterieur": "Torreense",
-    "debut": "2026-12-14T18:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.3374,
-     "2": 0.3771,
-     "N": 0.2855
-    },
-    "q_pub": {
-     "1": 0.25,
-     "N": 0.01,
-     "2": 0.75
-    },
-    "choix": "N",
-    "ratio_choix": 19.03
-   },
-   {
-    "num": 6,
-    "domicile": "Club Eldense",
-    "exterieur": "FC Andorra",
-    "debut": "2026-12-14T19:30:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.3815,
-     "2": 0.326,
-     "N": 0.2926
-    },
-    "q_pub": {
-     "1": 0.75,
-     "N": 0.01,
-     "2": 0.25
-    },
-    "choix": "N",
-    "ratio_choix": 19.51
-   },
-   {
-    "num": 7,
-    "domicile": "Espanyol",
-    "exterieur": "Celta Vigo",
-    "debut": "2026-12-14T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.367,
-     "2": 0.3287,
-     "N": 0.3043
-    },
-    "q_pub": {
-     "1": 1.0,
-     "N": 0.01,
-     "2": 0.01
-    },
-    "choix": "2",
-    "ratio_choix": 21.91
-   },
-   {
-    "num": 8,
-    "domicile": "Hull City",
-    "exterieur": "Tottenham",
-    "debut": "2026-12-14T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.2094,
-     "2": 0.535,
-     "N": 0.2556
-    },
-    "q_pub": {
-     "1": 0.25,
-     "N": 0.01,
-     "2": 0.75
-    },
-    "choix": "N",
-    "ratio_choix": 17.04
-   }
-  ],
   "cote": 25000.0,
   "proba_juste": 5.55e-05,
   "cote_juste": 18016.72,
   "ev": 0.5541,
   "mise": 1.0,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -1.0,
   "detecte_le": "2026-12-13T05:12:53+00:00",
-  "note": "P/Q=55503990.35x | Couverture Pin=8/8 | Pactole=0€ | H-36.2h"
+  "note": "P/Q=55503990.35x | Couverture Pin=8/8 | Pactole=0€ | H-36.2h",
+  "bonnes_reponses": 3,
+  "resultat": {
+   "source": "FDJ (résultats officiels)",
+   "url": "https://www.pointdevente.parionssport.fdj.fr/grilles/resultats",
+   "api": "https://www.pointdevente.parionssport.fdj.fr/grilles/resultats",
+   "evenement": "Loto Foot 8 n°174",
+   "score": "3/8 bons pronostics",
+   "detail": "Résultats : N-2-1-1-N-2-N-1 · Rangs payés : aucun · Sochaux–Montpellier N ✓ · Juventus Turin–AC Monza 2 ✗ · Atalanta–Genoa 1 ✗ · Benfica–Braga 1 ✓ · FC Felgueiras–Torreense N ✓ · Club Eldense–FC Andorra 2 ✗ · Espanyol–Celta Vigo N ✗ · Hull City–Tottenham 1 ✗",
+   "verifie_le": "2026-12-14T22:25:59+00:00"
+  },
+  "regle_le": "2026-12-14T22:25:59+00:00"
  },
  {
   "id": "mutualise_fdj|Loto Foot 8|174|N1NN2122",
@@ -33812,177 +28408,26 @@
   "pactole_eur": 0.0,
   "ratio_pq": 222270151.29,
   "heures_restantes": 36.4,
-  "events_detail": [
-   {
-    "num": 1,
-    "domicile": "Sochaux",
-    "exterieur": "Montpellier",
-    "debut": "2026-12-14T19:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.2473,
-     "2": 0.4795,
-     "N": 0.2732
-    },
-    "q_pub": {
-     "1": 0.01,
-     "N": 0.01,
-     "2": 1.0
-    },
-    "choix": "N",
-    "ratio_choix": 18.21
-   },
-   {
-    "num": 2,
-    "domicile": "Juventus Turin",
-    "exterieur": "AC Monza",
-    "debut": "2026-12-14T19:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.7055,
-     "2": 0.115,
-     "N": 0.1796
-    },
-    "q_pub": {
-     "1": 1.0,
-     "N": 0.01,
-     "2": 0.01
-    },
-    "choix": "1",
-    "ratio_choix": 0.71
-   },
-   {
-    "num": 3,
-    "domicile": "Atalanta",
-    "exterieur": "Genoa",
-    "debut": "2026-12-14T17:30:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.5409,
-     "2": 0.2196,
-     "N": 0.2395
-    },
-    "q_pub": {
-     "1": 1.0,
-     "N": 0.01,
-     "2": 0.01
-    },
-    "choix": "N",
-    "ratio_choix": 15.97
-   },
-   {
-    "num": 4,
-    "domicile": "Benfica",
-    "exterieur": "Braga",
-    "debut": "2026-12-14T20:15:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.6731,
-     "2": 0.1366,
-     "N": 0.1904
-    },
-    "q_pub": {
-     "1": 1.0,
-     "N": 0.01,
-     "2": 0.01
-    },
-    "choix": "N",
-    "ratio_choix": 12.69
-   },
-   {
-    "num": 5,
-    "domicile": "FC Felgueiras",
-    "exterieur": "Torreense",
-    "debut": "2026-12-14T18:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.3374,
-     "2": 0.3771,
-     "N": 0.2855
-    },
-    "q_pub": {
-     "1": 1.0,
-     "N": 0.01,
-     "2": 0.01
-    },
-    "choix": "2",
-    "ratio_choix": 25.14
-   },
-   {
-    "num": 6,
-    "domicile": "Club Eldense",
-    "exterieur": "FC Andorra",
-    "debut": "2026-12-14T19:30:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.3815,
-     "2": 0.326,
-     "N": 0.2926
-    },
-    "q_pub": {
-     "1": 0.01,
-     "N": 0.01,
-     "2": 1.0
-    },
-    "choix": "1",
-    "ratio_choix": 25.43
-   },
-   {
-    "num": 7,
-    "domicile": "Espanyol",
-    "exterieur": "Celta Vigo",
-    "debut": "2026-12-14T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.367,
-     "2": 0.3287,
-     "N": 0.3043
-    },
-    "q_pub": {
-     "1": 1.0,
-     "N": 0.01,
-     "2": 0.01
-    },
-    "choix": "2",
-    "ratio_choix": 21.91
-   },
-   {
-    "num": 8,
-    "domicile": "Hull City",
-    "exterieur": "Tottenham",
-    "debut": "2026-12-14T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.2094,
-     "2": 0.535,
-     "N": 0.2556
-    },
-    "q_pub": {
-     "1": 1.0,
-     "N": 0.01,
-     "2": 0.01
-    },
-    "choix": "2",
-    "ratio_choix": 35.67
-   }
-  ],
   "cote": 25000.0,
   "proba_juste": 0.00022227,
   "cote_juste": 4499.03,
   "ev": 5.2236,
   "mise": 1.0,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -1.0,
   "detecte_le": "2026-12-13T04:59:04+00:00",
-  "note": "P/Q=222270151.29x | Couverture Pin=8/8 | Pactole=0€ | H-36.4h"
+  "note": "P/Q=222270151.29x | Couverture Pin=8/8 | Pactole=0€ | H-36.4h",
+  "bonnes_reponses": 1,
+  "resultat": {
+   "source": "FDJ (résultats officiels)",
+   "url": "https://www.pointdevente.parionssport.fdj.fr/grilles/resultats",
+   "api": "https://www.pointdevente.parionssport.fdj.fr/grilles/resultats",
+   "evenement": "Loto Foot 8 n°174",
+   "score": "1/8 bons pronostics",
+   "detail": "Résultats : N-2-1-1-N-2-N-1 · Rangs payés : aucun · Sochaux–Montpellier N ✓ · Juventus Turin–AC Monza 2 ✗ · Atalanta–Genoa 1 ✗ · Benfica–Braga 1 ✗ · FC Felgueiras–Torreense N ✗ · Club Eldense–FC Andorra 2 ✗ · Espanyol–Celta Vigo N ✗ · Hull City–Tottenham 1 ✗",
+   "verifie_le": "2026-12-14T22:25:59+00:00"
+  },
+  "regle_le": "2026-12-14T22:25:59+00:00"
  },
  {
   "id": "mutualise_fdj|Loto Foot 8|174|N1NN21N2",
@@ -34018,177 +28463,26 @@
   "pactole_eur": 0.0,
   "ratio_pq": 205753627.17,
   "heures_restantes": 36.4,
-  "events_detail": [
-   {
-    "num": 1,
-    "domicile": "Sochaux",
-    "exterieur": "Montpellier",
-    "debut": "2026-12-14T19:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.2473,
-     "2": 0.4795,
-     "N": 0.2732
-    },
-    "q_pub": {
-     "1": 0.01,
-     "N": 0.01,
-     "2": 1.0
-    },
-    "choix": "N",
-    "ratio_choix": 18.21
-   },
-   {
-    "num": 2,
-    "domicile": "Juventus Turin",
-    "exterieur": "AC Monza",
-    "debut": "2026-12-14T19:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.7055,
-     "2": 0.115,
-     "N": 0.1796
-    },
-    "q_pub": {
-     "1": 1.0,
-     "N": 0.01,
-     "2": 0.01
-    },
-    "choix": "1",
-    "ratio_choix": 0.71
-   },
-   {
-    "num": 3,
-    "domicile": "Atalanta",
-    "exterieur": "Genoa",
-    "debut": "2026-12-14T17:30:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.5409,
-     "2": 0.2196,
-     "N": 0.2395
-    },
-    "q_pub": {
-     "1": 1.0,
-     "N": 0.01,
-     "2": 0.01
-    },
-    "choix": "N",
-    "ratio_choix": 15.97
-   },
-   {
-    "num": 4,
-    "domicile": "Benfica",
-    "exterieur": "Braga",
-    "debut": "2026-12-14T20:15:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.6731,
-     "2": 0.1366,
-     "N": 0.1904
-    },
-    "q_pub": {
-     "1": 1.0,
-     "N": 0.01,
-     "2": 0.01
-    },
-    "choix": "N",
-    "ratio_choix": 12.69
-   },
-   {
-    "num": 5,
-    "domicile": "FC Felgueiras",
-    "exterieur": "Torreense",
-    "debut": "2026-12-14T18:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.3374,
-     "2": 0.3771,
-     "N": 0.2855
-    },
-    "q_pub": {
-     "1": 1.0,
-     "N": 0.01,
-     "2": 0.01
-    },
-    "choix": "2",
-    "ratio_choix": 25.14
-   },
-   {
-    "num": 6,
-    "domicile": "Club Eldense",
-    "exterieur": "FC Andorra",
-    "debut": "2026-12-14T19:30:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.3815,
-     "2": 0.326,
-     "N": 0.2926
-    },
-    "q_pub": {
-     "1": 0.01,
-     "N": 0.01,
-     "2": 1.0
-    },
-    "choix": "1",
-    "ratio_choix": 25.43
-   },
-   {
-    "num": 7,
-    "domicile": "Espanyol",
-    "exterieur": "Celta Vigo",
-    "debut": "2026-12-14T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.367,
-     "2": 0.3287,
-     "N": 0.3043
-    },
-    "q_pub": {
-     "1": 1.0,
-     "N": 0.01,
-     "2": 0.01
-    },
-    "choix": "N",
-    "ratio_choix": 20.29
-   },
-   {
-    "num": 8,
-    "domicile": "Hull City",
-    "exterieur": "Tottenham",
-    "debut": "2026-12-14T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.2094,
-     "2": 0.535,
-     "N": 0.2556
-    },
-    "q_pub": {
-     "1": 1.0,
-     "N": 0.01,
-     "2": 0.01
-    },
-    "choix": "2",
-    "ratio_choix": 35.67
-   }
-  ],
   "cote": 25000.0,
   "proba_juste": 0.00020575,
   "cote_juste": 4860.18,
   "ev": 4.7611,
   "mise": 1.0,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -1.0,
   "detecte_le": "2026-12-13T04:59:04+00:00",
-  "note": "P/Q=205753627.17x | Couverture Pin=8/8 | Pactole=0€ | H-36.4h"
+  "note": "P/Q=205753627.17x | Couverture Pin=8/8 | Pactole=0€ | H-36.4h",
+  "bonnes_reponses": 2,
+  "resultat": {
+   "source": "FDJ (résultats officiels)",
+   "url": "https://www.pointdevente.parionssport.fdj.fr/grilles/resultats",
+   "api": "https://www.pointdevente.parionssport.fdj.fr/grilles/resultats",
+   "evenement": "Loto Foot 8 n°174",
+   "score": "2/8 bons pronostics",
+   "detail": "Résultats : N-2-1-1-N-2-N-1 · Rangs payés : aucun · Sochaux–Montpellier N ✓ · Juventus Turin–AC Monza 2 ✗ · Atalanta–Genoa 1 ✗ · Benfica–Braga 1 ✗ · FC Felgueiras–Torreense N ✗ · Club Eldense–FC Andorra 2 ✗ · Espanyol–Celta Vigo N ✓ · Hull City–Tottenham 1 ✗",
+   "verifie_le": "2026-12-14T22:25:59+00:00"
+  },
+  "regle_le": "2026-12-14T22:25:59+00:00"
  },
  {
   "id": "mutualise_fdj|Loto Foot 8|174|N12N2122",
@@ -34224,177 +28518,26 @@
   "pactole_eur": 0.0,
   "ratio_pq": 203781744.14,
   "heures_restantes": 36.4,
-  "events_detail": [
-   {
-    "num": 1,
-    "domicile": "Sochaux",
-    "exterieur": "Montpellier",
-    "debut": "2026-12-14T19:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.2473,
-     "2": 0.4795,
-     "N": 0.2732
-    },
-    "q_pub": {
-     "1": 0.01,
-     "N": 0.01,
-     "2": 1.0
-    },
-    "choix": "N",
-    "ratio_choix": 18.21
-   },
-   {
-    "num": 2,
-    "domicile": "Juventus Turin",
-    "exterieur": "AC Monza",
-    "debut": "2026-12-14T19:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.7055,
-     "2": 0.115,
-     "N": 0.1796
-    },
-    "q_pub": {
-     "1": 1.0,
-     "N": 0.01,
-     "2": 0.01
-    },
-    "choix": "1",
-    "ratio_choix": 0.71
-   },
-   {
-    "num": 3,
-    "domicile": "Atalanta",
-    "exterieur": "Genoa",
-    "debut": "2026-12-14T17:30:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.5409,
-     "2": 0.2196,
-     "N": 0.2395
-    },
-    "q_pub": {
-     "1": 1.0,
-     "N": 0.01,
-     "2": 0.01
-    },
-    "choix": "2",
-    "ratio_choix": 14.64
-   },
-   {
-    "num": 4,
-    "domicile": "Benfica",
-    "exterieur": "Braga",
-    "debut": "2026-12-14T20:15:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.6731,
-     "2": 0.1366,
-     "N": 0.1904
-    },
-    "q_pub": {
-     "1": 1.0,
-     "N": 0.01,
-     "2": 0.01
-    },
-    "choix": "N",
-    "ratio_choix": 12.69
-   },
-   {
-    "num": 5,
-    "domicile": "FC Felgueiras",
-    "exterieur": "Torreense",
-    "debut": "2026-12-14T18:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.3374,
-     "2": 0.3771,
-     "N": 0.2855
-    },
-    "q_pub": {
-     "1": 1.0,
-     "N": 0.01,
-     "2": 0.01
-    },
-    "choix": "2",
-    "ratio_choix": 25.14
-   },
-   {
-    "num": 6,
-    "domicile": "Club Eldense",
-    "exterieur": "FC Andorra",
-    "debut": "2026-12-14T19:30:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.3815,
-     "2": 0.326,
-     "N": 0.2926
-    },
-    "q_pub": {
-     "1": 0.01,
-     "N": 0.01,
-     "2": 1.0
-    },
-    "choix": "1",
-    "ratio_choix": 25.43
-   },
-   {
-    "num": 7,
-    "domicile": "Espanyol",
-    "exterieur": "Celta Vigo",
-    "debut": "2026-12-14T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.367,
-     "2": 0.3287,
-     "N": 0.3043
-    },
-    "q_pub": {
-     "1": 1.0,
-     "N": 0.01,
-     "2": 0.01
-    },
-    "choix": "2",
-    "ratio_choix": 21.91
-   },
-   {
-    "num": 8,
-    "domicile": "Hull City",
-    "exterieur": "Tottenham",
-    "debut": "2026-12-14T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.2094,
-     "2": 0.535,
-     "N": 0.2556
-    },
-    "q_pub": {
-     "1": 1.0,
-     "N": 0.01,
-     "2": 0.01
-    },
-    "choix": "2",
-    "ratio_choix": 35.67
-   }
-  ],
   "cote": 25000.0,
   "proba_juste": 0.00020378,
   "cote_juste": 4907.21,
   "ev": 4.7059,
   "mise": 1.0,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -1.0,
   "detecte_le": "2026-12-13T04:59:04+00:00",
-  "note": "P/Q=203781744.14x | Couverture Pin=8/8 | Pactole=0€ | H-36.4h"
+  "note": "P/Q=203781744.14x | Couverture Pin=8/8 | Pactole=0€ | H-36.4h",
+  "bonnes_reponses": 1,
+  "resultat": {
+   "source": "FDJ (résultats officiels)",
+   "url": "https://www.pointdevente.parionssport.fdj.fr/grilles/resultats",
+   "api": "https://www.pointdevente.parionssport.fdj.fr/grilles/resultats",
+   "evenement": "Loto Foot 8 n°174",
+   "score": "1/8 bons pronostics",
+   "detail": "Résultats : N-2-1-1-N-2-N-1 · Rangs payés : aucun · Sochaux–Montpellier N ✓ · Juventus Turin–AC Monza 2 ✗ · Atalanta–Genoa 1 ✗ · Benfica–Braga 1 ✗ · FC Felgueiras–Torreense N ✗ · Club Eldense–FC Andorra 2 ✗ · Espanyol–Celta Vigo N ✗ · Hull City–Tottenham 1 ✗",
+   "verifie_le": "2026-12-14T22:25:59+00:00"
+  },
+  "regle_le": "2026-12-14T22:25:59+00:00"
  },
  {
   "id": "mutualise_fdj|Loto Foot 8|174|11NN2122",
@@ -34430,177 +28573,26 @@
   "pactole_eur": 0.0,
   "ratio_pq": 201218109.25,
   "heures_restantes": 36.4,
-  "events_detail": [
-   {
-    "num": 1,
-    "domicile": "Sochaux",
-    "exterieur": "Montpellier",
-    "debut": "2026-12-14T19:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.2473,
-     "2": 0.4795,
-     "N": 0.2732
-    },
-    "q_pub": {
-     "1": 0.01,
-     "N": 0.01,
-     "2": 1.0
-    },
-    "choix": "1",
-    "ratio_choix": 16.49
-   },
-   {
-    "num": 2,
-    "domicile": "Juventus Turin",
-    "exterieur": "AC Monza",
-    "debut": "2026-12-14T19:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.7055,
-     "2": 0.115,
-     "N": 0.1796
-    },
-    "q_pub": {
-     "1": 1.0,
-     "N": 0.01,
-     "2": 0.01
-    },
-    "choix": "1",
-    "ratio_choix": 0.71
-   },
-   {
-    "num": 3,
-    "domicile": "Atalanta",
-    "exterieur": "Genoa",
-    "debut": "2026-12-14T17:30:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.5409,
-     "2": 0.2196,
-     "N": 0.2395
-    },
-    "q_pub": {
-     "1": 1.0,
-     "N": 0.01,
-     "2": 0.01
-    },
-    "choix": "N",
-    "ratio_choix": 15.97
-   },
-   {
-    "num": 4,
-    "domicile": "Benfica",
-    "exterieur": "Braga",
-    "debut": "2026-12-14T20:15:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.6731,
-     "2": 0.1366,
-     "N": 0.1904
-    },
-    "q_pub": {
-     "1": 1.0,
-     "N": 0.01,
-     "2": 0.01
-    },
-    "choix": "N",
-    "ratio_choix": 12.69
-   },
-   {
-    "num": 5,
-    "domicile": "FC Felgueiras",
-    "exterieur": "Torreense",
-    "debut": "2026-12-14T18:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.3374,
-     "2": 0.3771,
-     "N": 0.2855
-    },
-    "q_pub": {
-     "1": 1.0,
-     "N": 0.01,
-     "2": 0.01
-    },
-    "choix": "2",
-    "ratio_choix": 25.14
-   },
-   {
-    "num": 6,
-    "domicile": "Club Eldense",
-    "exterieur": "FC Andorra",
-    "debut": "2026-12-14T19:30:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.3815,
-     "2": 0.326,
-     "N": 0.2926
-    },
-    "q_pub": {
-     "1": 0.01,
-     "N": 0.01,
-     "2": 1.0
-    },
-    "choix": "1",
-    "ratio_choix": 25.43
-   },
-   {
-    "num": 7,
-    "domicile": "Espanyol",
-    "exterieur": "Celta Vigo",
-    "debut": "2026-12-14T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.367,
-     "2": 0.3287,
-     "N": 0.3043
-    },
-    "q_pub": {
-     "1": 1.0,
-     "N": 0.01,
-     "2": 0.01
-    },
-    "choix": "2",
-    "ratio_choix": 21.91
-   },
-   {
-    "num": 8,
-    "domicile": "Hull City",
-    "exterieur": "Tottenham",
-    "debut": "2026-12-14T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.2094,
-     "2": 0.535,
-     "N": 0.2556
-    },
-    "q_pub": {
-     "1": 1.0,
-     "N": 0.01,
-     "2": 0.01
-    },
-    "choix": "2",
-    "ratio_choix": 35.67
-   }
-  ],
   "cote": 25000.0,
   "proba_juste": 0.00020122,
   "cote_juste": 4969.73,
   "ev": 4.6341,
   "mise": 1.0,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -1.0,
   "detecte_le": "2026-12-13T04:59:04+00:00",
-  "note": "P/Q=201218109.25x | Couverture Pin=8/8 | Pactole=0€ | H-36.4h"
+  "note": "P/Q=201218109.25x | Couverture Pin=8/8 | Pactole=0€ | H-36.4h",
+  "bonnes_reponses": 0,
+  "resultat": {
+   "source": "FDJ (résultats officiels)",
+   "url": "https://www.pointdevente.parionssport.fdj.fr/grilles/resultats",
+   "api": "https://www.pointdevente.parionssport.fdj.fr/grilles/resultats",
+   "evenement": "Loto Foot 8 n°174",
+   "score": "0/8 bons pronostics",
+   "detail": "Résultats : N-2-1-1-N-2-N-1 · Rangs payés : aucun · Sochaux–Montpellier N ✗ · Juventus Turin–AC Monza 2 ✗ · Atalanta–Genoa 1 ✗ · Benfica–Braga 1 ✗ · FC Felgueiras–Torreense N ✗ · Club Eldense–FC Andorra 2 ✗ · Espanyol–Celta Vigo N ✗ · Hull City–Tottenham 1 ✗",
+   "verifie_le": "2026-12-14T22:25:59+00:00"
+  },
+  "regle_le": "2026-12-14T22:25:59+00:00"
  },
  {
   "id": "mutualise_fdj|wina|7004303|22222N1",
@@ -36757,177 +30749,26 @@
   "pactole_eur": 0.0,
   "ratio_pq": 3478397695.47,
   "heures_restantes": 42.1,
-  "events_detail": [
-   {
-    "num": 1,
-    "domicile": "Sochaux",
-    "exterieur": "Montpellier",
-    "debut": "2026-12-14T19:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.2473,
-     "2": 0.4795,
-     "N": 0.2732
-    },
-    "q_pub": {
-     "1": 0.01,
-     "N": 0.01,
-     "2": 0.01
-    },
-    "choix": "2",
-    "ratio_choix": 31.97
-   },
-   {
-    "num": 2,
-    "domicile": "Juventus Turin",
-    "exterieur": "AC Monza",
-    "debut": "2026-12-14T19:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.7055,
-     "2": 0.115,
-     "N": 0.1796
-    },
-    "q_pub": {
-     "1": 0.01,
-     "N": 0.01,
-     "2": 0.01
-    },
-    "choix": "1",
-    "ratio_choix": 47.03
-   },
-   {
-    "num": 3,
-    "domicile": "Atalanta",
-    "exterieur": "Genoa",
-    "debut": "2026-12-14T17:30:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.5409,
-     "2": 0.2196,
-     "N": 0.2395
-    },
-    "q_pub": {
-     "1": 0.01,
-     "N": 0.01,
-     "2": 0.01
-    },
-    "choix": "1",
-    "ratio_choix": 36.06
-   },
-   {
-    "num": 4,
-    "domicile": "Benfica",
-    "exterieur": "Braga",
-    "debut": "2026-12-14T20:15:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.6731,
-     "2": 0.1366,
-     "N": 0.1904
-    },
-    "q_pub": {
-     "1": 0.01,
-     "N": 0.01,
-     "2": 0.01
-    },
-    "choix": "1",
-    "ratio_choix": 44.87
-   },
-   {
-    "num": 5,
-    "domicile": "FC Felgueiras",
-    "exterieur": "Torreense",
-    "debut": "2026-12-14T18:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.3374,
-     "2": 0.3771,
-     "N": 0.2855
-    },
-    "q_pub": {
-     "1": 0.01,
-     "N": 0.01,
-     "2": 0.01
-    },
-    "choix": "2",
-    "ratio_choix": 25.14
-   },
-   {
-    "num": 6,
-    "domicile": "Club Eldense",
-    "exterieur": "FC Andorra",
-    "debut": "2026-12-14T19:30:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.3815,
-     "2": 0.326,
-     "N": 0.2926
-    },
-    "q_pub": {
-     "1": 0.01,
-     "N": 0.01,
-     "2": 0.01
-    },
-    "choix": "1",
-    "ratio_choix": 25.43
-   },
-   {
-    "num": 7,
-    "domicile": "Espanyol",
-    "exterieur": "Celta Vigo",
-    "debut": "2026-12-14T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.367,
-     "2": 0.3287,
-     "N": 0.3043
-    },
-    "q_pub": {
-     "1": 0.01,
-     "N": 0.01,
-     "2": 0.01
-    },
-    "choix": "1",
-    "ratio_choix": 24.47
-   },
-   {
-    "num": 8,
-    "domicile": "Hull City",
-    "exterieur": "Tottenham",
-    "debut": "2026-12-14T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.2094,
-     "2": 0.535,
-     "N": 0.2556
-    },
-    "q_pub": {
-     "1": 0.01,
-     "N": 0.01,
-     "2": 0.01
-    },
-    "choix": "2",
-    "ratio_choix": 35.67
-   }
-  ],
   "cote": 25000.0,
   "proba_juste": 0.0034784,
   "cote_juste": 287.49,
   "ev": 96.3951,
   "mise": 1.0,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -1.0,
   "detecte_le": "2026-12-12T23:16:16+00:00",
-  "note": "P/Q=3478397695.47x | Couverture Pin=8/8 | Pactole=0€ | H-42.1h"
+  "note": "P/Q=3478397695.47x | Couverture Pin=8/8 | Pactole=0€ | H-42.1h",
+  "bonnes_reponses": 2,
+  "resultat": {
+   "source": "FDJ (résultats officiels)",
+   "url": "https://www.pointdevente.parionssport.fdj.fr/grilles/resultats",
+   "api": "https://www.pointdevente.parionssport.fdj.fr/grilles/resultats",
+   "evenement": "Loto Foot 8 n°174",
+   "score": "2/8 bons pronostics",
+   "detail": "Résultats : N-2-1-1-N-2-N-1 · Rangs payés : aucun · Sochaux–Montpellier N ✗ · Juventus Turin–AC Monza 2 ✗ · Atalanta–Genoa 1 ✓ · Benfica–Braga 1 ✓ · FC Felgueiras–Torreense N ✗ · Club Eldense–FC Andorra 2 ✗ · Espanyol–Celta Vigo N ✗ · Hull City–Tottenham 1 ✗",
+   "verifie_le": "2026-12-14T22:25:59+00:00"
+  },
+  "regle_le": "2026-12-14T22:25:59+00:00"
  },
  {
   "id": "mutualise_fdj|Loto Foot 8|174|21112122",
@@ -36963,177 +30804,26 @@
   "pactole_eur": 0.0,
   "ratio_pq": 3115128138.94,
   "heures_restantes": 42.1,
-  "events_detail": [
-   {
-    "num": 1,
-    "domicile": "Sochaux",
-    "exterieur": "Montpellier",
-    "debut": "2026-12-14T19:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.2473,
-     "2": 0.4795,
-     "N": 0.2732
-    },
-    "q_pub": {
-     "1": 0.01,
-     "N": 0.01,
-     "2": 0.01
-    },
-    "choix": "2",
-    "ratio_choix": 31.97
-   },
-   {
-    "num": 2,
-    "domicile": "Juventus Turin",
-    "exterieur": "AC Monza",
-    "debut": "2026-12-14T19:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.7055,
-     "2": 0.115,
-     "N": 0.1796
-    },
-    "q_pub": {
-     "1": 0.01,
-     "N": 0.01,
-     "2": 0.01
-    },
-    "choix": "1",
-    "ratio_choix": 47.03
-   },
-   {
-    "num": 3,
-    "domicile": "Atalanta",
-    "exterieur": "Genoa",
-    "debut": "2026-12-14T17:30:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.5409,
-     "2": 0.2196,
-     "N": 0.2395
-    },
-    "q_pub": {
-     "1": 0.01,
-     "N": 0.01,
-     "2": 0.01
-    },
-    "choix": "1",
-    "ratio_choix": 36.06
-   },
-   {
-    "num": 4,
-    "domicile": "Benfica",
-    "exterieur": "Braga",
-    "debut": "2026-12-14T20:15:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.6731,
-     "2": 0.1366,
-     "N": 0.1904
-    },
-    "q_pub": {
-     "1": 0.01,
-     "N": 0.01,
-     "2": 0.01
-    },
-    "choix": "1",
-    "ratio_choix": 44.87
-   },
-   {
-    "num": 5,
-    "domicile": "FC Felgueiras",
-    "exterieur": "Torreense",
-    "debut": "2026-12-14T18:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.3374,
-     "2": 0.3771,
-     "N": 0.2855
-    },
-    "q_pub": {
-     "1": 0.01,
-     "N": 0.01,
-     "2": 0.01
-    },
-    "choix": "2",
-    "ratio_choix": 25.14
-   },
-   {
-    "num": 6,
-    "domicile": "Club Eldense",
-    "exterieur": "FC Andorra",
-    "debut": "2026-12-14T19:30:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.3815,
-     "2": 0.326,
-     "N": 0.2926
-    },
-    "q_pub": {
-     "1": 0.01,
-     "N": 0.01,
-     "2": 0.01
-    },
-    "choix": "1",
-    "ratio_choix": 25.43
-   },
-   {
-    "num": 7,
-    "domicile": "Espanyol",
-    "exterieur": "Celta Vigo",
-    "debut": "2026-12-14T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.367,
-     "2": 0.3287,
-     "N": 0.3043
-    },
-    "q_pub": {
-     "1": 0.01,
-     "N": 0.01,
-     "2": 0.01
-    },
-    "choix": "2",
-    "ratio_choix": 21.91
-   },
-   {
-    "num": 8,
-    "domicile": "Hull City",
-    "exterieur": "Tottenham",
-    "debut": "2026-12-14T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.2094,
-     "2": 0.535,
-     "N": 0.2556
-    },
-    "q_pub": {
-     "1": 0.01,
-     "N": 0.01,
-     "2": 0.01
-    },
-    "choix": "2",
-    "ratio_choix": 35.67
-   }
-  ],
   "cote": 25000.0,
   "proba_juste": 0.00311513,
   "cote_juste": 321.01,
   "ev": 86.2236,
   "mise": 1.0,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -1.0,
   "detecte_le": "2026-12-12T23:16:16+00:00",
-  "note": "P/Q=3115128138.94x | Couverture Pin=8/8 | Pactole=0€ | H-42.1h"
+  "note": "P/Q=3115128138.94x | Couverture Pin=8/8 | Pactole=0€ | H-42.1h",
+  "bonnes_reponses": 2,
+  "resultat": {
+   "source": "FDJ (résultats officiels)",
+   "url": "https://www.pointdevente.parionssport.fdj.fr/grilles/resultats",
+   "api": "https://www.pointdevente.parionssport.fdj.fr/grilles/resultats",
+   "evenement": "Loto Foot 8 n°174",
+   "score": "2/8 bons pronostics",
+   "detail": "Résultats : N-2-1-1-N-2-N-1 · Rangs payés : aucun · Sochaux–Montpellier N ✗ · Juventus Turin–AC Monza 2 ✗ · Atalanta–Genoa 1 ✓ · Benfica–Braga 1 ✓ · FC Felgueiras–Torreense N ✗ · Club Eldense–FC Andorra 2 ✗ · Espanyol–Celta Vigo N ✗ · Hull City–Tottenham 1 ✗",
+   "verifie_le": "2026-12-14T22:25:59+00:00"
+  },
+  "regle_le": "2026-12-14T22:25:59+00:00"
  },
  {
   "id": "mutualise_fdj|Loto Foot 8|174|21111112",
@@ -37169,177 +30859,26 @@
   "pactole_eur": 0.0,
   "ratio_pq": 3112402047.45,
   "heures_restantes": 42.1,
-  "events_detail": [
-   {
-    "num": 1,
-    "domicile": "Sochaux",
-    "exterieur": "Montpellier",
-    "debut": "2026-12-14T19:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.2473,
-     "2": 0.4795,
-     "N": 0.2732
-    },
-    "q_pub": {
-     "1": 0.01,
-     "N": 0.01,
-     "2": 0.01
-    },
-    "choix": "2",
-    "ratio_choix": 31.97
-   },
-   {
-    "num": 2,
-    "domicile": "Juventus Turin",
-    "exterieur": "AC Monza",
-    "debut": "2026-12-14T19:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.7055,
-     "2": 0.115,
-     "N": 0.1796
-    },
-    "q_pub": {
-     "1": 0.01,
-     "N": 0.01,
-     "2": 0.01
-    },
-    "choix": "1",
-    "ratio_choix": 47.03
-   },
-   {
-    "num": 3,
-    "domicile": "Atalanta",
-    "exterieur": "Genoa",
-    "debut": "2026-12-14T17:30:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.5409,
-     "2": 0.2196,
-     "N": 0.2395
-    },
-    "q_pub": {
-     "1": 0.01,
-     "N": 0.01,
-     "2": 0.01
-    },
-    "choix": "1",
-    "ratio_choix": 36.06
-   },
-   {
-    "num": 4,
-    "domicile": "Benfica",
-    "exterieur": "Braga",
-    "debut": "2026-12-14T20:15:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.6731,
-     "2": 0.1366,
-     "N": 0.1904
-    },
-    "q_pub": {
-     "1": 0.01,
-     "N": 0.01,
-     "2": 0.01
-    },
-    "choix": "1",
-    "ratio_choix": 44.87
-   },
-   {
-    "num": 5,
-    "domicile": "FC Felgueiras",
-    "exterieur": "Torreense",
-    "debut": "2026-12-14T18:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.3374,
-     "2": 0.3771,
-     "N": 0.2855
-    },
-    "q_pub": {
-     "1": 0.01,
-     "N": 0.01,
-     "2": 0.01
-    },
-    "choix": "1",
-    "ratio_choix": 22.49
-   },
-   {
-    "num": 6,
-    "domicile": "Club Eldense",
-    "exterieur": "FC Andorra",
-    "debut": "2026-12-14T19:30:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.3815,
-     "2": 0.326,
-     "N": 0.2926
-    },
-    "q_pub": {
-     "1": 0.01,
-     "N": 0.01,
-     "2": 0.01
-    },
-    "choix": "1",
-    "ratio_choix": 25.43
-   },
-   {
-    "num": 7,
-    "domicile": "Espanyol",
-    "exterieur": "Celta Vigo",
-    "debut": "2026-12-14T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.367,
-     "2": 0.3287,
-     "N": 0.3043
-    },
-    "q_pub": {
-     "1": 0.01,
-     "N": 0.01,
-     "2": 0.01
-    },
-    "choix": "1",
-    "ratio_choix": 24.47
-   },
-   {
-    "num": 8,
-    "domicile": "Hull City",
-    "exterieur": "Tottenham",
-    "debut": "2026-12-14T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.2094,
-     "2": 0.535,
-     "N": 0.2556
-    },
-    "q_pub": {
-     "1": 0.01,
-     "N": 0.01,
-     "2": 0.01
-    },
-    "choix": "2",
-    "ratio_choix": 35.67
-   }
-  ],
   "cote": 25000.0,
   "proba_juste": 0.0031124,
   "cote_juste": 321.3,
   "ev": 86.1473,
   "mise": 1.0,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -1.0,
   "detecte_le": "2026-12-12T23:16:16+00:00",
-  "note": "P/Q=3112402047.45x | Couverture Pin=8/8 | Pactole=0€ | H-42.1h"
+  "note": "P/Q=3112402047.45x | Couverture Pin=8/8 | Pactole=0€ | H-42.1h",
+  "bonnes_reponses": 2,
+  "resultat": {
+   "source": "FDJ (résultats officiels)",
+   "url": "https://www.pointdevente.parionssport.fdj.fr/grilles/resultats",
+   "api": "https://www.pointdevente.parionssport.fdj.fr/grilles/resultats",
+   "evenement": "Loto Foot 8 n°174",
+   "score": "2/8 bons pronostics",
+   "detail": "Résultats : N-2-1-1-N-2-N-1 · Rangs payés : aucun · Sochaux–Montpellier N ✗ · Juventus Turin–AC Monza 2 ✗ · Atalanta–Genoa 1 ✓ · Benfica–Braga 1 ✓ · FC Felgueiras–Torreense N ✗ · Club Eldense–FC Andorra 2 ✗ · Espanyol–Celta Vigo N ✗ · Hull City–Tottenham 1 ✗",
+   "verifie_le": "2026-12-14T22:25:59+00:00"
+  },
+  "regle_le": "2026-12-14T22:25:59+00:00"
  },
  {
   "id": "mutualise_fdj|Loto Foot 8|174|21112212",
@@ -37375,177 +30914,26 @@
   "pactole_eur": 0.0,
   "ratio_pq": 2972443136.92,
   "heures_restantes": 42.1,
-  "events_detail": [
-   {
-    "num": 1,
-    "domicile": "Sochaux",
-    "exterieur": "Montpellier",
-    "debut": "2026-12-14T19:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.2473,
-     "2": 0.4795,
-     "N": 0.2732
-    },
-    "q_pub": {
-     "1": 0.01,
-     "N": 0.01,
-     "2": 0.01
-    },
-    "choix": "2",
-    "ratio_choix": 31.97
-   },
-   {
-    "num": 2,
-    "domicile": "Juventus Turin",
-    "exterieur": "AC Monza",
-    "debut": "2026-12-14T19:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.7055,
-     "2": 0.115,
-     "N": 0.1796
-    },
-    "q_pub": {
-     "1": 0.01,
-     "N": 0.01,
-     "2": 0.01
-    },
-    "choix": "1",
-    "ratio_choix": 47.03
-   },
-   {
-    "num": 3,
-    "domicile": "Atalanta",
-    "exterieur": "Genoa",
-    "debut": "2026-12-14T17:30:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.5409,
-     "2": 0.2196,
-     "N": 0.2395
-    },
-    "q_pub": {
-     "1": 0.01,
-     "N": 0.01,
-     "2": 0.01
-    },
-    "choix": "1",
-    "ratio_choix": 36.06
-   },
-   {
-    "num": 4,
-    "domicile": "Benfica",
-    "exterieur": "Braga",
-    "debut": "2026-12-14T20:15:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.6731,
-     "2": 0.1366,
-     "N": 0.1904
-    },
-    "q_pub": {
-     "1": 0.01,
-     "N": 0.01,
-     "2": 0.01
-    },
-    "choix": "1",
-    "ratio_choix": 44.87
-   },
-   {
-    "num": 5,
-    "domicile": "FC Felgueiras",
-    "exterieur": "Torreense",
-    "debut": "2026-12-14T18:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.3374,
-     "2": 0.3771,
-     "N": 0.2855
-    },
-    "q_pub": {
-     "1": 0.01,
-     "N": 0.01,
-     "2": 0.01
-    },
-    "choix": "2",
-    "ratio_choix": 25.14
-   },
-   {
-    "num": 6,
-    "domicile": "Club Eldense",
-    "exterieur": "FC Andorra",
-    "debut": "2026-12-14T19:30:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.3815,
-     "2": 0.326,
-     "N": 0.2926
-    },
-    "q_pub": {
-     "1": 0.01,
-     "N": 0.01,
-     "2": 0.01
-    },
-    "choix": "2",
-    "ratio_choix": 21.73
-   },
-   {
-    "num": 7,
-    "domicile": "Espanyol",
-    "exterieur": "Celta Vigo",
-    "debut": "2026-12-14T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.367,
-     "2": 0.3287,
-     "N": 0.3043
-    },
-    "q_pub": {
-     "1": 0.01,
-     "N": 0.01,
-     "2": 0.01
-    },
-    "choix": "1",
-    "ratio_choix": 24.47
-   },
-   {
-    "num": 8,
-    "domicile": "Hull City",
-    "exterieur": "Tottenham",
-    "debut": "2026-12-14T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.2094,
-     "2": 0.535,
-     "N": 0.2556
-    },
-    "q_pub": {
-     "1": 0.01,
-     "N": 0.01,
-     "2": 0.01
-    },
-    "choix": "2",
-    "ratio_choix": 35.67
-   }
-  ],
   "cote": 25000.0,
   "proba_juste": 0.00297244,
   "cote_juste": 336.42,
   "ev": 82.2284,
   "mise": 1.0,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -1.0,
   "detecte_le": "2026-12-12T23:16:16+00:00",
-  "note": "P/Q=2972443136.92x | Couverture Pin=8/8 | Pactole=0€ | H-42.1h"
+  "note": "P/Q=2972443136.92x | Couverture Pin=8/8 | Pactole=0€ | H-42.1h",
+  "bonnes_reponses": 3,
+  "resultat": {
+   "source": "FDJ (résultats officiels)",
+   "url": "https://www.pointdevente.parionssport.fdj.fr/grilles/resultats",
+   "api": "https://www.pointdevente.parionssport.fdj.fr/grilles/resultats",
+   "evenement": "Loto Foot 8 n°174",
+   "score": "3/8 bons pronostics",
+   "detail": "Résultats : N-2-1-1-N-2-N-1 · Rangs payés : aucun · Sochaux–Montpellier N ✗ · Juventus Turin–AC Monza 2 ✗ · Atalanta–Genoa 1 ✓ · Benfica–Braga 1 ✓ · FC Felgueiras–Torreense N ✗ · Club Eldense–FC Andorra 2 ✓ · Espanyol–Celta Vigo N ✗ · Hull City–Tottenham 1 ✗",
+   "verifie_le": "2026-12-14T22:25:59+00:00"
+  },
+  "regle_le": "2026-12-14T22:25:59+00:00"
  },
  {
   "id": "mutualise_fdj|wina|7004302|1222111",
