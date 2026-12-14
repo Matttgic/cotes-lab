@@ -93,10 +93,21 @@
   "cote_juste": 2.61,
   "ev": 0.1493,
   "mise": 6.76,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -6.76,
   "detecte_le": "2026-12-14T13:30:57+00:00",
-  "note": "Chute R5 4.4->3.0 (x1.47) | GrossePrise=False | T--1m | Harville Placé=62.4%"
+  "note": "Chute R5 4.4->3.0 (x1.47) | GrossePrise=False | T--1m | Harville Placé=62.4%",
+  "cote_cloture": 3.4,
+  "resultat": {
+   "source": "PMU (rapports définitifs)",
+   "url": "https://www.pmu.fr/turf/14122026/R5/C6/",
+   "api": "https://online.turfinfo.api.pmu.fr/rest/client/61/programme/14122026/R5/C6/rapports-definitifs?specialisation=INTERNET",
+   "evenement": "R5C6 NANTES (FRA)",
+   "score": "n°12 JUST A DREAM 4e",
+   "detail": "Arrivée officielle : 16-8-4-12-11 · Rapports Simple Gagnant (pour 1 €) : n°16 : 5,50 €",
+   "verifie_le": "2026-12-14T13:49:39+00:00"
+  },
+  "regle_le": "2026-12-14T13:49:39+00:00"
  },
  {
   "id": "mutualise_pmu_place|14122026|R5C6|14|SP",
@@ -131,10 +142,20 @@
   "cote_juste": 2.35,
   "ev": 0.1084,
   "mise": 4.88,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -4.88,
   "detecte_le": "2026-12-14T13:30:57+00:00",
-  "note": "Chute Simple Placé R5 WIN 14.0->7.9 (x1.77) | Placé est ~2.60 | T--1m | Harville PMU=32.3%"
+  "note": "Chute Simple Placé R5 WIN 14.0->7.9 (x1.77) | Placé est ~2.60 | T--1m | Harville PMU=32.3%",
+  "resultat": {
+   "source": "PMU (rapports définitifs)",
+   "url": "https://www.pmu.fr/turf/14122026/R5/C6/",
+   "api": "https://online.turfinfo.api.pmu.fr/rest/client/61/programme/14122026/R5/C6/rapports-definitifs?specialisation=INTERNET",
+   "evenement": "R5C6 NANTES (FRA)",
+   "score": "n°14 HORSE DE GRAMMONT 7e",
+   "detail": "Arrivée officielle : 16-8-4-12-11 · Rapports Simple Placé (pour 1 €) : n°16 : 3,00 €, n°8 : 6,40 €, n°4 : 7,70 €",
+   "verifie_le": "2026-12-14T13:49:39+00:00"
+  },
+  "regle_le": "2026-12-14T13:49:39+00:00"
  },
  {
   "id": "mutualise_pmu_place|14122026|R1C6|14|SP",
