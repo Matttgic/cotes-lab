@@ -464,10 +464,21 @@
   "cote_juste": 3.79,
   "ev": 0.1352,
   "mise": 3.92,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -3.92,
   "detecte_le": "2026-12-14T10:43:51+00:00",
-  "note": "Chute R2 6.7->4.3 (x1.56) | GrossePrise=False | T--2m | Harville Placé=56.1%"
+  "note": "Chute R2 6.7->4.3 (x1.56) | GrossePrise=False | T--2m | Harville Placé=56.1%",
+  "cote_cloture": 3.6,
+  "resultat": {
+   "source": "PMU (rapports définitifs)",
+   "url": "https://www.pmu.fr/turf/14122026/R2/C1/",
+   "api": "https://online.turfinfo.api.pmu.fr/rest/client/61/programme/14122026/R2/C1/rapports-definitifs?specialisation=INTERNET",
+   "evenement": "R2C1 LE MANS (FRA)",
+   "detail": "Arrivée officielle : 5-12-2-10-6 · Rapports Simple Gagnant (pour 1 €) : n°5 : 3,10 €",
+   "score": "n°13 MA PIECE D'OR non classé",
+   "verifie_le": "2026-12-14T11:02:18+00:00"
+  },
+  "regle_le": "2026-12-14T11:02:18+00:00"
  },
  {
   "id": "mutualise_fdj|Loto Foot 8|174|2N2112N2",
