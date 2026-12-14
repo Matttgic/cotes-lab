@@ -30,12 +30,23 @@
   "cote_juste": 5.8,
   "ev": 0.2586,
   "mise": 2.55,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -2.55,
   "detecte_le": "2026-12-14T15:13:16+00:00",
   "note": "Betfair Exchange 5.80 (liq 1 457 €) vs PMU 7.3 | Harville Placé=33.2%",
   "betfair_cote": 5.8,
-  "betfair_matched": 1457.0
+  "betfair_matched": 1457.0,
+  "cote_cloture": 6.3,
+  "resultat": {
+   "source": "PMU (rapports définitifs)",
+   "url": "https://www.pmu.fr/turf/14122026/R1/C9/",
+   "api": "https://online.turfinfo.api.pmu.fr/rest/client/61/programme/14122026/R1/C9/rapports-definitifs?specialisation=INTERNET",
+   "evenement": "R1C9 CHANTILLY (FRA)",
+   "score": "n°7 FOU FURIEUX 3e",
+   "detail": "Arrivée officielle : 8-4-7-5-2 · Rapports Simple Gagnant (pour 1 €) : n°8 : 20,20 €",
+   "verifie_le": "2026-12-14T15:31:52+00:00"
+  },
+  "regle_le": "2026-12-14T15:31:52+00:00"
  },
  {
   "id": "mutualise_pmu_place|14122026|R2C8|8|SP",
