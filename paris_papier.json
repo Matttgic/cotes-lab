@@ -1,5 +1,43 @@
 [
  {
+  "id": "mutualise_pmu_place|14122026|R2C8|8|SP",
+  "strategie": "mutualise_pmu_place",
+  "sous_signal": "chute_pmu",
+  "type_pari": "pmu_turf",
+  "sport": "hippisme",
+  "ligue": "LE MANS (FRA)",
+  "match_nom": "R2C8 LE MANS - ETABLIS. ROMET",
+  "domicile": "LE MANS",
+  "exterieur": "ETABLIS. ROMET",
+  "debut": "2026-12-14T14:57:00+00:00",
+  "bookmaker": "PMU Turf",
+  "marche": "SIMPLE_PLACE",
+  "periode": "COURSE",
+  "ligne": null,
+  "issue": "8",
+  "selection": "#8 JAGUAR D'ESCRIT (Simple Placé · Top 3)",
+  "date_pmu": "14122026",
+  "reunion": 2,
+  "course": 8,
+  "cheval_num": 8,
+  "places_payees": 3,
+  "cote": 1.86,
+  "cote_win_pmu": 5.2,
+  "cote_ref": 7.7,
+  "ratio_chute": 1.48,
+  "grosse_prise": false,
+  "minutes_avant_depart": 2.0,
+  "p_place_harville": 0.452,
+  "proba_juste": 0.57636,
+  "cote_juste": 1.74,
+  "ev": 0.072,
+  "mise": 6.03,
+  "statut": "en_cours",
+  "profit": null,
+  "detecte_le": "2026-12-14T14:54:42+00:00",
+  "note": "Chute Simple Placé R2 WIN 7.7->5.2 (x1.48) | Placé est ~1.86 | T-2m | Harville PMU=45.2%"
+ },
+ {
   "id": "mutualise_pmu_place|14122026|R1C8|3|SP",
   "strategie": "mutualise_pmu_place",
   "sous_signal": "chute_pmu",
@@ -106,10 +144,21 @@
   "cote_juste": 4.45,
   "ev": 0.1468,
   "mise": 2.22,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -2.22,
   "detecte_le": "2026-12-14T14:31:31+00:00",
-  "note": "Chute R5 9.5->5.1 (x1.86) | GrossePrise=False | T-2m | Harville Placé=43.4%"
+  "note": "Chute R5 9.5->5.1 (x1.86) | GrossePrise=False | T-2m | Harville Placé=43.4%",
+  "cote_cloture": 7.1,
+  "resultat": {
+   "source": "PMU (rapports définitifs)",
+   "url": "https://www.pmu.fr/turf/14122026/R5/C8/",
+   "api": "https://online.turfinfo.api.pmu.fr/rest/client/61/programme/14122026/R5/C8/rapports-definitifs?specialisation=INTERNET",
+   "evenement": "R5C8 NANTES (FRA)",
+   "score": "n°12 KALEO DE BANVILLE 2e",
+   "detail": "Arrivée officielle : 13-12-9-11-2 · Rapports Simple Gagnant (pour 1 €) : n°13 : 15,60 €",
+   "verifie_le": "2026-12-14T14:54:43+00:00"
+  },
+  "regle_le": "2026-12-14T14:54:43+00:00"
  },
  {
   "id": "mutualise_pmu_turf|14122026|R5C8|14|SG",
@@ -142,10 +191,21 @@
   "cote_juste": 3.87,
   "ev": 0.1376,
   "mise": 3.58,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -3.58,
   "detecte_le": "2026-12-14T14:31:31+00:00",
-  "note": "Chute R5 6.6->4.4 (x1.50) | GrossePrise=False | T-2m | Harville Placé=48.0%"
+  "note": "Chute R5 6.6->4.4 (x1.50) | GrossePrise=False | T-2m | Harville Placé=48.0%",
+  "cote_cloture": 5.5,
+  "resultat": {
+   "source": "PMU (rapports définitifs)",
+   "url": "https://www.pmu.fr/turf/14122026/R5/C8/",
+   "api": "https://online.turfinfo.api.pmu.fr/rest/client/61/programme/14122026/R5/C8/rapports-definitifs?specialisation=INTERNET",
+   "evenement": "R5C8 NANTES (FRA)",
+   "detail": "Arrivée officielle : 13-12-9-11-2 · Rapports Simple Gagnant (pour 1 €) : n°13 : 15,60 €",
+   "score": "n°14 KINGMAN DELO non classé",
+   "verifie_le": "2026-12-14T14:54:43+00:00"
+  },
+  "regle_le": "2026-12-14T14:54:43+00:00"
  },
  {
   "id": "mutualise_pmu_place|14122026|R5C8|14|SP",
@@ -180,10 +240,20 @@
   "cote_juste": 1.62,
   "ev": 0.0811,
   "mise": 7.79,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -7.79,
   "detecte_le": "2026-12-14T14:31:31+00:00",
-  "note": "Chute Simple Placé R5 WIN 6.6->4.4 (x1.50) | Placé est ~1.75 | T-2m | Harville PMU=48.0%"
+  "note": "Chute Simple Placé R5 WIN 6.6->4.4 (x1.50) | Placé est ~1.75 | T-2m | Harville PMU=48.0%",
+  "resultat": {
+   "source": "PMU (rapports définitifs)",
+   "url": "https://www.pmu.fr/turf/14122026/R5/C8/",
+   "api": "https://online.turfinfo.api.pmu.fr/rest/client/61/programme/14122026/R5/C8/rapports-definitifs?specialisation=INTERNET",
+   "evenement": "R5C8 NANTES (FRA)",
+   "detail": "Arrivée officielle : 13-12-9-11-2 · Rapports Simple Placé (pour 1 €) : n°12 : 2,20 €, n°9 : 4,60 €, n°13 : 5,60 €",
+   "score": "n°14 KINGMAN DELO non classé",
+   "verifie_le": "2026-12-14T14:54:43+00:00"
+  },
+  "regle_le": "2026-12-14T14:54:43+00:00"
  },
  {
   "id": "props_us_v2|basket|washington|p||Rebounds|7.5|MOINS",
@@ -245,10 +315,21 @@
   "cote_juste": 1.95,
   "ev": 0.0999,
   "mise": 6.31,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "gagne",
+  "profit": 7.57,
   "detecte_le": "2026-12-14T14:22:12+00:00",
-  "note": "Chute Simple Placé R5 WIN 9.5->5.7 (x1.67) | Placé est ~2.14 | T-11m | Harville PMU=39.2%"
+  "note": "Chute Simple Placé R5 WIN 9.5->5.7 (x1.67) | Placé est ~2.14 | T-11m | Harville PMU=39.2%",
+  "cote_cloture": 2.2,
+  "resultat": {
+   "source": "PMU (rapports définitifs)",
+   "url": "https://www.pmu.fr/turf/14122026/R5/C8/",
+   "api": "https://online.turfinfo.api.pmu.fr/rest/client/61/programme/14122026/R5/C8/rapports-definitifs?specialisation=INTERNET",
+   "evenement": "R5C8 NANTES (FRA)",
+   "score": "n°12 KALEO DE BANVILLE 2e",
+   "detail": "Arrivée officielle : 13-12-9-11-2 · Rapports Simple Placé (pour 1 €) : n°12 : 2,20 €, n°9 : 4,60 €, n°13 : 5,60 €",
+   "verifie_le": "2026-12-14T14:54:43+00:00"
+  },
+  "regle_le": "2026-12-14T14:54:43+00:00"
  },
  {
   "id": "props_us|basket|wolf|d||Rebounds|8.5|MOINS",
