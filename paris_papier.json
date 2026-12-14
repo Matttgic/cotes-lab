@@ -155,10 +155,24 @@
   "cote_juste": 1.632,
   "ev": 0.1765,
   "mise": 19.18,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "gagne",
+  "profit": 17.65,
   "detecte_le": "2026-12-14T18:47:42+00:00",
-  "note": "V2 (EV>=14%, 1/match) | Pause=1ère mi-temps | Score=0-0 | vs Pinnacle Live"
+  "note": "V2 (EV>=14%, 1/match) | Pause=1ère mi-temps | Score=0-0 | vs Pinnacle Live",
+  "resultat": {
+   "source": "LiveScore",
+   "url": "https://www.livescore.com/en/football/poland/ekstraklasa/piast-gliwice-vs-zaglebie-lubin/1795418/",
+   "api": "https://prod-public-api.livescore.com/v1/api/app/date/soccer/20261214/0?locale=en",
+   "competition": "Poland · Ekstraklasa",
+   "evenement": "Piast Gliwice – Zaglebie Lubin",
+   "debut_source": "2026-12-14T18:00:00+00:00",
+   "statut_source": "FT",
+   "inverse": false,
+   "score": "3-1",
+   "detail": "Mi-temps 0-0",
+   "verifie_le": "2026-12-14T19:57:22+00:00"
+  },
+  "regle_le": "2026-12-14T19:57:22+00:00"
  },
  {
   "id": "live_pauses_v2|pinnacle|1641644556|1ère mi-temps|RESULTAT_1N2|None|NUL",
