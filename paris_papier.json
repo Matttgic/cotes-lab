@@ -6536,10 +6536,25 @@
   "cote_juste": 1.357,
   "ev": 0.1421,
   "mise": 17.16,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -17.16,
   "detecte_le": "2026-12-13T17:46:58+00:00",
-  "note": "Interpolé NegBin (fanduel@11.5,draftkings@11.5)"
+  "note": "Interpolé NegBin (fanduel@11.5,draftkings@11.5)",
+  "resultat": {
+   "source": "ESPN",
+   "url": "https://www.espn.com/nba/game/_/gameId/401910100/pistons-pacers",
+   "api": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261213",
+   "competition": null,
+   "evenement": "Indiana Pacers – Detroit Pistons",
+   "debut_source": "2026-12-13T22:00Z",
+   "statut_source": "STATUS_FINAL",
+   "inverse": false,
+   "score": "122-108",
+   "detail": "Ivica Zubac (Indiana Pacers) : 16 rebonds en 36 min",
+   "stat_joueur": 16.0,
+   "verifie_le": "2026-12-14T00:31:57+00:00"
+  },
+  "regle_le": "2026-12-14T00:31:57+00:00"
  },
  {
   "id": "mutualise_fdj|wina|7004304|221NN12",
