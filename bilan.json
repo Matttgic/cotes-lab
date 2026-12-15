@@ -1,19 +1,19 @@
 {
  "global": {
   "nb_paris": 2060,
-  "nb_regles": 1990,
-  "nb_en_cours": 70,
-  "mises_totales": 8451.68,
-  "gain_net": -381.05,
-  "roi": -0.0451
+  "nb_regles": 1991,
+  "nb_en_cours": 69,
+  "mises_totales": 8471.93,
+  "gain_net": -401.3,
+  "roi": -0.0474
  },
  "global_actives": {
   "nb_paris": 224,
-  "nb_regles": 209,
-  "nb_en_cours": 15,
-  "mises_totales": 2663.64,
-  "gain_net": 480.98,
-  "roi": 0.1806
+  "nb_regles": 210,
+  "nb_en_cours": 14,
+  "mises_totales": 2683.89,
+  "gain_net": 460.73,
+  "roi": 0.1717
  },
  "global_archives": {
   "nb_paris": 1836,
@@ -33,11 +33,11 @@
  },
  "global_v2": {
   "nb_paris": 57,
-  "nb_regles": 49,
-  "nb_en_cours": 8,
-  "mises_totales": 509.09,
-  "gain_net": 158.4,
-  "roi": 0.3111
+  "nb_regles": 50,
+  "nb_en_cours": 7,
+  "mises_totales": 529.34,
+  "gain_net": 138.15,
+  "roi": 0.261
  },
  "comparatif_v1_v2": [
   {
@@ -120,15 +120,15 @@
    "v1_active": false,
    "v2_active": true,
    "v1_decides": 149,
-   "v2_decides": 2,
+   "v2_decides": 3,
    "v1_gain": -42.18,
-   "v2_gain": 12.45,
+   "v2_gain": -7.8,
    "v1_roi": -0.0217,
-   "v2_roi": 0.5107,
+   "v2_roi": -0.1748,
    "v1_roi_fixe": -0.0812,
-   "v2_roi_fixe": -0.04,
+   "v2_roi_fixe": -0.36,
    "v1_z": -0.22,
-   "v2_z": 0.57
+   "v2_z": -0.29
   }
  ],
  "strategies": [
@@ -10409,21 +10409,21 @@
    "remplacee_par": null,
    "motif_arret": null,
    "nb_paris": 3,
-   "nb_regles": 2,
-   "nb_decides": 2,
-   "nb_en_cours": 1,
-   "mises_totales": 24.38,
-   "gain_net": 12.45,
-   "bankroll_actuelle": 1012.45,
-   "roi": 0.5107,
-   "roi_fixe": -0.04,
-   "z_score_fixe": -0.03,
+   "nb_regles": 3,
+   "nb_decides": 3,
+   "nb_en_cours": 0,
+   "mises_totales": 44.63,
+   "gain_net": -7.8,
+   "bankroll_actuelle": 992.2,
+   "roi": -0.1748,
+   "roi_fixe": -0.36,
+   "z_score_fixe": -0.42,
    "ev_moyenne": 0.2265,
    "gagnes_reels": 1,
-   "gagnes_attendus": 0.82,
-   "brier_score": 0.0965,
-   "z_score": 0.57,
-   "p_value": 0.5684,
+   "gagnes_attendus": 1.57,
+   "brier_score": 0.2519,
+   "z_score": -0.29,
+   "p_value": 0.7747,
    "clv_moyenne": null,
    "nb_clv": 0,
    "glissement_pmu": null,
@@ -10444,6 +10444,11 @@
      "t": "2026-12-14T19:57",
      "bankroll": 1012.45,
      "profit_cumule": 12.45
+    },
+    {
+     "t": "2026-12-15T04:45",
+     "bankroll": 992.2,
+     "profit_cumule": -7.8
     }
    ]
   },

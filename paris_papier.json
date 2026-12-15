@@ -20,8 +20,8 @@
   "cote_juste": 1.333,
   "ev": 0.2377,
   "mise": 20.25,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -20.25,
   "detecte_le": "2026-12-15T03:45:09+00:00",
   "note": "V2 (EV>=10%, 1/match) | Pause=timeout | Score=1-2 | vs Pinnacle Live",
   "comparaison_books": [
@@ -35,7 +35,21 @@
     "cote": 1.53,
     "ev": 0.1476
    }
-  ]
+  ],
+  "resultat": {
+   "source": "ESPN",
+   "url": "https://www.espn.com/nhl/game/_/gameId/401892929/mammoth-avalanche",
+   "api": "https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/scoreboard?dates=20261214",
+   "competition": null,
+   "evenement": "Colorado Avalanche – Utah Mammoth",
+   "debut_source": "2026-12-15T02:00Z",
+   "statut_source": "STATUS_FINAL",
+   "inverse": false,
+   "score": "2-3",
+   "detail": "Temps réglementaire 2-2",
+   "verifie_le": "2026-12-15T04:45:30+00:00"
+  },
+  "regle_le": "2026-12-15T04:45:30+00:00"
  },
  {
   "id": "props_us|basket|reaves|a||Assists|6.5|MOINS",
