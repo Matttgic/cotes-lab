@@ -31,12 +31,23 @@
   "cote_juste": 5.74,
   "ev": 0.1937,
   "mise": 2.61,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -2.61,
   "detecte_le": "2026-12-15T12:11:21+00:00",
   "betfair_cote": 5.74,
   "note": "V2 Betfair 5.74 (liq 5 100 €) vs PMU 8.50 (attendue 6.85 après -22% slippage) | T--0m",
-  "betfair_matched": 5101.0
+  "betfair_matched": 5101.0,
+  "cote_cloture": 9.4,
+  "resultat": {
+   "source": "PMU (rapports définitifs)",
+   "url": "https://www.pmu.fr/turf/15122026/R1/C2/",
+   "api": "https://online.turfinfo.api.pmu.fr/rest/client/61/programme/15122026/R1/C2/rapports-definitifs?specialisation=INTERNET",
+   "evenement": "R1C2 PAU (FRA)",
+   "score": "n°2 LISETTE D'ESTRUVAL 5e",
+   "detail": "Arrivée officielle : 5-3-1-4-2 · Rapports Simple Gagnant (pour 1 €) : n°5 : 3,40 €",
+   "verifie_le": "2026-12-15T12:30:02+00:00"
+  },
+  "regle_le": "2026-12-15T12:30:02+00:00"
  },
  {
   "id": "mutualise_pmu_turf_v2|15122026|R1C1|2|SG",
