@@ -31,12 +31,23 @@
   "cote_juste": 4.33,
   "ev": 0.5838,
   "mise": 7.93,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -7.93,
   "detecte_le": "2026-12-15T11:24:57+00:00",
   "betfair_cote": 4.33,
   "note": "V2 Betfair 4.33 (liq 1 743 €) vs PMU 8.50 (attendue 6.85 après -22% slippage) | T-9m",
-  "betfair_matched": 1743.0
+  "betfair_matched": 1743.0,
+  "cote_cloture": 5.7,
+  "resultat": {
+   "source": "PMU (rapports définitifs)",
+   "url": "https://www.pmu.fr/turf/15122026/R1/C1/",
+   "api": "https://online.turfinfo.api.pmu.fr/rest/client/61/programme/15122026/R1/C1/rapports-definitifs?specialisation=INTERNET",
+   "evenement": "R1C1 PAU (FRA)",
+   "score": "n°2 EDGE OF PARADISE 7e",
+   "detail": "Arrivée officielle : 8-1-6-9-4 · Rapports Simple Gagnant (pour 1 €) : n°8 : 21,90 €",
+   "verifie_le": "2026-12-15T11:52:40+00:00"
+  },
+  "regle_le": "2026-12-15T11:52:40+00:00"
  },
  {
   "id": "derives_modeles|pinnacle|1641897761|DC_BTTS|MATCH|None|DC_1X_YES",
