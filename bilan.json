@@ -1,19 +1,19 @@
 {
  "global": {
   "nb_paris": 2059,
-  "nb_regles": 1941,
-  "nb_en_cours": 118,
-  "mises_totales": 7781.86,
-  "gain_net": -633.42,
-  "roi": -0.0814
+  "nb_regles": 1944,
+  "nb_en_cours": 115,
+  "mises_totales": 7828.83,
+  "gain_net": -607.33,
+  "roi": -0.0776
  },
  "global_actives": {
   "nb_paris": 223,
-  "nb_regles": 160,
-  "nb_en_cours": 63,
-  "mises_totales": 1993.82,
-  "gain_net": 228.61,
-  "roi": 0.1147
+  "nb_regles": 163,
+  "nb_en_cours": 60,
+  "mises_totales": 2040.79,
+  "gain_net": 254.7,
+  "roi": 0.1248
  },
  "global_archives": {
   "nb_paris": 1836,
@@ -25,19 +25,19 @@
  },
  "global_v1": {
   "nb_paris": 2003,
-  "nb_regles": 1925,
-  "nb_en_cours": 78,
-  "mises_totales": 7688.41,
-  "gain_net": -656.19,
-  "roi": -0.0853
+  "nb_regles": 1926,
+  "nb_en_cours": 77,
+  "mises_totales": 7705.38,
+  "gain_net": -647.2,
+  "roi": -0.084
  },
  "global_v2": {
   "nb_paris": 56,
-  "nb_regles": 16,
-  "nb_en_cours": 40,
-  "mises_totales": 93.45,
-  "gain_net": 22.77,
-  "roi": 0.2437
+  "nb_regles": 18,
+  "nb_en_cours": 38,
+  "mises_totales": 123.45,
+  "gain_net": 39.87,
+  "roi": 0.323
  },
  "comparatif_v1_v2": [
   {
@@ -101,16 +101,16 @@
    "nom_v2": "Props Joueurs V2 (NegBin recalibré)",
    "v1_active": true,
    "v2_active": true,
-   "v1_decides": 95,
-   "v2_decides": 7,
-   "v1_gain": 155.37,
-   "v2_gain": 21.05,
-   "v1_roi": 0.1082,
-   "v2_roi": 0.3608,
-   "v1_roi_fixe": 0.1042,
-   "v2_roi_fixe": 0.3329,
-   "v1_z": 1.41,
-   "v2_z": 1.28
+   "v1_decides": 96,
+   "v2_decides": 9,
+   "v1_gain": 164.36,
+   "v2_gain": 38.15,
+   "v1_roi": 0.1131,
+   "v2_roi": 0.4319,
+   "v1_roi_fixe": 0.1086,
+   "v2_roi_fixe": 0.3856,
+   "v1_z": 1.48,
+   "v2_z": 1.66
   },
   {
    "base_id": "live_pauses",
@@ -8714,21 +8714,21 @@
    "remplacee_par": null,
    "motif_arret": null,
    "nb_paris": 113,
-   "nb_regles": 95,
-   "nb_decides": 95,
-   "nb_en_cours": 18,
-   "mises_totales": 1435.65,
-   "gain_net": 155.37,
-   "bankroll_actuelle": 1155.37,
-   "roi": 0.1082,
-   "roi_fixe": 0.1042,
-   "z_score_fixe": 1.35,
+   "nb_regles": 96,
+   "nb_decides": 96,
+   "nb_en_cours": 17,
+   "mises_totales": 1452.62,
+   "gain_net": 164.36,
+   "bankroll_actuelle": 1164.36,
+   "roi": 0.1131,
+   "roi_fixe": 0.1086,
+   "z_score_fixe": 1.42,
    "ev_moyenne": 0.1586,
-   "gagnes_reels": 68,
-   "gagnes_attendus": 71.39,
-   "brier_score": 0.2039,
-   "z_score": 1.41,
-   "p_value": 0.1594,
+   "gagnes_reels": 69,
+   "gagnes_attendus": 72.16,
+   "brier_score": 0.2023,
+   "z_score": 1.48,
+   "p_value": 0.1391,
    "clv_moyenne": 0.0481,
    "nb_clv": 1,
    "glissement_pmu": null,
@@ -9214,6 +9214,11 @@
      "t": "2026-12-15T02:30",
      "bankroll": 1155.37,
      "profit_cumule": 155.37
+    },
+    {
+     "t": "2026-12-15T02:40",
+     "bankroll": 1164.36,
+     "profit_cumule": 164.36
     }
    ]
   },
@@ -9229,21 +9234,21 @@
    "remplacee_par": null,
    "motif_arret": null,
    "nb_paris": 43,
-   "nb_regles": 7,
-   "nb_decides": 7,
-   "nb_en_cours": 36,
-   "mises_totales": 58.34,
-   "gain_net": 21.05,
-   "bankroll_actuelle": 1021.05,
-   "roi": 0.3608,
-   "roi_fixe": 0.3329,
-   "z_score_fixe": 1.18,
+   "nb_regles": 9,
+   "nb_decides": 9,
+   "nb_en_cours": 34,
+   "mises_totales": 88.34,
+   "gain_net": 38.15,
+   "bankroll_actuelle": 1038.15,
+   "roi": 0.4319,
+   "roi_fixe": 0.3856,
+   "z_score_fixe": 1.55,
    "ev_moyenne": 0.1383,
-   "gagnes_reels": 6,
-   "gagnes_attendus": 4.84,
-   "brier_score": 0.1509,
-   "z_score": 1.28,
-   "p_value": 0.1992,
+   "gagnes_reels": 8,
+   "gagnes_attendus": 6.37,
+   "brier_score": 0.13,
+   "z_score": 1.66,
+   "p_value": 0.096,
    "clv_moyenne": 0.0481,
    "nb_clv": 1,
    "glissement_pmu": null,
@@ -9289,6 +9294,16 @@
      "t": "2026-12-15T02:35",
      "bankroll": 1021.05,
      "profit_cumule": 21.05
+    },
+    {
+     "t": "2026-12-15T02:40",
+     "bankroll": 1029.0,
+     "profit_cumule": 29.0
+    },
+    {
+     "t": "2026-12-15T02:40",
+     "bankroll": 1038.15,
+     "profit_cumule": 38.15
     }
    ]
   },
