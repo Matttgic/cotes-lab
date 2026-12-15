@@ -8666,153 +8666,26 @@
   "pactole_eur": 0.0,
   "ratio_pq": 3.21,
   "heures_restantes": 29.9,
-  "events_detail": [
-   {
-    "num": 1,
-    "domicile": "Man. City",
-    "exterieur": "Bradford",
-    "debut": "2026-12-15T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.9071,
-     "2": 0.0329,
-     "N": 0.06
-    },
-    "q_pub": {
-     "1": 0.81,
-     "N": 0.1,
-     "2": 0.09
-    },
-    "choix": "1",
-    "ratio_choix": 1.12
-   },
-   {
-    "num": 2,
-    "domicile": "Bologne",
-    "exterieur": "Palerme",
-    "debut": "2026-12-15T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.6261,
-     "2": 0.1547,
-     "N": 0.2191
-    },
-    "q_pub": {
-     "1": 0.62,
-     "N": 0.2,
-     "2": 0.18
-    },
-    "choix": "N",
-    "ratio_choix": 1.1
-   },
-   {
-    "num": 3,
-    "domicile": "Antequera CF",
-    "exterieur": "Villarreal",
-    "debut": "2026-12-15T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.1369,
-     "2": 0.6809,
-     "N": 0.1822
-    },
-    "q_pub": {
-     "1": 0.25,
-     "N": 0.14,
-     "2": 0.61
-    },
-    "choix": "N",
-    "ratio_choix": 1.3
-   },
-   {
-    "num": 4,
-    "domicile": "Carthagène",
-    "exterieur": "FC Séville",
-    "debut": "2026-12-15T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.1453,
-     "2": 0.673,
-     "N": 0.1817
-    },
-    "q_pub": {
-     "1": 0.2,
-     "N": 0.19,
-     "2": 0.61
-    },
-    "choix": "2",
-    "ratio_choix": 1.1
-   },
-   {
-    "num": 5,
-    "domicile": "CE Europa",
-    "exterieur": "Malaga",
-    "debut": "2026-12-15T18:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.2873,
-     "2": 0.4392,
-     "N": 0.2735
-    },
-    "q_pub": {
-     "1": 0.24,
-     "N": 0.28,
-     "2": 0.48
-    },
-    "choix": "1",
-    "ratio_choix": 1.2
-   },
-   {
-    "num": 6,
-    "domicile": "Zamora CF",
-    "exterieur": "Betis Séville",
-    "debut": "2026-12-15T18:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.1253,
-     "2": 0.6923,
-     "N": 0.1824
-    },
-    "q_pub": {
-     "1": 0.14,
-     "N": 0.12,
-     "2": 0.74
-    },
-    "choix": "N",
-    "ratio_choix": 1.52
-   },
-   {
-    "num": 7,
-    "domicile": "Saragosse",
-    "exterieur": "FC Barcelone",
-    "debut": "2026-12-15T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": false,
-    "p_pin": null,
-    "q_pub": {
-     "1": 0.11,
-     "N": 0.09,
-     "2": 0.8
-    },
-    "choix": "2",
-    "ratio_choix": 1.0
-   }
-  ],
   "cote": 1098.03,
   "proba_juste": 0.00102209,
   "cote_juste": 978.39,
   "ev": 0.1223,
   "mise": 1.0,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -1.0,
   "detecte_le": "2026-12-14T11:58:09+00:00",
-  "note": "P/Q=3.21x | Couverture Pin=6/7 | Pactole=0€ | H-29.9h"
+  "note": "P/Q=3.21x | Couverture Pin=6/7 | Pactole=0€ | H-29.9h",
+  "bonnes_reponses": 5,
+  "resultat": {
+   "source": "FDJ (résultats officiels)",
+   "url": "https://www.pointdevente.parionssport.fdj.fr/grilles/resultats",
+   "api": "https://www.pointdevente.parionssport.fdj.fr/grilles/resultats",
+   "evenement": "Loto Foot 7 n°156",
+   "score": "5/7 bons pronostics",
+   "detail": "Résultats : 1-N-N-N-1-2-2 · Rangs payés : 7 bons : 167,00 €, 6 bons : 14,90 € · Man. City–Bradford 1 ✓ · Bologne–Palerme N ✓ · Antequera CF–Villarreal N ✓ · Carthagène–FC Séville N ✗ · CE Europa–Malaga 1 ✓ · Zamora CF–Betis Séville 2 ✗ · Saragosse–FC Barcelone 2 ✓",
+   "verifie_le": "2026-12-15T23:03:21+00:00"
+  },
+  "regle_le": "2026-12-15T23:03:21+00:00"
  },
  {
   "id": "mutualise_fdj|Loto Foot 7|156|1NN21N1",
@@ -8847,153 +8720,26 @@
   "pactole_eur": 0.0,
   "ratio_pq": 3.21,
   "heures_restantes": 29.9,
-  "events_detail": [
-   {
-    "num": 1,
-    "domicile": "Man. City",
-    "exterieur": "Bradford",
-    "debut": "2026-12-15T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.9071,
-     "2": 0.0329,
-     "N": 0.06
-    },
-    "q_pub": {
-     "1": 0.81,
-     "N": 0.1,
-     "2": 0.09
-    },
-    "choix": "1",
-    "ratio_choix": 1.12
-   },
-   {
-    "num": 2,
-    "domicile": "Bologne",
-    "exterieur": "Palerme",
-    "debut": "2026-12-15T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.6261,
-     "2": 0.1547,
-     "N": 0.2191
-    },
-    "q_pub": {
-     "1": 0.62,
-     "N": 0.2,
-     "2": 0.18
-    },
-    "choix": "N",
-    "ratio_choix": 1.1
-   },
-   {
-    "num": 3,
-    "domicile": "Antequera CF",
-    "exterieur": "Villarreal",
-    "debut": "2026-12-15T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.1369,
-     "2": 0.6809,
-     "N": 0.1822
-    },
-    "q_pub": {
-     "1": 0.25,
-     "N": 0.14,
-     "2": 0.61
-    },
-    "choix": "N",
-    "ratio_choix": 1.3
-   },
-   {
-    "num": 4,
-    "domicile": "Carthagène",
-    "exterieur": "FC Séville",
-    "debut": "2026-12-15T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.1453,
-     "2": 0.673,
-     "N": 0.1817
-    },
-    "q_pub": {
-     "1": 0.2,
-     "N": 0.19,
-     "2": 0.61
-    },
-    "choix": "2",
-    "ratio_choix": 1.1
-   },
-   {
-    "num": 5,
-    "domicile": "CE Europa",
-    "exterieur": "Malaga",
-    "debut": "2026-12-15T18:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.2873,
-     "2": 0.4392,
-     "N": 0.2735
-    },
-    "q_pub": {
-     "1": 0.24,
-     "N": 0.28,
-     "2": 0.48
-    },
-    "choix": "1",
-    "ratio_choix": 1.2
-   },
-   {
-    "num": 6,
-    "domicile": "Zamora CF",
-    "exterieur": "Betis Séville",
-    "debut": "2026-12-15T18:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.1253,
-     "2": 0.6923,
-     "N": 0.1824
-    },
-    "q_pub": {
-     "1": 0.14,
-     "N": 0.12,
-     "2": 0.74
-    },
-    "choix": "N",
-    "ratio_choix": 1.52
-   },
-   {
-    "num": 7,
-    "domicile": "Saragosse",
-    "exterieur": "FC Barcelone",
-    "debut": "2026-12-15T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": false,
-    "p_pin": null,
-    "q_pub": {
-     "1": 0.11,
-     "N": 0.09,
-     "2": 0.8
-    },
-    "choix": "1",
-    "ratio_choix": 1.0
-   }
-  ],
   "cote": 7746.01,
   "proba_juste": 0.00014054,
   "cote_juste": 7115.56,
   "ev": 0.0886,
   "mise": 1.0,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -1.0,
   "detecte_le": "2026-12-14T11:58:09+00:00",
-  "note": "P/Q=3.21x | Couverture Pin=6/7 | Pactole=0€ | H-29.9h"
+  "note": "P/Q=3.21x | Couverture Pin=6/7 | Pactole=0€ | H-29.9h",
+  "bonnes_reponses": 4,
+  "resultat": {
+   "source": "FDJ (résultats officiels)",
+   "url": "https://www.pointdevente.parionssport.fdj.fr/grilles/resultats",
+   "api": "https://www.pointdevente.parionssport.fdj.fr/grilles/resultats",
+   "evenement": "Loto Foot 7 n°156",
+   "score": "4/7 bons pronostics",
+   "detail": "Résultats : 1-N-N-N-1-2-2 · Rangs payés : 7 bons : 167,00 €, 6 bons : 14,90 € · Man. City–Bradford 1 ✓ · Bologne–Palerme N ✓ · Antequera CF–Villarreal N ✓ · Carthagène–FC Séville N ✗ · CE Europa–Malaga 1 ✓ · Zamora CF–Betis Séville 2 ✗ · Saragosse–FC Barcelone 2 ✗",
+   "verifie_le": "2026-12-15T23:03:21+00:00"
+  },
+  "regle_le": "2026-12-15T23:03:21+00:00"
  },
  {
   "id": "mutualise_pmu_turf|14122026|R1C4|10|SG",
@@ -10778,153 +10524,26 @@
   "pactole_eur": 0.0,
   "ratio_pq": 3.32,
   "heures_restantes": 34.4,
-  "events_detail": [
-   {
-    "num": 1,
-    "domicile": "Man. City",
-    "exterieur": "Bradford",
-    "debut": "2026-12-15T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.9071,
-     "2": 0.0329,
-     "N": 0.06
-    },
-    "q_pub": {
-     "1": 0.79,
-     "N": 0.1,
-     "2": 0.11
-    },
-    "choix": "1",
-    "ratio_choix": 1.15
-   },
-   {
-    "num": 2,
-    "domicile": "Bologne",
-    "exterieur": "Palerme",
-    "debut": "2026-12-15T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.6261,
-     "2": 0.1547,
-     "N": 0.2191
-    },
-    "q_pub": {
-     "1": 0.57,
-     "N": 0.23,
-     "2": 0.2
-    },
-    "choix": "1",
-    "ratio_choix": 1.1
-   },
-   {
-    "num": 3,
-    "domicile": "Antequera CF",
-    "exterieur": "Villarreal",
-    "debut": "2026-12-15T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.1366,
-     "2": 0.6823,
-     "N": 0.1811
-    },
-    "q_pub": {
-     "1": 0.43,
-     "N": 0.1,
-     "2": 0.47
-    },
-    "choix": "N",
-    "ratio_choix": 1.81
-   },
-   {
-    "num": 4,
-    "domicile": "Carthagène",
-    "exterieur": "FC Séville",
-    "debut": "2026-12-15T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.1452,
-     "2": 0.6735,
-     "N": 0.1813
-    },
-    "q_pub": {
-     "1": 0.19,
-     "N": 0.25,
-     "2": 0.56
-    },
-    "choix": "2",
-    "ratio_choix": 1.2
-   },
-   {
-    "num": 5,
-    "domicile": "CE Europa",
-    "exterieur": "Malaga",
-    "debut": "2026-12-15T18:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.272,
-     "2": 0.4696,
-     "N": 0.2583
-    },
-    "q_pub": {
-     "1": 0.24,
-     "N": 0.23,
-     "2": 0.53
-    },
-    "choix": "1",
-    "ratio_choix": 1.13
-   },
-   {
-    "num": 6,
-    "domicile": "Zamora CF",
-    "exterieur": "Betis Séville",
-    "debut": "2026-12-15T18:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.1252,
-     "2": 0.693,
-     "N": 0.1818
-    },
-    "q_pub": {
-     "1": 0.13,
-     "N": 0.22,
-     "2": 0.65
-    },
-    "choix": "2",
-    "ratio_choix": 1.07
-   },
-   {
-    "num": 7,
-    "domicile": "Saragosse",
-    "exterieur": "FC Barcelone",
-    "debut": "2026-12-15T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": false,
-    "p_pin": null,
-    "q_pub": {
-     "1": 0.18,
-     "N": 0.1,
-     "2": 0.72
-    },
-    "choix": "N",
-    "ratio_choix": 1.0
-   }
-  ],
   "cote": 889.72,
   "proba_juste": 0.00130629,
   "cote_juste": 765.52,
   "ev": 0.1622,
   "mise": 1.0,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -1.0,
   "detecte_le": "2026-12-14T07:33:07+00:00",
-  "note": "P/Q=3.32x | Couverture Pin=6/7 | Pactole=0€ | H-34.4h"
+  "note": "P/Q=3.32x | Couverture Pin=6/7 | Pactole=0€ | H-34.4h",
+  "bonnes_reponses": 4,
+  "resultat": {
+   "source": "FDJ (résultats officiels)",
+   "url": "https://www.pointdevente.parionssport.fdj.fr/grilles/resultats",
+   "api": "https://www.pointdevente.parionssport.fdj.fr/grilles/resultats",
+   "evenement": "Loto Foot 7 n°156",
+   "score": "4/7 bons pronostics",
+   "detail": "Résultats : 1-N-N-N-1-2-2 · Rangs payés : 7 bons : 167,00 €, 6 bons : 14,90 € · Man. City–Bradford 1 ✓ · Bologne–Palerme N ✗ · Antequera CF–Villarreal N ✓ · Carthagène–FC Séville N ✗ · CE Europa–Malaga 1 ✓ · Zamora CF–Betis Séville 2 ✓ · Saragosse–FC Barcelone 2 ✗",
+   "verifie_le": "2026-12-15T23:03:21+00:00"
+  },
+  "regle_le": "2026-12-15T23:03:21+00:00"
  },
  {
   "id": "mutualise_fdj|Loto Foot 7|156|11N2121",
@@ -10959,153 +10578,26 @@
   "pactole_eur": 0.0,
   "ratio_pq": 3.32,
   "heures_restantes": 34.4,
-  "events_detail": [
-   {
-    "num": 1,
-    "domicile": "Man. City",
-    "exterieur": "Bradford",
-    "debut": "2026-12-15T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.9071,
-     "2": 0.0329,
-     "N": 0.06
-    },
-    "q_pub": {
-     "1": 0.79,
-     "N": 0.1,
-     "2": 0.11
-    },
-    "choix": "1",
-    "ratio_choix": 1.15
-   },
-   {
-    "num": 2,
-    "domicile": "Bologne",
-    "exterieur": "Palerme",
-    "debut": "2026-12-15T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.6261,
-     "2": 0.1547,
-     "N": 0.2191
-    },
-    "q_pub": {
-     "1": 0.57,
-     "N": 0.23,
-     "2": 0.2
-    },
-    "choix": "1",
-    "ratio_choix": 1.1
-   },
-   {
-    "num": 3,
-    "domicile": "Antequera CF",
-    "exterieur": "Villarreal",
-    "debut": "2026-12-15T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.1366,
-     "2": 0.6823,
-     "N": 0.1811
-    },
-    "q_pub": {
-     "1": 0.43,
-     "N": 0.1,
-     "2": 0.47
-    },
-    "choix": "N",
-    "ratio_choix": 1.81
-   },
-   {
-    "num": 4,
-    "domicile": "Carthagène",
-    "exterieur": "FC Séville",
-    "debut": "2026-12-15T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.1452,
-     "2": 0.6735,
-     "N": 0.1813
-    },
-    "q_pub": {
-     "1": 0.19,
-     "N": 0.25,
-     "2": 0.56
-    },
-    "choix": "2",
-    "ratio_choix": 1.2
-   },
-   {
-    "num": 5,
-    "domicile": "CE Europa",
-    "exterieur": "Malaga",
-    "debut": "2026-12-15T18:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.272,
-     "2": 0.4696,
-     "N": 0.2583
-    },
-    "q_pub": {
-     "1": 0.24,
-     "N": 0.23,
-     "2": 0.53
-    },
-    "choix": "1",
-    "ratio_choix": 1.13
-   },
-   {
-    "num": 6,
-    "domicile": "Zamora CF",
-    "exterieur": "Betis Séville",
-    "debut": "2026-12-15T18:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.1252,
-     "2": 0.693,
-     "N": 0.1818
-    },
-    "q_pub": {
-     "1": 0.13,
-     "N": 0.22,
-     "2": 0.65
-    },
-    "choix": "2",
-    "ratio_choix": 1.07
-   },
-   {
-    "num": 7,
-    "domicile": "Saragosse",
-    "exterieur": "FC Barcelone",
-    "debut": "2026-12-15T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": false,
-    "p_pin": null,
-    "q_pub": {
-     "1": 0.18,
-     "N": 0.1,
-     "2": 0.72
-    },
-    "choix": "1",
-    "ratio_choix": 1.0
-   }
-  ],
   "cote": 494.29,
   "proba_juste": 0.00235133,
   "cote_juste": 425.29,
   "ev": 0.1622,
   "mise": 1.0,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -1.0,
   "detecte_le": "2026-12-14T07:33:07+00:00",
-  "note": "P/Q=3.32x | Couverture Pin=6/7 | Pactole=0€ | H-34.4h"
+  "note": "P/Q=3.32x | Couverture Pin=6/7 | Pactole=0€ | H-34.4h",
+  "bonnes_reponses": 4,
+  "resultat": {
+   "source": "FDJ (résultats officiels)",
+   "url": "https://www.pointdevente.parionssport.fdj.fr/grilles/resultats",
+   "api": "https://www.pointdevente.parionssport.fdj.fr/grilles/resultats",
+   "evenement": "Loto Foot 7 n°156",
+   "score": "4/7 bons pronostics",
+   "detail": "Résultats : 1-N-N-N-1-2-2 · Rangs payés : 7 bons : 167,00 €, 6 bons : 14,90 € · Man. City–Bradford 1 ✓ · Bologne–Palerme N ✗ · Antequera CF–Villarreal N ✓ · Carthagène–FC Séville N ✗ · CE Europa–Malaga 1 ✓ · Zamora CF–Betis Séville 2 ✓ · Saragosse–FC Barcelone 2 ✗",
+   "verifie_le": "2026-12-15T23:03:21+00:00"
+  },
+  "regle_le": "2026-12-15T23:03:21+00:00"
  },
  {
   "id": "props_us|basket|washington|p||Rebounds|7.5|MOINS",
@@ -11224,153 +10716,26 @@
   "pactole_eur": 0.0,
   "ratio_pq": 4.28,
   "heures_restantes": 34.4,
-  "events_detail": [
-   {
-    "num": 1,
-    "domicile": "Man. City",
-    "exterieur": "Bradford",
-    "debut": "2026-12-15T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.9071,
-     "2": 0.0329,
-     "N": 0.06
-    },
-    "q_pub": {
-     "1": 0.78,
-     "N": 0.1,
-     "2": 0.12
-    },
-    "choix": "1",
-    "ratio_choix": 1.16
-   },
-   {
-    "num": 2,
-    "domicile": "Bologne",
-    "exterieur": "Palerme",
-    "debut": "2026-12-15T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.6261,
-     "2": 0.1547,
-     "N": 0.2191
-    },
-    "q_pub": {
-     "1": 0.57,
-     "N": 0.25,
-     "2": 0.18
-    },
-    "choix": "1",
-    "ratio_choix": 1.1
-   },
-   {
-    "num": 3,
-    "domicile": "Antequera CF",
-    "exterieur": "Villarreal",
-    "debut": "2026-12-15T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.1366,
-     "2": 0.6823,
-     "N": 0.1811
-    },
-    "q_pub": {
-     "1": 0.47,
-     "N": 0.09,
-     "2": 0.44
-    },
-    "choix": "N",
-    "ratio_choix": 2.01
-   },
-   {
-    "num": 4,
-    "domicile": "Carthagène",
-    "exterieur": "FC Séville",
-    "debut": "2026-12-15T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.1452,
-     "2": 0.6735,
-     "N": 0.1813
-    },
-    "q_pub": {
-     "1": 0.21,
-     "N": 0.25,
-     "2": 0.54
-    },
-    "choix": "2",
-    "ratio_choix": 1.25
-   },
-   {
-    "num": 5,
-    "domicile": "CE Europa",
-    "exterieur": "Malaga",
-    "debut": "2026-12-15T18:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.272,
-     "2": 0.4696,
-     "N": 0.2583
-    },
-    "q_pub": {
-     "1": 0.27,
-     "N": 0.22,
-     "2": 0.51
-    },
-    "choix": "N",
-    "ratio_choix": 1.17
-   },
-   {
-    "num": 6,
-    "domicile": "Zamora CF",
-    "exterieur": "Betis Séville",
-    "debut": "2026-12-15T18:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.1252,
-     "2": 0.693,
-     "N": 0.1818
-    },
-    "q_pub": {
-     "1": 0.14,
-     "N": 0.25,
-     "2": 0.61
-    },
-    "choix": "2",
-    "ratio_choix": 1.14
-   },
-   {
-    "num": 7,
-    "domicile": "Saragosse",
-    "exterieur": "FC Barcelone",
-    "debut": "2026-12-15T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": false,
-    "p_pin": null,
-    "q_pub": {
-     "1": 0.21,
-     "N": 0.12,
-     "2": 0.67
-    },
-    "choix": "2",
-    "ratio_choix": 1.0
-   }
-  ],
   "cote": 180.15,
   "proba_juste": 0.00831178,
   "cote_juste": 120.31,
   "ev": 0.4974,
   "mise": 1.0,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -1.0,
   "detecte_le": "2026-12-14T07:28:26+00:00",
-  "note": "P/Q=4.28x | Couverture Pin=6/7 | Pactole=0€ | H-34.4h"
+  "note": "P/Q=4.28x | Couverture Pin=6/7 | Pactole=0€ | H-34.4h",
+  "bonnes_reponses": 4,
+  "resultat": {
+   "source": "FDJ (résultats officiels)",
+   "url": "https://www.pointdevente.parionssport.fdj.fr/grilles/resultats",
+   "api": "https://www.pointdevente.parionssport.fdj.fr/grilles/resultats",
+   "evenement": "Loto Foot 7 n°156",
+   "score": "4/7 bons pronostics",
+   "detail": "Résultats : 1-N-N-N-1-2-2 · Rangs payés : 7 bons : 167,00 €, 6 bons : 14,90 € · Man. City–Bradford 1 ✓ · Bologne–Palerme N ✗ · Antequera CF–Villarreal N ✓ · Carthagène–FC Séville N ✗ · CE Europa–Malaga 1 ✗ · Zamora CF–Betis Séville 2 ✓ · Saragosse–FC Barcelone 2 ✓",
+   "verifie_le": "2026-12-15T23:03:21+00:00"
+  },
+  "regle_le": "2026-12-15T23:03:21+00:00"
  },
  {
   "id": "mutualise_fdj|Loto Foot 7|156|11N2N21",
@@ -11405,153 +10770,26 @@
   "pactole_eur": 0.0,
   "ratio_pq": 4.28,
   "heures_restantes": 34.4,
-  "events_detail": [
-   {
-    "num": 1,
-    "domicile": "Man. City",
-    "exterieur": "Bradford",
-    "debut": "2026-12-15T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.9071,
-     "2": 0.0329,
-     "N": 0.06
-    },
-    "q_pub": {
-     "1": 0.78,
-     "N": 0.1,
-     "2": 0.12
-    },
-    "choix": "1",
-    "ratio_choix": 1.16
-   },
-   {
-    "num": 2,
-    "domicile": "Bologne",
-    "exterieur": "Palerme",
-    "debut": "2026-12-15T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.6261,
-     "2": 0.1547,
-     "N": 0.2191
-    },
-    "q_pub": {
-     "1": 0.57,
-     "N": 0.25,
-     "2": 0.18
-    },
-    "choix": "1",
-    "ratio_choix": 1.1
-   },
-   {
-    "num": 3,
-    "domicile": "Antequera CF",
-    "exterieur": "Villarreal",
-    "debut": "2026-12-15T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.1366,
-     "2": 0.6823,
-     "N": 0.1811
-    },
-    "q_pub": {
-     "1": 0.47,
-     "N": 0.09,
-     "2": 0.44
-    },
-    "choix": "N",
-    "ratio_choix": 2.01
-   },
-   {
-    "num": 4,
-    "domicile": "Carthagène",
-    "exterieur": "FC Séville",
-    "debut": "2026-12-15T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.1452,
-     "2": 0.6735,
-     "N": 0.1813
-    },
-    "q_pub": {
-     "1": 0.21,
-     "N": 0.25,
-     "2": 0.54
-    },
-    "choix": "2",
-    "ratio_choix": 1.25
-   },
-   {
-    "num": 5,
-    "domicile": "CE Europa",
-    "exterieur": "Malaga",
-    "debut": "2026-12-15T18:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.272,
-     "2": 0.4696,
-     "N": 0.2583
-    },
-    "q_pub": {
-     "1": 0.27,
-     "N": 0.22,
-     "2": 0.51
-    },
-    "choix": "N",
-    "ratio_choix": 1.17
-   },
-   {
-    "num": 6,
-    "domicile": "Zamora CF",
-    "exterieur": "Betis Séville",
-    "debut": "2026-12-15T18:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.1252,
-     "2": 0.693,
-     "N": 0.1818
-    },
-    "q_pub": {
-     "1": 0.14,
-     "N": 0.25,
-     "2": 0.61
-    },
-    "choix": "2",
-    "ratio_choix": 1.14
-   },
-   {
-    "num": 7,
-    "domicile": "Saragosse",
-    "exterieur": "FC Barcelone",
-    "debut": "2026-12-15T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": false,
-    "p_pin": null,
-    "q_pub": {
-     "1": 0.21,
-     "N": 0.12,
-     "2": 0.67
-    },
-    "choix": "1",
-    "ratio_choix": 1.0
-   }
-  ],
   "cote": 574.77,
   "proba_juste": 0.00260518,
   "cote_juste": 383.85,
   "ev": 0.4974,
   "mise": 1.0,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -1.0,
   "detecte_le": "2026-12-14T07:28:26+00:00",
-  "note": "P/Q=4.28x | Couverture Pin=6/7 | Pactole=0€ | H-34.4h"
+  "note": "P/Q=4.28x | Couverture Pin=6/7 | Pactole=0€ | H-34.4h",
+  "bonnes_reponses": 3,
+  "resultat": {
+   "source": "FDJ (résultats officiels)",
+   "url": "https://www.pointdevente.parionssport.fdj.fr/grilles/resultats",
+   "api": "https://www.pointdevente.parionssport.fdj.fr/grilles/resultats",
+   "evenement": "Loto Foot 7 n°156",
+   "score": "3/7 bons pronostics",
+   "detail": "Résultats : 1-N-N-N-1-2-2 · Rangs payés : 7 bons : 167,00 €, 6 bons : 14,90 € · Man. City–Bradford 1 ✓ · Bologne–Palerme N ✗ · Antequera CF–Villarreal N ✓ · Carthagène–FC Séville N ✗ · CE Europa–Malaga 1 ✗ · Zamora CF–Betis Séville 2 ✓ · Saragosse–FC Barcelone 2 ✗",
+   "verifie_le": "2026-12-15T23:03:21+00:00"
+  },
+  "regle_le": "2026-12-15T23:03:21+00:00"
  },
  {
   "id": "mutualise_fdj|Loto Foot 7|156|11N2N2N",
@@ -11586,153 +10824,26 @@
   "pactole_eur": 0.0,
   "ratio_pq": 4.28,
   "heures_restantes": 34.4,
-  "events_detail": [
-   {
-    "num": 1,
-    "domicile": "Man. City",
-    "exterieur": "Bradford",
-    "debut": "2026-12-15T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.9071,
-     "2": 0.0329,
-     "N": 0.06
-    },
-    "q_pub": {
-     "1": 0.78,
-     "N": 0.1,
-     "2": 0.12
-    },
-    "choix": "1",
-    "ratio_choix": 1.16
-   },
-   {
-    "num": 2,
-    "domicile": "Bologne",
-    "exterieur": "Palerme",
-    "debut": "2026-12-15T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.6261,
-     "2": 0.1547,
-     "N": 0.2191
-    },
-    "q_pub": {
-     "1": 0.57,
-     "N": 0.25,
-     "2": 0.18
-    },
-    "choix": "1",
-    "ratio_choix": 1.1
-   },
-   {
-    "num": 3,
-    "domicile": "Antequera CF",
-    "exterieur": "Villarreal",
-    "debut": "2026-12-15T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.1366,
-     "2": 0.6823,
-     "N": 0.1811
-    },
-    "q_pub": {
-     "1": 0.47,
-     "N": 0.09,
-     "2": 0.44
-    },
-    "choix": "N",
-    "ratio_choix": 2.01
-   },
-   {
-    "num": 4,
-    "domicile": "Carthagène",
-    "exterieur": "FC Séville",
-    "debut": "2026-12-15T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.1452,
-     "2": 0.6735,
-     "N": 0.1813
-    },
-    "q_pub": {
-     "1": 0.21,
-     "N": 0.25,
-     "2": 0.54
-    },
-    "choix": "2",
-    "ratio_choix": 1.25
-   },
-   {
-    "num": 5,
-    "domicile": "CE Europa",
-    "exterieur": "Malaga",
-    "debut": "2026-12-15T18:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.272,
-     "2": 0.4696,
-     "N": 0.2583
-    },
-    "q_pub": {
-     "1": 0.27,
-     "N": 0.22,
-     "2": 0.51
-    },
-    "choix": "N",
-    "ratio_choix": 1.17
-   },
-   {
-    "num": 6,
-    "domicile": "Zamora CF",
-    "exterieur": "Betis Séville",
-    "debut": "2026-12-15T18:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.1252,
-     "2": 0.693,
-     "N": 0.1818
-    },
-    "q_pub": {
-     "1": 0.14,
-     "N": 0.25,
-     "2": 0.61
-    },
-    "choix": "2",
-    "ratio_choix": 1.14
-   },
-   {
-    "num": 7,
-    "domicile": "Saragosse",
-    "exterieur": "FC Barcelone",
-    "debut": "2026-12-15T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": false,
-    "p_pin": null,
-    "q_pub": {
-     "1": 0.21,
-     "N": 0.12,
-     "2": 0.67
-    },
-    "choix": "N",
-    "ratio_choix": 1.0
-   }
-  ],
   "cote": 1005.84,
   "proba_juste": 0.00148868,
   "cote_juste": 671.74,
   "ev": 0.4974,
   "mise": 1.0,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -1.0,
   "detecte_le": "2026-12-14T07:28:26+00:00",
-  "note": "P/Q=4.28x | Couverture Pin=6/7 | Pactole=0€ | H-34.4h"
+  "note": "P/Q=4.28x | Couverture Pin=6/7 | Pactole=0€ | H-34.4h",
+  "bonnes_reponses": 3,
+  "resultat": {
+   "source": "FDJ (résultats officiels)",
+   "url": "https://www.pointdevente.parionssport.fdj.fr/grilles/resultats",
+   "api": "https://www.pointdevente.parionssport.fdj.fr/grilles/resultats",
+   "evenement": "Loto Foot 7 n°156",
+   "score": "3/7 bons pronostics",
+   "detail": "Résultats : 1-N-N-N-1-2-2 · Rangs payés : 7 bons : 167,00 €, 6 bons : 14,90 € · Man. City–Bradford 1 ✓ · Bologne–Palerme N ✗ · Antequera CF–Villarreal N ✓ · Carthagène–FC Séville N ✗ · CE Europa–Malaga 1 ✗ · Zamora CF–Betis Séville 2 ✓ · Saragosse–FC Barcelone 2 ✗",
+   "verifie_le": "2026-12-15T23:03:21+00:00"
+  },
+  "regle_le": "2026-12-15T23:03:21+00:00"
  },
  {
   "id": "mutualise_fdj|Loto Foot 7|156|11N2122",
@@ -11767,153 +10878,26 @@
   "pactole_eur": 0.0,
   "ratio_pq": 3.67,
   "heures_restantes": 34.4,
-  "events_detail": [
-   {
-    "num": 1,
-    "domicile": "Man. City",
-    "exterieur": "Bradford",
-    "debut": "2026-12-15T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.9071,
-     "2": 0.0329,
-     "N": 0.06
-    },
-    "q_pub": {
-     "1": 0.78,
-     "N": 0.1,
-     "2": 0.12
-    },
-    "choix": "1",
-    "ratio_choix": 1.16
-   },
-   {
-    "num": 2,
-    "domicile": "Bologne",
-    "exterieur": "Palerme",
-    "debut": "2026-12-15T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.6261,
-     "2": 0.1547,
-     "N": 0.2191
-    },
-    "q_pub": {
-     "1": 0.57,
-     "N": 0.25,
-     "2": 0.18
-    },
-    "choix": "1",
-    "ratio_choix": 1.1
-   },
-   {
-    "num": 3,
-    "domicile": "Antequera CF",
-    "exterieur": "Villarreal",
-    "debut": "2026-12-15T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.1366,
-     "2": 0.6823,
-     "N": 0.1811
-    },
-    "q_pub": {
-     "1": 0.47,
-     "N": 0.09,
-     "2": 0.44
-    },
-    "choix": "N",
-    "ratio_choix": 2.01
-   },
-   {
-    "num": 4,
-    "domicile": "Carthagène",
-    "exterieur": "FC Séville",
-    "debut": "2026-12-15T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.1452,
-     "2": 0.6735,
-     "N": 0.1813
-    },
-    "q_pub": {
-     "1": 0.21,
-     "N": 0.25,
-     "2": 0.54
-    },
-    "choix": "2",
-    "ratio_choix": 1.25
-   },
-   {
-    "num": 5,
-    "domicile": "CE Europa",
-    "exterieur": "Malaga",
-    "debut": "2026-12-15T18:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.272,
-     "2": 0.4696,
-     "N": 0.2583
-    },
-    "q_pub": {
-     "1": 0.27,
-     "N": 0.22,
-     "2": 0.51
-    },
-    "choix": "1",
-    "ratio_choix": 1.01
-   },
-   {
-    "num": 6,
-    "domicile": "Zamora CF",
-    "exterieur": "Betis Séville",
-    "debut": "2026-12-15T18:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.1252,
-     "2": 0.693,
-     "N": 0.1818
-    },
-    "q_pub": {
-     "1": 0.14,
-     "N": 0.25,
-     "2": 0.61
-    },
-    "choix": "2",
-    "ratio_choix": 1.14
-   },
-   {
-    "num": 7,
-    "domicile": "Saragosse",
-    "exterieur": "FC Barcelone",
-    "debut": "2026-12-15T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": false,
-    "p_pin": null,
-    "q_pub": {
-     "1": 0.21,
-     "N": 0.12,
-     "2": 0.67
-    },
-    "choix": "2",
-    "ratio_choix": 1.0
-   }
-  ],
   "cote": 146.79,
   "proba_juste": 0.00875217,
   "cote_juste": 114.26,
   "ev": 0.2847,
   "mise": 1.0,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -1.0,
   "detecte_le": "2026-12-14T07:28:26+00:00",
-  "note": "P/Q=3.67x | Couverture Pin=6/7 | Pactole=0€ | H-34.4h"
+  "note": "P/Q=3.67x | Couverture Pin=6/7 | Pactole=0€ | H-34.4h",
+  "bonnes_reponses": 5,
+  "resultat": {
+   "source": "FDJ (résultats officiels)",
+   "url": "https://www.pointdevente.parionssport.fdj.fr/grilles/resultats",
+   "api": "https://www.pointdevente.parionssport.fdj.fr/grilles/resultats",
+   "evenement": "Loto Foot 7 n°156",
+   "score": "5/7 bons pronostics",
+   "detail": "Résultats : 1-N-N-N-1-2-2 · Rangs payés : 7 bons : 167,00 €, 6 bons : 14,90 € · Man. City–Bradford 1 ✓ · Bologne–Palerme N ✗ · Antequera CF–Villarreal N ✓ · Carthagène–FC Séville N ✗ · CE Europa–Malaga 1 ✓ · Zamora CF–Betis Séville 2 ✓ · Saragosse–FC Barcelone 2 ✓",
+   "verifie_le": "2026-12-15T23:03:21+00:00"
+  },
+  "regle_le": "2026-12-15T23:03:21+00:00"
  },
  {
   "id": "mutualise_fdj|wina|7004304|N2222N2",
