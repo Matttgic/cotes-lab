@@ -33,12 +33,22 @@
   "cote_juste": 2.13,
   "ev": 0.1068,
   "mise": 6.32,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -6.32,
   "detecte_le": "2026-12-15T17:42:55+00:00",
   "betfair_cote": 2.13,
   "note": "V2 Betfair WIN->Harville 2.13 (liq 3 013 €) vs PMU ~2.65 (attendue 2.35) | T--1m",
-  "betfair_matched": 3014.0
+  "betfair_matched": 3014.0,
+  "resultat": {
+   "source": "PMU (rapports définitifs)",
+   "url": "https://www.pmu.fr/turf/15122026/R5/C3/",
+   "api": "https://online.turfinfo.api.pmu.fr/rest/client/61/programme/15122026/R5/C3/rapports-definitifs?specialisation=INTERNET",
+   "evenement": "R5C3 PONT DE VIVAUX (FRA)",
+   "score": "n°9 URSULITE 4e",
+   "detail": "Arrivée officielle : 7-2-1-9-4 · Rapports Simple Placé (pour 1 €) : n°2 : 1,30 €, n°7 : 1,80 €, n°1 : 1,80 €",
+   "verifie_le": "2026-12-15T17:56:52+00:00"
+  },
+  "regle_le": "2026-12-15T17:56:52+00:00"
  },
  {
   "id": "mutualise_fdj_v2|Loto Foot 15|103|112112211211211",
