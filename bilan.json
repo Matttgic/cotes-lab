@@ -1,11 +1,11 @@
 {
  "global": {
   "nb_paris": 2079,
-  "nb_regles": 2046,
-  "nb_en_cours": 33,
-  "mises_totales": 8632.14,
-  "gain_net": -436.18,
-  "roi": -0.0505
+  "nb_regles": 2049,
+  "nb_en_cours": 30,
+  "mises_totales": 8635.14,
+  "gain_net": -439.18,
+  "roi": -0.0509
  },
  "global_actives": {
   "nb_paris": 243,
@@ -17,19 +17,19 @@
  },
  "global_archives": {
   "nb_paris": 1836,
-  "nb_regles": 1817,
-  "nb_en_cours": 19,
-  "mises_totales": 5824.04,
-  "gain_net": -898.03,
-  "roi": -0.1542
+  "nb_regles": 1820,
+  "nb_en_cours": 16,
+  "mises_totales": 5827.04,
+  "gain_net": -901.03,
+  "roi": -0.1546
  },
  "global_v1": {
   "nb_paris": 2006,
-  "nb_regles": 1980,
-  "nb_en_cours": 26,
-  "mises_totales": 8005.51,
-  "gain_net": -564.49,
-  "roi": -0.0705
+  "nb_regles": 1983,
+  "nb_en_cours": 23,
+  "mises_totales": 8008.51,
+  "gain_net": -567.49,
+  "roi": -0.0709
  },
  "global_v2": {
   "nb_paris": 73,
@@ -47,15 +47,15 @@
    "nom_v2": "Grilles Mutualisées V2 (Discipliné H-2h)",
    "v1_active": false,
    "v2_active": true,
-   "v1_decides": 1273,
+   "v1_decides": 1276,
    "v2_decides": 8,
-   "v1_gain": -655.99,
+   "v1_gain": -658.99,
    "v2_gain": -8.0,
-   "v1_roi": -0.5153,
+   "v1_roi": -0.5164,
    "v2_roi": -1.0,
    "v1_roi_fixe": null,
    "v2_roi_fixe": null,
-   "v1_z": -1.39,
+   "v1_z": -1.4,
    "v2_z": 0.0
   },
   {
@@ -144,21 +144,21 @@
    "remplacee_par": "mutualise_fdj_v2",
    "motif_arret": "Coupée après 1 197 grilles (-580 €, -48,4 % ROI) : sur-exposition par tirage et entrées trop précoces sur pools Winamax quasi vides. Remplacée par V2.",
    "nb_paris": 1289,
-   "nb_regles": 1273,
-   "nb_decides": 1273,
-   "nb_en_cours": 16,
-   "mises_totales": 1273.0,
-   "gain_net": -655.99,
-   "bankroll_actuelle": 344.01,
-   "roi": -0.5153,
+   "nb_regles": 1276,
+   "nb_decides": 1276,
+   "nb_en_cours": 13,
+   "mises_totales": 1276.0,
+   "gain_net": -658.99,
+   "bankroll_actuelle": 341.01,
+   "roi": -0.5164,
    "roi_fixe": null,
    "z_score_fixe": null,
    "ev_moyenne": 5.0195,
    "gagnes_reels": 3,
    "gagnes_attendus": 0.34,
    "brier_score": 0.0024,
-   "z_score": -1.39,
-   "p_value": 0.1645,
+   "z_score": -1.4,
+   "p_value": 0.1625,
    "clv_moyenne": null,
    "nb_clv": 0,
    "glissement_pmu": null,
@@ -6534,6 +6534,21 @@
      "t": "2026-12-15T17:10",
      "bankroll": 344.01,
      "profit_cumule": -655.99
+    },
+    {
+     "t": "2026-12-15T22:07",
+     "bankroll": 343.01,
+     "profit_cumule": -656.99
+    },
+    {
+     "t": "2026-12-15T22:07",
+     "bankroll": 342.01,
+     "profit_cumule": -657.99
+    },
+    {
+     "t": "2026-12-15T22:07",
+     "bankroll": 341.01,
+     "profit_cumule": -658.99
     }
    ]
   },

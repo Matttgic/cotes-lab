@@ -6090,153 +6090,26 @@
   "source_tendance": "5 grilles collectives Winamax",
   "ratio_pq": 11.79,
   "heures_restantes": 25.0,
-  "events_detail": [
-   {
-    "num": 1,
-    "domicile": "Al Ahli SC",
-    "exterieur": "Al-Ettifaq",
-    "debut": "2026-12-15T17:30:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.7677,
-     "2": 0.0944,
-     "N": 0.1379
-    },
-    "q_pub": {
-     "1": 0.7968,
-     "N": 0.1501,
-     "2": 0.0531
-    },
-    "choix": "1",
-    "ratio_choix": 0.96
-   },
-   {
-    "num": 2,
-    "domicile": "Kaizer Chiefs",
-    "exterieur": "TS Galaxy",
-    "debut": "2026-12-15T17:30:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.6043,
-     "2": 0.1376,
-     "N": 0.2581
-    },
-    "q_pub": {
-     "1": 0.7081,
-     "N": 0.208,
-     "2": 0.0838
-    },
-    "choix": "2",
-    "ratio_choix": 1.64
-   },
-   {
-    "num": 3,
-    "domicile": "Chippa United",
-    "exterieur": "AmaZulu FC",
-    "debut": "2026-12-15T17:30:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.239,
-     "2": 0.4544,
-     "N": 0.3065
-    },
-    "q_pub": {
-     "1": 0.2234,
-     "N": 0.3137,
-     "2": 0.4629
-    },
-    "choix": "2",
-    "ratio_choix": 0.98
-   },
-   {
-    "num": 4,
-    "domicile": "Durban City",
-    "exterieur": "Marumo Gallants",
-    "debut": "2026-12-15T17:30:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.476,
-     "2": 0.2284,
-     "N": 0.2956
-    },
-    "q_pub": {
-     "1": 0.4797,
-     "N": 0.2781,
-     "2": 0.2422
-    },
-    "choix": "N",
-    "ratio_choix": 1.06
-   },
-   {
-    "num": 5,
-    "domicile": "USM Alger",
-    "exterieur": "ASO Chlef",
-    "debut": "2026-12-15T19:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": false,
-    "p_pin": null,
-    "q_pub": {
-     "1": 0.8025,
-     "N": 0.1212,
-     "2": 0.0763
-    },
-    "choix": "N",
-    "ratio_choix": 1.0
-   },
-   {
-    "num": 6,
-    "domicile": "Bologne",
-    "exterieur": "Palerme",
-    "debut": "2026-12-15T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.6211,
-     "2": 0.1578,
-     "N": 0.2211
-    },
-    "q_pub": {
-     "1": 0.7218,
-     "N": 0.1817,
-     "2": 0.0965
-    },
-    "choix": "2",
-    "ratio_choix": 1.64
-   },
-   {
-    "num": 7,
-    "domicile": "Manchester City",
-    "exterieur": "Bradford City",
-    "debut": "2026-12-15T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.8923,
-     "2": 0.0399,
-     "N": 0.0678
-    },
-    "q_pub": {
-     "1": 0.9598,
-     "N": 0.0252,
-     "2": 0.015
-    },
-    "choix": "N",
-    "ratio_choix": 2.69
-   }
-  ],
   "cote": 25000.0,
   "proba_juste": 2.986e-05,
   "cote_juste": 33485.21,
   "ev": 0.1125,
   "mise": 1.0,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -1.0,
   "detecte_le": "2026-12-14T16:32:33+00:00",
-  "note": "P/Q=11.79x | Pin=6/7 | 5 grilles pub. | Garanti=2,000€ | H-25.0h"
+  "note": "P/Q=11.79x | Pin=6/7 | 5 grilles pub. | Garanti=2,000€ | H-25.0h",
+  "bonnes_reponses": 3,
+  "resultat": {
+   "source": "Winamax (pool clôturé)",
+   "url": "https://www.winamax.fr/paris-sportifs",
+   "api": "winamax getPool 7004305",
+   "evenement": "Winamax Grille 7 n°4305",
+   "score": "3/7 bons pronostics",
+   "detail": "Résultats : 1-N-2-2-N-N-1 · Rangs payés : 7 bons : 416,88 €, 6 bons : 43,13 € · Al Ahli SC–Al-Ettifaq 1 ✓ · Kaizer Chiefs–TS Galaxy N ✗ · Chippa United–AmaZulu FC 2 ✓ · Durban City–Marumo Gallants 2 ✗ · USM Alger–ASO Chlef N ✓ · Bologne–Palerme N ✗ · Manchester City–Bradford City 1 ✗",
+   "verifie_le": "2026-12-15T22:07:39+00:00"
+  },
+  "regle_le": "2026-12-15T22:07:39+00:00"
  },
  {
   "id": "mutualise_fdj|wina|7004305|1221N2N",
@@ -6276,153 +6149,26 @@
   "source_tendance": "5 grilles collectives Winamax",
   "ratio_pq": 11.0,
   "heures_restantes": 25.0,
-  "events_detail": [
-   {
-    "num": 1,
-    "domicile": "Al Ahli SC",
-    "exterieur": "Al-Ettifaq",
-    "debut": "2026-12-15T17:30:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.7677,
-     "2": 0.0944,
-     "N": 0.1379
-    },
-    "q_pub": {
-     "1": 0.7968,
-     "N": 0.1501,
-     "2": 0.0531
-    },
-    "choix": "1",
-    "ratio_choix": 0.96
-   },
-   {
-    "num": 2,
-    "domicile": "Kaizer Chiefs",
-    "exterieur": "TS Galaxy",
-    "debut": "2026-12-15T17:30:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.6043,
-     "2": 0.1376,
-     "N": 0.2581
-    },
-    "q_pub": {
-     "1": 0.7081,
-     "N": 0.208,
-     "2": 0.0838
-    },
-    "choix": "2",
-    "ratio_choix": 1.64
-   },
-   {
-    "num": 3,
-    "domicile": "Chippa United",
-    "exterieur": "AmaZulu FC",
-    "debut": "2026-12-15T17:30:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.239,
-     "2": 0.4544,
-     "N": 0.3065
-    },
-    "q_pub": {
-     "1": 0.2234,
-     "N": 0.3137,
-     "2": 0.4629
-    },
-    "choix": "2",
-    "ratio_choix": 0.98
-   },
-   {
-    "num": 4,
-    "domicile": "Durban City",
-    "exterieur": "Marumo Gallants",
-    "debut": "2026-12-15T17:30:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.476,
-     "2": 0.2284,
-     "N": 0.2956
-    },
-    "q_pub": {
-     "1": 0.4797,
-     "N": 0.2781,
-     "2": 0.2422
-    },
-    "choix": "1",
-    "ratio_choix": 0.99
-   },
-   {
-    "num": 5,
-    "domicile": "USM Alger",
-    "exterieur": "ASO Chlef",
-    "debut": "2026-12-15T19:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": false,
-    "p_pin": null,
-    "q_pub": {
-     "1": 0.8025,
-     "N": 0.1212,
-     "2": 0.0763
-    },
-    "choix": "N",
-    "ratio_choix": 1.0
-   },
-   {
-    "num": 6,
-    "domicile": "Bologne",
-    "exterieur": "Palerme",
-    "debut": "2026-12-15T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.6211,
-     "2": 0.1578,
-     "N": 0.2211
-    },
-    "q_pub": {
-     "1": 0.7218,
-     "N": 0.1817,
-     "2": 0.0965
-    },
-    "choix": "2",
-    "ratio_choix": 1.64
-   },
-   {
-    "num": 7,
-    "domicile": "Manchester City",
-    "exterieur": "Bradford City",
-    "debut": "2026-12-15T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.8923,
-     "2": 0.0399,
-     "N": 0.0678
-    },
-    "q_pub": {
-     "1": 0.9598,
-     "N": 0.0252,
-     "2": 0.015
-    },
-    "choix": "N",
-    "ratio_choix": 2.69
-   }
-  ],
   "cote": 25000.0,
   "proba_juste": 4.808e-05,
   "cote_juste": 20797.51,
   "ev": 0.4164,
   "mise": 1.0,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -1.0,
   "detecte_le": "2026-12-14T16:32:33+00:00",
-  "note": "P/Q=11.00x | Pin=6/7 | 5 grilles pub. | Garanti=2,000€ | H-25.0h"
+  "note": "P/Q=11.00x | Pin=6/7 | 5 grilles pub. | Garanti=2,000€ | H-25.0h",
+  "bonnes_reponses": 3,
+  "resultat": {
+   "source": "Winamax (pool clôturé)",
+   "url": "https://www.winamax.fr/paris-sportifs",
+   "api": "winamax getPool 7004305",
+   "evenement": "Winamax Grille 7 n°4305",
+   "score": "3/7 bons pronostics",
+   "detail": "Résultats : 1-N-2-2-N-N-1 · Rangs payés : 7 bons : 416,88 €, 6 bons : 43,13 € · Al Ahli SC–Al-Ettifaq 1 ✓ · Kaizer Chiefs–TS Galaxy N ✗ · Chippa United–AmaZulu FC 2 ✓ · Durban City–Marumo Gallants 2 ✗ · USM Alger–ASO Chlef N ✓ · Bologne–Palerme N ✗ · Manchester City–Bradford City 1 ✗",
+   "verifie_le": "2026-12-15T22:07:39+00:00"
+  },
+  "regle_le": "2026-12-15T22:07:39+00:00"
  },
  {
   "id": "mutualise_fdj|wina|7004305|12N1N2N",
@@ -6462,153 +6208,26 @@
   "source_tendance": "5 grilles collectives Winamax",
   "ratio_pq": 10.95,
   "heures_restantes": 25.0,
-  "events_detail": [
-   {
-    "num": 1,
-    "domicile": "Al Ahli SC",
-    "exterieur": "Al-Ettifaq",
-    "debut": "2026-12-15T17:30:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.7677,
-     "2": 0.0944,
-     "N": 0.1379
-    },
-    "q_pub": {
-     "1": 0.7968,
-     "N": 0.1501,
-     "2": 0.0531
-    },
-    "choix": "1",
-    "ratio_choix": 0.96
-   },
-   {
-    "num": 2,
-    "domicile": "Kaizer Chiefs",
-    "exterieur": "TS Galaxy",
-    "debut": "2026-12-15T17:30:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.6043,
-     "2": 0.1376,
-     "N": 0.2581
-    },
-    "q_pub": {
-     "1": 0.7081,
-     "N": 0.208,
-     "2": 0.0838
-    },
-    "choix": "2",
-    "ratio_choix": 1.64
-   },
-   {
-    "num": 3,
-    "domicile": "Chippa United",
-    "exterieur": "AmaZulu FC",
-    "debut": "2026-12-15T17:30:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.239,
-     "2": 0.4544,
-     "N": 0.3065
-    },
-    "q_pub": {
-     "1": 0.2234,
-     "N": 0.3137,
-     "2": 0.4629
-    },
-    "choix": "N",
-    "ratio_choix": 0.98
-   },
-   {
-    "num": 4,
-    "domicile": "Durban City",
-    "exterieur": "Marumo Gallants",
-    "debut": "2026-12-15T17:30:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.476,
-     "2": 0.2284,
-     "N": 0.2956
-    },
-    "q_pub": {
-     "1": 0.4797,
-     "N": 0.2781,
-     "2": 0.2422
-    },
-    "choix": "1",
-    "ratio_choix": 0.99
-   },
-   {
-    "num": 5,
-    "domicile": "USM Alger",
-    "exterieur": "ASO Chlef",
-    "debut": "2026-12-15T19:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": false,
-    "p_pin": null,
-    "q_pub": {
-     "1": 0.8025,
-     "N": 0.1212,
-     "2": 0.0763
-    },
-    "choix": "N",
-    "ratio_choix": 1.0
-   },
-   {
-    "num": 6,
-    "domicile": "Bologne",
-    "exterieur": "Palerme",
-    "debut": "2026-12-15T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.6211,
-     "2": 0.1578,
-     "N": 0.2211
-    },
-    "q_pub": {
-     "1": 0.7218,
-     "N": 0.1817,
-     "2": 0.0965
-    },
-    "choix": "2",
-    "ratio_choix": 1.64
-   },
-   {
-    "num": 7,
-    "domicile": "Manchester City",
-    "exterieur": "Bradford City",
-    "debut": "2026-12-15T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.8923,
-     "2": 0.0399,
-     "N": 0.0678
-    },
-    "q_pub": {
-     "1": 0.9598,
-     "N": 0.0252,
-     "2": 0.015
-    },
-    "choix": "N",
-    "ratio_choix": 2.69
-   }
-  ],
   "cote": 25000.0,
   "proba_juste": 3.243e-05,
   "cote_juste": 30835.03,
   "ev": 0.1442,
   "mise": 1.0,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -1.0,
   "detecte_le": "2026-12-14T16:32:33+00:00",
-  "note": "P/Q=10.95x | Pin=6/7 | 5 grilles pub. | Garanti=2,000€ | H-25.0h"
+  "note": "P/Q=10.95x | Pin=6/7 | 5 grilles pub. | Garanti=2,000€ | H-25.0h",
+  "bonnes_reponses": 2,
+  "resultat": {
+   "source": "Winamax (pool clôturé)",
+   "url": "https://www.winamax.fr/paris-sportifs",
+   "api": "winamax getPool 7004305",
+   "evenement": "Winamax Grille 7 n°4305",
+   "score": "2/7 bons pronostics",
+   "detail": "Résultats : 1-N-2-2-N-N-1 · Rangs payés : 7 bons : 416,88 €, 6 bons : 43,13 € · Al Ahli SC–Al-Ettifaq 1 ✓ · Kaizer Chiefs–TS Galaxy N ✗ · Chippa United–AmaZulu FC 2 ✗ · Durban City–Marumo Gallants 2 ✗ · USM Alger–ASO Chlef N ✓ · Bologne–Palerme N ✗ · Manchester City–Bradford City 1 ✗",
+   "verifie_le": "2026-12-15T22:07:39+00:00"
+  },
+  "regle_le": "2026-12-15T22:07:39+00:00"
  },
  {
   "id": "mutualise_fdj_v2|Loto Foot 8|174|2N211222",
