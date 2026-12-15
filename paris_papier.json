@@ -234,8 +234,8 @@
   "cote_juste": 1.641,
   "ev": 0.048,
   "mise": 6.67,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "gagne",
+  "profit": 4.8,
   "detecte_le": "2026-12-14T23:53:03+00:00",
   "note": "V2 Exact (pinnacle)",
   "comparaison_books": [
@@ -250,7 +250,22 @@
     "ev": 0.0359
    }
   ],
-  "cote_cloture": 1.6411
+  "cote_cloture": 1.6411,
+  "resultat": {
+   "source": "ESPN",
+   "url": "https://www.espn.com/nba/game/_/gameId/401910106/76ers-magic",
+   "api": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261214",
+   "competition": null,
+   "evenement": "Orlando Magic – Philadelphia 76ers",
+   "debut_source": "2026-12-15T00:00Z",
+   "statut_source": "STATUS_FINAL",
+   "inverse": false,
+   "score": "133-101",
+   "detail": "Dominick Barlow (Philadelphia 76ers) : 6 points en 14 min",
+   "stat_joueur": 6.0,
+   "verifie_le": "2026-12-15T02:30:49+00:00"
+  },
+  "regle_le": "2026-12-15T02:30:49+00:00"
  },
  {
   "id": "props_us|basket|barlow|d||Points|7.5|MOINS",
@@ -274,8 +289,8 @@
   "cote_juste": 1.641,
   "ev": 0.048,
   "mise": 9.44,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "gagne",
+  "profit": 6.8,
   "detecte_le": "2026-12-14T23:53:02+00:00",
   "note": "Exact consensus (pinnacle)",
   "comparaison_books": [
@@ -290,7 +305,22 @@
     "ev": 0.0359
    }
   ],
-  "cote_cloture": 1.6411
+  "cote_cloture": 1.6411,
+  "resultat": {
+   "source": "ESPN",
+   "url": "https://www.espn.com/nba/game/_/gameId/401910106/76ers-magic",
+   "api": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261214",
+   "competition": null,
+   "evenement": "Orlando Magic – Philadelphia 76ers",
+   "debut_source": "2026-12-15T00:00Z",
+   "statut_source": "STATUS_FINAL",
+   "inverse": false,
+   "score": "133-101",
+   "detail": "Dominick Barlow (Philadelphia 76ers) : 6 points en 14 min",
+   "stat_joueur": 6.0,
+   "verifie_le": "2026-12-15T02:30:49+00:00"
+  },
+  "regle_le": "2026-12-15T02:30:49+00:00"
  },
  {
   "id": "props_us_v2|basket|scheierman|b||Rebounds|7.5|MOINS",
@@ -611,10 +641,25 @@
   "cote_juste": 1.48,
   "ev": 0.0677,
   "mise": 7.0,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "gagne",
+  "profit": 4.06,
   "detecte_le": "2026-12-14T20:34:30+00:00",
-  "note": "V2 NegBin d=1.60 (fanduel@7.5,draftkings@7.5)"
+  "note": "V2 NegBin d=1.60 (fanduel@7.5,draftkings@7.5)",
+  "resultat": {
+   "source": "ESPN",
+   "url": "https://www.espn.com/nba/game/_/gameId/401910106/76ers-magic",
+   "api": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261214",
+   "competition": null,
+   "evenement": "Orlando Magic – Philadelphia 76ers",
+   "debut_source": "2026-12-15T00:00Z",
+   "statut_source": "STATUS_FINAL",
+   "inverse": false,
+   "score": "133-101",
+   "detail": "Wendell Carter Jr. (Orlando Magic) : 7 rebonds en 26 min",
+   "stat_joueur": 7.0,
+   "verifie_le": "2026-12-15T02:30:49+00:00"
+  },
+  "regle_le": "2026-12-15T02:30:49+00:00"
  },
  {
   "id": "props_us|basket|carter|w||Rebounds|9.5|MOINS",
@@ -638,10 +683,25 @@
   "cote_juste": 1.46,
   "ev": 0.0824,
   "mise": 12.85,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "gagne",
+  "profit": 7.45,
   "detecte_le": "2026-12-14T20:25:11+00:00",
-  "note": "Interpolé NegBin (fanduel@7.5,draftkings@7.5)"
+  "note": "Interpolé NegBin (fanduel@7.5,draftkings@7.5)",
+  "resultat": {
+   "source": "ESPN",
+   "url": "https://www.espn.com/nba/game/_/gameId/401910106/76ers-magic",
+   "api": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261214",
+   "competition": null,
+   "evenement": "Orlando Magic – Philadelphia 76ers",
+   "debut_source": "2026-12-15T00:00Z",
+   "statut_source": "STATUS_FINAL",
+   "inverse": false,
+   "score": "133-101",
+   "detail": "Wendell Carter Jr. (Orlando Magic) : 7 rebonds en 26 min",
+   "stat_joueur": 7.0,
+   "verifie_le": "2026-12-15T02:30:49+00:00"
+  },
+  "regle_le": "2026-12-15T02:30:49+00:00"
  },
  {
   "id": "props_us_v2|basket|jackson|j||Rebounds|6.5|MOINS",
@@ -8670,10 +8730,25 @@
   "cote_juste": 1.453,
   "ev": 0.0876,
   "mise": 9.06,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "gagne",
+  "profit": 5.25,
   "detecte_le": "2026-12-14T10:48:26+00:00",
-  "note": "V2 NegBin d=1.60 (fanduel@3.5,draftkings@4.5)"
+  "note": "V2 NegBin d=1.60 (fanduel@3.5,draftkings@4.5)",
+  "resultat": {
+   "source": "ESPN",
+   "url": "https://www.espn.com/nba/game/_/gameId/401910106/76ers-magic",
+   "api": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261214",
+   "competition": null,
+   "evenement": "Orlando Magic – Philadelphia 76ers",
+   "debut_source": "2026-12-15T00:00Z",
+   "statut_source": "STATUS_FINAL",
+   "inverse": false,
+   "score": "133-101",
+   "detail": "Tristan da Silva (Orlando Magic) : 5 rebonds en 33 min",
+   "stat_joueur": 5.0,
+   "verifie_le": "2026-12-15T02:30:49+00:00"
+  },
+  "regle_le": "2026-12-15T02:30:49+00:00"
  },
  {
   "id": "props_us_v2|basket|sarr|a||Rebounds|6.5|MOINS",
@@ -12458,10 +12533,25 @@
   "cote_juste": 1.42,
   "ev": 0.1125,
   "mise": 16.85,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "gagne",
+  "profit": 9.77,
   "detecte_le": "2026-12-14T01:09:09+00:00",
-  "note": "Interpolé NegBin (fanduel@3.5)"
+  "note": "Interpolé NegBin (fanduel@3.5)",
+  "resultat": {
+   "source": "ESPN",
+   "url": "https://www.espn.com/nba/game/_/gameId/401910106/76ers-magic",
+   "api": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261214",
+   "competition": null,
+   "evenement": "Orlando Magic – Philadelphia 76ers",
+   "debut_source": "2026-12-15T00:00Z",
+   "statut_source": "STATUS_FINAL",
+   "inverse": false,
+   "score": "133-101",
+   "detail": "Tristan da Silva (Orlando Magic) : 5 rebonds en 33 min",
+   "stat_joueur": 5.0,
+   "verifie_le": "2026-12-15T02:30:49+00:00"
+  },
+  "regle_le": "2026-12-15T02:30:49+00:00"
  },
  {
   "id": "mutualise_fdj|wina|7004304|22222N2",
