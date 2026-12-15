@@ -1645,8 +1645,8 @@
   "cote_juste": 6.725,
   "ev": 0.1153,
   "mise": 2.11,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "gagne",
+  "profit": 13.71,
   "detecte_le": "2026-12-15T05:46:00+00:00",
   "note": "Dixon-Coles (λ=0.66/2.43, ρ=-0.011, mae=0.0052)",
   "comparaison_books": [
@@ -1660,7 +1660,21 @@
     "cote": 5.0,
     "ev": -0.2565
    }
-  ]
+  ],
+  "resultat": {
+   "source": "LiveScore",
+   "url": "https://www.livescore.com/en/football/cyprus/1-division/omonia-aradippou-vs-omonia-nicosia/1848460/",
+   "api": "https://prod-public-api.livescore.com/v1/api/app/date/soccer/20261215/0?locale=en",
+   "competition": "Cyprus · 1st Division",
+   "evenement": "Omonia Aradippou – Omonia Nicosia",
+   "debut_source": "2026-12-15T17:00:00+00:00",
+   "statut_source": "FT",
+   "inverse": false,
+   "score": "2-2",
+   "detail": "Mi-temps 0-1",
+   "verifie_le": "2026-12-15T18:57:13+00:00"
+  },
+  "regle_le": "2026-12-15T18:57:13+00:00"
  },
  {
   "id": "live_pauses_v2|pinnacle|1641876557|timeout|RESULTAT_1N2|None|EXT",
