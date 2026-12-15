@@ -1,5 +1,43 @@
 [
  {
+  "id": "live_pauses_v2|pinnacle|1641876557|timeout|RESULTAT_1N2|None|EXT",
+  "strategie": "live_pauses_v2",
+  "type_pari": "simple",
+  "sport": "hockey",
+  "ligue": "",
+  "match_nom": "Colorado Avalanche - Utah Mammoth",
+  "domicile": "Colorado Avalanche",
+  "exterieur": "Utah Mammoth",
+  "debut": "2026-12-15T02:07:00+00:00",
+  "bookmaker": "OlyBet Live",
+  "marche": "RESULTAT_1N2",
+  "periode": "TEMPS_REG",
+  "ligne": null,
+  "issue": "EXT",
+  "selection": "[PAUSE: timeout] RESULTAT_1N2 EXT ()",
+  "cote": 1.65,
+  "proba_juste": 0.75009,
+  "cote_juste": 1.333,
+  "ev": 0.2377,
+  "mise": 20.25,
+  "statut": "en_cours",
+  "profit": null,
+  "detecte_le": "2026-12-15T03:45:09+00:00",
+  "note": "V2 (EV>=10%, 1/match) | Pause=timeout | Score=1-2 | vs Pinnacle Live",
+  "comparaison_books": [
+   {
+    "bookmaker": "OlyBet Live",
+    "cote": 1.65,
+    "ev": 0.2377
+   },
+   {
+    "bookmaker": "Vbet Live",
+    "cote": 1.53,
+    "ev": 0.1476
+   }
+  ]
+ },
+ {
   "id": "props_us|basket|reaves|a||Assists|6.5|MOINS",
   "strategie": "props_us",
   "type_pari": "simple",
@@ -541,10 +579,25 @@
   "cote_juste": 1.223,
   "ev": 0.2921,
   "mise": 15.0,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "gagne",
+  "profit": 8.7,
   "detecte_le": "2026-12-14T22:49:27+00:00",
-  "note": "V2 NegBin d=1.60 (fanduel@3.5,draftkings@3.5)"
+  "note": "V2 NegBin d=1.60 (fanduel@3.5,draftkings@3.5)",
+  "resultat": {
+   "source": "ESPN",
+   "url": "https://www.espn.com/nba/game/_/gameId/401910110/warriors-grizzlies",
+   "api": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261214",
+   "competition": null,
+   "evenement": "Memphis Grizzlies – Golden State Warriors",
+   "debut_source": "2026-12-15T01:00Z",
+   "statut_source": "STATUS_FINAL",
+   "inverse": false,
+   "score": "135-129",
+   "detail": "De'Anthony Melton (Golden State Warriors) : 2 rebonds en 25 min",
+   "stat_joueur": 2.0,
+   "verifie_le": "2026-12-15T03:45:09+00:00"
+  },
+  "regle_le": "2026-12-15T03:45:09+00:00"
  },
  {
   "id": "props_us|basket|anunoby|o||Rebounds|7.5|MOINS",
@@ -9056,10 +9109,25 @@
   "cote_juste": 1.409,
   "ev": 0.1636,
   "mise": 15.0,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "gagne",
+  "profit": 9.6,
   "detecte_le": "2026-12-14T10:48:26+00:00",
-  "note": "V2 NegBin d=1.60 (fanduel@2.5,draftkings@2.5)"
+  "note": "V2 NegBin d=1.60 (fanduel@2.5,draftkings@2.5)",
+  "resultat": {
+   "source": "ESPN",
+   "url": "https://www.espn.com/nba/game/_/gameId/401910110/warriors-grizzlies",
+   "api": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261214",
+   "competition": null,
+   "evenement": "Memphis Grizzlies – Golden State Warriors",
+   "debut_source": "2026-12-15T01:00Z",
+   "statut_source": "STATUS_FINAL",
+   "inverse": false,
+   "score": "135-129",
+   "detail": "Jaylen Wells (Memphis Grizzlies) : 0 rebond en 23 min",
+   "stat_joueur": 0.0,
+   "verifie_le": "2026-12-15T03:45:09+00:00"
+  },
+  "regle_le": "2026-12-15T03:45:09+00:00"
  },
  {
   "id": "props_us_v2|basket|murray|k||Rebounds|5.5|MOINS",
@@ -9083,10 +9151,25 @@
   "cote_juste": 1.29,
   "ev": 0.248,
   "mise": 15.0,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "gagne",
+  "profit": 9.15,
   "detecte_le": "2026-12-14T10:48:26+00:00",
-  "note": "V2 NegBin d=1.60 (fanduel@3.5,draftkings@3.5)"
+  "note": "V2 NegBin d=1.60 (fanduel@3.5,draftkings@3.5)",
+  "resultat": {
+   "source": "ESPN",
+   "url": "https://www.espn.com/nba/game/_/gameId/401910110/warriors-grizzlies",
+   "api": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261214",
+   "competition": null,
+   "evenement": "Memphis Grizzlies – Golden State Warriors",
+   "debut_source": "2026-12-15T01:00Z",
+   "statut_source": "STATUS_FINAL",
+   "inverse": false,
+   "score": "135-129",
+   "detail": "Kris Murray (Memphis Grizzlies) : 5 rebonds en 26 min",
+   "stat_joueur": 5.0,
+   "verifie_le": "2026-12-15T03:45:09+00:00"
+  },
+  "regle_le": "2026-12-15T03:45:09+00:00"
  },
  {
   "id": "props_us_v2|basket|kuzma|k||Rebounds|6.5|MOINS",
