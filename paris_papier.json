@@ -57,12 +57,23 @@
   "cote_juste": 6.18,
   "ev": 0.159,
   "mise": 2.03,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "gagne",
+  "profit": 14.21,
   "detecte_le": "2026-12-15T18:10:55+00:00",
   "betfair_cote": 6.18,
   "note": "V2 Betfair 6.18 (liq 4 311 €) vs PMU 8.90 (attendue 7.16 après -22% slippage) | T-2m",
-  "betfair_matched": 4312.0
+  "betfair_matched": 4312.0,
+  "cote_cloture": 8.0,
+  "resultat": {
+   "source": "PMU (rapports définitifs)",
+   "url": "https://www.pmu.fr/turf/15122026/R5/C4/",
+   "api": "https://online.turfinfo.api.pmu.fr/rest/client/61/programme/15122026/R5/C4/rapports-definitifs?specialisation=INTERNET",
+   "evenement": "R5C4 PONT DE VIVAUX (FRA)",
+   "score": "n°1 ROCK'N LOVE 1er",
+   "detail": "Arrivée officielle : 1-8-6-5 · Rapports Simple Gagnant (pour 1 €) : n°1 : 8,00 €",
+   "verifie_le": "2026-12-15T18:24:57+00:00"
+  },
+  "regle_le": "2026-12-15T18:24:57+00:00"
  },
  {
   "id": "mutualise_pmu_turf_v2|15122026|R5C4|11|SG",
@@ -96,12 +107,23 @@
   "cote_juste": 2.56,
   "ev": 0.2133,
   "mise": 7.96,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -7.96,
   "detecte_le": "2026-12-15T18:06:07+00:00",
   "betfair_cote": 2.56,
   "note": "V2 Betfair 2.56 (liq 1 757 €) vs PMU 3.70 (attendue 3.11 après -22% slippage) | T-7m",
-  "betfair_matched": 1757.0
+  "betfair_matched": 1757.0,
+  "cote_cloture": 2.7,
+  "resultat": {
+   "source": "PMU (rapports définitifs)",
+   "url": "https://www.pmu.fr/turf/15122026/R5/C4/",
+   "api": "https://online.turfinfo.api.pmu.fr/rest/client/61/programme/15122026/R5/C4/rapports-definitifs?specialisation=INTERNET",
+   "evenement": "R5C4 PONT DE VIVAUX (FRA)",
+   "detail": "Arrivée officielle : 1-8-6-5 · Rapports Simple Gagnant (pour 1 €) : n°1 : 8,00 €",
+   "score": "n°11 BRONZE LUCY non classé",
+   "verifie_le": "2026-12-15T18:24:57+00:00"
+  },
+  "regle_le": "2026-12-15T18:24:57+00:00"
  },
  {
   "id": "mutualise_pmu_place_v2|15122026|R5C3|9|SP",
