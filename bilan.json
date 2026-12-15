@@ -1,43 +1,43 @@
 {
  "global": {
   "nb_paris": 2067,
-  "nb_regles": 1998,
-  "nb_en_cours": 69,
-  "mises_totales": 8542.82,
-  "gain_net": -400.48,
-  "roi": -0.0469
+  "nb_regles": 2038,
+  "nb_en_cours": 29,
+  "mises_totales": 8582.82,
+  "gain_net": -440.48,
+  "roi": -0.0513
  },
  "global_actives": {
   "nb_paris": 231,
-  "nb_regles": 217,
-  "nb_en_cours": 14,
-  "mises_totales": 2754.78,
-  "gain_net": 461.55,
-  "roi": 0.1675
+  "nb_regles": 221,
+  "nb_en_cours": 10,
+  "mises_totales": 2758.78,
+  "gain_net": 457.55,
+  "roi": 0.1659
  },
  "global_archives": {
   "nb_paris": 1836,
-  "nb_regles": 1781,
-  "nb_en_cours": 55,
-  "mises_totales": 5788.04,
-  "gain_net": -862.03,
-  "roi": -0.1489
+  "nb_regles": 1817,
+  "nb_en_cours": 19,
+  "mises_totales": 5824.04,
+  "gain_net": -898.03,
+  "roi": -0.1542
  },
  "global_v1": {
   "nb_paris": 2004,
-  "nb_regles": 1943,
-  "nb_en_cours": 61,
-  "mises_totales": 7967.4,
-  "gain_net": -542.2,
-  "roi": -0.0681
+  "nb_regles": 1979,
+  "nb_en_cours": 25,
+  "mises_totales": 8003.4,
+  "gain_net": -578.2,
+  "roi": -0.0722
  },
  "global_v2": {
   "nb_paris": 63,
-  "nb_regles": 55,
-  "nb_en_cours": 8,
-  "mises_totales": 575.42,
-  "gain_net": 141.72,
-  "roi": 0.2463
+  "nb_regles": 59,
+  "nb_en_cours": 4,
+  "mises_totales": 579.42,
+  "gain_net": 137.72,
+  "roi": 0.2377
  },
  "comparatif_v1_v2": [
   {
@@ -47,15 +47,15 @@
    "nom_v2": "Grilles Mutualisées V2 (Discipliné H-2h)",
    "v1_active": false,
    "v2_active": true,
-   "v1_decides": 1237,
-   "v2_decides": 4,
-   "v1_gain": -619.99,
-   "v2_gain": -4.0,
-   "v1_roi": -0.5012,
+   "v1_decides": 1273,
+   "v2_decides": 8,
+   "v1_gain": -655.99,
+   "v2_gain": -8.0,
+   "v1_roi": -0.5153,
    "v2_roi": -1.0,
    "v1_roi_fixe": null,
    "v2_roi_fixe": null,
-   "v1_z": -1.31,
+   "v1_z": -1.39,
    "v2_z": 0.0
   },
   {
@@ -144,21 +144,21 @@
    "remplacee_par": "mutualise_fdj_v2",
    "motif_arret": "Coupée après 1 197 grilles (-580 €, -48,4 % ROI) : sur-exposition par tirage et entrées trop précoces sur pools Winamax quasi vides. Remplacée par V2.",
    "nb_paris": 1289,
-   "nb_regles": 1237,
-   "nb_decides": 1237,
-   "nb_en_cours": 52,
-   "mises_totales": 1237.0,
-   "gain_net": -619.99,
-   "bankroll_actuelle": 380.01,
-   "roi": -0.5012,
+   "nb_regles": 1273,
+   "nb_decides": 1273,
+   "nb_en_cours": 16,
+   "mises_totales": 1273.0,
+   "gain_net": -655.99,
+   "bankroll_actuelle": 344.01,
+   "roi": -0.5153,
    "roi_fixe": null,
    "z_score_fixe": null,
    "ev_moyenne": 5.0195,
    "gagnes_reels": 3,
    "gagnes_attendus": 0.34,
    "brier_score": 0.0024,
-   "z_score": -1.31,
-   "p_value": 0.1889,
+   "z_score": -1.39,
+   "p_value": 0.1645,
    "clv_moyenne": null,
    "nb_clv": 0,
    "glissement_pmu": null,
@@ -6354,6 +6354,186 @@
      "t": "2026-12-14T22:25",
      "bankroll": 380.01,
      "profit_cumule": -619.99
+    },
+    {
+     "t": "2026-12-15T17:10",
+     "bankroll": 379.01,
+     "profit_cumule": -620.99
+    },
+    {
+     "t": "2026-12-15T17:10",
+     "bankroll": 378.01,
+     "profit_cumule": -621.99
+    },
+    {
+     "t": "2026-12-15T17:10",
+     "bankroll": 377.01,
+     "profit_cumule": -622.99
+    },
+    {
+     "t": "2026-12-15T17:10",
+     "bankroll": 376.01,
+     "profit_cumule": -623.99
+    },
+    {
+     "t": "2026-12-15T17:10",
+     "bankroll": 375.01,
+     "profit_cumule": -624.99
+    },
+    {
+     "t": "2026-12-15T17:10",
+     "bankroll": 374.01,
+     "profit_cumule": -625.99
+    },
+    {
+     "t": "2026-12-15T17:10",
+     "bankroll": 373.01,
+     "profit_cumule": -626.99
+    },
+    {
+     "t": "2026-12-15T17:10",
+     "bankroll": 372.01,
+     "profit_cumule": -627.99
+    },
+    {
+     "t": "2026-12-15T17:10",
+     "bankroll": 371.01,
+     "profit_cumule": -628.99
+    },
+    {
+     "t": "2026-12-15T17:10",
+     "bankroll": 370.01,
+     "profit_cumule": -629.99
+    },
+    {
+     "t": "2026-12-15T17:10",
+     "bankroll": 369.01,
+     "profit_cumule": -630.99
+    },
+    {
+     "t": "2026-12-15T17:10",
+     "bankroll": 368.01,
+     "profit_cumule": -631.99
+    },
+    {
+     "t": "2026-12-15T17:10",
+     "bankroll": 367.01,
+     "profit_cumule": -632.99
+    },
+    {
+     "t": "2026-12-15T17:10",
+     "bankroll": 366.01,
+     "profit_cumule": -633.99
+    },
+    {
+     "t": "2026-12-15T17:10",
+     "bankroll": 365.01,
+     "profit_cumule": -634.99
+    },
+    {
+     "t": "2026-12-15T17:10",
+     "bankroll": 364.01,
+     "profit_cumule": -635.99
+    },
+    {
+     "t": "2026-12-15T17:10",
+     "bankroll": 363.01,
+     "profit_cumule": -636.99
+    },
+    {
+     "t": "2026-12-15T17:10",
+     "bankroll": 362.01,
+     "profit_cumule": -637.99
+    },
+    {
+     "t": "2026-12-15T17:10",
+     "bankroll": 361.01,
+     "profit_cumule": -638.99
+    },
+    {
+     "t": "2026-12-15T17:10",
+     "bankroll": 360.01,
+     "profit_cumule": -639.99
+    },
+    {
+     "t": "2026-12-15T17:10",
+     "bankroll": 359.01,
+     "profit_cumule": -640.99
+    },
+    {
+     "t": "2026-12-15T17:10",
+     "bankroll": 358.01,
+     "profit_cumule": -641.99
+    },
+    {
+     "t": "2026-12-15T17:10",
+     "bankroll": 357.01,
+     "profit_cumule": -642.99
+    },
+    {
+     "t": "2026-12-15T17:10",
+     "bankroll": 356.01,
+     "profit_cumule": -643.99
+    },
+    {
+     "t": "2026-12-15T17:10",
+     "bankroll": 355.01,
+     "profit_cumule": -644.99
+    },
+    {
+     "t": "2026-12-15T17:10",
+     "bankroll": 354.01,
+     "profit_cumule": -645.99
+    },
+    {
+     "t": "2026-12-15T17:10",
+     "bankroll": 353.01,
+     "profit_cumule": -646.99
+    },
+    {
+     "t": "2026-12-15T17:10",
+     "bankroll": 352.01,
+     "profit_cumule": -647.99
+    },
+    {
+     "t": "2026-12-15T17:10",
+     "bankroll": 351.01,
+     "profit_cumule": -648.99
+    },
+    {
+     "t": "2026-12-15T17:10",
+     "bankroll": 350.01,
+     "profit_cumule": -649.99
+    },
+    {
+     "t": "2026-12-15T17:10",
+     "bankroll": 349.01,
+     "profit_cumule": -650.99
+    },
+    {
+     "t": "2026-12-15T17:10",
+     "bankroll": 348.01,
+     "profit_cumule": -651.99
+    },
+    {
+     "t": "2026-12-15T17:10",
+     "bankroll": 347.01,
+     "profit_cumule": -652.99
+    },
+    {
+     "t": "2026-12-15T17:10",
+     "bankroll": 346.01,
+     "profit_cumule": -653.99
+    },
+    {
+     "t": "2026-12-15T17:10",
+     "bankroll": 345.01,
+     "profit_cumule": -654.99
+    },
+    {
+     "t": "2026-12-15T17:10",
+     "bankroll": 344.01,
+     "profit_cumule": -655.99
     }
    ]
   },
@@ -6369,12 +6549,12 @@
    "remplacee_par": null,
    "motif_arret": null,
    "nb_paris": 12,
-   "nb_regles": 4,
-   "nb_decides": 4,
-   "nb_en_cours": 8,
-   "mises_totales": 4.0,
-   "gain_net": -4.0,
-   "bankroll_actuelle": 996.0,
+   "nb_regles": 8,
+   "nb_decides": 8,
+   "nb_en_cours": 4,
+   "mises_totales": 8.0,
+   "gain_net": -8.0,
+   "bankroll_actuelle": 992.0,
    "roi": -1.0,
    "roi_fixe": null,
    "z_score_fixe": null,
@@ -6414,6 +6594,26 @@
      "t": "2026-12-14T22:25",
      "bankroll": 996.0,
      "profit_cumule": -4.0
+    },
+    {
+     "t": "2026-12-15T17:10",
+     "bankroll": 995.0,
+     "profit_cumule": -5.0
+    },
+    {
+     "t": "2026-12-15T17:10",
+     "bankroll": 994.0,
+     "profit_cumule": -6.0
+    },
+    {
+     "t": "2026-12-15T17:10",
+     "bankroll": 993.0,
+     "profit_cumule": -7.0
+    },
+    {
+     "t": "2026-12-15T17:10",
+     "bankroll": 992.0,
+     "profit_cumule": -8.0
     }
    ]
   },

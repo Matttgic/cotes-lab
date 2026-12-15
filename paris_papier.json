@@ -3009,157 +3009,26 @@
   "source_tendance": "31 grilles collectives Winamax",
   "ratio_pq": 8.64,
   "heures_restantes": 2.4,
-  "events_detail": [
-   {
-    "num": 1,
-    "domicile": "Eldense",
-    "exterieur": "FC Andorra",
-    "debut": "2026-12-14T19:30:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.3603,
-     "2": 0.342,
-     "N": 0.2977
-    },
-    "q_pub": {
-     "1": 0.393,
-     "N": 0.2956,
-     "2": 0.3113
-    },
-    "choix": "1",
-    "ratio_choix": 0.92
-   },
-   {
-    "num": 2,
-    "domicile": "Juventus Turin",
-    "exterieur": "Monza",
-    "debut": "2026-12-14T19:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.7054,
-     "2": 0.108,
-     "N": 0.1866
-    },
-    "q_pub": {
-     "1": 0.8214,
-     "N": 0.1383,
-     "2": 0.0403
-    },
-    "choix": "2",
-    "ratio_choix": 2.68
-   },
-   {
-    "num": 3,
-    "domicile": "Sochaux",
-    "exterieur": "Montpellier",
-    "debut": "2026-12-14T19:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.2352,
-     "2": 0.48,
-     "N": 0.2847
-    },
-    "q_pub": {
-     "1": 0.1874,
-     "N": 0.2796,
-     "2": 0.5331
-    },
-    "choix": "1",
-    "ratio_choix": 1.26
-   },
-   {
-    "num": 4,
-    "domicile": "Espanyol Barcelone",
-    "exterieur": "Celta Vigo",
-    "debut": "2026-12-14T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.3572,
-     "2": 0.3371,
-     "N": 0.3058
-    },
-    "q_pub": {
-     "1": 0.447,
-     "N": 0.2621,
-     "2": 0.2909
-    },
-    "choix": "2",
-    "ratio_choix": 1.16
-   },
-   {
-    "num": 5,
-    "domicile": "Hull City",
-    "exterieur": "Tottenham",
-    "debut": "2026-12-14T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.2151,
-     "2": 0.5168,
-     "N": 0.2681
-    },
-    "q_pub": {
-     "1": 0.2655,
-     "N": 0.2655,
-     "2": 0.469
-    },
-    "choix": "2",
-    "ratio_choix": 1.1
-   },
-   {
-    "num": 6,
-    "domicile": "Benfica",
-    "exterieur": "Braga",
-    "debut": "2026-12-14T20:15:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.7155,
-     "2": 0.1162,
-     "N": 0.1683
-    },
-    "q_pub": {
-     "1": 0.8548,
-     "N": 0.0805,
-     "2": 0.0647
-    },
-    "choix": "N",
-    "ratio_choix": 2.09
-   },
-   {
-    "num": 7,
-    "domicile": "Chaves",
-    "exterieur": "Porto B",
-    "debut": "2026-12-14T20:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.5403,
-     "2": 0.2154,
-     "N": 0.2443
-    },
-    "q_pub": {
-     "1": 0.5148,
-     "N": 0.296,
-     "2": 0.1892
-    },
-    "choix": "1",
-    "ratio_choix": 1.05
-   }
-  ],
   "cote": 12642.19,
   "proba_juste": 0.00014492,
   "cote_juste": 6900.22,
   "ev": 0.8321,
   "mise": 1.0,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -1.0,
   "detecte_le": "2026-12-14T17:05:13+00:00",
-  "note": "V2 discipliné (cap 4, H-2.4h) | P/Q=8.64x | Pin=7/7 | 31 grilles pub. | Garanti=3,000€"
+  "note": "V2 discipliné (cap 4, H-2.4h) | P/Q=8.64x | Pin=7/7 | 31 grilles pub. | Garanti=3,000€",
+  "bonnes_reponses": 1,
+  "resultat": {
+   "source": "Winamax (pool clôturé)",
+   "url": "https://www.winamax.fr/paris-sportifs",
+   "api": "winamax getPool 7004304",
+   "evenement": "Winamax Grille 7 n°4304",
+   "score": "1/7 bons pronostics",
+   "detail": "Résultats : 2-2-N-N-1-1-2 · Rangs payés : 7 bons : 3 540,75 €, 6 bons : 177,04 € · Eldense–FC Andorra 2 ✗ · Juventus Turin–Monza 2 ✓ · Sochaux–Montpellier N ✗ · Espanyol Barcelone–Celta Vigo N ✗ · Hull City–Tottenham 1 ✗ · Benfica–Braga 1 ✗ · Chaves–Porto B 2 ✗",
+   "verifie_le": "2026-12-15T17:10:18+00:00"
+  },
+  "regle_le": "2026-12-15T17:10:18+00:00"
  },
  {
   "id": "mutualise_fdj_v2|wina|7004304|22NN2N1",
@@ -3199,157 +3068,26 @@
   "source_tendance": "31 grilles collectives Winamax",
   "ratio_pq": 8.46,
   "heures_restantes": 2.4,
-  "events_detail": [
-   {
-    "num": 1,
-    "domicile": "Eldense",
-    "exterieur": "FC Andorra",
-    "debut": "2026-12-14T19:30:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.3603,
-     "2": 0.342,
-     "N": 0.2977
-    },
-    "q_pub": {
-     "1": 0.393,
-     "N": 0.2956,
-     "2": 0.3113
-    },
-    "choix": "2",
-    "ratio_choix": 1.1
-   },
-   {
-    "num": 2,
-    "domicile": "Juventus Turin",
-    "exterieur": "Monza",
-    "debut": "2026-12-14T19:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.7054,
-     "2": 0.108,
-     "N": 0.1866
-    },
-    "q_pub": {
-     "1": 0.8214,
-     "N": 0.1383,
-     "2": 0.0403
-    },
-    "choix": "2",
-    "ratio_choix": 2.68
-   },
-   {
-    "num": 3,
-    "domicile": "Sochaux",
-    "exterieur": "Montpellier",
-    "debut": "2026-12-14T19:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.2352,
-     "2": 0.48,
-     "N": 0.2847
-    },
-    "q_pub": {
-     "1": 0.1874,
-     "N": 0.2796,
-     "2": 0.5331
-    },
-    "choix": "N",
-    "ratio_choix": 1.02
-   },
-   {
-    "num": 4,
-    "domicile": "Espanyol Barcelone",
-    "exterieur": "Celta Vigo",
-    "debut": "2026-12-14T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.3572,
-     "2": 0.3371,
-     "N": 0.3058
-    },
-    "q_pub": {
-     "1": 0.447,
-     "N": 0.2621,
-     "2": 0.2909
-    },
-    "choix": "N",
-    "ratio_choix": 1.17
-   },
-   {
-    "num": 5,
-    "domicile": "Hull City",
-    "exterieur": "Tottenham",
-    "debut": "2026-12-14T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.2151,
-     "2": 0.5168,
-     "N": 0.2681
-    },
-    "q_pub": {
-     "1": 0.2655,
-     "N": 0.2655,
-     "2": 0.469
-    },
-    "choix": "2",
-    "ratio_choix": 1.1
-   },
-   {
-    "num": 6,
-    "domicile": "Benfica",
-    "exterieur": "Braga",
-    "debut": "2026-12-14T20:15:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.7155,
-     "2": 0.1162,
-     "N": 0.1683
-    },
-    "q_pub": {
-     "1": 0.8548,
-     "N": 0.0805,
-     "2": 0.0647
-    },
-    "choix": "N",
-    "ratio_choix": 2.09
-   },
-   {
-    "num": 7,
-    "domicile": "Chaves",
-    "exterieur": "Porto B",
-    "debut": "2026-12-14T20:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.5403,
-     "2": 0.2154,
-     "N": 0.2443
-    },
-    "q_pub": {
-     "1": 0.5148,
-     "N": 0.296,
-     "2": 0.1892
-    },
-    "choix": "1",
-    "ratio_choix": 1.05
-   }
-  ],
   "cote": 12040.6,
   "proba_juste": 0.0001511,
   "cote_juste": 6618.27,
   "ev": 0.8193,
   "mise": 1.0,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -1.0,
   "detecte_le": "2026-12-14T17:05:13+00:00",
-  "note": "V2 discipliné (cap 4, H-2.4h) | P/Q=8.46x | Pin=7/7 | 31 grilles pub. | Garanti=3,000€"
+  "note": "V2 discipliné (cap 4, H-2.4h) | P/Q=8.46x | Pin=7/7 | 31 grilles pub. | Garanti=3,000€",
+  "bonnes_reponses": 4,
+  "resultat": {
+   "source": "Winamax (pool clôturé)",
+   "url": "https://www.winamax.fr/paris-sportifs",
+   "api": "winamax getPool 7004304",
+   "evenement": "Winamax Grille 7 n°4304",
+   "score": "4/7 bons pronostics",
+   "detail": "Résultats : 2-2-N-N-1-1-2 · Rangs payés : 7 bons : 3 540,75 €, 6 bons : 177,04 € · Eldense–FC Andorra 2 ✓ · Juventus Turin–Monza 2 ✓ · Sochaux–Montpellier N ✓ · Espanyol Barcelone–Celta Vigo N ✓ · Hull City–Tottenham 1 ✗ · Benfica–Braga 1 ✗ · Chaves–Porto B 2 ✗",
+   "verifie_le": "2026-12-15T17:10:18+00:00"
+  },
+  "regle_le": "2026-12-15T17:10:18+00:00"
  },
  {
   "id": "mutualise_fdj_v2|wina|7004304|N2N22N1",
@@ -3389,157 +3127,26 @@
   "source_tendance": "31 grilles collectives Winamax",
   "ratio_pq": 7.7,
   "heures_restantes": 2.4,
-  "events_detail": [
-   {
-    "num": 1,
-    "domicile": "Eldense",
-    "exterieur": "FC Andorra",
-    "debut": "2026-12-14T19:30:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.3603,
-     "2": 0.342,
-     "N": 0.2977
-    },
-    "q_pub": {
-     "1": 0.393,
-     "N": 0.2956,
-     "2": 0.3113
-    },
-    "choix": "N",
-    "ratio_choix": 1.01
-   },
-   {
-    "num": 2,
-    "domicile": "Juventus Turin",
-    "exterieur": "Monza",
-    "debut": "2026-12-14T19:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.7054,
-     "2": 0.108,
-     "N": 0.1866
-    },
-    "q_pub": {
-     "1": 0.8214,
-     "N": 0.1383,
-     "2": 0.0403
-    },
-    "choix": "2",
-    "ratio_choix": 2.68
-   },
-   {
-    "num": 3,
-    "domicile": "Sochaux",
-    "exterieur": "Montpellier",
-    "debut": "2026-12-14T19:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.2352,
-     "2": 0.48,
-     "N": 0.2847
-    },
-    "q_pub": {
-     "1": 0.1874,
-     "N": 0.2796,
-     "2": 0.5331
-    },
-    "choix": "N",
-    "ratio_choix": 1.02
-   },
-   {
-    "num": 4,
-    "domicile": "Espanyol Barcelone",
-    "exterieur": "Celta Vigo",
-    "debut": "2026-12-14T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.3572,
-     "2": 0.3371,
-     "N": 0.3058
-    },
-    "q_pub": {
-     "1": 0.447,
-     "N": 0.2621,
-     "2": 0.2909
-    },
-    "choix": "2",
-    "ratio_choix": 1.16
-   },
-   {
-    "num": 5,
-    "domicile": "Hull City",
-    "exterieur": "Tottenham",
-    "debut": "2026-12-14T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.2151,
-     "2": 0.5168,
-     "N": 0.2681
-    },
-    "q_pub": {
-     "1": 0.2655,
-     "N": 0.2655,
-     "2": 0.469
-    },
-    "choix": "2",
-    "ratio_choix": 1.1
-   },
-   {
-    "num": 6,
-    "domicile": "Benfica",
-    "exterieur": "Braga",
-    "debut": "2026-12-14T20:15:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.7155,
-     "2": 0.1162,
-     "N": 0.1683
-    },
-    "q_pub": {
-     "1": 0.8548,
-     "N": 0.0805,
-     "2": 0.0647
-    },
-    "choix": "N",
-    "ratio_choix": 2.09
-   },
-   {
-    "num": 7,
-    "domicile": "Chaves",
-    "exterieur": "Porto B",
-    "debut": "2026-12-14T20:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.5403,
-     "2": 0.2154,
-     "N": 0.2443
-    },
-    "q_pub": {
-     "1": 0.5148,
-     "N": 0.296,
-     "2": 0.1892
-    },
-    "choix": "1",
-    "ratio_choix": 1.05
-   }
-  ],
   "cote": 11645.18,
   "proba_juste": 0.00014499,
   "cote_juste": 6897.06,
   "ev": 0.6884,
   "mise": 1.0,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -1.0,
   "detecte_le": "2026-12-14T17:05:13+00:00",
-  "note": "V2 discipliné (cap 4, H-2.4h) | P/Q=7.70x | Pin=7/7 | 31 grilles pub. | Garanti=3,000€"
+  "note": "V2 discipliné (cap 4, H-2.4h) | P/Q=7.70x | Pin=7/7 | 31 grilles pub. | Garanti=3,000€",
+  "bonnes_reponses": 2,
+  "resultat": {
+   "source": "Winamax (pool clôturé)",
+   "url": "https://www.winamax.fr/paris-sportifs",
+   "api": "winamax getPool 7004304",
+   "evenement": "Winamax Grille 7 n°4304",
+   "score": "2/7 bons pronostics",
+   "detail": "Résultats : 2-2-N-N-1-1-2 · Rangs payés : 7 bons : 3 540,75 €, 6 bons : 177,04 € · Eldense–FC Andorra 2 ✗ · Juventus Turin–Monza 2 ✓ · Sochaux–Montpellier N ✓ · Espanyol Barcelone–Celta Vigo N ✗ · Hull City–Tottenham 1 ✗ · Benfica–Braga 1 ✗ · Chaves–Porto B 2 ✗",
+   "verifie_le": "2026-12-15T17:10:18+00:00"
+  },
+  "regle_le": "2026-12-15T17:10:18+00:00"
  },
  {
   "id": "mutualise_fdj_v2|wina|7004304|22222N1",
@@ -3579,157 +3186,26 @@
   "source_tendance": "31 grilles collectives Winamax",
   "ratio_pq": 7.43,
   "heures_restantes": 2.4,
-  "events_detail": [
-   {
-    "num": 1,
-    "domicile": "Eldense",
-    "exterieur": "FC Andorra",
-    "debut": "2026-12-14T19:30:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.3603,
-     "2": 0.342,
-     "N": 0.2977
-    },
-    "q_pub": {
-     "1": 0.393,
-     "N": 0.2956,
-     "2": 0.3113
-    },
-    "choix": "2",
-    "ratio_choix": 1.1
-   },
-   {
-    "num": 2,
-    "domicile": "Juventus Turin",
-    "exterieur": "Monza",
-    "debut": "2026-12-14T19:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.7054,
-     "2": 0.108,
-     "N": 0.1866
-    },
-    "q_pub": {
-     "1": 0.8214,
-     "N": 0.1383,
-     "2": 0.0403
-    },
-    "choix": "2",
-    "ratio_choix": 2.68
-   },
-   {
-    "num": 3,
-    "domicile": "Sochaux",
-    "exterieur": "Montpellier",
-    "debut": "2026-12-14T19:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.2352,
-     "2": 0.48,
-     "N": 0.2847
-    },
-    "q_pub": {
-     "1": 0.1874,
-     "N": 0.2796,
-     "2": 0.5331
-    },
-    "choix": "2",
-    "ratio_choix": 0.9
-   },
-   {
-    "num": 4,
-    "domicile": "Espanyol Barcelone",
-    "exterieur": "Celta Vigo",
-    "debut": "2026-12-14T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.3572,
-     "2": 0.3371,
-     "N": 0.3058
-    },
-    "q_pub": {
-     "1": 0.447,
-     "N": 0.2621,
-     "2": 0.2909
-    },
-    "choix": "2",
-    "ratio_choix": 1.16
-   },
-   {
-    "num": 5,
-    "domicile": "Hull City",
-    "exterieur": "Tottenham",
-    "debut": "2026-12-14T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.2151,
-     "2": 0.5168,
-     "N": 0.2681
-    },
-    "q_pub": {
-     "1": 0.2655,
-     "N": 0.2655,
-     "2": 0.469
-    },
-    "choix": "2",
-    "ratio_choix": 1.1
-   },
-   {
-    "num": 6,
-    "domicile": "Benfica",
-    "exterieur": "Braga",
-    "debut": "2026-12-14T20:15:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.7155,
-     "2": 0.1162,
-     "N": 0.1683
-    },
-    "q_pub": {
-     "1": 0.8548,
-     "N": 0.0805,
-     "2": 0.0647
-    },
-    "choix": "N",
-    "ratio_choix": 2.09
-   },
-   {
-    "num": 7,
-    "domicile": "Chaves",
-    "exterieur": "Porto B",
-    "debut": "2026-12-14T20:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.5403,
-     "2": 0.2154,
-     "N": 0.2443
-    },
-    "q_pub": {
-     "1": 0.5148,
-     "N": 0.296,
-     "2": 0.1892
-    },
-    "choix": "1",
-    "ratio_choix": 1.05
-   }
-  ],
   "cote": 6526.91,
   "proba_juste": 0.00028078,
   "cote_juste": 3561.49,
   "ev": 0.8326,
   "mise": 1.0,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -1.0,
   "detecte_le": "2026-12-14T17:05:13+00:00",
-  "note": "V2 discipliné (cap 4, H-2.4h) | P/Q=7.43x | Pin=7/7 | 31 grilles pub. | Garanti=3,000€"
+  "note": "V2 discipliné (cap 4, H-2.4h) | P/Q=7.43x | Pin=7/7 | 31 grilles pub. | Garanti=3,000€",
+  "bonnes_reponses": 2,
+  "resultat": {
+   "source": "Winamax (pool clôturé)",
+   "url": "https://www.winamax.fr/paris-sportifs",
+   "api": "winamax getPool 7004304",
+   "evenement": "Winamax Grille 7 n°4304",
+   "score": "2/7 bons pronostics",
+   "detail": "Résultats : 2-2-N-N-1-1-2 · Rangs payés : 7 bons : 3 540,75 €, 6 bons : 177,04 € · Eldense–FC Andorra 2 ✓ · Juventus Turin–Monza 2 ✓ · Sochaux–Montpellier N ✗ · Espanyol Barcelone–Celta Vigo N ✗ · Hull City–Tottenham 1 ✗ · Benfica–Braga 1 ✗ · Chaves–Porto B 2 ✗",
+   "verifie_le": "2026-12-15T17:10:18+00:00"
+  },
+  "regle_le": "2026-12-15T17:10:18+00:00"
  },
  {
   "id": "mutualise_fdj|Loto Foot 15|103|11NN12221221111",
@@ -4090,157 +3566,26 @@
   "source_tendance": "28 grilles collectives Winamax",
   "ratio_pq": 7.1,
   "heures_restantes": 2.6,
-  "events_detail": [
-   {
-    "num": 1,
-    "domicile": "Eldense",
-    "exterieur": "FC Andorra",
-    "debut": "2026-12-14T19:30:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.3642,
-     "2": 0.3382,
-     "N": 0.2976
-    },
-    "q_pub": {
-     "1": 0.3885,
-     "N": 0.2946,
-     "2": 0.3169
-    },
-    "choix": "2",
-    "ratio_choix": 1.07
-   },
-   {
-    "num": 2,
-    "domicile": "Juventus Turin",
-    "exterieur": "Monza",
-    "debut": "2026-12-14T19:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.7046,
-     "2": 0.1084,
-     "N": 0.187
-    },
-    "q_pub": {
-     "1": 0.8156,
-     "N": 0.1422,
-     "2": 0.0422
-    },
-    "choix": "2",
-    "ratio_choix": 2.57
-   },
-   {
-    "num": 3,
-    "domicile": "Sochaux",
-    "exterieur": "Montpellier",
-    "debut": "2026-12-14T19:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.2415,
-     "2": 0.4729,
-     "N": 0.2857
-    },
-    "q_pub": {
-     "1": 0.1797,
-     "N": 0.2779,
-     "2": 0.5424
-    },
-    "choix": "1",
-    "ratio_choix": 1.34
-   },
-   {
-    "num": 4,
-    "domicile": "Espanyol Barcelone",
-    "exterieur": "Celta Vigo",
-    "debut": "2026-12-14T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.3572,
-     "2": 0.3371,
-     "N": 0.3058
-    },
-    "q_pub": {
-     "1": 0.4355,
-     "N": 0.2653,
-     "2": 0.2992
-    },
-    "choix": "1",
-    "ratio_choix": 0.82
-   },
-   {
-    "num": 5,
-    "domicile": "Hull City",
-    "exterieur": "Tottenham",
-    "debut": "2026-12-14T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.2143,
-     "2": 0.5164,
-     "N": 0.2693
-    },
-    "q_pub": {
-     "1": 0.2613,
-     "N": 0.2631,
-     "2": 0.4755
-    },
-    "choix": "2",
-    "ratio_choix": 1.09
-   },
-   {
-    "num": 6,
-    "domicile": "Benfica",
-    "exterieur": "Braga",
-    "debut": "2026-12-14T20:15:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.7118,
-     "2": 0.1171,
-     "N": 0.1711
-    },
-    "q_pub": {
-     "1": 0.8492,
-     "N": 0.0837,
-     "2": 0.0672
-    },
-    "choix": "N",
-    "ratio_choix": 2.04
-   },
-   {
-    "num": 7,
-    "domicile": "Chaves",
-    "exterieur": "Porto B",
-    "debut": "2026-12-14T20:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.5403,
-     "2": 0.2154,
-     "N": 0.2443
-    },
-    "q_pub": {
-     "1": 0.5105,
-     "N": 0.2966,
-     "2": 0.193
-    },
-    "choix": "1",
-    "ratio_choix": 1.06
-   }
-  ],
   "cote": 10864.73,
   "proba_juste": 0.00015092,
   "cote_juste": 6625.97,
   "ev": 0.6397,
   "mise": 1.0,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -1.0,
   "detecte_le": "2026-12-14T16:51:03+00:00",
-  "note": "P/Q=7.10x | Pin=7/7 | 28 grilles pub. | Garanti=3,000€ | H-2.6h"
+  "note": "P/Q=7.10x | Pin=7/7 | 28 grilles pub. | Garanti=3,000€ | H-2.6h",
+  "bonnes_reponses": 2,
+  "resultat": {
+   "source": "Winamax (pool clôturé)",
+   "url": "https://www.winamax.fr/paris-sportifs",
+   "api": "winamax getPool 7004304",
+   "evenement": "Winamax Grille 7 n°4304",
+   "score": "2/7 bons pronostics",
+   "detail": "Résultats : 2-2-N-N-1-1-2 · Rangs payés : 7 bons : 3 540,75 €, 6 bons : 177,04 € · Eldense–FC Andorra 2 ✓ · Juventus Turin–Monza 2 ✓ · Sochaux–Montpellier N ✗ · Espanyol Barcelone–Celta Vigo N ✗ · Hull City–Tottenham 1 ✗ · Benfica–Braga 1 ✗ · Chaves–Porto B 2 ✗",
+   "verifie_le": "2026-12-15T17:10:18+00:00"
+  },
+  "regle_le": "2026-12-15T17:10:18+00:00"
  },
  {
   "id": "mutualise_fdj|wina|7004304|22NN2N1",
@@ -4280,157 +3625,26 @@
   "source_tendance": "27 grilles collectives Winamax",
   "ratio_pq": 7.17,
   "heures_restantes": 2.7,
-  "events_detail": [
-   {
-    "num": 1,
-    "domicile": "Eldense",
-    "exterieur": "FC Andorra",
-    "debut": "2026-12-14T19:30:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.3642,
-     "2": 0.3382,
-     "N": 0.2976
-    },
-    "q_pub": {
-     "1": 0.3909,
-     "N": 0.2928,
-     "2": 0.3164
-    },
-    "choix": "2",
-    "ratio_choix": 1.07
-   },
-   {
-    "num": 2,
-    "domicile": "Juventus Turin",
-    "exterieur": "Monza",
-    "debut": "2026-12-14T19:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.7037,
-     "2": 0.1089,
-     "N": 0.1873
-    },
-    "q_pub": {
-     "1": 0.8166,
-     "N": 0.1396,
-     "2": 0.0438
-    },
-    "choix": "2",
-    "ratio_choix": 2.49
-   },
-   {
-    "num": 3,
-    "domicile": "Sochaux",
-    "exterieur": "Montpellier",
-    "debut": "2026-12-14T19:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.2333,
-     "2": 0.4805,
-     "N": 0.2861
-    },
-    "q_pub": {
-     "1": 0.179,
-     "N": 0.2819,
-     "2": 0.5391
-    },
-    "choix": "N",
-    "ratio_choix": 1.01
-   },
-   {
-    "num": 4,
-    "domicile": "Espanyol Barcelone",
-    "exterieur": "Celta Vigo",
-    "debut": "2026-12-14T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.3581,
-     "2": 0.3366,
-     "N": 0.3053
-    },
-    "q_pub": {
-     "1": 0.4377,
-     "N": 0.2679,
-     "2": 0.2944
-    },
-    "choix": "N",
-    "ratio_choix": 1.14
-   },
-   {
-    "num": 5,
-    "domicile": "Hull City",
-    "exterieur": "Tottenham",
-    "debut": "2026-12-14T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.2083,
-     "2": 0.5251,
-     "N": 0.2667
-    },
-    "q_pub": {
-     "1": 0.2665,
-     "N": 0.2618,
-     "2": 0.4717
-    },
-    "choix": "2",
-    "ratio_choix": 1.11
-   },
-   {
-    "num": 6,
-    "domicile": "Benfica",
-    "exterieur": "Braga",
-    "debut": "2026-12-14T20:15:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.7062,
-     "2": 0.1208,
-     "N": 0.1729
-    },
-    "q_pub": {
-     "1": 0.8487,
-     "N": 0.0873,
-     "2": 0.064
-    },
-    "choix": "N",
-    "ratio_choix": 1.98
-   },
-   {
-    "num": 7,
-    "domicile": "Chaves",
-    "exterieur": "Porto B",
-    "debut": "2026-12-14T20:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.5403,
-     "2": 0.2154,
-     "N": 0.2443
-    },
-    "q_pub": {
-     "1": 0.5106,
-     "N": 0.2929,
-     "2": 0.1965
-    },
-    "choix": "1",
-    "ratio_choix": 1.06
-   }
-  ],
   "cote": 10810.86,
   "proba_juste": 0.00015785,
   "cote_juste": 6334.99,
   "ev": 0.7065,
   "mise": 1.0,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -1.0,
   "detecte_le": "2026-12-14T16:46:30+00:00",
-  "note": "P/Q=7.17x | Pin=7/7 | 27 grilles pub. | Garanti=3,000€ | H-2.7h"
+  "note": "P/Q=7.17x | Pin=7/7 | 27 grilles pub. | Garanti=3,000€ | H-2.7h",
+  "bonnes_reponses": 4,
+  "resultat": {
+   "source": "Winamax (pool clôturé)",
+   "url": "https://www.winamax.fr/paris-sportifs",
+   "api": "winamax getPool 7004304",
+   "evenement": "Winamax Grille 7 n°4304",
+   "score": "4/7 bons pronostics",
+   "detail": "Résultats : 2-2-N-N-1-1-2 · Rangs payés : 7 bons : 3 540,75 €, 6 bons : 177,04 € · Eldense–FC Andorra 2 ✓ · Juventus Turin–Monza 2 ✓ · Sochaux–Montpellier N ✓ · Espanyol Barcelone–Celta Vigo N ✓ · Hull City–Tottenham 1 ✗ · Benfica–Braga 1 ✗ · Chaves–Porto B 2 ✗",
+   "verifie_le": "2026-12-15T17:10:18+00:00"
+  },
+  "regle_le": "2026-12-15T17:10:18+00:00"
  },
  {
   "id": "props_us|basket|goodwin|j||Rebounds|6.5|MOINS",
@@ -6150,157 +5364,26 @@
   "source_tendance": "27 grilles collectives Winamax",
   "ratio_pq": 9.44,
   "heures_restantes": 3.0,
-  "events_detail": [
-   {
-    "num": 1,
-    "domicile": "Eldense",
-    "exterieur": "FC Andorra",
-    "debut": "2026-12-14T19:30:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.3642,
-     "2": 0.3382,
-     "N": 0.2976
-    },
-    "q_pub": {
-     "1": 0.4,
-     "N": 0.2708,
-     "2": 0.3292
-    },
-    "choix": "1",
-    "ratio_choix": 0.91
-   },
-   {
-    "num": 2,
-    "domicile": "Juventus Turin",
-    "exterieur": "Monza",
-    "debut": "2026-12-14T19:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.7037,
-     "2": 0.1089,
-     "N": 0.1873
-    },
-    "q_pub": {
-     "1": 0.8253,
-     "N": 0.1322,
-     "2": 0.0425
-    },
-    "choix": "2",
-    "ratio_choix": 2.56
-   },
-   {
-    "num": 3,
-    "domicile": "Sochaux",
-    "exterieur": "Montpellier",
-    "debut": "2026-12-14T19:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.2333,
-     "2": 0.4805,
-     "N": 0.2861
-    },
-    "q_pub": {
-     "1": 0.1679,
-     "N": 0.2946,
-     "2": 0.5375
-    },
-    "choix": "1",
-    "ratio_choix": 1.39
-   },
-   {
-    "num": 4,
-    "domicile": "Espanyol Barcelone",
-    "exterieur": "Celta Vigo",
-    "debut": "2026-12-14T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.3581,
-     "2": 0.3366,
-     "N": 0.3053
-    },
-    "q_pub": {
-     "1": 0.442,
-     "N": 0.283,
-     "2": 0.275
-    },
-    "choix": "2",
-    "ratio_choix": 1.22
-   },
-   {
-    "num": 5,
-    "domicile": "Hull City",
-    "exterieur": "Tottenham",
-    "debut": "2026-12-14T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.2083,
-     "2": 0.5251,
-     "N": 0.2667
-    },
-    "q_pub": {
-     "1": 0.2429,
-     "N": 0.2781,
-     "2": 0.479
-    },
-    "choix": "2",
-    "ratio_choix": 1.1
-   },
-   {
-    "num": 6,
-    "domicile": "Benfica",
-    "exterieur": "Braga",
-    "debut": "2026-12-14T20:15:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.7062,
-     "2": 0.1208,
-     "N": 0.1729
-    },
-    "q_pub": {
-     "1": 0.8546,
-     "N": 0.0838,
-     "2": 0.0616
-    },
-    "choix": "N",
-    "ratio_choix": 2.06
-   },
-   {
-    "num": 7,
-    "domicile": "Chaves",
-    "exterieur": "Porto B",
-    "debut": "2026-12-14T20:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.5403,
-     "2": 0.2154,
-     "N": 0.2443
-    },
-    "q_pub": {
-     "1": 0.5136,
-     "N": 0.3055,
-     "2": 0.1809
-    },
-    "choix": "1",
-    "ratio_choix": 1.05
-   }
-  ],
   "cote": 13135.71,
   "proba_juste": 0.00015284,
   "cote_juste": 6542.9,
   "ev": 1.0076,
   "mise": 1.0,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -1.0,
   "detecte_le": "2026-12-14T16:32:33+00:00",
-  "note": "P/Q=9.44x | Pin=7/7 | 27 grilles pub. | Garanti=3,000€ | H-3.0h"
+  "note": "P/Q=9.44x | Pin=7/7 | 27 grilles pub. | Garanti=3,000€ | H-3.0h",
+  "bonnes_reponses": 1,
+  "resultat": {
+   "source": "Winamax (pool clôturé)",
+   "url": "https://www.winamax.fr/paris-sportifs",
+   "api": "winamax getPool 7004304",
+   "evenement": "Winamax Grille 7 n°4304",
+   "score": "1/7 bons pronostics",
+   "detail": "Résultats : 2-2-N-N-1-1-2 · Rangs payés : 7 bons : 3 540,75 €, 6 bons : 177,04 € · Eldense–FC Andorra 2 ✗ · Juventus Turin–Monza 2 ✓ · Sochaux–Montpellier N ✗ · Espanyol Barcelone–Celta Vigo N ✗ · Hull City–Tottenham 1 ✗ · Benfica–Braga 1 ✗ · Chaves–Porto B 2 ✗",
+   "verifie_le": "2026-12-15T17:10:18+00:00"
+  },
+  "regle_le": "2026-12-15T17:10:18+00:00"
  },
  {
   "id": "mutualise_fdj|wina|7004304|N2N22N1",
@@ -6340,157 +5423,26 @@
   "source_tendance": "27 grilles collectives Winamax",
   "ratio_pq": 7.97,
   "heures_restantes": 3.0,
-  "events_detail": [
-   {
-    "num": 1,
-    "domicile": "Eldense",
-    "exterieur": "FC Andorra",
-    "debut": "2026-12-14T19:30:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.3642,
-     "2": 0.3382,
-     "N": 0.2976
-    },
-    "q_pub": {
-     "1": 0.4,
-     "N": 0.2708,
-     "2": 0.3292
-    },
-    "choix": "N",
-    "ratio_choix": 1.1
-   },
-   {
-    "num": 2,
-    "domicile": "Juventus Turin",
-    "exterieur": "Monza",
-    "debut": "2026-12-14T19:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.7037,
-     "2": 0.1089,
-     "N": 0.1873
-    },
-    "q_pub": {
-     "1": 0.8253,
-     "N": 0.1322,
-     "2": 0.0425
-    },
-    "choix": "2",
-    "ratio_choix": 2.56
-   },
-   {
-    "num": 3,
-    "domicile": "Sochaux",
-    "exterieur": "Montpellier",
-    "debut": "2026-12-14T19:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.2333,
-     "2": 0.4805,
-     "N": 0.2861
-    },
-    "q_pub": {
-     "1": 0.1679,
-     "N": 0.2946,
-     "2": 0.5375
-    },
-    "choix": "N",
-    "ratio_choix": 0.97
-   },
-   {
-    "num": 4,
-    "domicile": "Espanyol Barcelone",
-    "exterieur": "Celta Vigo",
-    "debut": "2026-12-14T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.3581,
-     "2": 0.3366,
-     "N": 0.3053
-    },
-    "q_pub": {
-     "1": 0.442,
-     "N": 0.283,
-     "2": 0.275
-    },
-    "choix": "2",
-    "ratio_choix": 1.22
-   },
-   {
-    "num": 5,
-    "domicile": "Hull City",
-    "exterieur": "Tottenham",
-    "debut": "2026-12-14T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.2083,
-     "2": 0.5251,
-     "N": 0.2667
-    },
-    "q_pub": {
-     "1": 0.2429,
-     "N": 0.2781,
-     "2": 0.479
-    },
-    "choix": "2",
-    "ratio_choix": 1.1
-   },
-   {
-    "num": 6,
-    "domicile": "Benfica",
-    "exterieur": "Braga",
-    "debut": "2026-12-14T20:15:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.7062,
-     "2": 0.1208,
-     "N": 0.1729
-    },
-    "q_pub": {
-     "1": 0.8546,
-     "N": 0.0838,
-     "2": 0.0616
-    },
-    "choix": "N",
-    "ratio_choix": 2.06
-   },
-   {
-    "num": 7,
-    "domicile": "Chaves",
-    "exterieur": "Porto B",
-    "debut": "2026-12-14T20:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.5403,
-     "2": 0.2154,
-     "N": 0.2443
-    },
-    "q_pub": {
-     "1": 0.5136,
-     "N": 0.3055,
-     "2": 0.1809
-    },
-    "choix": "1",
-    "ratio_choix": 1.05
-   }
-  ],
   "cote": 11655.28,
   "proba_juste": 0.00015313,
   "cote_juste": 6530.53,
   "ev": 0.7847,
   "mise": 1.0,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -1.0,
   "detecte_le": "2026-12-14T16:32:33+00:00",
-  "note": "P/Q=7.97x | Pin=7/7 | 27 grilles pub. | Garanti=3,000€ | H-3.0h"
+  "note": "P/Q=7.97x | Pin=7/7 | 27 grilles pub. | Garanti=3,000€ | H-3.0h",
+  "bonnes_reponses": 2,
+  "resultat": {
+   "source": "Winamax (pool clôturé)",
+   "url": "https://www.winamax.fr/paris-sportifs",
+   "api": "winamax getPool 7004304",
+   "evenement": "Winamax Grille 7 n°4304",
+   "score": "2/7 bons pronostics",
+   "detail": "Résultats : 2-2-N-N-1-1-2 · Rangs payés : 7 bons : 3 540,75 €, 6 bons : 177,04 € · Eldense–FC Andorra 2 ✗ · Juventus Turin–Monza 2 ✓ · Sochaux–Montpellier N ✓ · Espanyol Barcelone–Celta Vigo N ✗ · Hull City–Tottenham 1 ✗ · Benfica–Braga 1 ✗ · Chaves–Porto B 2 ✗",
+   "verifie_le": "2026-12-15T17:10:18+00:00"
+  },
+  "regle_le": "2026-12-15T17:10:18+00:00"
  },
  {
   "id": "mutualise_fdj|wina|7004304|22N22N1",
@@ -6530,157 +5482,26 @@
   "source_tendance": "27 grilles collectives Winamax",
   "ratio_pq": 7.45,
   "heures_restantes": 3.0,
-  "events_detail": [
-   {
-    "num": 1,
-    "domicile": "Eldense",
-    "exterieur": "FC Andorra",
-    "debut": "2026-12-14T19:30:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.3642,
-     "2": 0.3382,
-     "N": 0.2976
-    },
-    "q_pub": {
-     "1": 0.4,
-     "N": 0.2708,
-     "2": 0.3292
-    },
-    "choix": "2",
-    "ratio_choix": 1.03
-   },
-   {
-    "num": 2,
-    "domicile": "Juventus Turin",
-    "exterieur": "Monza",
-    "debut": "2026-12-14T19:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.7037,
-     "2": 0.1089,
-     "N": 0.1873
-    },
-    "q_pub": {
-     "1": 0.8253,
-     "N": 0.1322,
-     "2": 0.0425
-    },
-    "choix": "2",
-    "ratio_choix": 2.56
-   },
-   {
-    "num": 3,
-    "domicile": "Sochaux",
-    "exterieur": "Montpellier",
-    "debut": "2026-12-14T19:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.2333,
-     "2": 0.4805,
-     "N": 0.2861
-    },
-    "q_pub": {
-     "1": 0.1679,
-     "N": 0.2946,
-     "2": 0.5375
-    },
-    "choix": "N",
-    "ratio_choix": 0.97
-   },
-   {
-    "num": 4,
-    "domicile": "Espanyol Barcelone",
-    "exterieur": "Celta Vigo",
-    "debut": "2026-12-14T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.3581,
-     "2": 0.3366,
-     "N": 0.3053
-    },
-    "q_pub": {
-     "1": 0.442,
-     "N": 0.283,
-     "2": 0.275
-    },
-    "choix": "2",
-    "ratio_choix": 1.22
-   },
-   {
-    "num": 5,
-    "domicile": "Hull City",
-    "exterieur": "Tottenham",
-    "debut": "2026-12-14T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.2083,
-     "2": 0.5251,
-     "N": 0.2667
-    },
-    "q_pub": {
-     "1": 0.2429,
-     "N": 0.2781,
-     "2": 0.479
-    },
-    "choix": "2",
-    "ratio_choix": 1.1
-   },
-   {
-    "num": 6,
-    "domicile": "Benfica",
-    "exterieur": "Braga",
-    "debut": "2026-12-14T20:15:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.7062,
-     "2": 0.1208,
-     "N": 0.1729
-    },
-    "q_pub": {
-     "1": 0.8546,
-     "N": 0.0838,
-     "2": 0.0616
-    },
-    "choix": "N",
-    "ratio_choix": 2.06
-   },
-   {
-    "num": 7,
-    "domicile": "Chaves",
-    "exterieur": "Porto B",
-    "debut": "2026-12-14T20:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.5403,
-     "2": 0.2154,
-     "N": 0.2443
-    },
-    "q_pub": {
-     "1": 0.5136,
-     "N": 0.3055,
-     "2": 0.1809
-    },
-    "choix": "1",
-    "ratio_choix": 1.05
-   }
-  ],
   "cote": 9936.8,
   "proba_juste": 0.00017401,
   "cote_juste": 5746.67,
   "ev": 0.7291,
   "mise": 1.0,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -1.0,
   "detecte_le": "2026-12-14T16:32:33+00:00",
-  "note": "P/Q=7.45x | Pin=7/7 | 27 grilles pub. | Garanti=3,000€ | H-3.0h"
+  "note": "P/Q=7.45x | Pin=7/7 | 27 grilles pub. | Garanti=3,000€ | H-3.0h",
+  "bonnes_reponses": 3,
+  "resultat": {
+   "source": "Winamax (pool clôturé)",
+   "url": "https://www.winamax.fr/paris-sportifs",
+   "api": "winamax getPool 7004304",
+   "evenement": "Winamax Grille 7 n°4304",
+   "score": "3/7 bons pronostics",
+   "detail": "Résultats : 2-2-N-N-1-1-2 · Rangs payés : 7 bons : 3 540,75 €, 6 bons : 177,04 € · Eldense–FC Andorra 2 ✓ · Juventus Turin–Monza 2 ✓ · Sochaux–Montpellier N ✓ · Espanyol Barcelone–Celta Vigo N ✗ · Hull City–Tottenham 1 ✗ · Benfica–Braga 1 ✗ · Chaves–Porto B 2 ✗",
+   "verifie_le": "2026-12-15T17:10:18+00:00"
+  },
+  "regle_le": "2026-12-15T17:10:18+00:00"
  },
  {
   "id": "mutualise_fdj|wina|7004304|N2222N1",
@@ -6720,157 +5541,26 @@
   "source_tendance": "27 grilles collectives Winamax",
   "ratio_pq": 7.33,
   "heures_restantes": 3.0,
-  "events_detail": [
-   {
-    "num": 1,
-    "domicile": "Eldense",
-    "exterieur": "FC Andorra",
-    "debut": "2026-12-14T19:30:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.3642,
-     "2": 0.3382,
-     "N": 0.2976
-    },
-    "q_pub": {
-     "1": 0.4,
-     "N": 0.2708,
-     "2": 0.3292
-    },
-    "choix": "N",
-    "ratio_choix": 1.1
-   },
-   {
-    "num": 2,
-    "domicile": "Juventus Turin",
-    "exterieur": "Monza",
-    "debut": "2026-12-14T19:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.7037,
-     "2": 0.1089,
-     "N": 0.1873
-    },
-    "q_pub": {
-     "1": 0.8253,
-     "N": 0.1322,
-     "2": 0.0425
-    },
-    "choix": "2",
-    "ratio_choix": 2.56
-   },
-   {
-    "num": 3,
-    "domicile": "Sochaux",
-    "exterieur": "Montpellier",
-    "debut": "2026-12-14T19:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.2333,
-     "2": 0.4805,
-     "N": 0.2861
-    },
-    "q_pub": {
-     "1": 0.1679,
-     "N": 0.2946,
-     "2": 0.5375
-    },
-    "choix": "2",
-    "ratio_choix": 0.89
-   },
-   {
-    "num": 4,
-    "domicile": "Espanyol Barcelone",
-    "exterieur": "Celta Vigo",
-    "debut": "2026-12-14T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.3581,
-     "2": 0.3366,
-     "N": 0.3053
-    },
-    "q_pub": {
-     "1": 0.442,
-     "N": 0.283,
-     "2": 0.275
-    },
-    "choix": "2",
-    "ratio_choix": 1.22
-   },
-   {
-    "num": 5,
-    "domicile": "Hull City",
-    "exterieur": "Tottenham",
-    "debut": "2026-12-14T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.2083,
-     "2": 0.5251,
-     "N": 0.2667
-    },
-    "q_pub": {
-     "1": 0.2429,
-     "N": 0.2781,
-     "2": 0.479
-    },
-    "choix": "2",
-    "ratio_choix": 1.1
-   },
-   {
-    "num": 6,
-    "domicile": "Benfica",
-    "exterieur": "Braga",
-    "debut": "2026-12-14T20:15:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.7062,
-     "2": 0.1208,
-     "N": 0.1729
-    },
-    "q_pub": {
-     "1": 0.8546,
-     "N": 0.0838,
-     "2": 0.0616
-    },
-    "choix": "N",
-    "ratio_choix": 2.06
-   },
-   {
-    "num": 7,
-    "domicile": "Chaves",
-    "exterieur": "Porto B",
-    "debut": "2026-12-14T20:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.5403,
-     "2": 0.2154,
-     "N": 0.2443
-    },
-    "q_pub": {
-     "1": 0.5136,
-     "N": 0.3055,
-     "2": 0.1809
-    },
-    "choix": "1",
-    "ratio_choix": 1.05
-   }
-  ],
   "cote": 7093.04,
   "proba_juste": 0.00025717,
   "cote_juste": 3888.49,
   "ev": 0.8241,
   "mise": 1.0,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -1.0,
   "detecte_le": "2026-12-14T16:32:33+00:00",
-  "note": "P/Q=7.33x | Pin=7/7 | 27 grilles pub. | Garanti=3,000€ | H-3.0h"
+  "note": "P/Q=7.33x | Pin=7/7 | 27 grilles pub. | Garanti=3,000€ | H-3.0h",
+  "bonnes_reponses": 1,
+  "resultat": {
+   "source": "Winamax (pool clôturé)",
+   "url": "https://www.winamax.fr/paris-sportifs",
+   "api": "winamax getPool 7004304",
+   "evenement": "Winamax Grille 7 n°4304",
+   "score": "1/7 bons pronostics",
+   "detail": "Résultats : 2-2-N-N-1-1-2 · Rangs payés : 7 bons : 3 540,75 €, 6 bons : 177,04 € · Eldense–FC Andorra 2 ✗ · Juventus Turin–Monza 2 ✓ · Sochaux–Montpellier N ✗ · Espanyol Barcelone–Celta Vigo N ✗ · Hull City–Tottenham 1 ✗ · Benfica–Braga 1 ✗ · Chaves–Porto B 2 ✗",
+   "verifie_le": "2026-12-15T17:10:18+00:00"
+  },
+  "regle_le": "2026-12-15T17:10:18+00:00"
  },
  {
   "id": "mutualise_fdj|wina|7004305|122NN2N",
@@ -9813,157 +8503,26 @@
   "source_tendance": "21 grilles collectives Winamax",
   "ratio_pq": 15.45,
   "heures_restantes": 7.5,
-  "events_detail": [
-   {
-    "num": 1,
-    "domicile": "Eldense",
-    "exterieur": "FC Andorra",
-    "debut": "2026-12-14T19:30:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.366,
-     "2": 0.3361,
-     "N": 0.2979
-    },
-    "q_pub": {
-     "1": 0.4258,
-     "N": 0.2774,
-     "2": 0.2968
-    },
-    "choix": "2",
-    "ratio_choix": 1.13
-   },
-   {
-    "num": 2,
-    "domicile": "Juventus Turin",
-    "exterieur": "Monza",
-    "debut": "2026-12-14T19:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.6987,
-     "2": 0.1162,
-     "N": 0.1851
-    },
-    "q_pub": {
-     "1": 0.8735,
-     "N": 0.0834,
-     "2": 0.0431
-    },
-    "choix": "N",
-    "ratio_choix": 2.22
-   },
-   {
-    "num": 3,
-    "domicile": "Sochaux",
-    "exterieur": "Montpellier",
-    "debut": "2026-12-14T19:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.2377,
-     "2": 0.4901,
-     "N": 0.2722
-    },
-    "q_pub": {
-     "1": 0.1966,
-     "N": 0.3017,
-     "2": 0.5017
-    },
-    "choix": "2",
-    "ratio_choix": 0.98
-   },
-   {
-    "num": 4,
-    "domicile": "Espanyol Barcelone",
-    "exterieur": "Celta Vigo",
-    "debut": "2026-12-14T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.3582,
-     "2": 0.3344,
-     "N": 0.3074
-    },
-    "q_pub": {
-     "1": 0.4333,
-     "N": 0.3219,
-     "2": 0.2448
-    },
-    "choix": "2",
-    "ratio_choix": 1.37
-   },
-   {
-    "num": 5,
-    "domicile": "Hull City",
-    "exterieur": "Tottenham",
-    "debut": "2026-12-14T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.2128,
-     "2": 0.5232,
-     "N": 0.264
-    },
-    "q_pub": {
-     "1": 0.1791,
-     "N": 0.283,
-     "2": 0.5378
-    },
-    "choix": "1",
-    "ratio_choix": 1.19
-   },
-   {
-    "num": 6,
-    "domicile": "Benfica",
-    "exterieur": "Braga",
-    "debut": "2026-12-14T20:15:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.7069,
-     "2": 0.1218,
-     "N": 0.1713
-    },
-    "q_pub": {
-     "1": 0.7937,
-     "N": 0.0812,
-     "2": 0.1251
-    },
-    "choix": "N",
-    "ratio_choix": 2.11
-   },
-   {
-    "num": 7,
-    "domicile": "Chaves",
-    "exterieur": "Porto B",
-    "debut": "2026-12-14T20:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.5403,
-     "2": 0.2154,
-     "N": 0.2443
-    },
-    "q_pub": {
-     "1": 0.5591,
-     "N": 0.3236,
-     "2": 0.1173
-    },
-    "choix": "2",
-    "ratio_choix": 1.84
-   }
-  ],
   "cote": 23317.02,
   "proba_juste": 8.01e-05,
   "cote_juste": 12484.04,
   "ev": 0.8677,
   "mise": 1.0,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -1.0,
   "detecte_le": "2026-12-14T12:02:44+00:00",
-  "note": "P/Q=15.45x | Pin=7/7 | 21 grilles pub. | Garanti=3,000€ | H-7.5h"
+  "note": "P/Q=15.45x | Pin=7/7 | 21 grilles pub. | Garanti=3,000€ | H-7.5h",
+  "bonnes_reponses": 3,
+  "resultat": {
+   "source": "Winamax (pool clôturé)",
+   "url": "https://www.winamax.fr/paris-sportifs",
+   "api": "winamax getPool 7004304",
+   "evenement": "Winamax Grille 7 n°4304",
+   "score": "3/7 bons pronostics",
+   "detail": "Résultats : 2-2-N-N-1-1-2 · Rangs payés : 7 bons : 3 540,75 €, 6 bons : 177,04 € · Eldense–FC Andorra 2 ✓ · Juventus Turin–Monza 2 ✗ · Sochaux–Montpellier N ✗ · Espanyol Barcelone–Celta Vigo N ✗ · Hull City–Tottenham 1 ✓ · Benfica–Braga 1 ✗ · Chaves–Porto B 2 ✓",
+   "verifie_le": "2026-12-15T17:10:18+00:00"
+  },
+  "regle_le": "2026-12-15T17:10:18+00:00"
  },
  {
   "id": "mutualise_fdj|Loto Foot 7|156|1NN21N2",
@@ -11584,157 +10143,26 @@
   "source_tendance": "14 grilles collectives Winamax",
   "ratio_pq": 12.27,
   "heures_restantes": 9.6,
-  "events_detail": [
-   {
-    "num": 1,
-    "domicile": "Eldense",
-    "exterieur": "FC Andorra",
-    "debut": "2026-12-14T19:30:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.3643,
-     "2": 0.3371,
-     "N": 0.2986
-    },
-    "q_pub": {
-     "1": 0.3853,
-     "N": 0.3049,
-     "2": 0.3098
-    },
-    "choix": "1",
-    "ratio_choix": 0.95
-   },
-   {
-    "num": 2,
-    "domicile": "Juventus Turin",
-    "exterieur": "Monza",
-    "debut": "2026-12-14T19:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.7055,
-     "2": 0.1106,
-     "N": 0.1839
-    },
-    "q_pub": {
-     "1": 0.8822,
-     "N": 0.0833,
-     "2": 0.0345
-    },
-    "choix": "2",
-    "ratio_choix": 3.21
-   },
-   {
-    "num": 3,
-    "domicile": "Sochaux",
-    "exterieur": "Montpellier",
-    "debut": "2026-12-14T19:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.2465,
-     "2": 0.4758,
-     "N": 0.2777
-    },
-    "q_pub": {
-     "1": 0.1961,
-     "N": 0.2902,
-     "2": 0.5137
-    },
-    "choix": "2",
-    "ratio_choix": 0.93
-   },
-   {
-    "num": 4,
-    "domicile": "Espanyol Barcelone",
-    "exterieur": "Celta Vigo",
-    "debut": "2026-12-14T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.3663,
-     "2": 0.3263,
-     "N": 0.3074
-    },
-    "q_pub": {
-     "1": 0.3979,
-     "N": 0.3258,
-     "2": 0.2763
-    },
-    "choix": "2",
-    "ratio_choix": 1.18
-   },
-   {
-    "num": 5,
-    "domicile": "Hull City",
-    "exterieur": "Tottenham",
-    "debut": "2026-12-14T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.1961,
-     "2": 0.5453,
-     "N": 0.2586
-    },
-    "q_pub": {
-     "1": 0.1769,
-     "N": 0.3017,
-     "2": 0.5214
-    },
-    "choix": "2",
-    "ratio_choix": 1.05
-   },
-   {
-    "num": 6,
-    "domicile": "Benfica",
-    "exterieur": "Braga",
-    "debut": "2026-12-14T20:15:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.7054,
-     "2": 0.1233,
-     "N": 0.1712
-    },
-    "q_pub": {
-     "1": 0.7845,
-     "N": 0.0835,
-     "2": 0.132
-    },
-    "choix": "N",
-    "ratio_choix": 2.05
-   },
-   {
-    "num": 7,
-    "domicile": "Chaves",
-    "exterieur": "Porto B",
-    "debut": "2026-12-14T20:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.5361,
-     "2": 0.2169,
-     "N": 0.2469
-    },
-    "q_pub": {
-     "1": 0.5534,
-     "N": 0.321,
-     "2": 0.1257
-    },
-    "choix": "2",
-    "ratio_choix": 1.73
-   }
-  ],
   "cote": 15188.01,
   "proba_juste": 0.00012671,
   "cote_juste": 7892.32,
   "ev": 0.9244,
   "mise": 1.0,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -1.0,
   "detecte_le": "2026-12-14T09:52:43+00:00",
-  "note": "P/Q=12.27x | Pin=7/7 | 14 grilles pub. | Garanti=3,000€ | H-9.6h"
+  "note": "P/Q=12.27x | Pin=7/7 | 14 grilles pub. | Garanti=3,000€ | H-9.6h",
+  "bonnes_reponses": 2,
+  "resultat": {
+   "source": "Winamax (pool clôturé)",
+   "url": "https://www.winamax.fr/paris-sportifs",
+   "api": "winamax getPool 7004304",
+   "evenement": "Winamax Grille 7 n°4304",
+   "score": "2/7 bons pronostics",
+   "detail": "Résultats : 2-2-N-N-1-1-2 · Rangs payés : 7 bons : 3 540,75 €, 6 bons : 177,04 € · Eldense–FC Andorra 2 ✗ · Juventus Turin–Monza 2 ✓ · Sochaux–Montpellier N ✗ · Espanyol Barcelone–Celta Vigo N ✗ · Hull City–Tottenham 1 ✗ · Benfica–Braga 1 ✗ · Chaves–Porto B 2 ✓",
+   "verifie_le": "2026-12-15T17:10:18+00:00"
+  },
+  "regle_le": "2026-12-15T17:10:18+00:00"
  },
  {
   "id": "mutualise_fdj|wina|7004304|NN1N2N2",
@@ -11774,157 +10202,26 @@
   "source_tendance": "13 grilles collectives Winamax",
   "ratio_pq": 12.55,
   "heures_restantes": 10.2,
-  "events_detail": [
-   {
-    "num": 1,
-    "domicile": "Eldense",
-    "exterieur": "FC Andorra",
-    "debut": "2026-12-14T19:30:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.3613,
-     "2": 0.3404,
-     "N": 0.2983
-    },
-    "q_pub": {
-     "1": 0.3826,
-     "N": 0.2829,
-     "2": 0.3345
-    },
-    "choix": "N",
-    "ratio_choix": 1.05
-   },
-   {
-    "num": 2,
-    "domicile": "Juventus Turin",
-    "exterieur": "Monza",
-    "debut": "2026-12-14T19:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.7055,
-     "2": 0.1104,
-     "N": 0.184
-    },
-    "q_pub": {
-     "1": 0.8867,
-     "N": 0.0776,
-     "2": 0.0357
-    },
-    "choix": "N",
-    "ratio_choix": 2.37
-   },
-   {
-    "num": 3,
-    "domicile": "Sochaux",
-    "exterieur": "Montpellier",
-    "debut": "2026-12-14T19:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.2465,
-     "2": 0.4758,
-     "N": 0.2777
-    },
-    "q_pub": {
-     "1": 0.1923,
-     "N": 0.2965,
-     "2": 0.5112
-    },
-    "choix": "1",
-    "ratio_choix": 1.28
-   },
-   {
-    "num": 4,
-    "domicile": "Espanyol Barcelone",
-    "exterieur": "Celta Vigo",
-    "debut": "2026-12-14T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.3663,
-     "2": 0.3263,
-     "N": 0.3074
-    },
-    "q_pub": {
-     "1": 0.3917,
-     "N": 0.3051,
-     "2": 0.3031
-    },
-    "choix": "N",
-    "ratio_choix": 1.01
-   },
-   {
-    "num": 5,
-    "domicile": "Hull City",
-    "exterieur": "Tottenham",
-    "debut": "2026-12-14T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.1948,
-     "2": 0.5476,
-     "N": 0.2575
-    },
-    "q_pub": {
-     "1": 0.1716,
-     "N": 0.2932,
-     "2": 0.5353
-    },
-    "choix": "2",
-    "ratio_choix": 1.02
-   },
-   {
-    "num": 6,
-    "domicile": "Benfica",
-    "exterieur": "Braga",
-    "debut": "2026-12-14T20:15:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.6972,
-     "2": 0.1282,
-     "N": 0.1746
-    },
-    "q_pub": {
-     "1": 0.777,
-     "N": 0.0838,
-     "2": 0.1392
-    },
-    "choix": "N",
-    "ratio_choix": 2.08
-   },
-   {
-    "num": 7,
-    "domicile": "Chaves",
-    "exterieur": "Porto B",
-    "debut": "2026-12-14T20:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.5361,
-     "2": 0.2169,
-     "N": 0.2469
-    },
-    "q_pub": {
-     "1": 0.5716,
-     "N": 0.3094,
-     "2": 0.119
-    },
-    "choix": "2",
-    "ratio_choix": 1.82
-   }
-  ],
   "cote": 20794.33,
   "proba_juste": 8.632e-05,
   "cote_juste": 11584.86,
   "ev": 0.795,
   "mise": 1.0,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -1.0,
   "detecte_le": "2026-12-14T09:15:25+00:00",
-  "note": "P/Q=12.55x | Pin=7/7 | 13 grilles pub. | Garanti=3,000€ | H-10.2h"
+  "note": "P/Q=12.55x | Pin=7/7 | 13 grilles pub. | Garanti=3,000€ | H-10.2h",
+  "bonnes_reponses": 2,
+  "resultat": {
+   "source": "Winamax (pool clôturé)",
+   "url": "https://www.winamax.fr/paris-sportifs",
+   "api": "winamax getPool 7004304",
+   "evenement": "Winamax Grille 7 n°4304",
+   "score": "2/7 bons pronostics",
+   "detail": "Résultats : 2-2-N-N-1-1-2 · Rangs payés : 7 bons : 3 540,75 €, 6 bons : 177,04 € · Eldense–FC Andorra 2 ✗ · Juventus Turin–Monza 2 ✗ · Sochaux–Montpellier N ✗ · Espanyol Barcelone–Celta Vigo N ✓ · Hull City–Tottenham 1 ✗ · Benfica–Braga 1 ✗ · Chaves–Porto B 2 ✓",
+   "verifie_le": "2026-12-15T17:10:18+00:00"
+  },
+  "regle_le": "2026-12-15T17:10:18+00:00"
  },
  {
   "id": "mutualise_fdj|wina|7004304|2N1N2N2",
@@ -11964,157 +10261,26 @@
   "source_tendance": "13 grilles collectives Winamax",
   "ratio_pq": 10.67,
   "heures_restantes": 10.5,
-  "events_detail": [
-   {
-    "num": 1,
-    "domicile": "Eldense",
-    "exterieur": "FC Andorra",
-    "debut": "2026-12-14T19:30:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.3617,
-     "2": 0.3396,
-     "N": 0.2987
-    },
-    "q_pub": {
-     "1": 0.3823,
-     "N": 0.2838,
-     "2": 0.334
-    },
-    "choix": "2",
-    "ratio_choix": 1.02
-   },
-   {
-    "num": 2,
-    "domicile": "Juventus Turin",
-    "exterieur": "Monza",
-    "debut": "2026-12-14T19:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.7086,
-     "2": 0.1088,
-     "N": 0.1827
-    },
-    "q_pub": {
-     "1": 0.8749,
-     "N": 0.0801,
-     "2": 0.0451
-    },
-    "choix": "N",
-    "ratio_choix": 2.28
-   },
-   {
-    "num": 3,
-    "domicile": "Sochaux",
-    "exterieur": "Montpellier",
-    "debut": "2026-12-14T19:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.2465,
-     "2": 0.4758,
-     "N": 0.2777
-    },
-    "q_pub": {
-     "1": 0.1927,
-     "N": 0.2961,
-     "2": 0.5111
-    },
-    "choix": "1",
-    "ratio_choix": 1.28
-   },
-   {
-    "num": 4,
-    "domicile": "Espanyol Barcelone",
-    "exterieur": "Celta Vigo",
-    "debut": "2026-12-14T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.3672,
-     "2": 0.3254,
-     "N": 0.3074
-    },
-    "q_pub": {
-     "1": 0.3872,
-     "N": 0.3128,
-     "2": 0.3
-    },
-    "choix": "N",
-    "ratio_choix": 0.98
-   },
-   {
-    "num": 5,
-    "domicile": "Hull City",
-    "exterieur": "Tottenham",
-    "debut": "2026-12-14T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.2182,
-     "2": 0.522,
-     "N": 0.2598
-    },
-    "q_pub": {
-     "1": 0.1851,
-     "N": 0.303,
-     "2": 0.5119
-    },
-    "choix": "2",
-    "ratio_choix": 1.02
-   },
-   {
-    "num": 6,
-    "domicile": "Benfica",
-    "exterieur": "Braga",
-    "debut": "2026-12-14T20:15:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.6972,
-     "2": 0.1282,
-     "N": 0.1746
-    },
-    "q_pub": {
-     "1": 0.7754,
-     "N": 0.0886,
-     "2": 0.136
-    },
-    "choix": "N",
-    "ratio_choix": 1.97
-   },
-   {
-    "num": 7,
-    "domicile": "Chaves",
-    "exterieur": "Porto B",
-    "debut": "2026-12-14T20:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.5361,
-     "2": 0.2169,
-     "N": 0.2469
-    },
-    "q_pub": {
-     "1": 0.5704,
-     "N": 0.3105,
-     "2": 0.1191
-    },
-    "choix": "2",
-    "ratio_choix": 1.82
-   }
-  ],
   "cote": 18800.06,
   "proba_juste": 9.296e-05,
   "cote_juste": 10757.62,
   "ev": 0.7476,
   "mise": 1.0,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -1.0,
   "detecte_le": "2026-12-14T09:01:41+00:00",
-  "note": "P/Q=10.67x | Pin=7/7 | 13 grilles pub. | Garanti=3,000€ | H-10.5h"
+  "note": "P/Q=10.67x | Pin=7/7 | 13 grilles pub. | Garanti=3,000€ | H-10.5h",
+  "bonnes_reponses": 3,
+  "resultat": {
+   "source": "Winamax (pool clôturé)",
+   "url": "https://www.winamax.fr/paris-sportifs",
+   "api": "winamax getPool 7004304",
+   "evenement": "Winamax Grille 7 n°4304",
+   "score": "3/7 bons pronostics",
+   "detail": "Résultats : 2-2-N-N-1-1-2 · Rangs payés : 7 bons : 3 540,75 €, 6 bons : 177,04 € · Eldense–FC Andorra 2 ✓ · Juventus Turin–Monza 2 ✗ · Sochaux–Montpellier N ✗ · Espanyol Barcelone–Celta Vigo N ✓ · Hull City–Tottenham 1 ✗ · Benfica–Braga 1 ✗ · Chaves–Porto B 2 ✓",
+   "verifie_le": "2026-12-15T17:10:18+00:00"
+  },
+  "regle_le": "2026-12-15T17:10:18+00:00"
  },
  {
   "id": "mutualise_fdj|wina|7004304|NN122N2",
@@ -12154,157 +10320,26 @@
   "source_tendance": "13 grilles collectives Winamax",
   "ratio_pq": 11.4,
   "heures_restantes": 10.6,
-  "events_detail": [
-   {
-    "num": 1,
-    "domicile": "Eldense",
-    "exterieur": "FC Andorra",
-    "debut": "2026-12-14T19:30:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.3617,
-     "2": 0.3396,
-     "N": 0.2987
-    },
-    "q_pub": {
-     "1": 0.3819,
-     "N": 0.2846,
-     "2": 0.3334
-    },
-    "choix": "N",
-    "ratio_choix": 1.05
-   },
-   {
-    "num": 2,
-    "domicile": "Juventus Turin",
-    "exterieur": "Monza",
-    "debut": "2026-12-14T19:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.7086,
-     "2": 0.1088,
-     "N": 0.1827
-    },
-    "q_pub": {
-     "1": 0.8746,
-     "N": 0.0842,
-     "2": 0.0412
-    },
-    "choix": "N",
-    "ratio_choix": 2.17
-   },
-   {
-    "num": 3,
-    "domicile": "Sochaux",
-    "exterieur": "Montpellier",
-    "debut": "2026-12-14T19:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.24,
-     "2": 0.4848,
-     "N": 0.2752
-    },
-    "q_pub": {
-     "1": 0.1932,
-     "N": 0.2958,
-     "2": 0.511
-    },
-    "choix": "1",
-    "ratio_choix": 1.24
-   },
-   {
-    "num": 4,
-    "domicile": "Espanyol Barcelone",
-    "exterieur": "Celta Vigo",
-    "debut": "2026-12-14T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.3672,
-     "2": 0.3254,
-     "N": 0.3074
-    },
-    "q_pub": {
-     "1": 0.3869,
-     "N": 0.3137,
-     "2": 0.2993
-    },
-    "choix": "2",
-    "ratio_choix": 1.09
-   },
-   {
-    "num": 5,
-    "domicile": "Hull City",
-    "exterieur": "Tottenham",
-    "debut": "2026-12-14T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.217,
-     "2": 0.524,
-     "N": 0.2589
-    },
-    "q_pub": {
-     "1": 0.1827,
-     "N": 0.3104,
-     "2": 0.5068
-    },
-    "choix": "2",
-    "ratio_choix": 1.03
-   },
-   {
-    "num": 6,
-    "domicile": "Benfica",
-    "exterieur": "Braga",
-    "debut": "2026-12-14T20:15:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.6972,
-     "2": 0.1282,
-     "N": 0.1746
-    },
-    "q_pub": {
-     "1": 0.7748,
-     "N": 0.0887,
-     "2": 0.1365
-    },
-    "choix": "N",
-    "ratio_choix": 1.97
-   },
-   {
-    "num": 7,
-    "domicile": "Chaves",
-    "exterieur": "Porto B",
-    "debut": "2026-12-14T20:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.5365,
-     "2": 0.2169,
-     "N": 0.2466
-    },
-    "q_pub": {
-     "1": 0.5692,
-     "N": 0.3117,
-     "2": 0.1191
-    },
-    "choix": "2",
-    "ratio_choix": 1.82
-   }
-  ],
   "cote": 20516.54,
   "proba_juste": 8.458e-05,
   "cote_juste": 11823.03,
   "ev": 0.7353,
   "mise": 1.0,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -1.0,
   "detecte_le": "2026-12-14T08:52:07+00:00",
-  "note": "P/Q=11.40x | Pin=7/7 | 13 grilles pub. | Garanti=3,000€ | H-10.6h"
+  "note": "P/Q=11.40x | Pin=7/7 | 13 grilles pub. | Garanti=3,000€ | H-10.6h",
+  "bonnes_reponses": 1,
+  "resultat": {
+   "source": "Winamax (pool clôturé)",
+   "url": "https://www.winamax.fr/paris-sportifs",
+   "api": "winamax getPool 7004304",
+   "evenement": "Winamax Grille 7 n°4304",
+   "score": "1/7 bons pronostics",
+   "detail": "Résultats : 2-2-N-N-1-1-2 · Rangs payés : 7 bons : 3 540,75 €, 6 bons : 177,04 € · Eldense–FC Andorra 2 ✗ · Juventus Turin–Monza 2 ✗ · Sochaux–Montpellier N ✗ · Espanyol Barcelone–Celta Vigo N ✗ · Hull City–Tottenham 1 ✗ · Benfica–Braga 1 ✗ · Chaves–Porto B 2 ✓",
+   "verifie_le": "2026-12-15T17:10:18+00:00"
+  },
+  "regle_le": "2026-12-15T17:10:18+00:00"
  },
  {
   "id": "mutualise_fdj|wina|7004304|NN112N2",
@@ -12344,157 +10379,26 @@
   "source_tendance": "12 grilles collectives Winamax",
   "ratio_pq": 9.29,
   "heures_restantes": 11.0,
-  "events_detail": [
-   {
-    "num": 1,
-    "domicile": "Eldense",
-    "exterieur": "FC Andorra",
-    "debut": "2026-12-14T19:30:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.3617,
-     "2": 0.3396,
-     "N": 0.2987
-    },
-    "q_pub": {
-     "1": 0.3822,
-     "N": 0.2835,
-     "2": 0.3342
-    },
-    "choix": "N",
-    "ratio_choix": 1.05
-   },
-   {
-    "num": 2,
-    "domicile": "Juventus Turin",
-    "exterieur": "Monza",
-    "debut": "2026-12-14T19:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.7086,
-     "2": 0.1088,
-     "N": 0.1827
-    },
-    "q_pub": {
-     "1": 0.871,
-     "N": 0.0863,
-     "2": 0.0427
-    },
-    "choix": "N",
-    "ratio_choix": 2.12
-   },
-   {
-    "num": 3,
-    "domicile": "Sochaux",
-    "exterieur": "Montpellier",
-    "debut": "2026-12-14T19:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.24,
-     "2": 0.4848,
-     "N": 0.2752
-    },
-    "q_pub": {
-     "1": 0.1921,
-     "N": 0.2943,
-     "2": 0.5136
-    },
-    "choix": "1",
-    "ratio_choix": 1.25
-   },
-   {
-    "num": 4,
-    "domicile": "Espanyol Barcelone",
-    "exterieur": "Celta Vigo",
-    "debut": "2026-12-14T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.3672,
-     "2": 0.3254,
-     "N": 0.3074
-    },
-    "q_pub": {
-     "1": 0.3848,
-     "N": 0.3135,
-     "2": 0.3017
-    },
-    "choix": "1",
-    "ratio_choix": 0.95
-   },
-   {
-    "num": 5,
-    "domicile": "Hull City",
-    "exterieur": "Tottenham",
-    "debut": "2026-12-14T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.2269,
-     "2": 0.5109,
-     "N": 0.2622
-    },
-    "q_pub": {
-     "1": 0.1868,
-     "N": 0.3062,
-     "2": 0.507
-    },
-    "choix": "2",
-    "ratio_choix": 1.01
-   },
-   {
-    "num": 6,
-    "domicile": "Benfica",
-    "exterieur": "Braga",
-    "debut": "2026-12-14T20:15:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.6962,
-     "2": 0.1286,
-     "N": 0.1752
-    },
-    "q_pub": {
-     "1": 0.7771,
-     "N": 0.0891,
-     "2": 0.1339
-    },
-    "choix": "N",
-    "ratio_choix": 1.97
-   },
-   {
-    "num": 7,
-    "domicile": "Chaves",
-    "exterieur": "Porto B",
-    "debut": "2026-12-14T20:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.5365,
-     "2": 0.2169,
-     "N": 0.2466
-    },
-    "q_pub": {
-     "1": 0.568,
-     "N": 0.3091,
-     "2": 0.1229
-    },
-    "choix": "2",
-    "ratio_choix": 1.76
-   }
-  ],
   "cote": 17800.28,
   "proba_juste": 9.332e-05,
   "cote_juste": 10715.57,
   "ev": 0.6612,
   "mise": 1.0,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -1.0,
   "detecte_le": "2026-12-14T08:28:50+00:00",
-  "note": "P/Q=9.29x | Pin=7/7 | 12 grilles pub. | Garanti=3,000€ | H-11.0h"
+  "note": "P/Q=9.29x | Pin=7/7 | 12 grilles pub. | Garanti=3,000€ | H-11.0h",
+  "bonnes_reponses": 1,
+  "resultat": {
+   "source": "Winamax (pool clôturé)",
+   "url": "https://www.winamax.fr/paris-sportifs",
+   "api": "winamax getPool 7004304",
+   "evenement": "Winamax Grille 7 n°4304",
+   "score": "1/7 bons pronostics",
+   "detail": "Résultats : 2-2-N-N-1-1-2 · Rangs payés : 7 bons : 3 540,75 €, 6 bons : 177,04 € · Eldense–FC Andorra 2 ✗ · Juventus Turin–Monza 2 ✗ · Sochaux–Montpellier N ✗ · Espanyol Barcelone–Celta Vigo N ✗ · Hull City–Tottenham 1 ✗ · Benfica–Braga 1 ✗ · Chaves–Porto B 2 ✓",
+   "verifie_le": "2026-12-15T17:10:18+00:00"
+  },
+  "regle_le": "2026-12-15T17:10:18+00:00"
  },
  {
   "id": "mutualise_fdj|wina|7004304|2N122N2",
@@ -12534,157 +10438,26 @@
   "source_tendance": "10 grilles collectives Winamax",
   "ratio_pq": 8.55,
   "heures_restantes": 11.5,
-  "events_detail": [
-   {
-    "num": 1,
-    "domicile": "Eldense",
-    "exterieur": "FC Andorra",
-    "debut": "2026-12-14T19:30:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.3617,
-     "2": 0.3396,
-     "N": 0.2987
-    },
-    "q_pub": {
-     "1": 0.3793,
-     "N": 0.2911,
-     "2": 0.3295
-    },
-    "choix": "2",
-    "ratio_choix": 1.03
-   },
-   {
-    "num": 2,
-    "domicile": "Juventus Turin",
-    "exterieur": "Monza",
-    "debut": "2026-12-14T19:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.7086,
-     "2": 0.1088,
-     "N": 0.1827
-    },
-    "q_pub": {
-     "1": 0.8617,
-     "N": 0.0922,
-     "2": 0.0461
-    },
-    "choix": "N",
-    "ratio_choix": 1.98
-   },
-   {
-    "num": 3,
-    "domicile": "Sochaux",
-    "exterieur": "Montpellier",
-    "debut": "2026-12-14T19:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.24,
-     "2": 0.4848,
-     "N": 0.2752
-    },
-    "q_pub": {
-     "1": 0.1807,
-     "N": 0.3039,
-     "2": 0.5153
-    },
-    "choix": "1",
-    "ratio_choix": 1.33
-   },
-   {
-    "num": 4,
-    "domicile": "Espanyol Barcelone",
-    "exterieur": "Celta Vigo",
-    "debut": "2026-12-14T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.3672,
-     "2": 0.3254,
-     "N": 0.3074
-    },
-    "q_pub": {
-     "1": 0.3761,
-     "N": 0.306,
-     "2": 0.3179
-    },
-    "choix": "2",
-    "ratio_choix": 1.02
-   },
-   {
-    "num": 5,
-    "domicile": "Hull City",
-    "exterieur": "Tottenham",
-    "debut": "2026-12-14T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.2269,
-     "2": 0.5109,
-     "N": 0.2622
-    },
-    "q_pub": {
-     "1": 0.1719,
-     "N": 0.3122,
-     "2": 0.5159
-    },
-    "choix": "2",
-    "ratio_choix": 0.99
-   },
-   {
-    "num": 6,
-    "domicile": "Benfica",
-    "exterieur": "Braga",
-    "debut": "2026-12-14T20:15:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.697,
-     "2": 0.1284,
-     "N": 0.1746
-    },
-    "q_pub": {
-     "1": 0.7689,
-     "N": 0.0921,
-     "2": 0.139
-    },
-    "choix": "N",
-    "ratio_choix": 1.9
-   },
-   {
-    "num": 7,
-    "domicile": "Chaves",
-    "exterieur": "Porto B",
-    "debut": "2026-12-14T20:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.5365,
-     "2": 0.2169,
-     "N": 0.2466
-    },
-    "q_pub": {
-     "1": 0.5686,
-     "N": 0.2992,
-     "2": 0.1322
-    },
-    "choix": "2",
-    "ratio_choix": 1.64
-   }
-  ],
   "cote": 17291.53,
   "proba_juste": 9.375e-05,
   "cote_juste": 10666.9,
   "ev": 0.621,
   "mise": 1.0,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -1.0,
   "detecte_le": "2026-12-14T08:00:57+00:00",
-  "note": "P/Q=8.55x | Pin=7/7 | 10 grilles pub. | Garanti=3,000€ | H-11.5h"
+  "note": "P/Q=8.55x | Pin=7/7 | 10 grilles pub. | Garanti=3,000€ | H-11.5h",
+  "bonnes_reponses": 2,
+  "resultat": {
+   "source": "Winamax (pool clôturé)",
+   "url": "https://www.winamax.fr/paris-sportifs",
+   "api": "winamax getPool 7004304",
+   "evenement": "Winamax Grille 7 n°4304",
+   "score": "2/7 bons pronostics",
+   "detail": "Résultats : 2-2-N-N-1-1-2 · Rangs payés : 7 bons : 3 540,75 €, 6 bons : 177,04 € · Eldense–FC Andorra 2 ✓ · Juventus Turin–Monza 2 ✗ · Sochaux–Montpellier N ✗ · Espanyol Barcelone–Celta Vigo N ✗ · Hull City–Tottenham 1 ✗ · Benfica–Braga 1 ✗ · Chaves–Porto B 2 ✓",
+   "verifie_le": "2026-12-15T17:10:18+00:00"
+  },
+  "regle_le": "2026-12-15T17:10:18+00:00"
  },
  {
   "id": "mutualise_fdj|wina|7004304|2N112N2",
@@ -12724,157 +10497,26 @@
   "source_tendance": "10 grilles collectives Winamax",
   "ratio_pq": 8.16,
   "heures_restantes": 11.5,
-  "events_detail": [
-   {
-    "num": 1,
-    "domicile": "Eldense",
-    "exterieur": "FC Andorra",
-    "debut": "2026-12-14T19:30:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.3617,
-     "2": 0.3396,
-     "N": 0.2987
-    },
-    "q_pub": {
-     "1": 0.3793,
-     "N": 0.2911,
-     "2": 0.3295
-    },
-    "choix": "2",
-    "ratio_choix": 1.03
-   },
-   {
-    "num": 2,
-    "domicile": "Juventus Turin",
-    "exterieur": "Monza",
-    "debut": "2026-12-14T19:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.7086,
-     "2": 0.1088,
-     "N": 0.1827
-    },
-    "q_pub": {
-     "1": 0.8617,
-     "N": 0.0922,
-     "2": 0.0461
-    },
-    "choix": "N",
-    "ratio_choix": 1.98
-   },
-   {
-    "num": 3,
-    "domicile": "Sochaux",
-    "exterieur": "Montpellier",
-    "debut": "2026-12-14T19:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.24,
-     "2": 0.4848,
-     "N": 0.2752
-    },
-    "q_pub": {
-     "1": 0.1807,
-     "N": 0.3039,
-     "2": 0.5153
-    },
-    "choix": "1",
-    "ratio_choix": 1.33
-   },
-   {
-    "num": 4,
-    "domicile": "Espanyol Barcelone",
-    "exterieur": "Celta Vigo",
-    "debut": "2026-12-14T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.3672,
-     "2": 0.3254,
-     "N": 0.3074
-    },
-    "q_pub": {
-     "1": 0.3761,
-     "N": 0.306,
-     "2": 0.3179
-    },
-    "choix": "1",
-    "ratio_choix": 0.98
-   },
-   {
-    "num": 5,
-    "domicile": "Hull City",
-    "exterieur": "Tottenham",
-    "debut": "2026-12-14T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.2269,
-     "2": 0.5109,
-     "N": 0.2622
-    },
-    "q_pub": {
-     "1": 0.1719,
-     "N": 0.3122,
-     "2": 0.5159
-    },
-    "choix": "2",
-    "ratio_choix": 0.99
-   },
-   {
-    "num": 6,
-    "domicile": "Benfica",
-    "exterieur": "Braga",
-    "debut": "2026-12-14T20:15:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.697,
-     "2": 0.1284,
-     "N": 0.1746
-    },
-    "q_pub": {
-     "1": 0.7689,
-     "N": 0.0921,
-     "2": 0.139
-    },
-    "choix": "N",
-    "ratio_choix": 1.9
-   },
-   {
-    "num": 7,
-    "domicile": "Chaves",
-    "exterieur": "Porto B",
-    "debut": "2026-12-14T20:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.5365,
-     "2": 0.2169,
-     "N": 0.2466
-    },
-    "q_pub": {
-     "1": 0.5686,
-     "N": 0.2992,
-     "2": 0.1322
-    },
-    "choix": "2",
-    "ratio_choix": 1.64
-   }
-  ],
   "cote": 15599.85,
   "proba_juste": 0.00010577,
   "cote_juste": 9454.46,
   "ev": 0.65,
   "mise": 1.0,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -1.0,
   "detecte_le": "2026-12-14T08:00:57+00:00",
-  "note": "P/Q=8.16x | Pin=7/7 | 10 grilles pub. | Garanti=3,000€ | H-11.5h"
+  "note": "P/Q=8.16x | Pin=7/7 | 10 grilles pub. | Garanti=3,000€ | H-11.5h",
+  "bonnes_reponses": 2,
+  "resultat": {
+   "source": "Winamax (pool clôturé)",
+   "url": "https://www.winamax.fr/paris-sportifs",
+   "api": "winamax getPool 7004304",
+   "evenement": "Winamax Grille 7 n°4304",
+   "score": "2/7 bons pronostics",
+   "detail": "Résultats : 2-2-N-N-1-1-2 · Rangs payés : 7 bons : 3 540,75 €, 6 bons : 177,04 € · Eldense–FC Andorra 2 ✓ · Juventus Turin–Monza 2 ✗ · Sochaux–Montpellier N ✗ · Espanyol Barcelone–Celta Vigo N ✗ · Hull City–Tottenham 1 ✗ · Benfica–Braga 1 ✗ · Chaves–Porto B 2 ✓",
+   "verifie_le": "2026-12-15T17:10:18+00:00"
+  },
+  "regle_le": "2026-12-15T17:10:18+00:00"
  },
  {
   "id": "mutualise_fdj|wina|7004304|1N122N2",
@@ -12914,157 +10556,26 @@
   "source_tendance": "10 grilles collectives Winamax",
   "ratio_pq": 7.91,
   "heures_restantes": 11.5,
-  "events_detail": [
-   {
-    "num": 1,
-    "domicile": "Eldense",
-    "exterieur": "FC Andorra",
-    "debut": "2026-12-14T19:30:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.3617,
-     "2": 0.3396,
-     "N": 0.2987
-    },
-    "q_pub": {
-     "1": 0.3793,
-     "N": 0.2911,
-     "2": 0.3295
-    },
-    "choix": "1",
-    "ratio_choix": 0.95
-   },
-   {
-    "num": 2,
-    "domicile": "Juventus Turin",
-    "exterieur": "Monza",
-    "debut": "2026-12-14T19:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.7086,
-     "2": 0.1088,
-     "N": 0.1827
-    },
-    "q_pub": {
-     "1": 0.8617,
-     "N": 0.0922,
-     "2": 0.0461
-    },
-    "choix": "N",
-    "ratio_choix": 1.98
-   },
-   {
-    "num": 3,
-    "domicile": "Sochaux",
-    "exterieur": "Montpellier",
-    "debut": "2026-12-14T19:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.24,
-     "2": 0.4848,
-     "N": 0.2752
-    },
-    "q_pub": {
-     "1": 0.1807,
-     "N": 0.3039,
-     "2": 0.5153
-    },
-    "choix": "1",
-    "ratio_choix": 1.33
-   },
-   {
-    "num": 4,
-    "domicile": "Espanyol Barcelone",
-    "exterieur": "Celta Vigo",
-    "debut": "2026-12-14T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.3672,
-     "2": 0.3254,
-     "N": 0.3074
-    },
-    "q_pub": {
-     "1": 0.3761,
-     "N": 0.306,
-     "2": 0.3179
-    },
-    "choix": "2",
-    "ratio_choix": 1.02
-   },
-   {
-    "num": 5,
-    "domicile": "Hull City",
-    "exterieur": "Tottenham",
-    "debut": "2026-12-14T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.2269,
-     "2": 0.5109,
-     "N": 0.2622
-    },
-    "q_pub": {
-     "1": 0.1719,
-     "N": 0.3122,
-     "2": 0.5159
-    },
-    "choix": "2",
-    "ratio_choix": 0.99
-   },
-   {
-    "num": 6,
-    "domicile": "Benfica",
-    "exterieur": "Braga",
-    "debut": "2026-12-14T20:15:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.697,
-     "2": 0.1284,
-     "N": 0.1746
-    },
-    "q_pub": {
-     "1": 0.7689,
-     "N": 0.0921,
-     "2": 0.139
-    },
-    "choix": "N",
-    "ratio_choix": 1.9
-   },
-   {
-    "num": 7,
-    "domicile": "Chaves",
-    "exterieur": "Porto B",
-    "debut": "2026-12-14T20:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.5365,
-     "2": 0.2169,
-     "N": 0.2466
-    },
-    "q_pub": {
-     "1": 0.5686,
-     "N": 0.2992,
-     "2": 0.1322
-    },
-    "choix": "2",
-    "ratio_choix": 1.64
-   }
-  ],
   "cote": 15948.5,
   "proba_juste": 9.984e-05,
   "cote_juste": 10015.78,
   "ev": 0.5923,
   "mise": 1.0,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -1.0,
   "detecte_le": "2026-12-14T08:00:57+00:00",
-  "note": "P/Q=7.91x | Pin=7/7 | 10 grilles pub. | Garanti=3,000€ | H-11.5h"
+  "note": "P/Q=7.91x | Pin=7/7 | 10 grilles pub. | Garanti=3,000€ | H-11.5h",
+  "bonnes_reponses": 1,
+  "resultat": {
+   "source": "Winamax (pool clôturé)",
+   "url": "https://www.winamax.fr/paris-sportifs",
+   "api": "winamax getPool 7004304",
+   "evenement": "Winamax Grille 7 n°4304",
+   "score": "1/7 bons pronostics",
+   "detail": "Résultats : 2-2-N-N-1-1-2 · Rangs payés : 7 bons : 3 540,75 €, 6 bons : 177,04 € · Eldense–FC Andorra 2 ✗ · Juventus Turin–Monza 2 ✗ · Sochaux–Montpellier N ✗ · Espanyol Barcelone–Celta Vigo N ✗ · Hull City–Tottenham 1 ✗ · Benfica–Braga 1 ✗ · Chaves–Porto B 2 ✓",
+   "verifie_le": "2026-12-15T17:10:18+00:00"
+  },
+  "regle_le": "2026-12-15T17:10:18+00:00"
  },
  {
   "id": "mutualise_fdj|wina|7004304|1N1N2N2",
@@ -13104,157 +10615,26 @@
   "source_tendance": "10 grilles collectives Winamax",
   "ratio_pq": 7.76,
   "heures_restantes": 11.5,
-  "events_detail": [
-   {
-    "num": 1,
-    "domicile": "Eldense",
-    "exterieur": "FC Andorra",
-    "debut": "2026-12-14T19:30:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.3617,
-     "2": 0.3396,
-     "N": 0.2987
-    },
-    "q_pub": {
-     "1": 0.3793,
-     "N": 0.2911,
-     "2": 0.3295
-    },
-    "choix": "1",
-    "ratio_choix": 0.95
-   },
-   {
-    "num": 2,
-    "domicile": "Juventus Turin",
-    "exterieur": "Monza",
-    "debut": "2026-12-14T19:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.7086,
-     "2": 0.1088,
-     "N": 0.1827
-    },
-    "q_pub": {
-     "1": 0.8617,
-     "N": 0.0922,
-     "2": 0.0461
-    },
-    "choix": "N",
-    "ratio_choix": 1.98
-   },
-   {
-    "num": 3,
-    "domicile": "Sochaux",
-    "exterieur": "Montpellier",
-    "debut": "2026-12-14T19:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.24,
-     "2": 0.4848,
-     "N": 0.2752
-    },
-    "q_pub": {
-     "1": 0.1807,
-     "N": 0.3039,
-     "2": 0.5153
-    },
-    "choix": "1",
-    "ratio_choix": 1.33
-   },
-   {
-    "num": 4,
-    "domicile": "Espanyol Barcelone",
-    "exterieur": "Celta Vigo",
-    "debut": "2026-12-14T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.3672,
-     "2": 0.3254,
-     "N": 0.3074
-    },
-    "q_pub": {
-     "1": 0.3761,
-     "N": 0.306,
-     "2": 0.3179
-    },
-    "choix": "N",
-    "ratio_choix": 1.0
-   },
-   {
-    "num": 5,
-    "domicile": "Hull City",
-    "exterieur": "Tottenham",
-    "debut": "2026-12-14T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.2269,
-     "2": 0.5109,
-     "N": 0.2622
-    },
-    "q_pub": {
-     "1": 0.1719,
-     "N": 0.3122,
-     "2": 0.5159
-    },
-    "choix": "2",
-    "ratio_choix": 0.99
-   },
-   {
-    "num": 6,
-    "domicile": "Benfica",
-    "exterieur": "Braga",
-    "debut": "2026-12-14T20:15:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.697,
-     "2": 0.1284,
-     "N": 0.1746
-    },
-    "q_pub": {
-     "1": 0.7689,
-     "N": 0.0921,
-     "2": 0.139
-    },
-    "choix": "N",
-    "ratio_choix": 1.9
-   },
-   {
-    "num": 7,
-    "domicile": "Chaves",
-    "exterieur": "Porto B",
-    "debut": "2026-12-14T20:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.5365,
-     "2": 0.2169,
-     "N": 0.2466
-    },
-    "q_pub": {
-     "1": 0.5686,
-     "N": 0.2992,
-     "2": 0.1322
-    },
-    "choix": "2",
-    "ratio_choix": 1.64
-   }
-  ],
   "cote": 16401.19,
   "proba_juste": 9.431e-05,
   "cote_juste": 10603.64,
   "ev": 0.5468,
   "mise": 1.0,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -1.0,
   "detecte_le": "2026-12-14T08:00:57+00:00",
-  "note": "P/Q=7.76x | Pin=7/7 | 10 grilles pub. | Garanti=3,000€ | H-11.5h"
+  "note": "P/Q=7.76x | Pin=7/7 | 10 grilles pub. | Garanti=3,000€ | H-11.5h",
+  "bonnes_reponses": 2,
+  "resultat": {
+   "source": "Winamax (pool clôturé)",
+   "url": "https://www.winamax.fr/paris-sportifs",
+   "api": "winamax getPool 7004304",
+   "evenement": "Winamax Grille 7 n°4304",
+   "score": "2/7 bons pronostics",
+   "detail": "Résultats : 2-2-N-N-1-1-2 · Rangs payés : 7 bons : 3 540,75 €, 6 bons : 177,04 € · Eldense–FC Andorra 2 ✗ · Juventus Turin–Monza 2 ✗ · Sochaux–Montpellier N ✗ · Espanyol Barcelone–Celta Vigo N ✓ · Hull City–Tottenham 1 ✗ · Benfica–Braga 1 ✗ · Chaves–Porto B 2 ✓",
+   "verifie_le": "2026-12-15T17:10:18+00:00"
+  },
+  "regle_le": "2026-12-15T17:10:18+00:00"
  },
  {
   "id": "mutualise_fdj|Loto Foot 7|156|11N212N",
@@ -14464,157 +11844,26 @@
   "source_tendance": "11 grilles collectives Winamax",
   "ratio_pq": 7.92,
   "heures_restantes": 12.1,
-  "events_detail": [
-   {
-    "num": 1,
-    "domicile": "Eldense",
-    "exterieur": "FC Andorra",
-    "debut": "2026-12-14T19:30:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.3629,
-     "2": 0.338,
-     "N": 0.2991
-    },
-    "q_pub": {
-     "1": 0.3751,
-     "N": 0.2924,
-     "2": 0.3325
-    },
-    "choix": "N",
-    "ratio_choix": 1.02
-   },
-   {
-    "num": 2,
-    "domicile": "Juventus Turin",
-    "exterieur": "Monza",
-    "debut": "2026-12-14T19:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.7087,
-     "2": 0.1089,
-     "N": 0.1824
-    },
-    "q_pub": {
-     "1": 0.8154,
-     "N": 0.1403,
-     "2": 0.0443
-    },
-    "choix": "2",
-    "ratio_choix": 2.46
-   },
-   {
-    "num": 3,
-    "domicile": "Sochaux",
-    "exterieur": "Montpellier",
-    "debut": "2026-12-14T19:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.2379,
-     "2": 0.4908,
-     "N": 0.2713
-    },
-    "q_pub": {
-     "1": 0.1654,
-     "N": 0.3183,
-     "2": 0.5163
-    },
-    "choix": "2",
-    "ratio_choix": 0.95
-   },
-   {
-    "num": 4,
-    "domicile": "Espanyol Barcelone",
-    "exterieur": "Celta Vigo",
-    "debut": "2026-12-14T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.3672,
-     "2": 0.3254,
-     "N": 0.3074
-    },
-    "q_pub": {
-     "1": 0.3894,
-     "N": 0.2709,
-     "2": 0.3397
-    },
-    "choix": "2",
-    "ratio_choix": 0.96
-   },
-   {
-    "num": 5,
-    "domicile": "Hull City",
-    "exterieur": "Tottenham",
-    "debut": "2026-12-14T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.2269,
-     "2": 0.5109,
-     "N": 0.2622
-    },
-    "q_pub": {
-     "1": 0.2105,
-     "N": 0.27,
-     "2": 0.5195
-    },
-    "choix": "2",
-    "ratio_choix": 0.98
-   },
-   {
-    "num": 6,
-    "domicile": "Benfica",
-    "exterieur": "Braga",
-    "debut": "2026-12-14T20:15:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.697,
-     "2": 0.1284,
-     "N": 0.1746
-    },
-    "q_pub": {
-     "1": 0.7949,
-     "N": 0.0857,
-     "2": 0.1194
-    },
-    "choix": "N",
-    "ratio_choix": 2.04
-   },
-   {
-    "num": 7,
-    "domicile": "Chaves",
-    "exterieur": "Porto B",
-    "debut": "2026-12-14T20:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.5365,
-     "2": 0.2169,
-     "N": 0.2466
-    },
-    "q_pub": {
-     "1": 0.5612,
-     "N": 0.3131,
-     "2": 0.1257
-    },
-    "choix": "2",
-    "ratio_choix": 1.73
-   }
-  ],
   "cote": 14875.03,
   "proba_juste": 0.00010067,
   "cote_juste": 9933.66,
   "ev": 0.4974,
   "mise": 1.0,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -1.0,
   "detecte_le": "2026-12-14T07:24:02+00:00",
-  "note": "P/Q=7.92x | Pin=7/7 | 11 grilles pub. | Garanti=3,000€ | H-12.1h"
+  "note": "P/Q=7.92x | Pin=7/7 | 11 grilles pub. | Garanti=3,000€ | H-12.1h",
+  "bonnes_reponses": 2,
+  "resultat": {
+   "source": "Winamax (pool clôturé)",
+   "url": "https://www.winamax.fr/paris-sportifs",
+   "api": "winamax getPool 7004304",
+   "evenement": "Winamax Grille 7 n°4304",
+   "score": "2/7 bons pronostics",
+   "detail": "Résultats : 2-2-N-N-1-1-2 · Rangs payés : 7 bons : 3 540,75 €, 6 bons : 177,04 € · Eldense–FC Andorra 2 ✗ · Juventus Turin–Monza 2 ✓ · Sochaux–Montpellier N ✗ · Espanyol Barcelone–Celta Vigo N ✗ · Hull City–Tottenham 1 ✗ · Benfica–Braga 1 ✗ · Chaves–Porto B 2 ✓",
+   "verifie_le": "2026-12-15T17:10:18+00:00"
+  },
+  "regle_le": "2026-12-15T17:10:18+00:00"
  },
  {
   "id": "mutualise_fdj|Loto Foot 8|174|21221222",
@@ -15000,157 +12249,26 @@
   "source_tendance": "10 grilles collectives Winamax",
   "ratio_pq": 8.23,
   "heures_restantes": 18.7,
-  "events_detail": [
-   {
-    "num": 1,
-    "domicile": "Eldense",
-    "exterieur": "FC Andorra",
-    "debut": "2026-12-14T19:30:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.3664,
-     "2": 0.341,
-     "N": 0.2927
-    },
-    "q_pub": {
-     "1": 0.3767,
-     "N": 0.3041,
-     "2": 0.3192
-    },
-    "choix": "2",
-    "ratio_choix": 1.07
-   },
-   {
-    "num": 2,
-    "domicile": "Juventus Turin",
-    "exterieur": "Monza",
-    "debut": "2026-12-14T19:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.7062,
-     "2": 0.1146,
-     "N": 0.1792
-    },
-    "q_pub": {
-     "1": 0.801,
-     "N": 0.1506,
-     "2": 0.0484
-    },
-    "choix": "2",
-    "ratio_choix": 2.37
-   },
-   {
-    "num": 3,
-    "domicile": "Sochaux",
-    "exterieur": "Montpellier",
-    "debut": "2026-12-14T19:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.2425,
-     "2": 0.4885,
-     "N": 0.269
-    },
-    "q_pub": {
-     "1": 0.179,
-     "N": 0.3181,
-     "2": 0.5029
-    },
-    "choix": "2",
-    "ratio_choix": 0.97
-   },
-   {
-    "num": 4,
-    "domicile": "Espanyol Barcelone",
-    "exterieur": "Celta Vigo",
-    "debut": "2026-12-14T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.3714,
-     "2": 0.3242,
-     "N": 0.3043
-    },
-    "q_pub": {
-     "1": 0.3801,
-     "N": 0.2849,
-     "2": 0.335
-    },
-    "choix": "2",
-    "ratio_choix": 0.97
-   },
-   {
-    "num": 5,
-    "domicile": "Hull City",
-    "exterieur": "Tottenham",
-    "debut": "2026-12-14T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.2102,
-     "2": 0.5328,
-     "N": 0.2569
-    },
-    "q_pub": {
-     "1": 0.2165,
-     "N": 0.2453,
-     "2": 0.5382
-    },
-    "choix": "2",
-    "ratio_choix": 0.99
-   },
-   {
-    "num": 6,
-    "domicile": "Benfica",
-    "exterieur": "Braga",
-    "debut": "2026-12-14T20:15:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.6808,
-     "2": 0.1378,
-     "N": 0.1813
-    },
-    "q_pub": {
-     "1": 0.7773,
-     "N": 0.0953,
-     "2": 0.1273
-    },
-    "choix": "N",
-    "ratio_choix": 1.9
-   },
-   {
-    "num": 7,
-    "domicile": "Chaves",
-    "exterieur": "Porto B",
-    "debut": "2026-12-14T20:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.5365,
-     "2": 0.2169,
-     "N": 0.2466
-    },
-    "q_pub": {
-     "1": 0.5713,
-     "N": 0.3107,
-     "2": 0.118
-    },
-    "choix": "2",
-    "ratio_choix": 1.84
-   }
-  ],
   "cote": 12800.83,
   "proba_juste": 0.00012971,
   "cote_juste": 7709.59,
   "ev": 0.6604,
   "mise": 1.0,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -1.0,
   "detecte_le": "2026-12-14T00:50:40+00:00",
-  "note": "P/Q=8.23x | Pin=7/7 | 10 grilles pub. | Garanti=3,000€ | H-18.7h"
+  "note": "P/Q=8.23x | Pin=7/7 | 10 grilles pub. | Garanti=3,000€ | H-18.7h",
+  "bonnes_reponses": 3,
+  "resultat": {
+   "source": "Winamax (pool clôturé)",
+   "url": "https://www.winamax.fr/paris-sportifs",
+   "api": "winamax getPool 7004304",
+   "evenement": "Winamax Grille 7 n°4304",
+   "score": "3/7 bons pronostics",
+   "detail": "Résultats : 2-2-N-N-1-1-2 · Rangs payés : 7 bons : 3 540,75 €, 6 bons : 177,04 € · Eldense–FC Andorra 2 ✓ · Juventus Turin–Monza 2 ✓ · Sochaux–Montpellier N ✗ · Espanyol Barcelone–Celta Vigo N ✗ · Hull City–Tottenham 1 ✗ · Benfica–Braga 1 ✗ · Chaves–Porto B 2 ✓",
+   "verifie_le": "2026-12-15T17:10:18+00:00"
+  },
+  "regle_le": "2026-12-15T17:10:18+00:00"
  },
  {
   "id": "live_pauses|pinnacle|1641837590|timeout|RESULTAT_1N2|None|EXT",
@@ -15294,157 +12412,26 @@
   "source_tendance": "8 grilles collectives Winamax",
   "ratio_pq": 5.79,
   "heures_restantes": 21.0,
-  "events_detail": [
-   {
-    "num": 1,
-    "domicile": "Eldense",
-    "exterieur": "FC Andorra",
-    "debut": "2026-12-14T19:30:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.3623,
-     "2": 0.3449,
-     "N": 0.2928
-    },
-    "q_pub": {
-     "1": 0.3675,
-     "N": 0.2947,
-     "2": 0.3378
-    },
-    "choix": "2",
-    "ratio_choix": 1.02
-   },
-   {
-    "num": 2,
-    "domicile": "Juventus Turin",
-    "exterieur": "Monza",
-    "debut": "2026-12-14T19:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.7062,
-     "2": 0.1146,
-     "N": 0.1792
-    },
-    "q_pub": {
-     "1": 0.7956,
-     "N": 0.1518,
-     "2": 0.0527
-    },
-    "choix": "2",
-    "ratio_choix": 2.17
-   },
-   {
-    "num": 3,
-    "domicile": "Sochaux",
-    "exterieur": "Montpellier",
-    "debut": "2026-12-14T19:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.2425,
-     "2": 0.4885,
-     "N": 0.269
-    },
-    "q_pub": {
-     "1": 0.1813,
-     "N": 0.3077,
-     "2": 0.511
-    },
-    "choix": "2",
-    "ratio_choix": 0.96
-   },
-   {
-    "num": 4,
-    "domicile": "Espanyol Barcelone",
-    "exterieur": "Celta Vigo",
-    "debut": "2026-12-14T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.3714,
-     "2": 0.3242,
-     "N": 0.3043
-    },
-    "q_pub": {
-     "1": 0.3898,
-     "N": 0.2681,
-     "2": 0.3421
-    },
-    "choix": "1",
-    "ratio_choix": 0.95
-   },
-   {
-    "num": 5,
-    "domicile": "Hull City",
-    "exterieur": "Tottenham",
-    "debut": "2026-12-14T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.2108,
-     "2": 0.535,
-     "N": 0.2542
-    },
-    "q_pub": {
-     "1": 0.2113,
-     "N": 0.2417,
-     "2": 0.547
-    },
-    "choix": "2",
-    "ratio_choix": 0.98
-   },
-   {
-    "num": 6,
-    "domicile": "Benfica",
-    "exterieur": "Braga",
-    "debut": "2026-12-14T20:15:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.6827,
-     "2": 0.1369,
-     "N": 0.1805
-    },
-    "q_pub": {
-     "1": 0.7751,
-     "N": 0.1043,
-     "2": 0.1206
-    },
-    "choix": "N",
-    "ratio_choix": 1.73
-   },
-   {
-    "num": 7,
-    "domicile": "Chaves",
-    "exterieur": "Porto B",
-    "debut": "2026-12-14T20:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.5365,
-     "2": 0.2169,
-     "N": 0.2466
-    },
-    "q_pub": {
-     "1": 0.5632,
-     "N": 0.3086,
-     "2": 0.1283
-    },
-    "choix": "2",
-    "ratio_choix": 1.69
-   }
-  ],
   "cote": 9270.46,
   "proba_juste": 0.00015019,
   "cote_juste": 6658.12,
   "ev": 0.3924,
   "mise": 1.0,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -1.0,
   "detecte_le": "2026-12-13T22:31:24+00:00",
-  "note": "P/Q=5.79x | Pin=7/7 | 8 grilles pub. | Garanti=3,000€ | H-21.0h"
+  "note": "P/Q=5.79x | Pin=7/7 | 8 grilles pub. | Garanti=3,000€ | H-21.0h",
+  "bonnes_reponses": 3,
+  "resultat": {
+   "source": "Winamax (pool clôturé)",
+   "url": "https://www.winamax.fr/paris-sportifs",
+   "api": "winamax getPool 7004304",
+   "evenement": "Winamax Grille 7 n°4304",
+   "score": "3/7 bons pronostics",
+   "detail": "Résultats : 2-2-N-N-1-1-2 · Rangs payés : 7 bons : 3 540,75 €, 6 bons : 177,04 € · Eldense–FC Andorra 2 ✓ · Juventus Turin–Monza 2 ✓ · Sochaux–Montpellier N ✗ · Espanyol Barcelone–Celta Vigo N ✗ · Hull City–Tottenham 1 ✗ · Benfica–Braga 1 ✗ · Chaves–Porto B 2 ✓",
+   "verifie_le": "2026-12-15T17:10:18+00:00"
+  },
+  "regle_le": "2026-12-15T17:10:18+00:00"
  },
  {
   "id": "mutualise_fdj|wina|7004304|122N2N2",
@@ -15484,157 +12471,26 @@
   "source_tendance": "8 grilles collectives Winamax",
   "ratio_pq": 6.16,
   "heures_restantes": 21.4,
-  "events_detail": [
-   {
-    "num": 1,
-    "domicile": "Eldense",
-    "exterieur": "FC Andorra",
-    "debut": "2026-12-14T19:30:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.3623,
-     "2": 0.3449,
-     "N": 0.2928
-    },
-    "q_pub": {
-     "1": 0.3692,
-     "N": 0.2994,
-     "2": 0.3315
-    },
-    "choix": "1",
-    "ratio_choix": 0.98
-   },
-   {
-    "num": 2,
-    "domicile": "Juventus Turin",
-    "exterieur": "Monza",
-    "debut": "2026-12-14T19:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.7062,
-     "2": 0.1146,
-     "N": 0.1792
-    },
-    "q_pub": {
-     "1": 0.774,
-     "N": 0.1734,
-     "2": 0.0527
-    },
-    "choix": "2",
-    "ratio_choix": 2.17
-   },
-   {
-    "num": 3,
-    "domicile": "Sochaux",
-    "exterieur": "Montpellier",
-    "debut": "2026-12-14T19:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.2425,
-     "2": 0.4885,
-     "N": 0.269
-    },
-    "q_pub": {
-     "1": 0.1543,
-     "N": 0.3236,
-     "2": 0.5221
-    },
-    "choix": "2",
-    "ratio_choix": 0.94
-   },
-   {
-    "num": 4,
-    "domicile": "Espanyol Barcelone",
-    "exterieur": "Celta Vigo",
-    "debut": "2026-12-14T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.3714,
-     "2": 0.3242,
-     "N": 0.3043
-    },
-    "q_pub": {
-     "1": 0.3936,
-     "N": 0.2642,
-     "2": 0.3422
-    },
-    "choix": "N",
-    "ratio_choix": 1.15
-   },
-   {
-    "num": 5,
-    "domicile": "Hull City",
-    "exterieur": "Tottenham",
-    "debut": "2026-12-14T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.2105,
-     "2": 0.5309,
-     "N": 0.2586
-    },
-    "q_pub": {
-     "1": 0.2363,
-     "N": 0.2253,
-     "2": 0.5383
-    },
-    "choix": "2",
-    "ratio_choix": 0.99
-   },
-   {
-    "num": 6,
-    "domicile": "Benfica",
-    "exterieur": "Braga",
-    "debut": "2026-12-14T20:15:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.679,
-     "2": 0.1385,
-     "N": 0.1825
-    },
-    "q_pub": {
-     "1": 0.8087,
-     "N": 0.109,
-     "2": 0.0823
-    },
-    "choix": "N",
-    "ratio_choix": 1.67
-   },
-   {
-    "num": 7,
-    "domicile": "Chaves",
-    "exterieur": "Porto B",
-    "debut": "2026-12-14T20:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.5365,
-     "2": 0.2169,
-     "N": 0.2466
-    },
-    "q_pub": {
-     "1": 0.5666,
-     "N": 0.2997,
-     "2": 0.1337
-    },
-    "choix": "2",
-    "ratio_choix": 1.62
-   }
-  ],
   "cote": 11040.01,
   "proba_juste": 0.00012973,
   "cote_juste": 7708.17,
   "ev": 0.4322,
   "mise": 1.0,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -1.0,
   "detecte_le": "2026-12-13T22:03:39+00:00",
-  "note": "P/Q=6.16x | Pin=7/7 | 8 grilles pub. | Garanti=3,000€ | H-21.4h"
+  "note": "P/Q=6.16x | Pin=7/7 | 8 grilles pub. | Garanti=3,000€ | H-21.4h",
+  "bonnes_reponses": 3,
+  "resultat": {
+   "source": "Winamax (pool clôturé)",
+   "url": "https://www.winamax.fr/paris-sportifs",
+   "api": "winamax getPool 7004304",
+   "evenement": "Winamax Grille 7 n°4304",
+   "score": "3/7 bons pronostics",
+   "detail": "Résultats : 2-2-N-N-1-1-2 · Rangs payés : 7 bons : 3 540,75 €, 6 bons : 177,04 € · Eldense–FC Andorra 2 ✗ · Juventus Turin–Monza 2 ✓ · Sochaux–Montpellier N ✗ · Espanyol Barcelone–Celta Vigo N ✓ · Hull City–Tottenham 1 ✗ · Benfica–Braga 1 ✗ · Chaves–Porto B 2 ✓",
+   "verifie_le": "2026-12-15T17:10:18+00:00"
+  },
+  "regle_le": "2026-12-15T17:10:18+00:00"
  },
  {
   "id": "mutualise_fdj|wina|7004304|222N2N2",
@@ -15674,157 +12530,26 @@
   "source_tendance": "9 grilles collectives Winamax",
   "ratio_pq": 7.8,
   "heures_restantes": 21.5,
-  "events_detail": [
-   {
-    "num": 1,
-    "domicile": "Eldense",
-    "exterieur": "FC Andorra",
-    "debut": "2026-12-14T19:30:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.3623,
-     "2": 0.3449,
-     "N": 0.2928
-    },
-    "q_pub": {
-     "1": 0.3747,
-     "N": 0.2978,
-     "2": 0.3275
-    },
-    "choix": "2",
-    "ratio_choix": 1.05
-   },
-   {
-    "num": 2,
-    "domicile": "Juventus Turin",
-    "exterieur": "Monza",
-    "debut": "2026-12-14T19:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.7062,
-     "2": 0.1146,
-     "N": 0.1792
-    },
-    "q_pub": {
-     "1": 0.7692,
-     "N": 0.1803,
-     "2": 0.0505
-    },
-    "choix": "2",
-    "ratio_choix": 2.27
-   },
-   {
-    "num": 3,
-    "domicile": "Sochaux",
-    "exterieur": "Montpellier",
-    "debut": "2026-12-14T19:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.2425,
-     "2": 0.4885,
-     "N": 0.269
-    },
-    "q_pub": {
-     "1": 0.1483,
-     "N": 0.3253,
-     "2": 0.5264
-    },
-    "choix": "2",
-    "ratio_choix": 0.93
-   },
-   {
-    "num": 4,
-    "domicile": "Espanyol Barcelone",
-    "exterieur": "Celta Vigo",
-    "debut": "2026-12-14T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.3714,
-     "2": 0.3242,
-     "N": 0.3043
-    },
-    "q_pub": {
-     "1": 0.4039,
-     "N": 0.2493,
-     "2": 0.3468
-    },
-    "choix": "N",
-    "ratio_choix": 1.22
-   },
-   {
-    "num": 5,
-    "domicile": "Hull City",
-    "exterieur": "Tottenham",
-    "debut": "2026-12-14T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.2105,
-     "2": 0.5309,
-     "N": 0.2586
-    },
-    "q_pub": {
-     "1": 0.2446,
-     "N": 0.2156,
-     "2": 0.5399
-    },
-    "choix": "2",
-    "ratio_choix": 0.98
-   },
-   {
-    "num": 6,
-    "domicile": "Benfica",
-    "exterieur": "Braga",
-    "debut": "2026-12-14T20:15:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.679,
-     "2": 0.1385,
-     "N": 0.1825
-    },
-    "q_pub": {
-     "1": 0.8108,
-     "N": 0.1081,
-     "2": 0.0811
-    },
-    "choix": "N",
-    "ratio_choix": 1.69
-   },
-   {
-    "num": 7,
-    "domicile": "Chaves",
-    "exterieur": "Porto B",
-    "debut": "2026-12-14T20:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.5365,
-     "2": 0.2169,
-     "N": 0.2466
-    },
-    "q_pub": {
-     "1": 0.5726,
-     "N": 0.3024,
-     "2": 0.125
-    },
-    "choix": "2",
-    "ratio_choix": 1.74
-   }
-  ],
   "cote": 13206.93,
   "proba_juste": 0.00012351,
   "cote_juste": 8096.52,
   "ev": 0.6312,
   "mise": 1.0,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -1.0,
   "detecte_le": "2026-12-13T21:59:11+00:00",
-  "note": "P/Q=7.80x | Pin=7/7 | 9 grilles pub. | Garanti=3,000€ | H-21.5h"
+  "note": "P/Q=7.80x | Pin=7/7 | 9 grilles pub. | Garanti=3,000€ | H-21.5h",
+  "bonnes_reponses": 4,
+  "resultat": {
+   "source": "Winamax (pool clôturé)",
+   "url": "https://www.winamax.fr/paris-sportifs",
+   "api": "winamax getPool 7004304",
+   "evenement": "Winamax Grille 7 n°4304",
+   "score": "4/7 bons pronostics",
+   "detail": "Résultats : 2-2-N-N-1-1-2 · Rangs payés : 7 bons : 3 540,75 €, 6 bons : 177,04 € · Eldense–FC Andorra 2 ✓ · Juventus Turin–Monza 2 ✓ · Sochaux–Montpellier N ✗ · Espanyol Barcelone–Celta Vigo N ✓ · Hull City–Tottenham 1 ✗ · Benfica–Braga 1 ✗ · Chaves–Porto B 2 ✓",
+   "verifie_le": "2026-12-15T17:10:18+00:00"
+  },
+  "regle_le": "2026-12-15T17:10:18+00:00"
  },
  {
   "id": "live_pauses|pinnacle|1641840960|timeout|VAINQUEUR|None|EXT",
@@ -16314,157 +13039,26 @@
   "source_tendance": "8 grilles collectives Winamax",
   "ratio_pq": 6.13,
   "heures_restantes": 23.8,
-  "events_detail": [
-   {
-    "num": 1,
-    "domicile": "Eldense",
-    "exterieur": "FC Andorra",
-    "debut": "2026-12-14T19:30:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.3629,
-     "2": 0.3451,
-     "N": 0.2921
-    },
-    "q_pub": {
-     "1": 0.3618,
-     "N": 0.2899,
-     "2": 0.3483
-    },
-    "choix": "N",
-    "ratio_choix": 1.01
-   },
-   {
-    "num": 2,
-    "domicile": "Juventus Turin",
-    "exterieur": "Monza",
-    "debut": "2026-12-14T19:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.7062,
-     "2": 0.1147,
-     "N": 0.1791
-    },
-    "q_pub": {
-     "1": 0.7592,
-     "N": 0.1882,
-     "2": 0.0527
-    },
-    "choix": "2",
-    "ratio_choix": 2.18
-   },
-   {
-    "num": 3,
-    "domicile": "Sochaux",
-    "exterieur": "Montpellier",
-    "debut": "2026-12-14T19:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.2449,
-     "2": 0.4849,
-     "N": 0.2702
-    },
-    "q_pub": {
-     "1": 0.1554,
-     "N": 0.3171,
-     "2": 0.5275
-    },
-    "choix": "2",
-    "ratio_choix": 0.92
-   },
-   {
-    "num": 4,
-    "domicile": "Espanyol Barcelone",
-    "exterieur": "Celta Vigo",
-    "debut": "2026-12-14T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.3714,
-     "2": 0.3242,
-     "N": 0.3043
-    },
-    "q_pub": {
-     "1": 0.409,
-     "N": 0.2502,
-     "2": 0.3408
-    },
-    "choix": "N",
-    "ratio_choix": 1.22
-   },
-   {
-    "num": 5,
-    "domicile": "Hull City",
-    "exterieur": "Tottenham",
-    "debut": "2026-12-14T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.2077,
-     "2": 0.5326,
-     "N": 0.2596
-    },
-    "q_pub": {
-     "1": 0.2348,
-     "N": 0.2161,
-     "2": 0.549
-    },
-    "choix": "2",
-    "ratio_choix": 0.97
-   },
-   {
-    "num": 6,
-    "domicile": "Benfica",
-    "exterieur": "Braga",
-    "debut": "2026-12-14T20:15:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.6761,
-     "2": 0.1398,
-     "N": 0.1842
-    },
-    "q_pub": {
-     "1": 0.7965,
-     "N": 0.1181,
-     "2": 0.0854
-    },
-    "choix": "N",
-    "ratio_choix": 1.56
-   },
-   {
-    "num": 7,
-    "domicile": "Chaves",
-    "exterieur": "Porto B",
-    "debut": "2026-12-14T20:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.5368,
-     "2": 0.2164,
-     "N": 0.2469
-    },
-    "q_pub": {
-     "1": 0.5732,
-     "N": 0.2959,
-     "2": 0.1309
-    },
-    "choix": "2",
-    "ratio_choix": 1.65
-   }
-  ],
   "cote": 13113.9,
   "proba_juste": 0.00010495,
   "cote_juste": 9528.14,
   "ev": 0.3763,
   "mise": 1.0,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -1.0,
   "detecte_le": "2026-12-13T19:39:51+00:00",
-  "note": "P/Q=6.13x | Pin=7/7 | 8 grilles pub. | Garanti=3,000€ | H-23.8h"
+  "note": "P/Q=6.13x | Pin=7/7 | 8 grilles pub. | Garanti=3,000€ | H-23.8h",
+  "bonnes_reponses": 3,
+  "resultat": {
+   "source": "Winamax (pool clôturé)",
+   "url": "https://www.winamax.fr/paris-sportifs",
+   "api": "winamax getPool 7004304",
+   "evenement": "Winamax Grille 7 n°4304",
+   "score": "3/7 bons pronostics",
+   "detail": "Résultats : 2-2-N-N-1-1-2 · Rangs payés : 7 bons : 3 540,75 €, 6 bons : 177,04 € · Eldense–FC Andorra 2 ✗ · Juventus Turin–Monza 2 ✓ · Sochaux–Montpellier N ✗ · Espanyol Barcelone–Celta Vigo N ✓ · Hull City–Tottenham 1 ✗ · Benfica–Braga 1 ✗ · Chaves–Porto B 2 ✓",
+   "verifie_le": "2026-12-15T17:10:18+00:00"
+  },
+  "regle_le": "2026-12-15T17:10:18+00:00"
  },
  {
   "id": "props_us|basket|scheierman|b||Rebounds|7.5|MOINS",
@@ -16546,157 +13140,26 @@
   "source_tendance": "9 grilles collectives Winamax",
   "ratio_pq": 7.03,
   "heures_restantes": 24.1,
-  "events_detail": [
-   {
-    "num": 1,
-    "domicile": "Eldense",
-    "exterieur": "FC Andorra",
-    "debut": "2026-12-14T19:30:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.3629,
-     "2": 0.3451,
-     "N": 0.2921
-    },
-    "q_pub": {
-     "1": 0.3637,
-     "N": 0.2903,
-     "2": 0.346
-    },
-    "choix": "1",
-    "ratio_choix": 1.0
-   },
-   {
-    "num": 2,
-    "domicile": "Juventus Turin",
-    "exterieur": "Monza",
-    "debut": "2026-12-14T19:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.7062,
-     "2": 0.1147,
-     "N": 0.1791
-    },
-    "q_pub": {
-     "1": 0.7583,
-     "N": 0.1913,
-     "2": 0.0505
-    },
-    "choix": "2",
-    "ratio_choix": 2.27
-   },
-   {
-    "num": 3,
-    "domicile": "Sochaux",
-    "exterieur": "Montpellier",
-    "debut": "2026-12-14T19:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.2449,
-     "2": 0.4849,
-     "N": 0.2702
-    },
-    "q_pub": {
-     "1": 0.1493,
-     "N": 0.3204,
-     "2": 0.5303
-    },
-    "choix": "2",
-    "ratio_choix": 0.91
-   },
-   {
-    "num": 4,
-    "domicile": "Espanyol Barcelone",
-    "exterieur": "Celta Vigo",
-    "debut": "2026-12-14T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.3714,
-     "2": 0.3242,
-     "N": 0.3043
-    },
-    "q_pub": {
-     "1": 0.4139,
-     "N": 0.2469,
-     "2": 0.3392
-    },
-    "choix": "N",
-    "ratio_choix": 1.23
-   },
-   {
-    "num": 5,
-    "domicile": "Hull City",
-    "exterieur": "Tottenham",
-    "debut": "2026-12-14T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.2077,
-     "2": 0.5326,
-     "N": 0.2596
-    },
-    "q_pub": {
-     "1": 0.237,
-     "N": 0.2175,
-     "2": 0.5455
-    },
-    "choix": "2",
-    "ratio_choix": 0.98
-   },
-   {
-    "num": 6,
-    "domicile": "Benfica",
-    "exterieur": "Braga",
-    "debut": "2026-12-14T20:15:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.6761,
-     "2": 0.1398,
-     "N": 0.1842
-    },
-    "q_pub": {
-     "1": 0.8004,
-     "N": 0.1162,
-     "2": 0.0835
-    },
-    "choix": "2",
-    "ratio_choix": 1.67
-   },
-   {
-    "num": 7,
-    "domicile": "Chaves",
-    "exterieur": "Porto B",
-    "debut": "2026-12-14T20:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.5368,
-     "2": 0.2164,
-     "N": 0.2469
-    },
-    "q_pub": {
-     "1": 0.5723,
-     "N": 0.2991,
-     "2": 0.1285
-    },
-    "choix": "2",
-    "ratio_choix": 1.68
-   }
-  ],
   "cote": 14692.55,
   "proba_juste": 9.895e-05,
   "cote_juste": 10106.13,
   "ev": 0.4538,
   "mise": 1.0,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -1.0,
   "detecte_le": "2026-12-13T19:21:17+00:00",
-  "note": "P/Q=7.03x | Pin=7/7 | 9 grilles pub. | Garanti=3,000€ | H-24.1h"
+  "note": "P/Q=7.03x | Pin=7/7 | 9 grilles pub. | Garanti=3,000€ | H-24.1h",
+  "bonnes_reponses": 3,
+  "resultat": {
+   "source": "Winamax (pool clôturé)",
+   "url": "https://www.winamax.fr/paris-sportifs",
+   "api": "winamax getPool 7004304",
+   "evenement": "Winamax Grille 7 n°4304",
+   "score": "3/7 bons pronostics",
+   "detail": "Résultats : 2-2-N-N-1-1-2 · Rangs payés : 7 bons : 3 540,75 €, 6 bons : 177,04 € · Eldense–FC Andorra 2 ✗ · Juventus Turin–Monza 2 ✓ · Sochaux–Montpellier N ✗ · Espanyol Barcelone–Celta Vigo N ✓ · Hull City–Tottenham 1 ✗ · Benfica–Braga 1 ✗ · Chaves–Porto B 2 ✓",
+   "verifie_le": "2026-12-15T17:10:18+00:00"
+  },
+  "regle_le": "2026-12-15T17:10:18+00:00"
  },
  {
   "id": "live_pauses|pinnacle|1640978358|1ère mi-temps|TOTAL|2.5|PLUS",
@@ -16924,157 +13387,26 @@
   "source_tendance": "9 grilles collectives Winamax",
   "ratio_pq": 8.09,
   "heures_restantes": 24.6,
-  "events_detail": [
-   {
-    "num": 1,
-    "domicile": "Eldense",
-    "exterieur": "FC Andorra",
-    "debut": "2026-12-14T19:30:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.3629,
-     "2": 0.3451,
-     "N": 0.2921
-    },
-    "q_pub": {
-     "1": 0.3655,
-     "N": 0.2894,
-     "2": 0.3451
-    },
-    "choix": "N",
-    "ratio_choix": 1.01
-   },
-   {
-    "num": 2,
-    "domicile": "Juventus Turin",
-    "exterieur": "Monza",
-    "debut": "2026-12-14T19:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.7061,
-     "2": 0.1146,
-     "N": 0.1793
-    },
-    "q_pub": {
-     "1": 0.7559,
-     "N": 0.1936,
-     "2": 0.0505
-    },
-    "choix": "2",
-    "ratio_choix": 2.27
-   },
-   {
-    "num": 3,
-    "domicile": "Sochaux",
-    "exterieur": "Montpellier",
-    "debut": "2026-12-14T19:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.2449,
-     "2": 0.4849,
-     "N": 0.2702
-    },
-    "q_pub": {
-     "1": 0.1494,
-     "N": 0.3225,
-     "2": 0.5281
-    },
-    "choix": "1",
-    "ratio_choix": 1.64
-   },
-   {
-    "num": 4,
-    "domicile": "Espanyol Barcelone",
-    "exterieur": "Celta Vigo",
-    "debut": "2026-12-14T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.3714,
-     "2": 0.3242,
-     "N": 0.3043
-    },
-    "q_pub": {
-     "1": 0.4142,
-     "N": 0.2425,
-     "2": 0.3433
-    },
-    "choix": "N",
-    "ratio_choix": 1.25
-   },
-   {
-    "num": 5,
-    "domicile": "Hull City",
-    "exterieur": "Tottenham",
-    "debut": "2026-12-14T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.2077,
-     "2": 0.5326,
-     "N": 0.2596
-    },
-    "q_pub": {
-     "1": 0.2388,
-     "N": 0.2144,
-     "2": 0.5468
-    },
-    "choix": "N",
-    "ratio_choix": 1.21
-   },
-   {
-    "num": 6,
-    "domicile": "Benfica",
-    "exterieur": "Braga",
-    "debut": "2026-12-14T20:15:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.6761,
-     "2": 0.1398,
-     "N": 0.1842
-    },
-    "q_pub": {
-     "1": 0.8011,
-     "N": 0.1176,
-     "2": 0.0813
-    },
-    "choix": "1",
-    "ratio_choix": 0.84
-   },
-   {
-    "num": 7,
-    "domicile": "Chaves",
-    "exterieur": "Porto B",
-    "debut": "2026-12-14T20:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.5368,
-     "2": 0.2164,
-     "N": 0.2469
-    },
-    "q_pub": {
-     "1": 0.5704,
-     "N": 0.3008,
-     "2": 0.1288
-    },
-    "choix": "2",
-    "ratio_choix": 1.68
-   }
-  ],
   "cote": 16502.39,
   "proba_juste": 9.477e-05,
   "cote_juste": 10552.28,
   "ev": 0.5639,
   "mise": 1.0,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -1.0,
   "detecte_le": "2026-12-13T18:51:48+00:00",
-  "note": "P/Q=8.09x | Pin=7/7 | 9 grilles pub. | Garanti=3,000€ | H-24.6h"
+  "note": "P/Q=8.09x | Pin=7/7 | 9 grilles pub. | Garanti=3,000€ | H-24.6h",
+  "bonnes_reponses": 4,
+  "resultat": {
+   "source": "Winamax (pool clôturé)",
+   "url": "https://www.winamax.fr/paris-sportifs",
+   "api": "winamax getPool 7004304",
+   "evenement": "Winamax Grille 7 n°4304",
+   "score": "4/7 bons pronostics",
+   "detail": "Résultats : 2-2-N-N-1-1-2 · Rangs payés : 7 bons : 3 540,75 €, 6 bons : 177,04 € · Eldense–FC Andorra 2 ✗ · Juventus Turin–Monza 2 ✓ · Sochaux–Montpellier N ✗ · Espanyol Barcelone–Celta Vigo N ✓ · Hull City–Tottenham 1 ✗ · Benfica–Braga 1 ✓ · Chaves–Porto B 2 ✓",
+   "verifie_le": "2026-12-15T17:10:18+00:00"
+  },
+  "regle_le": "2026-12-15T17:10:18+00:00"
  },
  {
   "id": "mutualise_fdj|wina|7004304|222N222",
@@ -17114,157 +13446,26 @@
   "source_tendance": "9 grilles collectives Winamax",
   "ratio_pq": 7.36,
   "heures_restantes": 24.6,
-  "events_detail": [
-   {
-    "num": 1,
-    "domicile": "Eldense",
-    "exterieur": "FC Andorra",
-    "debut": "2026-12-14T19:30:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.3629,
-     "2": 0.3451,
-     "N": 0.2921
-    },
-    "q_pub": {
-     "1": 0.3655,
-     "N": 0.2894,
-     "2": 0.3451
-    },
-    "choix": "2",
-    "ratio_choix": 1.0
-   },
-   {
-    "num": 2,
-    "domicile": "Juventus Turin",
-    "exterieur": "Monza",
-    "debut": "2026-12-14T19:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.7061,
-     "2": 0.1146,
-     "N": 0.1793
-    },
-    "q_pub": {
-     "1": 0.7559,
-     "N": 0.1936,
-     "2": 0.0505
-    },
-    "choix": "2",
-    "ratio_choix": 2.27
-   },
-   {
-    "num": 3,
-    "domicile": "Sochaux",
-    "exterieur": "Montpellier",
-    "debut": "2026-12-14T19:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.2449,
-     "2": 0.4849,
-     "N": 0.2702
-    },
-    "q_pub": {
-     "1": 0.1494,
-     "N": 0.3225,
-     "2": 0.5281
-    },
-    "choix": "2",
-    "ratio_choix": 0.92
-   },
-   {
-    "num": 4,
-    "domicile": "Espanyol Barcelone",
-    "exterieur": "Celta Vigo",
-    "debut": "2026-12-14T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.3714,
-     "2": 0.3242,
-     "N": 0.3043
-    },
-    "q_pub": {
-     "1": 0.4142,
-     "N": 0.2425,
-     "2": 0.3433
-    },
-    "choix": "N",
-    "ratio_choix": 1.25
-   },
-   {
-    "num": 5,
-    "domicile": "Hull City",
-    "exterieur": "Tottenham",
-    "debut": "2026-12-14T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.2077,
-     "2": 0.5326,
-     "N": 0.2596
-    },
-    "q_pub": {
-     "1": 0.2388,
-     "N": 0.2144,
-     "2": 0.5468
-    },
-    "choix": "2",
-    "ratio_choix": 0.97
-   },
-   {
-    "num": 6,
-    "domicile": "Benfica",
-    "exterieur": "Braga",
-    "debut": "2026-12-14T20:15:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.6761,
-     "2": 0.1398,
-     "N": 0.1842
-    },
-    "q_pub": {
-     "1": 0.8011,
-     "N": 0.1176,
-     "2": 0.0813
-    },
-    "choix": "2",
-    "ratio_choix": 1.72
-   },
-   {
-    "num": 7,
-    "domicile": "Chaves",
-    "exterieur": "Porto B",
-    "debut": "2026-12-14T20:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.5368,
-     "2": 0.2164,
-     "N": 0.2469
-    },
-    "q_pub": {
-     "1": 0.5704,
-     "N": 0.3008,
-     "2": 0.1288
-    },
-    "choix": "2",
-    "ratio_choix": 1.68
-   }
-  ],
   "cote": 15648.66,
   "proba_juste": 9.401e-05,
   "cote_juste": 10636.64,
   "ev": 0.4712,
   "mise": 1.0,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -1.0,
   "detecte_le": "2026-12-13T18:51:48+00:00",
-  "note": "P/Q=7.36x | Pin=7/7 | 9 grilles pub. | Garanti=3,000€ | H-24.6h"
+  "note": "P/Q=7.36x | Pin=7/7 | 9 grilles pub. | Garanti=3,000€ | H-24.6h",
+  "bonnes_reponses": 4,
+  "resultat": {
+   "source": "Winamax (pool clôturé)",
+   "url": "https://www.winamax.fr/paris-sportifs",
+   "api": "winamax getPool 7004304",
+   "evenement": "Winamax Grille 7 n°4304",
+   "score": "4/7 bons pronostics",
+   "detail": "Résultats : 2-2-N-N-1-1-2 · Rangs payés : 7 bons : 3 540,75 €, 6 bons : 177,04 € · Eldense–FC Andorra 2 ✓ · Juventus Turin–Monza 2 ✓ · Sochaux–Montpellier N ✗ · Espanyol Barcelone–Celta Vigo N ✓ · Hull City–Tottenham 1 ✗ · Benfica–Braga 1 ✗ · Chaves–Porto B 2 ✓",
+   "verifie_le": "2026-12-15T17:10:18+00:00"
+  },
+  "regle_le": "2026-12-15T17:10:18+00:00"
  },
  {
   "id": "mutualise_fdj|wina|7004304|1212112",
@@ -17304,157 +13505,26 @@
   "source_tendance": "9 grilles collectives Winamax",
   "ratio_pq": 5.63,
   "heures_restantes": 24.8,
-  "events_detail": [
-   {
-    "num": 1,
-    "domicile": "Eldense",
-    "exterieur": "FC Andorra",
-    "debut": "2026-12-14T19:30:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.3629,
-     "2": 0.3451,
-     "N": 0.2921
-    },
-    "q_pub": {
-     "1": 0.3649,
-     "N": 0.2906,
-     "2": 0.3445
-    },
-    "choix": "1",
-    "ratio_choix": 0.99
-   },
-   {
-    "num": 2,
-    "domicile": "Juventus Turin",
-    "exterieur": "Monza",
-    "debut": "2026-12-14T19:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.7061,
-     "2": 0.1146,
-     "N": 0.1793
-    },
-    "q_pub": {
-     "1": 0.7999,
-     "N": 0.1496,
-     "2": 0.0505
-    },
-    "choix": "2",
-    "ratio_choix": 2.27
-   },
-   {
-    "num": 3,
-    "domicile": "Sochaux",
-    "exterieur": "Montpellier",
-    "debut": "2026-12-14T19:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.2449,
-     "2": 0.4849,
-     "N": 0.2702
-    },
-    "q_pub": {
-     "1": 0.1518,
-     "N": 0.3125,
-     "2": 0.5357
-    },
-    "choix": "1",
-    "ratio_choix": 1.61
-   },
-   {
-    "num": 4,
-    "domicile": "Espanyol Barcelone",
-    "exterieur": "Celta Vigo",
-    "debut": "2026-12-14T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.3714,
-     "2": 0.3242,
-     "N": 0.3043
-    },
-    "q_pub": {
-     "1": 0.406,
-     "N": 0.2835,
-     "2": 0.3104
-    },
-    "choix": "2",
-    "ratio_choix": 1.04
-   },
-   {
-    "num": 5,
-    "domicile": "Hull City",
-    "exterieur": "Tottenham",
-    "debut": "2026-12-14T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.2077,
-     "2": 0.5326,
-     "N": 0.2596
-    },
-    "q_pub": {
-     "1": 0.2007,
-     "N": 0.2607,
-     "2": 0.5386
-    },
-    "choix": "1",
-    "ratio_choix": 1.03
-   },
-   {
-    "num": 6,
-    "domicile": "Benfica",
-    "exterieur": "Braga",
-    "debut": "2026-12-14T20:15:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.6761,
-     "2": 0.1398,
-     "N": 0.1842
-    },
-    "q_pub": {
-     "1": 0.7729,
-     "N": 0.137,
-     "2": 0.0901
-    },
-    "choix": "1",
-    "ratio_choix": 0.87
-   },
-   {
-    "num": 7,
-    "domicile": "Chaves",
-    "exterieur": "Porto B",
-    "debut": "2026-12-14T20:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.5368,
-     "2": 0.2164,
-     "N": 0.2469
-    },
-    "q_pub": {
-     "1": 0.5828,
-     "N": 0.2849,
-     "2": 0.1323
-    },
-    "choix": "2",
-    "ratio_choix": 1.64
-   }
-  ],
   "cote": 12822.95,
   "proba_juste": 0.00010035,
   "cote_juste": 9964.89,
   "ev": 0.2868,
   "mise": 1.0,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -1.0,
   "detecte_le": "2026-12-13T18:42:45+00:00",
-  "note": "P/Q=5.63x | Pin=7/7 | 9 grilles pub. | Garanti=3,000€ | H-24.8h"
+  "note": "P/Q=5.63x | Pin=7/7 | 9 grilles pub. | Garanti=3,000€ | H-24.8h",
+  "bonnes_reponses": 4,
+  "resultat": {
+   "source": "Winamax (pool clôturé)",
+   "url": "https://www.winamax.fr/paris-sportifs",
+   "api": "winamax getPool 7004304",
+   "evenement": "Winamax Grille 7 n°4304",
+   "score": "4/7 bons pronostics",
+   "detail": "Résultats : 2-2-N-N-1-1-2 · Rangs payés : 7 bons : 3 540,75 €, 6 bons : 177,04 € · Eldense–FC Andorra 2 ✗ · Juventus Turin–Monza 2 ✓ · Sochaux–Montpellier N ✗ · Espanyol Barcelone–Celta Vigo N ✗ · Hull City–Tottenham 1 ✓ · Benfica–Braga 1 ✓ · Chaves–Porto B 2 ✓",
+   "verifie_le": "2026-12-15T17:10:18+00:00"
+  },
+  "regle_le": "2026-12-15T17:10:18+00:00"
  },
  {
   "id": "mutualise_fdj|wina|7004304|221N212",
@@ -17494,157 +13564,26 @@
   "source_tendance": "9 grilles collectives Winamax",
   "ratio_pq": 5.57,
   "heures_restantes": 24.8,
-  "events_detail": [
-   {
-    "num": 1,
-    "domicile": "Eldense",
-    "exterieur": "FC Andorra",
-    "debut": "2026-12-14T19:30:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.3629,
-     "2": 0.3451,
-     "N": 0.2921
-    },
-    "q_pub": {
-     "1": 0.3649,
-     "N": 0.2906,
-     "2": 0.3445
-    },
-    "choix": "2",
-    "ratio_choix": 1.0
-   },
-   {
-    "num": 2,
-    "domicile": "Juventus Turin",
-    "exterieur": "Monza",
-    "debut": "2026-12-14T19:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.7061,
-     "2": 0.1146,
-     "N": 0.1793
-    },
-    "q_pub": {
-     "1": 0.7999,
-     "N": 0.1496,
-     "2": 0.0505
-    },
-    "choix": "2",
-    "ratio_choix": 2.27
-   },
-   {
-    "num": 3,
-    "domicile": "Sochaux",
-    "exterieur": "Montpellier",
-    "debut": "2026-12-14T19:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.2449,
-     "2": 0.4849,
-     "N": 0.2702
-    },
-    "q_pub": {
-     "1": 0.1518,
-     "N": 0.3125,
-     "2": 0.5357
-    },
-    "choix": "1",
-    "ratio_choix": 1.61
-   },
-   {
-    "num": 4,
-    "domicile": "Espanyol Barcelone",
-    "exterieur": "Celta Vigo",
-    "debut": "2026-12-14T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.3714,
-     "2": 0.3242,
-     "N": 0.3043
-    },
-    "q_pub": {
-     "1": 0.406,
-     "N": 0.2835,
-     "2": 0.3104
-    },
-    "choix": "N",
-    "ratio_choix": 1.07
-   },
-   {
-    "num": 5,
-    "domicile": "Hull City",
-    "exterieur": "Tottenham",
-    "debut": "2026-12-14T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.2077,
-     "2": 0.5326,
-     "N": 0.2596
-    },
-    "q_pub": {
-     "1": 0.2007,
-     "N": 0.2607,
-     "2": 0.5386
-    },
-    "choix": "2",
-    "ratio_choix": 0.99
-   },
-   {
-    "num": 6,
-    "domicile": "Benfica",
-    "exterieur": "Braga",
-    "debut": "2026-12-14T20:15:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.6761,
-     "2": 0.1398,
-     "N": 0.1842
-    },
-    "q_pub": {
-     "1": 0.7729,
-     "N": 0.137,
-     "2": 0.0901
-    },
-    "choix": "1",
-    "ratio_choix": 0.87
-   },
-   {
-    "num": 7,
-    "domicile": "Chaves",
-    "exterieur": "Porto B",
-    "debut": "2026-12-14T20:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.5368,
-     "2": 0.2164,
-     "N": 0.2469
-    },
-    "q_pub": {
-     "1": 0.5828,
-     "N": 0.2849,
-     "2": 0.1323
-    },
-    "choix": "2",
-    "ratio_choix": 1.64
-   }
-  ],
   "cote": 6342.6,
   "proba_juste": 0.00022971,
   "cote_juste": 4353.39,
   "ev": 0.4569,
   "mise": 1.0,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -1.0,
   "detecte_le": "2026-12-13T18:42:45+00:00",
-  "note": "P/Q=5.57x | Pin=7/7 | 9 grilles pub. | Garanti=3,000€ | H-24.8h"
+  "note": "P/Q=5.57x | Pin=7/7 | 9 grilles pub. | Garanti=3,000€ | H-24.8h",
+  "bonnes_reponses": 5,
+  "resultat": {
+   "source": "Winamax (pool clôturé)",
+   "url": "https://www.winamax.fr/paris-sportifs",
+   "api": "winamax getPool 7004304",
+   "evenement": "Winamax Grille 7 n°4304",
+   "score": "5/7 bons pronostics",
+   "detail": "Résultats : 2-2-N-N-1-1-2 · Rangs payés : 7 bons : 3 540,75 €, 6 bons : 177,04 € · Eldense–FC Andorra 2 ✓ · Juventus Turin–Monza 2 ✓ · Sochaux–Montpellier N ✗ · Espanyol Barcelone–Celta Vigo N ✓ · Hull City–Tottenham 1 ✗ · Benfica–Braga 1 ✓ · Chaves–Porto B 2 ✓",
+   "verifie_le": "2026-12-15T17:10:18+00:00"
+  },
+  "regle_le": "2026-12-15T17:10:18+00:00"
  },
  {
   "id": "mutualise_fdj|wina|7004304|121NN12",
@@ -17684,157 +13623,26 @@
   "source_tendance": "7 grilles collectives Winamax",
   "ratio_pq": 4.84,
   "heures_restantes": 24.9,
-  "events_detail": [
-   {
-    "num": 1,
-    "domicile": "Eldense",
-    "exterieur": "FC Andorra",
-    "debut": "2026-12-14T19:30:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.3629,
-     "2": 0.3451,
-     "N": 0.2921
-    },
-    "q_pub": {
-     "1": 0.3611,
-     "N": 0.2875,
-     "2": 0.3514
-    },
-    "choix": "1",
-    "ratio_choix": 1.0
-   },
-   {
-    "num": 2,
-    "domicile": "Juventus Turin",
-    "exterieur": "Monza",
-    "debut": "2026-12-14T19:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.7061,
-     "2": 0.1146,
-     "N": 0.1793
-    },
-    "q_pub": {
-     "1": 0.7956,
-     "N": 0.1493,
-     "2": 0.055
-    },
-    "choix": "2",
-    "ratio_choix": 2.08
-   },
-   {
-    "num": 3,
-    "domicile": "Sochaux",
-    "exterieur": "Montpellier",
-    "debut": "2026-12-14T19:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.2449,
-     "2": 0.4849,
-     "N": 0.2702
-    },
-    "q_pub": {
-     "1": 0.1643,
-     "N": 0.2965,
-     "2": 0.5391
-    },
-    "choix": "1",
-    "ratio_choix": 1.49
-   },
-   {
-    "num": 4,
-    "domicile": "Espanyol Barcelone",
-    "exterieur": "Celta Vigo",
-    "debut": "2026-12-14T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.3714,
-     "2": 0.3242,
-     "N": 0.3043
-    },
-    "q_pub": {
-     "1": 0.4018,
-     "N": 0.2793,
-     "2": 0.3189
-    },
-    "choix": "N",
-    "ratio_choix": 1.09
-   },
-   {
-    "num": 5,
-    "domicile": "Hull City",
-    "exterieur": "Tottenham",
-    "debut": "2026-12-14T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.2077,
-     "2": 0.5326,
-     "N": 0.2596
-    },
-    "q_pub": {
-     "1": 0.1978,
-     "N": 0.2516,
-     "2": 0.5506
-    },
-    "choix": "N",
-    "ratio_choix": 1.03
-   },
-   {
-    "num": 6,
-    "domicile": "Benfica",
-    "exterieur": "Braga",
-    "debut": "2026-12-14T20:15:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.6761,
-     "2": 0.1398,
-     "N": 0.1842
-    },
-    "q_pub": {
-     "1": 0.7671,
-     "N": 0.1392,
-     "2": 0.0937
-    },
-    "choix": "1",
-    "ratio_choix": 0.88
-   },
-   {
-    "num": 7,
-    "domicile": "Chaves",
-    "exterieur": "Porto B",
-    "debut": "2026-12-14T20:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.5368,
-     "2": 0.2164,
-     "N": 0.2469
-    },
-    "q_pub": {
-     "1": 0.5796,
-     "N": 0.2821,
-     "2": 0.1383
-    },
-    "choix": "2",
-    "ratio_choix": 1.56
-   }
-  ],
   "cote": 10455.41,
   "proba_juste": 0.00011774,
   "cote_juste": 8493.19,
   "ev": 0.231,
   "mise": 1.0,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -1.0,
   "detecte_le": "2026-12-13T18:37:56+00:00",
-  "note": "P/Q=4.84x | Pin=7/7 | 7 grilles pub. | Garanti=3,000€ | H-24.9h"
+  "note": "P/Q=4.84x | Pin=7/7 | 7 grilles pub. | Garanti=3,000€ | H-24.9h",
+  "bonnes_reponses": 4,
+  "resultat": {
+   "source": "Winamax (pool clôturé)",
+   "url": "https://www.winamax.fr/paris-sportifs",
+   "api": "winamax getPool 7004304",
+   "evenement": "Winamax Grille 7 n°4304",
+   "score": "4/7 bons pronostics",
+   "detail": "Résultats : 2-2-N-N-1-1-2 · Rangs payés : 7 bons : 3 540,75 €, 6 bons : 177,04 € · Eldense–FC Andorra 2 ✗ · Juventus Turin–Monza 2 ✓ · Sochaux–Montpellier N ✗ · Espanyol Barcelone–Celta Vigo N ✓ · Hull City–Tottenham 1 ✗ · Benfica–Braga 1 ✓ · Chaves–Porto B 2 ✓",
+   "verifie_le": "2026-12-15T17:10:18+00:00"
+  },
+  "regle_le": "2026-12-15T17:10:18+00:00"
  },
  {
   "id": "mutualise_fdj|wina|7004304|N21N212",
@@ -17874,157 +13682,26 @@
   "source_tendance": "7 grilles collectives Winamax",
   "ratio_pq": 4.59,
   "heures_restantes": 24.9,
-  "events_detail": [
-   {
-    "num": 1,
-    "domicile": "Eldense",
-    "exterieur": "FC Andorra",
-    "debut": "2026-12-14T19:30:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.3629,
-     "2": 0.3451,
-     "N": 0.2921
-    },
-    "q_pub": {
-     "1": 0.3611,
-     "N": 0.2875,
-     "2": 0.3514
-    },
-    "choix": "N",
-    "ratio_choix": 1.02
-   },
-   {
-    "num": 2,
-    "domicile": "Juventus Turin",
-    "exterieur": "Monza",
-    "debut": "2026-12-14T19:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.7061,
-     "2": 0.1146,
-     "N": 0.1793
-    },
-    "q_pub": {
-     "1": 0.7956,
-     "N": 0.1493,
-     "2": 0.055
-    },
-    "choix": "2",
-    "ratio_choix": 2.08
-   },
-   {
-    "num": 3,
-    "domicile": "Sochaux",
-    "exterieur": "Montpellier",
-    "debut": "2026-12-14T19:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.2449,
-     "2": 0.4849,
-     "N": 0.2702
-    },
-    "q_pub": {
-     "1": 0.1643,
-     "N": 0.2965,
-     "2": 0.5391
-    },
-    "choix": "1",
-    "ratio_choix": 1.49
-   },
-   {
-    "num": 4,
-    "domicile": "Espanyol Barcelone",
-    "exterieur": "Celta Vigo",
-    "debut": "2026-12-14T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.3714,
-     "2": 0.3242,
-     "N": 0.3043
-    },
-    "q_pub": {
-     "1": 0.4018,
-     "N": 0.2793,
-     "2": 0.3189
-    },
-    "choix": "N",
-    "ratio_choix": 1.09
-   },
-   {
-    "num": 5,
-    "domicile": "Hull City",
-    "exterieur": "Tottenham",
-    "debut": "2026-12-14T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.2077,
-     "2": 0.5326,
-     "N": 0.2596
-    },
-    "q_pub": {
-     "1": 0.1978,
-     "N": 0.2516,
-     "2": 0.5506
-    },
-    "choix": "2",
-    "ratio_choix": 0.97
-   },
-   {
-    "num": 6,
-    "domicile": "Benfica",
-    "exterieur": "Braga",
-    "debut": "2026-12-14T20:15:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.6761,
-     "2": 0.1398,
-     "N": 0.1842
-    },
-    "q_pub": {
-     "1": 0.7671,
-     "N": 0.1392,
-     "2": 0.0937
-    },
-    "choix": "1",
-    "ratio_choix": 0.88
-   },
-   {
-    "num": 7,
-    "domicile": "Chaves",
-    "exterieur": "Porto B",
-    "debut": "2026-12-14T20:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.5368,
-     "2": 0.2164,
-     "N": 0.2469
-    },
-    "q_pub": {
-     "1": 0.5796,
-     "N": 0.2821,
-     "2": 0.1383
-    },
-    "choix": "2",
-    "ratio_choix": 1.56
-   }
-  ],
   "cote": 6594.3,
   "proba_juste": 0.0001944,
   "cote_juste": 5144.04,
   "ev": 0.2819,
   "mise": 1.0,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -1.0,
   "detecte_le": "2026-12-13T18:37:56+00:00",
-  "note": "P/Q=4.59x | Pin=7/7 | 7 grilles pub. | Garanti=3,000€ | H-24.9h"
+  "note": "P/Q=4.59x | Pin=7/7 | 7 grilles pub. | Garanti=3,000€ | H-24.9h",
+  "bonnes_reponses": 4,
+  "resultat": {
+   "source": "Winamax (pool clôturé)",
+   "url": "https://www.winamax.fr/paris-sportifs",
+   "api": "winamax getPool 7004304",
+   "evenement": "Winamax Grille 7 n°4304",
+   "score": "4/7 bons pronostics",
+   "detail": "Résultats : 2-2-N-N-1-1-2 · Rangs payés : 7 bons : 3 540,75 €, 6 bons : 177,04 € · Eldense–FC Andorra 2 ✗ · Juventus Turin–Monza 2 ✓ · Sochaux–Montpellier N ✗ · Espanyol Barcelone–Celta Vigo N ✓ · Hull City–Tottenham 1 ✗ · Benfica–Braga 1 ✓ · Chaves–Porto B 2 ✓",
+   "verifie_le": "2026-12-15T17:10:18+00:00"
+  },
+  "regle_le": "2026-12-15T17:10:18+00:00"
  },
  {
   "id": "mutualise_fdj|wina|7004304|121N212",
@@ -18064,157 +13741,26 @@
   "source_tendance": "7 grilles collectives Winamax",
   "ratio_pq": 4.54,
   "heures_restantes": 24.9,
-  "events_detail": [
-   {
-    "num": 1,
-    "domicile": "Eldense",
-    "exterieur": "FC Andorra",
-    "debut": "2026-12-14T19:30:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.3629,
-     "2": 0.3451,
-     "N": 0.2921
-    },
-    "q_pub": {
-     "1": 0.3611,
-     "N": 0.2875,
-     "2": 0.3514
-    },
-    "choix": "1",
-    "ratio_choix": 1.0
-   },
-   {
-    "num": 2,
-    "domicile": "Juventus Turin",
-    "exterieur": "Monza",
-    "debut": "2026-12-14T19:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.7061,
-     "2": 0.1146,
-     "N": 0.1793
-    },
-    "q_pub": {
-     "1": 0.7956,
-     "N": 0.1493,
-     "2": 0.055
-    },
-    "choix": "2",
-    "ratio_choix": 2.08
-   },
-   {
-    "num": 3,
-    "domicile": "Sochaux",
-    "exterieur": "Montpellier",
-    "debut": "2026-12-14T19:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.2449,
-     "2": 0.4849,
-     "N": 0.2702
-    },
-    "q_pub": {
-     "1": 0.1643,
-     "N": 0.2965,
-     "2": 0.5391
-    },
-    "choix": "1",
-    "ratio_choix": 1.49
-   },
-   {
-    "num": 4,
-    "domicile": "Espanyol Barcelone",
-    "exterieur": "Celta Vigo",
-    "debut": "2026-12-14T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.3714,
-     "2": 0.3242,
-     "N": 0.3043
-    },
-    "q_pub": {
-     "1": 0.4018,
-     "N": 0.2793,
-     "2": 0.3189
-    },
-    "choix": "N",
-    "ratio_choix": 1.09
-   },
-   {
-    "num": 5,
-    "domicile": "Hull City",
-    "exterieur": "Tottenham",
-    "debut": "2026-12-14T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.2077,
-     "2": 0.5326,
-     "N": 0.2596
-    },
-    "q_pub": {
-     "1": 0.1978,
-     "N": 0.2516,
-     "2": 0.5506
-    },
-    "choix": "2",
-    "ratio_choix": 0.97
-   },
-   {
-    "num": 6,
-    "domicile": "Benfica",
-    "exterieur": "Braga",
-    "debut": "2026-12-14T20:15:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.6761,
-     "2": 0.1398,
-     "N": 0.1842
-    },
-    "q_pub": {
-     "1": 0.7671,
-     "N": 0.1392,
-     "2": 0.0937
-    },
-    "choix": "1",
-    "ratio_choix": 0.88
-   },
-   {
-    "num": 7,
-    "domicile": "Chaves",
-    "exterieur": "Porto B",
-    "debut": "2026-12-14T20:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.5368,
-     "2": 0.2164,
-     "N": 0.2469
-    },
-    "q_pub": {
-     "1": 0.5796,
-     "N": 0.2821,
-     "2": 0.1383
-    },
-    "choix": "2",
-    "ratio_choix": 1.56
-   }
-  ],
   "cote": 5459.79,
   "proba_juste": 0.00024153,
   "cote_juste": 4140.27,
   "ev": 0.3187,
   "mise": 1.0,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -1.0,
   "detecte_le": "2026-12-13T18:37:56+00:00",
-  "note": "P/Q=4.54x | Pin=7/7 | 7 grilles pub. | Garanti=3,000€ | H-24.9h"
+  "note": "P/Q=4.54x | Pin=7/7 | 7 grilles pub. | Garanti=3,000€ | H-24.9h",
+  "bonnes_reponses": 4,
+  "resultat": {
+   "source": "Winamax (pool clôturé)",
+   "url": "https://www.winamax.fr/paris-sportifs",
+   "api": "winamax getPool 7004304",
+   "evenement": "Winamax Grille 7 n°4304",
+   "score": "4/7 bons pronostics",
+   "detail": "Résultats : 2-2-N-N-1-1-2 · Rangs payés : 7 bons : 3 540,75 €, 6 bons : 177,04 € · Eldense–FC Andorra 2 ✗ · Juventus Turin–Monza 2 ✓ · Sochaux–Montpellier N ✗ · Espanyol Barcelone–Celta Vigo N ✓ · Hull City–Tottenham 1 ✗ · Benfica–Braga 1 ✓ · Chaves–Porto B 2 ✓",
+   "verifie_le": "2026-12-15T17:10:18+00:00"
+  },
+  "regle_le": "2026-12-15T17:10:18+00:00"
  },
  {
   "id": "mutualise_pmu_place|13122026|R5C7|6|SP",
@@ -19920,157 +15466,26 @@
   "source_tendance": "5 grilles collectives Winamax",
   "ratio_pq": 3.94,
   "heures_restantes": 25.8,
-  "events_detail": [
-   {
-    "num": 1,
-    "domicile": "Eldense",
-    "exterieur": "FC Andorra",
-    "debut": "2026-12-14T19:30:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.3629,
-     "2": 0.3451,
-     "N": 0.2921
-    },
-    "q_pub": {
-     "1": 0.3731,
-     "N": 0.2783,
-     "2": 0.3486
-    },
-    "choix": "2",
-    "ratio_choix": 0.99
-   },
-   {
-    "num": 2,
-    "domicile": "Juventus Turin",
-    "exterieur": "Monza",
-    "debut": "2026-12-14T19:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.7061,
-     "2": 0.1146,
-     "N": 0.1793
-    },
-    "q_pub": {
-     "1": 0.8052,
-     "N": 0.1343,
-     "2": 0.0606
-    },
-    "choix": "2",
-    "ratio_choix": 1.89
-   },
-   {
-    "num": 3,
-    "domicile": "Sochaux",
-    "exterieur": "Montpellier",
-    "debut": "2026-12-14T19:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.2449,
-     "2": 0.4849,
-     "N": 0.2702
-    },
-    "q_pub": {
-     "1": 0.1798,
-     "N": 0.3043,
-     "2": 0.5159
-    },
-    "choix": "1",
-    "ratio_choix": 1.36
-   },
-   {
-    "num": 4,
-    "domicile": "Espanyol Barcelone",
-    "exterieur": "Celta Vigo",
-    "debut": "2026-12-14T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.3714,
-     "2": 0.3242,
-     "N": 0.3043
-    },
-    "q_pub": {
-     "1": 0.3979,
-     "N": 0.2793,
-     "2": 0.3228
-    },
-    "choix": "N",
-    "ratio_choix": 1.09
-   },
-   {
-    "num": 5,
-    "domicile": "Hull City",
-    "exterieur": "Tottenham",
-    "debut": "2026-12-14T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.2077,
-     "2": 0.5326,
-     "N": 0.2596
-    },
-    "q_pub": {
-     "1": 0.2087,
-     "N": 0.2347,
-     "2": 0.5565
-    },
-    "choix": "N",
-    "ratio_choix": 1.11
-   },
-   {
-    "num": 6,
-    "domicile": "Benfica",
-    "exterieur": "Braga",
-    "debut": "2026-12-14T20:15:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.6761,
-     "2": 0.1398,
-     "N": 0.1842
-    },
-    "q_pub": {
-     "1": 0.7745,
-     "N": 0.1455,
-     "2": 0.08
-    },
-    "choix": "1",
-    "ratio_choix": 0.87
-   },
-   {
-    "num": 7,
-    "domicile": "Chaves",
-    "exterieur": "Porto B",
-    "debut": "2026-12-14T20:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.5368,
-     "2": 0.2164,
-     "N": 0.2469
-    },
-    "q_pub": {
-     "1": 0.5638,
-     "N": 0.2886,
-     "2": 0.1475
-    },
-    "choix": "2",
-    "ratio_choix": 1.47
-   }
-  ],
   "cote": 9784.14,
   "proba_juste": 0.00011198,
   "cote_juste": 8930.39,
   "ev": 0.0956,
   "mise": 1.0,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -1.0,
   "detecte_le": "2026-12-13T17:42:15+00:00",
-  "note": "P/Q=3.94x | Pin=7/7 | 5 grilles pub. | Garanti=3,000€ | H-25.8h"
+  "note": "P/Q=3.94x | Pin=7/7 | 5 grilles pub. | Garanti=3,000€ | H-25.8h",
+  "bonnes_reponses": 5,
+  "resultat": {
+   "source": "Winamax (pool clôturé)",
+   "url": "https://www.winamax.fr/paris-sportifs",
+   "api": "winamax getPool 7004304",
+   "evenement": "Winamax Grille 7 n°4304",
+   "score": "5/7 bons pronostics",
+   "detail": "Résultats : 2-2-N-N-1-1-2 · Rangs payés : 7 bons : 3 540,75 €, 6 bons : 177,04 € · Eldense–FC Andorra 2 ✓ · Juventus Turin–Monza 2 ✓ · Sochaux–Montpellier N ✗ · Espanyol Barcelone–Celta Vigo N ✓ · Hull City–Tottenham 1 ✗ · Benfica–Braga 1 ✓ · Chaves–Porto B 2 ✓",
+   "verifie_le": "2026-12-15T17:10:18+00:00"
+  },
+  "regle_le": "2026-12-15T17:10:18+00:00"
  },
  {
   "id": "mutualise_fdj|wina|7004304|N11NN22",
@@ -20110,157 +15525,26 @@
   "source_tendance": "5 grilles collectives Winamax",
   "ratio_pq": 3.87,
   "heures_restantes": 25.8,
-  "events_detail": [
-   {
-    "num": 1,
-    "domicile": "Eldense",
-    "exterieur": "FC Andorra",
-    "debut": "2026-12-14T19:30:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.3629,
-     "2": 0.3451,
-     "N": 0.2921
-    },
-    "q_pub": {
-     "1": 0.3731,
-     "N": 0.2783,
-     "2": 0.3486
-    },
-    "choix": "N",
-    "ratio_choix": 1.05
-   },
-   {
-    "num": 2,
-    "domicile": "Juventus Turin",
-    "exterieur": "Monza",
-    "debut": "2026-12-14T19:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.7061,
-     "2": 0.1146,
-     "N": 0.1793
-    },
-    "q_pub": {
-     "1": 0.8052,
-     "N": 0.1343,
-     "2": 0.0606
-    },
-    "choix": "1",
-    "ratio_choix": 0.88
-   },
-   {
-    "num": 3,
-    "domicile": "Sochaux",
-    "exterieur": "Montpellier",
-    "debut": "2026-12-14T19:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.2449,
-     "2": 0.4849,
-     "N": 0.2702
-    },
-    "q_pub": {
-     "1": 0.1798,
-     "N": 0.3043,
-     "2": 0.5159
-    },
-    "choix": "1",
-    "ratio_choix": 1.36
-   },
-   {
-    "num": 4,
-    "domicile": "Espanyol Barcelone",
-    "exterieur": "Celta Vigo",
-    "debut": "2026-12-14T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.3714,
-     "2": 0.3242,
-     "N": 0.3043
-    },
-    "q_pub": {
-     "1": 0.3979,
-     "N": 0.2793,
-     "2": 0.3228
-    },
-    "choix": "N",
-    "ratio_choix": 1.09
-   },
-   {
-    "num": 5,
-    "domicile": "Hull City",
-    "exterieur": "Tottenham",
-    "debut": "2026-12-14T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.2077,
-     "2": 0.5326,
-     "N": 0.2596
-    },
-    "q_pub": {
-     "1": 0.2087,
-     "N": 0.2347,
-     "2": 0.5565
-    },
-    "choix": "N",
-    "ratio_choix": 1.11
-   },
-   {
-    "num": 6,
-    "domicile": "Benfica",
-    "exterieur": "Braga",
-    "debut": "2026-12-14T20:15:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.6761,
-     "2": 0.1398,
-     "N": 0.1842
-    },
-    "q_pub": {
-     "1": 0.7745,
-     "N": 0.1455,
-     "2": 0.08
-    },
-    "choix": "2",
-    "ratio_choix": 1.75
-   },
-   {
-    "num": 7,
-    "domicile": "Chaves",
-    "exterieur": "Porto B",
-    "debut": "2026-12-14T20:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.5368,
-     "2": 0.2164,
-     "N": 0.2469
-    },
-    "q_pub": {
-     "1": 0.5638,
-     "N": 0.2886,
-     "2": 0.1475
-    },
-    "choix": "2",
-    "ratio_choix": 1.47
-   }
-  ],
   "cote": 9443.23,
   "proba_juste": 0.00012067,
   "cote_juste": 8286.74,
   "ev": 0.1396,
   "mise": 1.0,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -1.0,
   "detecte_le": "2026-12-13T17:42:15+00:00",
-  "note": "P/Q=3.87x | Pin=7/7 | 5 grilles pub. | Garanti=3,000€ | H-25.8h"
+  "note": "P/Q=3.87x | Pin=7/7 | 5 grilles pub. | Garanti=3,000€ | H-25.8h",
+  "bonnes_reponses": 2,
+  "resultat": {
+   "source": "Winamax (pool clôturé)",
+   "url": "https://www.winamax.fr/paris-sportifs",
+   "api": "winamax getPool 7004304",
+   "evenement": "Winamax Grille 7 n°4304",
+   "score": "2/7 bons pronostics",
+   "detail": "Résultats : 2-2-N-N-1-1-2 · Rangs payés : 7 bons : 3 540,75 €, 6 bons : 177,04 € · Eldense–FC Andorra 2 ✗ · Juventus Turin–Monza 2 ✗ · Sochaux–Montpellier N ✗ · Espanyol Barcelone–Celta Vigo N ✓ · Hull City–Tottenham 1 ✗ · Benfica–Braga 1 ✗ · Chaves–Porto B 2 ✓",
+   "verifie_le": "2026-12-15T17:10:18+00:00"
+  },
+  "regle_le": "2026-12-15T17:10:18+00:00"
  },
  {
   "id": "mutualise_pmu_turf|13122026|R5C6|5|SG",
@@ -32814,157 +28098,26 @@
   "source_tendance": "8 grilles collectives Winamax",
   "ratio_pq": 9.41,
   "heures_restantes": 43.5,
-  "events_detail": [
-   {
-    "num": 1,
-    "domicile": "Eldense",
-    "exterieur": "FC Andorra",
-    "debut": "2026-12-14T19:30:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.3815,
-     "2": 0.326,
-     "N": 0.2926
-    },
-    "q_pub": {
-     "1": 0.335,
-     "N": 0.3067,
-     "2": 0.3583
-    },
-    "choix": "1",
-    "ratio_choix": 1.14
-   },
-   {
-    "num": 2,
-    "domicile": "Juventus Turin",
-    "exterieur": "Monza",
-    "debut": "2026-12-14T19:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.7055,
-     "2": 0.115,
-     "N": 0.1796
-    },
-    "q_pub": {
-     "1": 0.6403,
-     "N": 0.1943,
-     "2": 0.1654
-    },
-    "choix": "1",
-    "ratio_choix": 1.1
-   },
-   {
-    "num": 3,
-    "domicile": "Sochaux",
-    "exterieur": "Montpellier",
-    "debut": "2026-12-14T19:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.2473,
-     "2": 0.4795,
-     "N": 0.2732
-    },
-    "q_pub": {
-     "1": 0.4081,
-     "N": 0.2575,
-     "2": 0.3344
-    },
-    "choix": "2",
-    "ratio_choix": 1.43
-   },
-   {
-    "num": 4,
-    "domicile": "Espanyol Barcelone",
-    "exterieur": "Celta Vigo",
-    "debut": "2026-12-14T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.367,
-     "2": 0.3287,
-     "N": 0.3043
-    },
-    "q_pub": {
-     "1": 0.4042,
-     "N": 0.3505,
-     "2": 0.2452
-    },
-    "choix": "2",
-    "ratio_choix": 1.34
-   },
-   {
-    "num": 5,
-    "domicile": "Hull City",
-    "exterieur": "Tottenham",
-    "debut": "2026-12-14T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.2094,
-     "2": 0.535,
-     "N": 0.2556
-    },
-    "q_pub": {
-     "1": 0.247,
-     "N": 0.2688,
-     "2": 0.4842
-    },
-    "choix": "2",
-    "ratio_choix": 1.1
-   },
-   {
-    "num": 6,
-    "domicile": "Benfica",
-    "exterieur": "Braga",
-    "debut": "2026-12-14T20:15:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.6731,
-     "2": 0.1366,
-     "N": 0.1904
-    },
-    "q_pub": {
-     "1": 0.8214,
-     "N": 0.1133,
-     "2": 0.0652
-    },
-    "choix": "2",
-    "ratio_choix": 2.1
-   },
-   {
-    "num": 7,
-    "domicile": "Chaves",
-    "exterieur": "Porto B",
-    "debut": "2026-12-14T20:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.5368,
-     "2": 0.2164,
-     "N": 0.2469
-    },
-    "q_pub": {
-     "1": 0.6534,
-     "N": 0.2183,
-     "2": 0.1283
-    },
-    "choix": "2",
-    "ratio_choix": 1.69
-   }
-  ],
   "cote": 4126.32,
   "proba_juste": 0.00067049,
   "cote_juste": 1491.44,
   "ev": 1.7667,
   "mise": 1.0,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -1.0,
   "detecte_le": "2026-12-13T00:02:45+00:00",
-  "note": "P/Q=9.41x | Pin=7/7 | 8 grilles pub. | Garanti=3,000€ | H-43.5h"
+  "note": "P/Q=9.41x | Pin=7/7 | 8 grilles pub. | Garanti=3,000€ | H-43.5h",
+  "bonnes_reponses": 1,
+  "resultat": {
+   "source": "Winamax (pool clôturé)",
+   "url": "https://www.winamax.fr/paris-sportifs",
+   "api": "winamax getPool 7004304",
+   "evenement": "Winamax Grille 7 n°4304",
+   "score": "1/7 bons pronostics",
+   "detail": "Résultats : 2-2-N-N-1-1-2 · Rangs payés : 7 bons : 3 540,75 €, 6 bons : 177,04 € · Eldense–FC Andorra 2 ✗ · Juventus Turin–Monza 2 ✗ · Sochaux–Montpellier N ✗ · Espanyol Barcelone–Celta Vigo N ✗ · Hull City–Tottenham 1 ✗ · Benfica–Braga 1 ✗ · Chaves–Porto B 2 ✓",
+   "verifie_le": "2026-12-15T17:10:18+00:00"
+  },
+  "regle_le": "2026-12-15T17:10:18+00:00"
  },
  {
   "id": "mutualise_fdj|wina|7004304|1122N22",
@@ -33004,157 +28157,26 @@
   "source_tendance": "8 grilles collectives Winamax",
   "ratio_pq": 8.1,
   "heures_restantes": 43.5,
-  "events_detail": [
-   {
-    "num": 1,
-    "domicile": "Eldense",
-    "exterieur": "FC Andorra",
-    "debut": "2026-12-14T19:30:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.3815,
-     "2": 0.326,
-     "N": 0.2926
-    },
-    "q_pub": {
-     "1": 0.335,
-     "N": 0.3067,
-     "2": 0.3583
-    },
-    "choix": "1",
-    "ratio_choix": 1.14
-   },
-   {
-    "num": 2,
-    "domicile": "Juventus Turin",
-    "exterieur": "Monza",
-    "debut": "2026-12-14T19:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.7055,
-     "2": 0.115,
-     "N": 0.1796
-    },
-    "q_pub": {
-     "1": 0.6403,
-     "N": 0.1943,
-     "2": 0.1654
-    },
-    "choix": "1",
-    "ratio_choix": 1.1
-   },
-   {
-    "num": 3,
-    "domicile": "Sochaux",
-    "exterieur": "Montpellier",
-    "debut": "2026-12-14T19:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.2473,
-     "2": 0.4795,
-     "N": 0.2732
-    },
-    "q_pub": {
-     "1": 0.4081,
-     "N": 0.2575,
-     "2": 0.3344
-    },
-    "choix": "2",
-    "ratio_choix": 1.43
-   },
-   {
-    "num": 4,
-    "domicile": "Espanyol Barcelone",
-    "exterieur": "Celta Vigo",
-    "debut": "2026-12-14T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.367,
-     "2": 0.3287,
-     "N": 0.3043
-    },
-    "q_pub": {
-     "1": 0.4042,
-     "N": 0.3505,
-     "2": 0.2452
-    },
-    "choix": "2",
-    "ratio_choix": 1.34
-   },
-   {
-    "num": 5,
-    "domicile": "Hull City",
-    "exterieur": "Tottenham",
-    "debut": "2026-12-14T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.2094,
-     "2": 0.535,
-     "N": 0.2556
-    },
-    "q_pub": {
-     "1": 0.247,
-     "N": 0.2688,
-     "2": 0.4842
-    },
-    "choix": "N",
-    "ratio_choix": 0.95
-   },
-   {
-    "num": 6,
-    "domicile": "Benfica",
-    "exterieur": "Braga",
-    "debut": "2026-12-14T20:15:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.6731,
-     "2": 0.1366,
-     "N": 0.1904
-    },
-    "q_pub": {
-     "1": 0.8214,
-     "N": 0.1133,
-     "2": 0.0652
-    },
-    "choix": "2",
-    "ratio_choix": 2.1
-   },
-   {
-    "num": 7,
-    "domicile": "Chaves",
-    "exterieur": "Porto B",
-    "debut": "2026-12-14T20:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.5368,
-     "2": 0.2164,
-     "N": 0.2469
-    },
-    "q_pub": {
-     "1": 0.6534,
-     "N": 0.2183,
-     "2": 0.1283
-    },
-    "choix": "2",
-    "ratio_choix": 1.69
-   }
-  ],
   "cote": 6780.99,
   "proba_juste": 0.00032037,
   "cote_juste": 3121.38,
   "ev": 1.1724,
   "mise": 1.0,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -1.0,
   "detecte_le": "2026-12-13T00:02:45+00:00",
-  "note": "P/Q=8.10x | Pin=7/7 | 8 grilles pub. | Garanti=3,000€ | H-43.5h"
+  "note": "P/Q=8.10x | Pin=7/7 | 8 grilles pub. | Garanti=3,000€ | H-43.5h",
+  "bonnes_reponses": 1,
+  "resultat": {
+   "source": "Winamax (pool clôturé)",
+   "url": "https://www.winamax.fr/paris-sportifs",
+   "api": "winamax getPool 7004304",
+   "evenement": "Winamax Grille 7 n°4304",
+   "score": "1/7 bons pronostics",
+   "detail": "Résultats : 2-2-N-N-1-1-2 · Rangs payés : 7 bons : 3 540,75 €, 6 bons : 177,04 € · Eldense–FC Andorra 2 ✗ · Juventus Turin–Monza 2 ✗ · Sochaux–Montpellier N ✗ · Espanyol Barcelone–Celta Vigo N ✗ · Hull City–Tottenham 1 ✗ · Benfica–Braga 1 ✗ · Chaves–Porto B 2 ✓",
+   "verifie_le": "2026-12-15T17:10:18+00:00"
+  },
+  "regle_le": "2026-12-15T17:10:18+00:00"
  },
  {
   "id": "mutualise_fdj|wina|7004304|1N22222",
@@ -33194,157 +28216,26 @@
   "source_tendance": "8 grilles collectives Winamax",
   "ratio_pq": 7.89,
   "heures_restantes": 43.5,
-  "events_detail": [
-   {
-    "num": 1,
-    "domicile": "Eldense",
-    "exterieur": "FC Andorra",
-    "debut": "2026-12-14T19:30:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.3815,
-     "2": 0.326,
-     "N": 0.2926
-    },
-    "q_pub": {
-     "1": 0.335,
-     "N": 0.3067,
-     "2": 0.3583
-    },
-    "choix": "1",
-    "ratio_choix": 1.14
-   },
-   {
-    "num": 2,
-    "domicile": "Juventus Turin",
-    "exterieur": "Monza",
-    "debut": "2026-12-14T19:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.7055,
-     "2": 0.115,
-     "N": 0.1796
-    },
-    "q_pub": {
-     "1": 0.6403,
-     "N": 0.1943,
-     "2": 0.1654
-    },
-    "choix": "N",
-    "ratio_choix": 0.92
-   },
-   {
-    "num": 3,
-    "domicile": "Sochaux",
-    "exterieur": "Montpellier",
-    "debut": "2026-12-14T19:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.2473,
-     "2": 0.4795,
-     "N": 0.2732
-    },
-    "q_pub": {
-     "1": 0.4081,
-     "N": 0.2575,
-     "2": 0.3344
-    },
-    "choix": "2",
-    "ratio_choix": 1.43
-   },
-   {
-    "num": 4,
-    "domicile": "Espanyol Barcelone",
-    "exterieur": "Celta Vigo",
-    "debut": "2026-12-14T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.367,
-     "2": 0.3287,
-     "N": 0.3043
-    },
-    "q_pub": {
-     "1": 0.4042,
-     "N": 0.3505,
-     "2": 0.2452
-    },
-    "choix": "2",
-    "ratio_choix": 1.34
-   },
-   {
-    "num": 5,
-    "domicile": "Hull City",
-    "exterieur": "Tottenham",
-    "debut": "2026-12-14T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.2094,
-     "2": 0.535,
-     "N": 0.2556
-    },
-    "q_pub": {
-     "1": 0.247,
-     "N": 0.2688,
-     "2": 0.4842
-    },
-    "choix": "2",
-    "ratio_choix": 1.1
-   },
-   {
-    "num": 6,
-    "domicile": "Benfica",
-    "exterieur": "Braga",
-    "debut": "2026-12-14T20:15:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.6731,
-     "2": 0.1366,
-     "N": 0.1904
-    },
-    "q_pub": {
-     "1": 0.8214,
-     "N": 0.1133,
-     "2": 0.0652
-    },
-    "choix": "2",
-    "ratio_choix": 2.1
-   },
-   {
-    "num": 7,
-    "domicile": "Chaves",
-    "exterieur": "Porto B",
-    "debut": "2026-12-14T20:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.5368,
-     "2": 0.2164,
-     "N": 0.2469
-    },
-    "q_pub": {
-     "1": 0.6534,
-     "N": 0.2183,
-     "2": 0.1283
-    },
-    "choix": "2",
-    "ratio_choix": 1.69
-   }
-  ],
   "cote": 11311.4,
   "proba_juste": 0.00017066,
   "cote_juste": 5859.45,
   "ev": 0.9305,
   "mise": 1.0,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -1.0,
   "detecte_le": "2026-12-13T00:02:45+00:00",
-  "note": "P/Q=7.89x | Pin=7/7 | 8 grilles pub. | Garanti=3,000€ | H-43.5h"
+  "note": "P/Q=7.89x | Pin=7/7 | 8 grilles pub. | Garanti=3,000€ | H-43.5h",
+  "bonnes_reponses": 1,
+  "resultat": {
+   "source": "Winamax (pool clôturé)",
+   "url": "https://www.winamax.fr/paris-sportifs",
+   "api": "winamax getPool 7004304",
+   "evenement": "Winamax Grille 7 n°4304",
+   "score": "1/7 bons pronostics",
+   "detail": "Résultats : 2-2-N-N-1-1-2 · Rangs payés : 7 bons : 3 540,75 €, 6 bons : 177,04 € · Eldense–FC Andorra 2 ✗ · Juventus Turin–Monza 2 ✗ · Sochaux–Montpellier N ✗ · Espanyol Barcelone–Celta Vigo N ✗ · Hull City–Tottenham 1 ✗ · Benfica–Braga 1 ✗ · Chaves–Porto B 2 ✓",
+   "verifie_le": "2026-12-15T17:10:18+00:00"
+  },
+  "regle_le": "2026-12-15T17:10:18+00:00"
  },
  {
   "id": "mutualise_fdj|wina|7004304|N122222",
@@ -33384,157 +28275,26 @@
   "source_tendance": "8 grilles collectives Winamax",
   "ratio_pq": 7.89,
   "heures_restantes": 43.5,
-  "events_detail": [
-   {
-    "num": 1,
-    "domicile": "Eldense",
-    "exterieur": "FC Andorra",
-    "debut": "2026-12-14T19:30:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.3815,
-     "2": 0.326,
-     "N": 0.2926
-    },
-    "q_pub": {
-     "1": 0.335,
-     "N": 0.3067,
-     "2": 0.3583
-    },
-    "choix": "N",
-    "ratio_choix": 0.95
-   },
-   {
-    "num": 2,
-    "domicile": "Juventus Turin",
-    "exterieur": "Monza",
-    "debut": "2026-12-14T19:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.7055,
-     "2": 0.115,
-     "N": 0.1796
-    },
-    "q_pub": {
-     "1": 0.6403,
-     "N": 0.1943,
-     "2": 0.1654
-    },
-    "choix": "1",
-    "ratio_choix": 1.1
-   },
-   {
-    "num": 3,
-    "domicile": "Sochaux",
-    "exterieur": "Montpellier",
-    "debut": "2026-12-14T19:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.2473,
-     "2": 0.4795,
-     "N": 0.2732
-    },
-    "q_pub": {
-     "1": 0.4081,
-     "N": 0.2575,
-     "2": 0.3344
-    },
-    "choix": "2",
-    "ratio_choix": 1.43
-   },
-   {
-    "num": 4,
-    "domicile": "Espanyol Barcelone",
-    "exterieur": "Celta Vigo",
-    "debut": "2026-12-14T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.367,
-     "2": 0.3287,
-     "N": 0.3043
-    },
-    "q_pub": {
-     "1": 0.4042,
-     "N": 0.3505,
-     "2": 0.2452
-    },
-    "choix": "2",
-    "ratio_choix": 1.34
-   },
-   {
-    "num": 5,
-    "domicile": "Hull City",
-    "exterieur": "Tottenham",
-    "debut": "2026-12-14T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.2094,
-     "2": 0.535,
-     "N": 0.2556
-    },
-    "q_pub": {
-     "1": 0.247,
-     "N": 0.2688,
-     "2": 0.4842
-    },
-    "choix": "2",
-    "ratio_choix": 1.1
-   },
-   {
-    "num": 6,
-    "domicile": "Benfica",
-    "exterieur": "Braga",
-    "debut": "2026-12-14T20:15:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.6731,
-     "2": 0.1366,
-     "N": 0.1904
-    },
-    "q_pub": {
-     "1": 0.8214,
-     "N": 0.1133,
-     "2": 0.0652
-    },
-    "choix": "2",
-    "ratio_choix": 2.1
-   },
-   {
-    "num": 7,
-    "domicile": "Chaves",
-    "exterieur": "Porto B",
-    "debut": "2026-12-14T20:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.5368,
-     "2": 0.2164,
-     "N": 0.2469
-    },
-    "q_pub": {
-     "1": 0.6534,
-     "N": 0.2183,
-     "2": 0.1283
-    },
-    "choix": "2",
-    "ratio_choix": 1.69
-   }
-  ],
   "cote": 4525.06,
   "proba_juste": 0.00051427,
   "cote_juste": 1944.52,
   "ev": 1.3271,
   "mise": 1.0,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -1.0,
   "detecte_le": "2026-12-13T00:02:45+00:00",
-  "note": "P/Q=7.89x | Pin=7/7 | 8 grilles pub. | Garanti=3,000€ | H-43.5h"
+  "note": "P/Q=7.89x | Pin=7/7 | 8 grilles pub. | Garanti=3,000€ | H-43.5h",
+  "bonnes_reponses": 1,
+  "resultat": {
+   "source": "Winamax (pool clôturé)",
+   "url": "https://www.winamax.fr/paris-sportifs",
+   "api": "winamax getPool 7004304",
+   "evenement": "Winamax Grille 7 n°4304",
+   "score": "1/7 bons pronostics",
+   "detail": "Résultats : 2-2-N-N-1-1-2 · Rangs payés : 7 bons : 3 540,75 €, 6 bons : 177,04 € · Eldense–FC Andorra 2 ✗ · Juventus Turin–Monza 2 ✗ · Sochaux–Montpellier N ✗ · Espanyol Barcelone–Celta Vigo N ✗ · Hull City–Tottenham 1 ✗ · Benfica–Braga 1 ✗ · Chaves–Porto B 2 ✓",
+   "verifie_le": "2026-12-15T17:10:18+00:00"
+  },
+  "regle_le": "2026-12-15T17:10:18+00:00"
  },
  {
   "id": "mutualise_fdj|wina|7004302|112N11N",
