@@ -31,12 +31,23 @@
   "cote_juste": 3.7,
   "ev": 0.3454,
   "mise": 6.93,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -6.93,
   "detecte_le": "2026-12-15T20:11:29+00:00",
   "betfair_cote": 3.7,
   "note": "V2 Betfair 3.70 (liq 861 €) vs PMU 6.10 (attendue 4.98 après -22% slippage) | T-10m",
-  "betfair_matched": 862.0
+  "betfair_matched": 862.0,
+  "cote_cloture": 4.1,
+  "resultat": {
+   "source": "PMU (rapports définitifs)",
+   "url": "https://www.pmu.fr/turf/15122026/R5/C8/",
+   "api": "https://online.turfinfo.api.pmu.fr/rest/client/61/programme/15122026/R5/C8/rapports-definitifs?specialisation=INTERNET",
+   "evenement": "R5C8 PONT DE VIVAUX (FRA)",
+   "score": "n°7 VALDERRAMA 4e",
+   "detail": "Arrivée officielle : 1-6-8-7-9 · Rapports Simple Gagnant (pour 1 €) : n°1 : 3,40 €",
+   "verifie_le": "2026-12-15T20:34:50+00:00"
+  },
+  "regle_le": "2026-12-15T20:34:50+00:00"
  },
  {
   "id": "mutualise_pmu_turf_v2|15122026|R5C7|6|SG",
