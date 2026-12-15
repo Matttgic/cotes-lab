@@ -73,8 +73,8 @@
   "cote_juste": 1.81,
   "ev": 0.0499,
   "mise": 7.84,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -7.84,
   "detecte_le": "2026-12-15T01:39:54+00:00",
   "note": "Exact consensus (draftkings,fanduel,pinnacle)",
   "comparaison_books": [
@@ -89,7 +89,22 @@
     "ev": -0.1767
    }
   ],
-  "cote_cloture": 1.8056
+  "cote_cloture": 1.8056,
+  "resultat": {
+   "source": "ESPN",
+   "url": "https://www.espn.com/nba/game/_/gameId/401910114/pelicans-lakers",
+   "api": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261214",
+   "competition": null,
+   "evenement": "Los Angeles Lakers – New Orleans Pelicans",
+   "debut_source": "2026-12-15T03:00Z",
+   "statut_source": "STATUS_FINAL",
+   "inverse": false,
+   "score": "111-103",
+   "detail": "Austin Reaves (Los Angeles Lakers) : 10 passes décisives en 36 min",
+   "stat_joueur": 10.0,
+   "verifie_le": "2026-12-15T05:31:53+00:00"
+  },
+  "regle_le": "2026-12-15T05:31:53+00:00"
  },
  {
   "id": "props_us_v2|basket|reaves|a||Assists|6.5|MOINS",
@@ -113,8 +128,8 @@
   "cote_juste": 1.81,
   "ev": 0.0499,
   "mise": 5.54,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -5.54,
   "detecte_le": "2026-12-15T01:39:54+00:00",
   "note": "V2 Exact (draftkings,fanduel,pinnacle)",
   "comparaison_books": [
@@ -129,7 +144,22 @@
     "ev": -0.1767
    }
   ],
-  "cote_cloture": 1.8056
+  "cote_cloture": 1.8056,
+  "resultat": {
+   "source": "ESPN",
+   "url": "https://www.espn.com/nba/game/_/gameId/401910114/pelicans-lakers",
+   "api": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261214",
+   "competition": null,
+   "evenement": "Los Angeles Lakers – New Orleans Pelicans",
+   "debut_source": "2026-12-15T03:00Z",
+   "statut_source": "STATUS_FINAL",
+   "inverse": false,
+   "score": "111-103",
+   "detail": "Austin Reaves (Los Angeles Lakers) : 10 passes décisives en 36 min",
+   "stat_joueur": 10.0,
+   "verifie_le": "2026-12-15T05:31:53+00:00"
+  },
+  "regle_le": "2026-12-15T05:31:53+00:00"
  },
  {
   "id": "props_us_v2|basket|mamukelashvili|s||Rebounds|5.5|MOINS",
@@ -153,10 +183,25 @@
   "cote_juste": 1.377,
   "ev": 0.1835,
   "mise": 15.0,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "gagne",
+  "profit": 9.45,
   "detecte_le": "2026-12-15T01:07:29+00:00",
-  "note": "V2 NegBin d=1.60 (fanduel@4.5,draftkings@4.5)"
+  "note": "V2 NegBin d=1.60 (fanduel@4.5,draftkings@4.5)",
+  "resultat": {
+   "source": "ESPN",
+   "url": "https://www.espn.com/nba/game/_/gameId/401910114/pelicans-lakers",
+   "api": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261214",
+   "competition": null,
+   "evenement": "Los Angeles Lakers – New Orleans Pelicans",
+   "debut_source": "2026-12-15T03:00Z",
+   "statut_source": "STATUS_FINAL",
+   "inverse": false,
+   "score": "111-103",
+   "detail": "Sandro Mamukelashvili (Los Angeles Lakers) : 3 rebonds en 22 min",
+   "stat_joueur": 3.0,
+   "verifie_le": "2026-12-15T05:31:53+00:00"
+  },
+  "regle_le": "2026-12-15T05:31:53+00:00"
  },
  {
   "id": "props_us|basket|eason|t||Rebounds|7.5|MOINS",
@@ -264,10 +309,25 @@
   "cote_juste": 1.401,
   "ev": 0.1989,
   "mise": 15.0,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "gagne",
+  "profit": 10.2,
   "detecte_le": "2026-12-15T00:25:34+00:00",
-  "note": "V2 NegBin d=1.60 (fanduel@6.5,draftkings@6.5)"
+  "note": "V2 NegBin d=1.60 (fanduel@6.5,draftkings@6.5)",
+  "resultat": {
+   "source": "ESPN",
+   "url": "https://www.espn.com/nba/game/_/gameId/401910114/pelicans-lakers",
+   "api": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261214",
+   "competition": null,
+   "evenement": "Los Angeles Lakers – New Orleans Pelicans",
+   "debut_source": "2026-12-15T03:00Z",
+   "statut_source": "STATUS_FINAL",
+   "inverse": false,
+   "score": "111-103",
+   "detail": "Michael Porter Jr. (New Orleans Pelicans) : 2 rebonds en 33 min",
+   "stat_joueur": 2.0,
+   "verifie_le": "2026-12-15T05:31:53+00:00"
+  },
+  "regle_le": "2026-12-15T05:31:53+00:00"
  },
  {
   "id": "props_us|basket|mamukelashvili|s||Rebounds|6.5|MOINS",
@@ -291,10 +351,25 @@
   "cote_juste": 1.196,
   "ev": 0.0871,
   "mise": 16.97,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "gagne",
+  "profit": 5.09,
   "detecte_le": "2026-12-15T00:25:33+00:00",
-  "note": "Interpolé NegBin (fanduel@4.5,draftkings@4.5)"
+  "note": "Interpolé NegBin (fanduel@4.5,draftkings@4.5)",
+  "resultat": {
+   "source": "ESPN",
+   "url": "https://www.espn.com/nba/game/_/gameId/401910114/pelicans-lakers",
+   "api": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261214",
+   "competition": null,
+   "evenement": "Los Angeles Lakers – New Orleans Pelicans",
+   "debut_source": "2026-12-15T03:00Z",
+   "statut_source": "STATUS_FINAL",
+   "inverse": false,
+   "score": "111-103",
+   "detail": "Sandro Mamukelashvili (Los Angeles Lakers) : 3 rebonds en 22 min",
+   "stat_joueur": 3.0,
+   "verifie_le": "2026-12-15T05:31:53+00:00"
+  },
+  "regle_le": "2026-12-15T05:31:53+00:00"
  },
  {
   "id": "props_us_v2|basket|barlow|d||Points|7.5|MOINS",

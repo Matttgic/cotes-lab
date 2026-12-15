@@ -1,19 +1,19 @@
 {
  "global": {
   "nb_paris": 2060,
-  "nb_regles": 1991,
-  "nb_en_cours": 69,
-  "mises_totales": 8471.93,
-  "gain_net": -401.3,
-  "roi": -0.0474
+  "nb_regles": 1996,
+  "nb_en_cours": 64,
+  "mises_totales": 8532.28,
+  "gain_net": -389.94,
+  "roi": -0.0457
  },
  "global_actives": {
   "nb_paris": 224,
-  "nb_regles": 210,
-  "nb_en_cours": 14,
-  "mises_totales": 2683.89,
-  "gain_net": 460.73,
-  "roi": 0.1717
+  "nb_regles": 215,
+  "nb_en_cours": 9,
+  "mises_totales": 2744.24,
+  "gain_net": 472.09,
+  "roi": 0.172
  },
  "global_archives": {
   "nb_paris": 1836,
@@ -25,19 +25,19 @@
  },
  "global_v1": {
   "nb_paris": 2003,
-  "nb_regles": 1941,
-  "nb_en_cours": 62,
-  "mises_totales": 7942.59,
-  "gain_net": -539.45,
-  "roi": -0.0679
+  "nb_regles": 1943,
+  "nb_en_cours": 60,
+  "mises_totales": 7967.4,
+  "gain_net": -542.2,
+  "roi": -0.0681
  },
  "global_v2": {
   "nb_paris": 57,
-  "nb_regles": 50,
-  "nb_en_cours": 7,
-  "mises_totales": 529.34,
-  "gain_net": 138.15,
-  "roi": 0.261
+  "nb_regles": 53,
+  "nb_en_cours": 4,
+  "mises_totales": 564.88,
+  "gain_net": 152.26,
+  "roi": 0.2695
  },
  "comparatif_v1_v2": [
   {
@@ -101,16 +101,16 @@
    "nom_v2": "Props Joueurs V2 (NegBin recalibré)",
    "v1_active": true,
    "v2_active": true,
-   "v1_decides": 111,
-   "v2_decides": 39,
-   "v1_gain": 272.11,
-   "v2_gain": 156.68,
-   "v1_roi": 0.161,
-   "v2_roi": 0.3306,
-   "v1_roi_fixe": 0.1571,
-   "v2_roi_fixe": 0.3295,
-   "v1_z": 2.26,
-   "v2_z": 2.67
+   "v1_decides": 113,
+   "v2_decides": 42,
+   "v1_gain": 269.36,
+   "v2_gain": 170.79,
+   "v1_roi": 0.1571,
+   "v2_roi": 0.3352,
+   "v1_roi_fixe": 0.1481,
+   "v2_roi_fixe": 0.3133,
+   "v1_z": 2.22,
+   "v2_z": 2.78
   },
   {
    "base_id": "live_pauses",
@@ -8714,21 +8714,21 @@
    "remplacee_par": null,
    "motif_arret": null,
    "nb_paris": 113,
-   "nb_regles": 111,
-   "nb_decides": 111,
-   "nb_en_cours": 2,
-   "mises_totales": 1689.83,
-   "gain_net": 272.11,
-   "bankroll_actuelle": 1272.11,
-   "roi": 0.161,
-   "roi_fixe": 0.1571,
-   "z_score_fixe": 2.2,
+   "nb_regles": 113,
+   "nb_decides": 113,
+   "nb_en_cours": 0,
+   "mises_totales": 1714.64,
+   "gain_net": 269.36,
+   "bankroll_actuelle": 1269.36,
+   "roi": 0.1571,
+   "roi_fixe": 0.1481,
+   "z_score_fixe": 2.09,
    "ev_moyenne": 0.1586,
-   "gagnes_reels": 83,
-   "gagnes_attendus": 83.24,
-   "brier_score": 0.1881,
-   "z_score": 2.26,
-   "p_value": 0.024,
+   "gagnes_reels": 84,
+   "gagnes_attendus": 84.63,
+   "brier_score": 0.1877,
+   "z_score": 2.22,
+   "p_value": 0.0262,
    "clv_moyenne": 0.0502,
    "nb_clv": 2,
    "glissement_pmu": null,
@@ -9294,6 +9294,16 @@
      "t": "2026-12-15T04:26",
      "bankroll": 1272.11,
      "profit_cumule": 272.11
+    },
+    {
+     "t": "2026-12-15T05:31",
+     "bankroll": 1264.27,
+     "profit_cumule": 264.27
+    },
+    {
+     "t": "2026-12-15T05:31",
+     "bankroll": 1269.36,
+     "profit_cumule": 269.36
     }
    ]
   },
@@ -9309,21 +9319,21 @@
    "remplacee_par": null,
    "motif_arret": null,
    "nb_paris": 43,
-   "nb_regles": 40,
-   "nb_decides": 39,
-   "nb_en_cours": 3,
-   "mises_totales": 473.98,
-   "gain_net": 156.68,
-   "bankroll_actuelle": 1156.68,
-   "roi": 0.3306,
-   "roi_fixe": 0.3295,
-   "z_score_fixe": 2.73,
+   "nb_regles": 43,
+   "nb_decides": 42,
+   "nb_en_cours": 0,
+   "mises_totales": 509.52,
+   "gain_net": 170.79,
+   "bankroll_actuelle": 1170.79,
+   "roi": 0.3352,
+   "roi_fixe": 0.3133,
+   "z_score_fixe": 2.66,
    "ev_moyenne": 0.1383,
-   "gagnes_reels": 33,
-   "gagnes_attendus": 28.39,
-   "brier_score": 0.1451,
-   "z_score": 2.67,
-   "p_value": 0.0076,
+   "gagnes_reels": 35,
+   "gagnes_attendus": 30.38,
+   "brier_score": 0.1458,
+   "z_score": 2.78,
+   "p_value": 0.0054,
    "clv_moyenne": 0.0502,
    "nb_clv": 2,
    "glissement_pmu": null,
@@ -9529,6 +9539,21 @@
      "t": "2026-12-15T04:26",
      "bankroll": 1156.68,
      "profit_cumule": 156.68
+    },
+    {
+     "t": "2026-12-15T05:31",
+     "bankroll": 1151.14,
+     "profit_cumule": 151.14
+    },
+    {
+     "t": "2026-12-15T05:31",
+     "bankroll": 1160.59,
+     "profit_cumule": 160.59
+    },
+    {
+     "t": "2026-12-15T05:31",
+     "bankroll": 1170.79,
+     "profit_cumule": 170.79
     }
    ]
   },
