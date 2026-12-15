@@ -31,12 +31,23 @@
   "cote_juste": 5.95,
   "ev": 0.1906,
   "mise": 2.48,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -2.48,
   "detecte_le": "2026-12-15T19:43:42+00:00",
   "betfair_cote": 5.95,
   "note": "V2 Betfair 5.95 (liq 3 382 €) vs PMU 8.80 (attendue 7.08 après -22% slippage) | T-8m",
-  "betfair_matched": 3383.0
+  "betfair_matched": 3383.0,
+  "cote_cloture": 5.0,
+  "resultat": {
+   "source": "PMU (rapports définitifs)",
+   "url": "https://www.pmu.fr/turf/15122026/R5/C7/",
+   "api": "https://online.turfinfo.api.pmu.fr/rest/client/61/programme/15122026/R5/C7/rapports-definitifs?specialisation=INTERNET",
+   "evenement": "R5C7 PONT DE VIVAUX (FRA)",
+   "score": "n°6 POUVOIR ROYAL 5e",
+   "detail": "Arrivée officielle : 7-4-8-1-6 · Rapports Simple Gagnant (pour 1 €) : n°7 : 2,20 €",
+   "verifie_le": "2026-12-15T20:06:56+00:00"
+  },
+  "regle_le": "2026-12-15T20:06:56+00:00"
  },
  {
   "id": "mutualise_pmu_turf_v2|15122026|R5C7|7|SG",
@@ -70,12 +81,23 @@
   "cote_juste": 2.24,
   "ev": 0.2125,
   "mise": 9.8,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "gagne",
+  "profit": 11.76,
   "detecte_le": "2026-12-15T19:43:42+00:00",
   "betfair_cote": 2.24,
   "note": "V2 Betfair 2.24 (liq 3 382 €) vs PMU 3.20 (attendue 2.72 après -22% slippage) | T-8m",
-  "betfair_matched": 3383.0
+  "betfair_matched": 3383.0,
+  "cote_cloture": 2.2,
+  "resultat": {
+   "source": "PMU (rapports définitifs)",
+   "url": "https://www.pmu.fr/turf/15122026/R5/C7/",
+   "api": "https://online.turfinfo.api.pmu.fr/rest/client/61/programme/15122026/R5/C7/rapports-definitifs?specialisation=INTERNET",
+   "evenement": "R5C7 PONT DE VIVAUX (FRA)",
+   "score": "n°7 BOOGIE 1er",
+   "detail": "Arrivée officielle : 7-4-8-1-6 · Rapports Simple Gagnant (pour 1 €) : n°7 : 2,20 €",
+   "verifie_le": "2026-12-15T20:06:56+00:00"
+  },
+  "regle_le": "2026-12-15T20:06:56+00:00"
  },
  {
   "id": "props_us|basket|merrill|s||Rebounds|4.5|MOINS",
