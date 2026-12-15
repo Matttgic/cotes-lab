@@ -20,10 +20,24 @@
   "cote_juste": 2.34,
   "ev": 0.2179,
   "mise": 11.69,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -11.69,
   "detecte_le": "2026-12-15T18:20:02+00:00",
-  "note": "V2 (EV>=10%, 1/match) | Pause=1ère mi-temps | Score=0-1 | vs Pinnacle Live"
+  "note": "V2 (EV>=10%, 1/match) | Pause=1ère mi-temps | Score=0-1 | vs Pinnacle Live",
+  "resultat": {
+   "source": "ESPN",
+   "url": "https://www.espn.com/soccer/match/_/gameId/401901988/marumo-gallants-durban-city",
+   "api": "https://site.api.espn.com/apis/site/v2/sports/soccer/all/scoreboard?dates=20261215",
+   "competition": null,
+   "evenement": "Durban City – Marumo Gallants",
+   "debut_source": "2026-12-15T17:30Z",
+   "statut_source": "STATUS_FULL_TIME",
+   "inverse": false,
+   "score": "0-2",
+   "detail": null,
+   "verifie_le": "2026-12-15T19:25:08+00:00"
+  },
+  "regle_le": "2026-12-15T19:25:08+00:00"
  },
  {
   "id": "mutualise_pmu_turf_v2|15122026|R5C4|1|SG",
