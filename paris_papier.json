@@ -236,10 +236,24 @@
   "cote_juste": 2.208,
   "ev": 0.1778,
   "mise": 10.72,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "gagne",
+  "profit": 17.15,
   "detecte_le": "2026-12-16T19:50:07+00:00",
-  "note": "V2 (EV>=14%, 1/match) | Pause=1ère mi-temps | Score=0-0 | vs Pinnacle Live"
+  "note": "V2 (EV>=14%, 1/match) | Pause=1ère mi-temps | Score=0-0 | vs Pinnacle Live",
+  "resultat": {
+   "source": "LiveScore",
+   "url": "https://www.livescore.com/en/football/holland/knvb-beker-round-2/hoek-vs-az-alkmaar/1913634/",
+   "api": "https://prod-public-api.livescore.com/v1/api/app/date/soccer/20261216/0?locale=en",
+   "competition": "Netherlands · KNVB Beker: Round 2",
+   "evenement": "Hoek – AZ Alkmaar",
+   "debut_source": "2026-12-16T19:00:00+00:00",
+   "statut_source": "FT",
+   "inverse": false,
+   "score": "1-3",
+   "detail": "Mi-temps 0-0",
+   "verifie_le": "2026-12-16T20:55:24+00:00"
+  },
+  "regle_le": "2026-12-16T20:55:24+00:00"
  },
  {
   "id": "live_pauses_v2|pinnacle|1641978733|1ère mi-temps|TOTAL|2.5|MOINS",
@@ -262,10 +276,24 @@
   "cote_juste": 1.377,
   "ev": 0.1405,
   "mise": 19.3,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "gagne",
+  "profit": 11.0,
   "detecte_le": "2026-12-16T19:50:07+00:00",
-  "note": "V2 (EV>=10%, 1/match) | Pause=1ère mi-temps | Score=1-0 | vs Pinnacle Live"
+  "note": "V2 (EV>=10%, 1/match) | Pause=1ère mi-temps | Score=1-0 | vs Pinnacle Live",
+  "resultat": {
+   "source": "LiveScore",
+   "url": "https://www.livescore.com/en/football/poland/ekstraklasa/jagiellonia-bialystok-vs-pogon-szczecin/1795282/",
+   "api": "https://prod-public-api.livescore.com/v1/api/app/date/soccer/20261216/0?locale=en",
+   "competition": "Poland · Ekstraklasa",
+   "evenement": "Jagiellonia Bialystok – Pogon Szczecin",
+   "debut_source": "2026-12-16T19:00:00+00:00",
+   "statut_source": "FT",
+   "inverse": false,
+   "score": "1-0",
+   "detail": "Mi-temps 1-0",
+   "verifie_le": "2026-12-16T20:55:24+00:00"
+  },
+  "regle_le": "2026-12-16T20:55:24+00:00"
  },
  {
   "id": "props_us_v2|basket|ighodaro|o||Rebounds|6.5|MOINS",
