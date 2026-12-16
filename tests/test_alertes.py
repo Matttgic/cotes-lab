@@ -1,0 +1,184 @@
+from __future__ import annotations
+
+import json
+from unittest.mock import MagicMock, patch
+
+import requests
+
+from lab.alertes import (
+    canaux_configures,
+    envoyer_alerte_test,
+    envoyer_alertes,
+    ev_min_alerte,
+    formater_message_alerte,
+    pari_correspond_filtres,
+    sports_filtres,
+    strategies_actives,
+)
+
+
+def _pari_nba_prop(pid: str = "nba1", strategie: str = "props_us_v2", ev: float = 0.14) -> dict:
+    return {
+        "id": pid,
+        "strategie": strategie,
+        "type_pari": "simple",
+        "sport": "basket",
+        "ligue": "NBA",
+        "domicile": "Boston Celtics",
+        "exterieur": "Denver Nuggets",
+        "debut": "2026-12-16T23:30:00+00:00",
+        "bookmaker": "Unibet FR",
+        "marche": "JOUEUR:Rebounds",
+        "joueur": "Nikola Jokic",
+        "ligne": 11.5,
+        "issue": "PLUS",
+        "cote": 2.15,
+        "cote_juste": 1.88,
+        "proba_juste": 0.532,
+        "ev": ev,
+        "mise": 11.5,
+        "note": "Consensus 3 books US (FD/DK/MGM)",
+    }
+
+
+def test_parseurs_configuration():
+    assert canaux_configures({}) == []
+    assert canaux_configures({
+        "NTFY_TOPIC": "cotes-lab-xyz",
+        "TELEGRAM_BOT_TOKEN": "123:abc",
+        "TELEGRAM_CHAT_ID": "999",
+        "DISCORD_WEBHOOK_URL": "https://discord.com/api/webhooks/1/2",
+        "PUSHOVER_TOKEN": "tok",
+        "PUSHOVER_USER": "usr",
+    }) == ["ntfy", "telegram", "discord", "pushover"]
+    # Telegram incomplet ignoré
+    assert canaux_configures({"TELEGRAM_BOT_TOKEN": "123:abc"}) == []
+
+    # Stratégies + rétro-compatibilité PUSHOVER_STRATEGIES
+    assert strategies_actives({"ALERTES_STRATEGIES": " props_us_v2 , PROPS_US "}) == {"props_us_v2", "props_us"}
+    assert strategies_actives({"PUSHOVER_STRATEGIES": "props_us"}) == {"props_us"}
+    assert strategies_actives({}) == set()
+
+    # Sports & alias
+    assert sports_filtres({"ALERTES_SPORTS": "NBA, foot, turf"}) == {"nba", "football", "hippisme"}
+    assert sports_filtres({"ALERTES_SPORTS": "basketball,nhl"}) == {"basket", "nhl"}
+    assert sports_filtres({"ALERTES_SPORTS": "tous"}) == set()
+    assert sports_filtres({}) == set()
+
+    # EV minimale (% ou décimal)
+    assert ev_min_alerte({"ALERTES_EV_MIN": "6"}) == 0.06
+    assert ev_min_alerte({"ALERTES_EV_MIN": "6,5%"}) == 0.065
+    assert ev_min_alerte({"ALERTES_EV_MIN": "0.08"}) == 0.08
+    assert ev_min_alerte({"ALERTES_EV_MIN": "invalide"}) == 0.0
+    assert ev_min_alerte({}) == 0.0
+
+
+def test_pari_correspond_filtres_nba_actives_ev():
+    p_nba = _pari_nba_prop()
+    p_euro = {**p_nba, "id": "euro1", "ligue": "Euroleague"}
+    p_nhl = {**p_nba, "id": "nhl1", "sport": "hockey", "ligue": "NHL"}
+    p_archive = {**p_nba, "id": "arch1", "strategie": "mutualise_fdj", "sport": "football", "ligue": "Ligue 1"}
+
+    # Filtre ciblé Props NBA
+    assert pari_correspond_filtres(p_nba, strats={"props_us_v2", "props_us"}, sports={"nba"}, ev_min=0.05)
+    assert not pari_correspond_filtres(p_euro, strats={"props_us_v2", "props_us"}, sports={"nba"})
+    assert not pari_correspond_filtres(p_nhl, strats={"props_us_v2", "props_us"}, sports={"nba"})
+    assert not pari_correspond_filtres(p_nba, strats={"props_us_v2"}, sports={"nba"}, ev_min=0.20)
+
+    # Filtre "basket" inclut NBA et Euroleague mais pas NHL
+    assert pari_correspond_filtres(p_nba, strats={"props_us_v2"}, sports={"basket"})
+    assert pari_correspond_filtres(p_euro, strats={"props_us_v2"}, sports={"basket"})
+    assert not pari_correspond_filtres(p_nhl, strats={"props_us_v2"}, sports={"basket"})
+
+    # Filtre "actives" inclut props_us_v2 (active) et exclut mutualise_fdj (archivée)
+    assert pari_correspond_filtres(p_nba, strats={"actives"})
+    assert not pari_correspond_filtres(p_archive, strats={"actives"})
+    assert pari_correspond_filtres(p_archive, strats={"toutes"})
+
+
+def test_formater_message_alerte_fr_et_lien():
+    msg = formater_message_alerte(_pari_nba_prop(), site_url="https://example.test/lab/")
+    assert "🏀" in msg["titre"]
+    assert "Unibet FR" in msg["titre"]
+    assert "+14,0 %" in msg["titre"]
+    assert "Nikola Jokic" in msg["libelle"]
+    assert "11.5" in msg["libelle"] or "11,5" in msg["libelle"]
+    assert "Boston Celtics" in msg["corps"]
+    assert msg["url"] == "https://example.test/lab/#/strategie/props_us_v2"
+    assert '<a href="https://example.test/lab/#/strategie/props_us_v2">' in msg["html_telegram"]
+
+
+def test_envoyer_alertes_multi_canaux_et_dedoublonnage(tmp_path):
+    env = {
+        "NTFY_TOPIC": "cotes-lab-secret123",
+        "TELEGRAM_BOT_TOKEN": "bot-tok",
+        "TELEGRAM_CHAT_ID": "4242",
+        "DISCORD_WEBHOOK_URL": "https://discord.com/api/webhooks/1/tok",
+        "PUSHOVER_TOKEN": "po-tok",
+        "PUSHOVER_USER": "po-usr",
+        "ALERTES_STRATEGIES": "props_us_v2,props_us",
+        "ALERTES_SPORTS": "nba",
+        "ALERTES_EV_MIN": "5",
+    }
+    p_nba = _pari_nba_prop("nba-ok", ev=0.14)
+    p_nhl = {**_pari_nba_prop("nhl-skip", ev=0.14), "sport": "hockey", "ligue": "NHL"}
+
+    ok_resp = MagicMock(status_code=200)
+    with patch("lab.alertes.requests.post", return_value=ok_resp) as mock_post:
+        res1 = envoyer_alertes([p_nba, p_nhl], tmp_path, environ=env)
+        assert res1["envoyes"] == 4
+        assert res1["ignores"] == 1
+        assert res1["erreurs"] == 0
+        assert res1["canaux"] == ["ntfy", "telegram", "discord", "pushover"]
+        assert mock_post.call_count == 4
+
+        # Vérifie le payload ntfy JSON (UTF-8 natif + topic + lien)
+        ntfy_call = mock_post.call_args_list[0]
+        assert ntfy_call.args[0] == "https://ntfy.sh"
+        assert ntfy_call.kwargs["json"]["topic"] == "cotes-lab-secret123"
+        assert ntfy_call.kwargs["json"]["priority"] == 4
+        assert "#/strategie/props_us_v2" in ntfy_call.kwargs["json"]["click"]
+
+        # Deuxième passe : déjà envoyés sur les 4 canaux -> 0 envoi
+        res2 = envoyer_alertes([p_nba], tmp_path, environ=env)
+        assert res2["envoyes"] == 0
+        assert res2["erreurs"] == 0
+        assert mock_post.call_count == 4
+
+
+def test_retro_compat_pushover_envoyes_et_erreur_reseau(tmp_path):
+    # Ancien fichier pushover_envoyes.json existant
+    (tmp_path / "pushover_envoyes.json").write_text(json.dumps(["nba-legacy"]), encoding="utf-8")
+    env = {
+        "NTFY_TOPIC": "cotes-lab-topic",
+        "PUSHOVER_TOKEN": "po-tok",
+        "PUSHOVER_USER": "po-usr",
+        "PUSHOVER_STRATEGIES": "props_us_v2",
+    }
+    p = _pari_nba_prop("nba-legacy")
+    ok_resp = MagicMock(status_code=200)
+    with patch("lab.alertes.requests.post", return_value=ok_resp) as mock_post:
+        # Pushover déjà envoyé (dédup), mais ntfy envoie 1 fois
+        res = envoyer_alertes([p], tmp_path, environ=env)
+        assert res["envoyes"] == 1
+        assert mock_post.call_count == 1
+
+    # Erreur réseau : comptée en erreur et non marquée comme envoyée
+    p_err = _pari_nba_prop("nba-neterr")
+    with patch("lab.alertes.requests.post", side_effect=requests.Timeout("timeout")):
+        res_err = envoyer_alertes([p_err], tmp_path, environ={"NTFY_TOPIC": "t", "ALERTES_STRATEGIES": "props_us_v2"})
+        assert res_err["envoyes"] == 0
+        assert res_err["erreurs"] == 1
+
+
+def test_avertissement_canal_sans_strategies_et_test_alerte(tmp_path):
+    res = envoyer_alertes([_pari_nba_prop()], tmp_path, environ={"NTFY_TOPIC": "cotes-lab-only"})
+    assert res["envoyes"] == 0
+    assert res["canaux"] == ["ntfy"]
+    assert "avertissement" in res
+
+    ok_resp = MagicMock(status_code=200)
+    with patch("lab.alertes.requests.post", return_value=ok_resp) as mock_post:
+        t_res = envoyer_alerte_test(environ={"NTFY_TOPIC": "cotes-lab-only"})
+        assert t_res == {"envoyes": 1, "erreurs": 0, "canaux": ["ntfy"]}
+        assert mock_post.call_count == 1

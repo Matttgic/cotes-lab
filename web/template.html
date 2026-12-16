@@ -34,6 +34,10 @@
             <line x1="21" y1="21" x2="16.65" y2="16.65" />
           </svg>
         </button>
+        <a id="alerts-btn" class="btn-outline btn-alerts" href="#/alertes" title="Configurer les alertes et notifications" aria-label="Alertes et notifications">
+          <span aria-hidden="true">🔔</span>
+          <span class="alerts-dot" id="alerts-dot" aria-hidden="true"></span>
+        </a>
         <button id="refresh-btn" class="btn-outline btn-refresh" type="button" title="Vérifier maintenant si un nouveau cycle est disponible" aria-label="Actualiser les données">↻</button>
         <button id="theme-toggle" class="btn-outline" type="button" title="Basculer entre Papier clair et Encre de nuit">
           <span id="theme-icon" aria-hidden="true">☾</span>
@@ -49,10 +53,13 @@
         <a class="nav-link" data-route="opportunites" href="#/opportunites">Radar en direct <span class="nav-badge" id="nav-opps-count">0</span></a>
         <a class="nav-link" data-route="guide-france" href="#/guide-france">Guide France ANJ <span class="nav-pill-note">Déc. 2026</span></a>
         <a class="nav-link" data-route="journal" href="#/journal">Journal &amp; Preuves</a>
+        <a class="nav-link" data-route="alertes" href="#/alertes">Alertes <span class="nav-badge nav-badge-muted" id="nav-alerts-badge">OFF</span></a>
         <a class="nav-link" data-route="sante" href="#/sante">Collecteurs</a>
       </div>
     </nav>
   </header>
+
+  <div id="toast-stack" class="toast-stack" aria-live="polite" aria-atomic="false"></div>
 
   <main id="app" class="shell main-content" aria-live="polite"></main>
 

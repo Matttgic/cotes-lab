@@ -372,7 +372,323 @@
     }
   }
 
+  const alertsBtn = document.getElementById("alerts-btn");
+  const alertsDotEl = document.getElementById("alerts-dot");
+  const navAlertsBadgeEl = document.getElementById("nav-alerts-badge");
+  const toastStackEl = document.getElementById("toast-stack");
+
+  const ALERTS_PREFS_KEY = "cotes-lab-alerts-prefs";
+  const ALERTS_LOG_KEY = "cotes-lab-alerts-log";
+  const REPO_URL = "https://github.com/Matttgic/cotes-lab";
+  const PUBLIC_SITE_URL = "https://matttgic.github.io/cotes-lab/";
+
+  const SPORT_ALIAS_MAP = {
+    basket: "basket",
+    basketball: "basket",
+    foot: "football",
+    football: "football",
+    soccer: "football",
+    hockey: "hockey",
+    tennis: "tennis",
+    turf: "hippisme",
+    pmu: "hippisme",
+    hippisme: "hippisme",
+    nba: "nba",
+    nhl: "nhl",
+  };
+
+  const ALERT_SPORT_OPTIONS = [
+    { id: "nba", label: "🏀 NBA" },
+    { id: "basket", label: "🏀 Basket (tous)" },
+    { id: "nhl", label: "🏒 NHL" },
+    { id: "hockey", label: "🏒 Hockey (tous)" },
+    { id: "football", label: "⚽ Football" },
+    { id: "tennis", label: "🎾 Tennis" },
+    { id: "hippisme", label: "🐎 Hippisme" },
+  ];
+
+  const ALERT_PRESETS = {
+    nba_props: {
+      label: "🏀 Props NBA (V1 + V2)",
+      strategies: ["props_us_v2", "props_us"],
+      sports: ["nba"],
+      evMin: 0,
+    },
+    nba_v2: {
+      label: "🔥 Props V2 seul (NBA)",
+      strategies: ["props_us_v2"],
+      sports: ["nba"],
+      evMin: 0,
+    },
+    all_active: {
+      label: "⚡ Toutes actives",
+      strategies: ["actives"],
+      sports: [],
+      evMin: 0,
+    },
+    zero_limit: {
+      label: "🛡 0 limitation (FDJ + PMU V2)",
+      strategies: ["mutualise_fdj_v2", "mutualise_pmu_turf_v2", "mutualise_pmu_place_v2"],
+      sports: [],
+      evMin: 0,
+    },
+  };
+
+  function generateRandomTopic() {
+    const alphabet = "abcdefghjkmnpqrstuvwxyz23456789";
+    let suffix = "";
+    if (typeof window.crypto !== "undefined" && window.crypto && typeof window.crypto.getRandomValues === "function") {
+      const buf = new Uint8Array(10);
+      window.crypto.getRandomValues(buf);
+      for (let i = 0; i < buf.length; i += 1) suffix += alphabet[buf[i] % alphabet.length];
+    } else {
+      for (let i = 0; i < 10; i += 1) suffix += alphabet[Math.floor(Math.random() * alphabet.length)];
+    }
+    return `cotes-lab-${suffix}`;
+  }
+
+  function loadAlertPrefs() {
+    const defaults = {
+      enabled: false,
+      sound: true,
+      strategies: ["props_us_v2", "props_us"],
+      sports: ["nba"],
+      evMin: 0,
+      ntfyTopic: generateRandomTopic(),
+      channelTab: "ntfy",
+    };
+    try {
+      const raw = localStorage.getItem(ALERTS_PREFS_KEY);
+      if (!raw) return defaults;
+      const parsed = JSON.parse(raw);
+      if (!parsed || typeof parsed !== "object") return defaults;
+      return {
+        enabled: Boolean(parsed.enabled),
+        sound: parsed.sound !== false,
+        strategies: Array.isArray(parsed.strategies) ? parsed.strategies.map(String) : defaults.strategies,
+        sports: Array.isArray(parsed.sports) ? parsed.sports.map(String) : defaults.sports,
+        evMin: Math.max(0, Math.min(20, Number(parsed.evMin) || 0)),
+        ntfyTopic: typeof parsed.ntfyTopic === "string" ? parsed.ntfyTopic.trim() : defaults.ntfyTopic,
+        channelTab: ["ntfy", "telegram", "discord", "pushover"].includes(parsed.channelTab) ? parsed.channelTab : "ntfy",
+      };
+    } catch (_) {
+      return defaults;
+    }
+  }
+
+  let alertPrefs = loadAlertPrefs();
+
+  function saveAlertPrefs() {
+    try {
+      localStorage.setItem(ALERTS_PREFS_KEY, JSON.stringify(alertPrefs));
+    } catch (_) { /* noop */ }
+  }
+
+  function loadAlertsLog() {
+    try {
+      const raw = localStorage.getItem(ALERTS_LOG_KEY);
+      const arr = raw ? JSON.parse(raw) : [];
+      return Array.isArray(arr) ? arr.slice(0, 25) : [];
+    } catch (_) {
+      return [];
+    }
+  }
+
+  let alertsLog = loadAlertsLog();
+
+  function appendAlertsLog(entries) {
+    if (!entries || !entries.length) return;
+    alertsLog = [...entries, ...alertsLog].slice(0, 25);
+    try {
+      localStorage.setItem(ALERTS_LOG_KEY, JSON.stringify(alertsLog));
+    } catch (_) { /* noop */ }
+  }
+
+  function normalizeSportKey(v) {
+    const k = String(v || "").trim().toLowerCase();
+    return SPORT_ALIAS_MAP[k] || k;
+  }
+
+  function betMatchesAlertPrefs(p, prefs) {
+    if (!p || !prefs || !Array.isArray(prefs.strategies) || !prefs.strategies.length) return false;
+    const strats = prefs.strategies.map((s) => String(s || "").trim().toLowerCase()).filter(Boolean);
+    const strat = String(p.strategie || "").trim().toLowerCase();
+    if (!strat) return false;
+    if (strats.includes("toutes")) {
+      // ok
+    } else if (strats.includes("actives")) {
+      if (!isActiveStrat(strat)) return false;
+    } else if (!strats.includes(strat)) {
+      return false;
+    }
+
+    const sports = (prefs.sports || []).map(normalizeSportKey).filter(Boolean);
+    if (sports.length) {
+      const sp = normalizeSportKey(p.sport);
+      const ligue = String(p.ligue || "").trim().toLowerCase();
+      let okSport = false;
+      for (let i = 0; i < sports.length; i += 1) {
+        const cible = sports[i];
+        if (cible === "nba") {
+          if (ligue.includes("nba") || sp === "nba") { okSport = true; break; }
+        } else if (cible === "nhl") {
+          if (ligue.includes("nhl") || sp === "nhl") { okSport = true; break; }
+        } else if (sp === cible || ligue.includes(cible)) {
+          okSport = true;
+          break;
+        }
+      }
+      if (!okSport) return false;
+    }
+
+    const evMin = Number(prefs.evMin || 0);
+    const evPct = Number(p.ev || 0) * 100;
+    if (evMin > 0 && evPct + 1e-6 < evMin) return false;
+    return true;
+  }
+
+  function formatBetAlert(p) {
+    const strat = String(p.strategie || "");
+    const fiche = FICHES[strat] || {};
+    const stratNom = fiche.titre_court || strat || "COTES·LAB";
+    const evTxt = fmtPct(p.ev);
+    const bk = p.bookmaker || "FR";
+    const cote = fmtCote(p.cote);
+    const lib = libellePari(p);
+    const evt = titrePari(p);
+    const depart = p.debut ? ` · ${fmtDateParis(p.debut)}` : "";
+    return {
+      id: p.id || `alert-${Date.now()}`,
+      strat,
+      title: `🔔 ${stratNom} · EV ${evTxt} · ${bk}`,
+      body: `${lib} @ ${cote}\n${evt}${depart}`,
+      url: strat ? `#/strategie/${encodeURIComponent(strat)}` : "#/opportunites",
+    };
+  }
+
+  function playAlertChime() {
+    try {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (typeof AudioCtx !== "function") return;
+      const ctx = new AudioCtx();
+      const now = ctx.currentTime;
+      [660, 880].forEach((freq, idx) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(freq, now + idx * 0.11);
+        gain.gain.setValueAtTime(0.0001, now + idx * 0.11);
+        gain.gain.exponentialRampToValueAtTime(0.08, now + idx * 0.11 + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.11 + 0.2);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now + idx * 0.11);
+        osc.stop(now + idx * 0.11 + 0.22);
+      });
+    } catch (_) { /* noop */ }
+  }
+
+  let activeToasts = [];
+  let toastSeq = 0;
+
+  function dismissToast(tid) {
+    activeToasts = activeToasts.filter((t) => t.tid !== tid);
+    renderToastStack();
+  }
+
+  function renderToastStack() {
+    if (!toastStackEl) return;
+    if (!activeToasts.length) {
+      toastStackEl.innerHTML = "";
+      return;
+    }
+    toastStackEl.innerHTML = activeToasts.map((t) => `
+      <div class="alert-toast" role="status">
+        <div class="alert-toast-head">
+          <strong class="small">${esc(t.title)}</strong>
+          <button type="button" class="alert-toast-close" data-toast-close="${esc(t.tid)}" aria-label="Fermer">×</button>
+        </div>
+        <div class="alert-toast-body">${esc(t.body).replace(/\n/g, "<br>")}</div>
+        ${t.url ? `<a class="alert-toast-link" href="${esc(t.url)}">Ouvrir la fiche ↗</a>` : ""}
+      </div>`).join("");
+    if (typeof toastStackEl.querySelectorAll === "function") {
+      toastStackEl.querySelectorAll("[data-toast-close]").forEach((btn) => {
+        btn.addEventListener("click", () => dismissToast(btn.getAttribute("data-toast-close")));
+      });
+    }
+  }
+
+  function pushToast(msg) {
+    toastSeq += 1;
+    const tid = `t-${toastSeq}`;
+    activeToasts = [{ tid, ...msg }, ...activeToasts].slice(0, 4);
+    renderToastStack();
+    setTimeout(() => dismissToast(tid), 14000);
+  }
+
+  function browserNotificationPermission() {
+    if (typeof window.Notification !== "function") return "unsupported";
+    return window.Notification.permission || "default";
+  }
+
+  function notifyNewBets(bets, opts = {}) {
+    if (!bets || !bets.length) return;
+    const forceTest = Boolean(opts.forceTest);
+    const items = bets.map(formatBetAlert);
+    const toDisplay = items.length <= 4
+      ? items
+      : [
+          ...items.slice(0, 3),
+          {
+            id: `batch-${Date.now()}`,
+            strat: "",
+            title: `🔔 +${items.length - 3} autres nouveaux paris détectés`,
+            body: "Ouvre le Radar en direct pour tous les voir.",
+            url: "#/opportunites",
+          },
+        ];
+
+    if (alertPrefs.sound) playAlertChime();
+
+    toDisplay.forEach((msg) => {
+      pushToast(msg);
+      if (typeof window.Notification === "function" && window.Notification.permission === "granted") {
+        try {
+          const n = new window.Notification(msg.title, { body: msg.body, tag: msg.id });
+          n.onclick = () => {
+            try { if (typeof window.focus === "function") window.focus(); } catch (_) { /* noop */ }
+            if (msg.url) window.location.hash = msg.url;
+            if (typeof n.close === "function") n.close();
+          };
+        } catch (_) { /* noop */ }
+      }
+    });
+
+    if (!forceTest) {
+      const nowIso = new Date().toISOString();
+      appendAlertsLog(items.map((m) => ({ ts: nowIso, title: m.title, body: m.body, url: m.url, strat: m.strat })));
+    }
+  }
+
+  function updateAlertsIndicator() {
+    const serverCanaux = (sante.alertes && Array.isArray(sante.alertes.canaux)) ? sante.alertes.canaux : [];
+    const serverReady = serverCanaux.length > 0 && (!sante.alertes.avertissement);
+    const browserOn = Boolean(alertPrefs.enabled);
+    const isOn = browserOn || serverReady;
+    if (alertsBtn) alertsBtn.classList.toggle("is-on", isOn);
+    if (alertsDotEl) alertsDotEl.classList.toggle("is-on", isOn);
+    if (navAlertsBadgeEl) {
+      navAlertsBadgeEl.textContent = isOn ? "ON" : "OFF";
+      navAlertsBadgeEl.classList.toggle("nav-badge-muted", !isOn);
+    }
+  }
+
+  const seenBetIds = new Set(PARIS.map((p) => p && p.id).filter(Boolean));
+  let ntfyTestFeedback = "";
+  let ntfyTestOk = null;
+
   updateTicker(false);
+  updateAlertsIndicator();
 
   // ---------- Recherche globale (/) & Recherche Mobile ----------
   const searchForm = document.getElementById("global-search-form");
@@ -2214,15 +2530,366 @@
       ${renderControleResultats()}
 
       <details class="paper-box" style="margin-top:18px">
-        <summary style="cursor:pointer;font-weight:700">Configuration GitHub Actions, Betfair Exchange &amp; Alertes Pushover</summary>
+        <summary style="cursor:pointer;font-weight:700">Configuration GitHub Actions, Betfair Exchange &amp; Alertes</summary>
         <div style="margin-top:10px">
           <ol class="lead-steps">
             <li><strong>Collecte automatique fiable (5 min) &amp; actualisation auto :</strong> lorsque la variable <code>COLLECTE_AUTO=oui</code> est définie, le workflow <code>cycle.yml</code> s'auto-relance toutes les 5 minutes avec backoff progressif (~50 min en cas d'incident GitHub) et garde-fou indépendant <code>surveillance.yml</code> en double chaîne (toutes les 15 min + veilles cron). La page interroge <code>version.json</code> / <code>data.json</code> toutes les 30 s sans cache.</li>
-            <li><strong>Alertes Pushover sélectives :</strong> une fois qu'une stratégie dépasse 30 paris décidés avec succès, renseigner <code>PUSHOVER_USER</code>, <code>PUSHOVER_TOKEN</code> et <code>PUSHOVER_STRATEGIES</code>.</li>
+            <li><strong>Alertes nouveaux paris (navigateur &amp; push téléphone 24h/24) :</strong> configurables sur <a href="#/alertes" style="color:var(--terracotta);font-weight:600">la page Alertes</a> (<code>ntfy</code> gratuit, Telegram, Discord ou Pushover, filtrables par stratégie, sport/NBA et EV min).</li>
             <li><strong>Betfair Exchange Hippique (Actif — Irlande <code>eu-west-1</code>) :</strong> relais dédié <code>cotes-lab-betfair-relais</code> croisant PMU Simple Gagnant et Simple Placé avec <code>WIN</code> + <code>PLACE</code>.</li>
           </ol>
         </div>
       </details>`;
+  }
+
+  // ---------- Vue 7 : Centre d'Alertes & Notifications ----------
+  function renderCopyRow(label, value, kind, emptyHint) {
+    const hasVal = Boolean(value);
+    const valHtml = hasVal
+      ? `<code class="env-copy-val">${esc(value)}</code>`
+      : `<span class="small muted">${esc(emptyHint || "Optionnel — laisser vide")}</span>`;
+    const btnHtml = hasVal
+      ? `<button type="button" class="btn-outline btn-xs" data-copy-val="${esc(value)}">Copier</button>`
+      : "";
+    return `
+      <div class="env-copy-row">
+        <div class="env-copy-meta">
+          <span class="tag ${kind === "secret" ? "tag-terra" : "tag-plan"}">${kind === "secret" ? "Secret" : "Variable"}</span>
+          <code class="mono"><strong>${esc(label)}</strong></code>
+          ${valHtml}
+        </div>
+        ${btnHtml}
+      </div>`;
+  }
+
+  function renderAlertes() {
+    const perm = browserNotificationPermission();
+    const actives = activeStrats().slice().sort((a, b) => (Number(b.roi) || -99) - (Number(a.roi) || -99));
+    const isAllActives = alertPrefs.strategies.includes("actives") || alertPrefs.strategies.includes("toutes");
+
+    const matchingParis = PARIS
+      .filter((p) => betMatchesAlertPrefs(p, alertPrefs))
+      .sort((a, b) => String(b.detecte_le || "").localeCompare(String(a.detecte_le || "")));
+    const matchingEnCours = matchingParis.filter((p) => p.statut === "en_cours").length;
+    const matchingDecides = matchingParis.filter((p) => p.statut === "gagne" || p.statut === "perdu");
+    const matchingMise = matchingDecides.reduce((acc, p) => acc + (Number(p.mise) || 0), 0);
+    const matchingProfit = matchingDecides.reduce((acc, p) => acc + (Number(p.profit) || 0), 0);
+    const matchingRoi = matchingMise > 0 ? matchingProfit / matchingMise : null;
+
+    const sevenDaysAgo = Date.now() - 7 * 86400000;
+    const recent7d = matchingParis.filter((p) => {
+      const ts = Date.parse(p.detecte_le || "");
+      return !Number.isNaN(ts) && ts >= sevenDaysAgo;
+    }).length;
+    const avgPerDay = recent7d / 7;
+
+    // État navigateur
+    let browserBadgeCls = "tag-archive";
+    let browserBadgeTxt = "Désactivées";
+    if (perm === "unsupported") {
+      browserBadgeCls = "tag-ochre";
+      browserBadgeTxt = "API non supportée (toasts seuls)";
+    } else if (perm === "denied") {
+      browserBadgeCls = "tag-terra";
+      browserBadgeTxt = "Bloquées dans le navigateur";
+    } else if (alertPrefs.enabled) {
+      browserBadgeCls = "tag-turf";
+      browserBadgeTxt = perm === "granted" ? "Actives (OS + toasts)" : "Actives (toasts)";
+    }
+
+    // État serveur (depuis sante.json["alertes"])
+    const srv = (sante && sante.alertes && typeof sante.alertes === "object") ? sante.alertes : null;
+    const srvCanaux = (srv && Array.isArray(srv.canaux)) ? srv.canaux : [];
+    let serverBannerHtml = `
+      <div class="alert-status-banner">
+        <strong>Push 24h/24 non encore activé</strong> sur GitHub Actions.
+        Configure un canal ci-dessous (30 secondes avec <strong>ntfy</strong> gratuit) pour recevoir chaque nouveau pari directement sur ton téléphone écran verrouillé.
+      </div>`;
+    if (srvCanaux.length && srv && srv.avertissement) {
+      serverBannerHtml = `
+        <div class="alert-status-banner is-warn">
+          <strong>Canaux détectés (${esc(srvCanaux.join(", "))}) mais filtre vide :</strong> ${esc(srv.avertissement)}
+          Ajoute la variable <code>ALERTES_STRATEGIES</code> ci-dessous dans GitHub Variables.
+        </div>`;
+    } else if (srvCanaux.length && srv) {
+      const srvStrats = (srv.strategies || []).join(", ") || "—";
+      const srvSports = (srv.sports || []).length ? srv.sports.join(", ") : "tous sports";
+      const srvEv = srv.ev_min ? ` · EV ≥ ${(srv.ev_min * 100).toFixed(0)} %` : "";
+      serverBannerHtml = `
+        <div class="alert-status-banner is-ok">
+          <strong>Push 24h/24 actif :</strong> ${esc(srvCanaux.join(" + "))}
+          <div class="small soft" style="margin-top:4px">
+            Filtres serveur : <code>${esc(srvStrats)}</code> · ${esc(srvSports)}${esc(srvEv)}
+            · Dernier cycle : ${srv.envoyes || 0} envoyée(s), ${srv.erreurs || 0} erreur(s).
+          </div>
+        </div>`;
+    }
+
+    const stratValue = alertPrefs.strategies.join(",");
+    const sportValue = alertPrefs.sports.join(",");
+    const evValue = alertPrefs.evMin > 0 ? String(alertPrefs.evMin) : "";
+
+    const tab = alertPrefs.channelTab || "ntfy";
+    let channelGuideHtml = "";
+    if (tab === "ntfy") {
+      channelGuideHtml = `
+        <ol class="lead-steps">
+          <li>Installe l'app gratuite <strong>ntfy</strong> (<a href="https://apps.apple.com/app/ntfy/id1625396347" target="_blank" rel="noopener" style="color:var(--terracotta);font-weight:600">iOS ↗</a> · <a href="https://play.google.com/store/apps/details?id=io.heckel.ntfy" target="_blank" rel="noopener" style="color:var(--terracotta);font-weight:600">Android ↗</a>) — zéro compte requis.</li>
+          <li>Dans l'app, touche <strong>+</strong> et abonne-toi à ce topic privé (choisis-en un aléatoire) :
+            <div class="ntfy-topic-row">
+              <input id="alert-ntfy-topic" type="text" value="${esc(alertPrefs.ntfyTopic)}" placeholder="cotes-lab-mon-topic-prive" aria-label="Topic ntfy privé" />
+              <button type="button" id="alert-ntfy-gen" class="btn-outline btn-xs">Générer</button>
+              <button type="button" id="alert-ntfy-test" class="btn-primary btn-xs">Tester sur mon téléphone</button>
+            </div>
+            ${ntfyTestFeedback ? `<div class="small ${ntfyTestOk ? "pos" : "neg"}" style="margin-top:5px">${esc(ntfyTestFeedback)}</div>` : ""}
+          </li>
+          <li>Ajoute le <strong>Secret</strong> <code>NTFY_TOPIC</code> dans GitHub Actions Secrets, puis les <strong>Variables</strong> de filtres ci-dessous.</li>
+        </ol>
+        <div class="env-copy-list">
+          ${renderCopyRow("NTFY_TOPIC", alertPrefs.ntfyTopic, "secret", "Choisis un topic privé")}
+        </div>`;
+    } else if (tab === "telegram") {
+      channelGuideHtml = `
+        <ol class="lead-steps">
+          <li>Dans Telegram, parle à <strong>@BotFather</strong> → <code>/newbot</code> pour obtenir ton <code>TELEGRAM_BOT_TOKEN</code>.</li>
+          <li>Envoie un premier message à ton bot puis récupère ton <code>TELEGRAM_CHAT_ID</code> (via <strong>@userinfobot</strong>).</li>
+          <li>Ajoute ces 2 <strong>Secrets</strong> dans GitHub Actions Secrets, puis les <strong>Variables</strong> de filtres ci-dessous.</li>
+        </ol>
+        <div class="env-copy-list">
+          ${renderCopyRow("TELEGRAM_BOT_TOKEN", "", "secret", "Token donné par @BotFather")}
+          ${renderCopyRow("TELEGRAM_CHAT_ID", "", "secret", "Ton identifiant numérique Telegram")}
+        </div>`;
+    } else if (tab === "discord") {
+      channelGuideHtml = `
+        <ol class="lead-steps">
+          <li>Sur ton serveur Discord : <em>Paramètres du salon → Intégrations → Webhooks → Nouveau webhook → Copier l'URL</em>.</li>
+          <li>Colle l'URL dans le <strong>Secret</strong> GitHub <code>DISCORD_WEBHOOK_URL</code>, puis renseigne les <strong>Variables</strong> ci-dessous.</li>
+        </ol>
+        <div class="env-copy-list">
+          ${renderCopyRow("DISCORD_WEBHOOK_URL", "", "secret", "https://discord.com/api/webhooks/...")}
+        </div>`;
+    } else {
+      channelGuideHtml = `
+        <ol class="lead-steps">
+          <li>Sur <a href="https://pushover.net" target="_blank" rel="noopener" style="color:var(--terracotta);font-weight:600">pushover.net ↗</a>, crée une application et récupère ta clé utilisateur et ton jeton API.</li>
+          <li>Renseigne les 2 <strong>Secrets</strong> <code>PUSHOVER_USER</code> et <code>PUSHOVER_TOKEN</code> dans GitHub Actions Secrets, puis les <strong>Variables</strong> ci-dessous.</li>
+        </ol>
+        <div class="env-copy-list">
+          ${renderCopyRow("PUSHOVER_USER", "", "secret", "Clé utilisateur Pushover")}
+          ${renderCopyRow("PUSHOVER_TOKEN", "", "secret", "Jeton API de l'application Pushover")}
+        </div>`;
+    }
+
+    const previewRows = matchingParis.slice(0, 10);
+
+    return `
+      <div class="section-header" style="margin-top:0">
+        <h2>Alertes nouveaux paris</h2>
+        <span class="section-kicker">Navigateur : ${alertPrefs.enabled ? "Actives" : "Inactives"} · Push 24h/24 : ${srvCanaux.length ? esc(srvCanaux.join(" + ")) : "Non configuré"}</span>
+      </div>
+
+      <section class="paper-box" style="margin-bottom:16px">
+        <div class="section-kicker">Étape 1 · Quels paris doivent déclencher une alerte ?</div>
+        <h3 style="margin:2px 0 6px;font-family:var(--font-serif)">Filtres partagés (navigateur + configuration téléphone)</h3>
+        <div class="small soft">Sélectionne un préréglage en 1 clic — par exemple <strong>Props NBA (V1 + V2)</strong> — ou coche précisément les stratégies, sports et EV minimale souhaités.</div>
+
+        <div class="preset-bar">
+          ${Object.entries(ALERT_PRESETS).map(([key, pr]) => `
+            <button type="button" class="pill-btn" data-alert-preset="${esc(key)}">${esc(pr.label)}</button>`).join("")}
+        </div>
+
+        <div style="margin-top:14px">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap">
+            <strong class="small">Stratégies surveillées (${isAllActives ? "toutes actives" : `${alertPrefs.strategies.length} sélectionnée(s)`})</strong>
+            <button type="button" class="btn-outline btn-xs" data-alert-strat="actives">${isAllActives ? "✓ Toutes actives" : "Tout cocher (actives)"}</button>
+          </div>
+          <div class="alert-check-grid">
+            ${actives.map((s) => {
+              const fiche = FICHES[s.id] || {};
+              const checked = isAllActives || alertPrefs.strategies.includes(s.id);
+              const roiTxt = s.nb_decides > 0 ? fmtPct(s.roi) : "En collecte";
+              const roiCls = s.nb_decides > 0 ? (s.roi >= 0 ? "pos" : "neg") : "muted";
+              return `
+                <label class="alert-check-item ${checked ? "is-checked" : ""}">
+                  <input type="checkbox" data-alert-strat-cb="${esc(s.id)}" ${checked ? "checked" : ""} />
+                  <div style="min-width:0;flex:1">
+                    <div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap">
+                      <strong class="small">${esc(fiche.titre_court || s.nom || s.id)}</strong>
+                      ${v2BadgeHtml(s.id)}
+                    </div>
+                    <div class="small muted mono">
+                      <span class="${roiCls}">${roiTxt}</span> · N=${s.nb_decides || 0} · ${s.nb_en_cours || 0} en cours
+                    </div>
+                  </div>
+                </label>`;
+            }).join("")}
+          </div>
+        </div>
+
+        <div style="margin-top:14px">
+          <strong class="small">Sports / ligues ciblés <span class="muted">(optionnel — aucun coché = tous les sports)</span></strong>
+          <div class="alert-sport-rail">
+            ${ALERT_SPORT_OPTIONS.map((sp) => {
+              const on = alertPrefs.sports.includes(sp.id);
+              return `
+                <button type="button" class="alert-sport-chip ${on ? "is-checked" : ""}" data-alert-sport="${esc(sp.id)}">
+                  ${esc(sp.label)}
+                </button>`;
+            }).join("")}
+            ${alertPrefs.sports.length ? `<button type="button" class="btn-outline btn-xs" data-alert-sport="__clear__">Tous les sports</button>` : ""}
+          </div>
+        </div>
+
+        <div style="margin-top:14px">
+          <strong class="small">EV minimale : <span id="alert-ev-label" class="mono">${alertPrefs.evMin > 0 ? `≥ +${alertPrefs.evMin} %` : "Toutes EV détectées (0 %)"}</span></strong>
+          <div class="alert-ev-row">
+            <input id="alert-ev-min" type="range" min="0" max="20" step="1" value="${esc(alertPrefs.evMin)}" aria-label="EV minimale pour les alertes" />
+            <span class="small muted">Recommandé : 0 % (les filtres qualité de chaque stratégie sont déjà appliqués) ou 8–10 % pour ne recevoir que les très gros écarts.</span>
+          </div>
+        </div>
+      </section>
+
+      <div class="alerts-two-col">
+        <section class="paper-box alerts-card">
+          <div class="alerts-card-head">
+            <div>
+              <div class="section-kicker">Mode A · Immédiat (0 configuration)</div>
+              <h3>Notifications navigateur en direct</h3>
+            </div>
+            <span class="tag ${browserBadgeCls}">${esc(browserBadgeTxt)}</span>
+          </div>
+
+          <div class="small soft">
+            Tant qu'un onglet COTES·LAB reste ouvert, la page vérifie toutes les <strong>30 secondes</strong> l'arrivée d'un nouveau cycle et déclenche instantanément une notification système + une bannière dans la page dès qu'un nouveau pari correspond à tes filtres.
+          </div>
+
+          <div class="alerts-actions-row">
+            <button type="button" id="alert-browser-toggle" class="${alertPrefs.enabled ? "btn-outline" : "btn-primary"}">
+              ${alertPrefs.enabled ? "Désactiver les alertes navigateur" : "🔔 Activer les alertes navigateur"}
+            </button>
+            <button type="button" id="alert-browser-test" class="btn-subtle">Tester une notification</button>
+          </div>
+
+          <label class="small" style="display:inline-flex;align-items:center;gap:8px;cursor:pointer">
+            <input id="alert-sound-toggle" type="checkbox" ${alertPrefs.sound ? "checked" : ""} />
+            <span>Jouer un son discret à chaque nouveau pari détecté</span>
+          </label>
+
+          ${perm === "denied"
+            ? `<div class="alert-status-banner is-warn">Les notifications système sont bloquées pour ce site dans les paramètres de ton navigateur. Les bannières dans la page + le son restent toutefois actifs si tu actives le bouton ci-dessus.</div>`
+            : ""}
+
+          <div class="small muted" style="margin-top:auto">
+            Note : un onglet fermé sur téléphone ne peut pas réveiller le navigateur tout seul. Pour recevoir les alertes <strong>24h/24 écran verrouillé</strong>, utilise le Mode B ci-contre.
+          </div>
+        </section>
+
+        <section class="paper-box alerts-card">
+          <div class="alerts-card-head">
+            <div>
+              <div class="section-kicker">Mode B · 24h/24 écran verrouillé (toutes les 5 min)</div>
+              <h3>Push téléphone via GitHub Actions</h3>
+            </div>
+            <span class="tag ${srvCanaux.length ? "tag-turf" : "tag-ochre"}">${srvCanaux.length ? esc(srvCanaux.join(" + ")) : "À activer"}</span>
+          </div>
+
+          ${serverBannerHtml}
+
+          <div class="alert-channel-tabs">
+            <button type="button" class="pill-btn ${tab === "ntfy" ? "active" : ""}" data-alert-channel="ntfy">ntfy · Gratuit (30 s)</button>
+            <button type="button" class="pill-btn ${tab === "telegram" ? "active" : ""}" data-alert-channel="telegram">Telegram</button>
+            <button type="button" class="pill-btn ${tab === "discord" ? "active" : ""}" data-alert-channel="discord">Discord</button>
+            <button type="button" class="pill-btn ${tab === "pushover" ? "active" : ""}" data-alert-channel="pushover">Pushover</button>
+          </div>
+
+          ${channelGuideHtml}
+
+          <div style="border-top:1px solid var(--rule);padding-top:10px">
+            <strong class="small">Variables GitHub synchronisées avec tes filtres ci-dessus :</strong>
+            <div class="env-copy-list">
+              ${renderCopyRow("ALERTES_STRATEGIES", stratValue, "var", "Coche au moins une stratégie ci-dessus")}
+              ${renderCopyRow("ALERTES_SPORTS", sportValue, "var", "Optionnel — laisser vide pour tous les sports")}
+              ${renderCopyRow("ALERTES_EV_MIN", evValue, "var", "Optionnel — 0 % (toutes EV détectées)")}
+            </div>
+            <div class="alerts-actions-row" style="margin-top:10px">
+              <a class="btn-outline btn-xs" href="${REPO_URL}/settings/secrets/actions" target="_blank" rel="noopener">Ouvrir GitHub Secrets ↗</a>
+              <a class="btn-outline btn-xs" href="${REPO_URL}/settings/variables/actions" target="_blank" rel="noopener">Ouvrir GitHub Variables ↗</a>
+              <a class="btn-outline btn-xs" href="${REPO_URL}/actions/workflows/tester_alerte.yml" target="_blank" rel="noopener">Tester côté GitHub Actions ↗</a>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <section class="paper-box">
+        <div class="section-kicker">Aperçu en direct de tes filtres</div>
+        <h3 style="margin:2px 0 10px;font-family:var(--font-serif)">Derniers paris qui t'auraient notifié (${matchingParis.length})</h3>
+
+        <div class="kpi-ledger" style="margin-bottom:14px">
+          <div class="kpi-cell">
+            <div class="kpi-cell-label">Paris correspondants</div>
+            <div class="kpi-cell-value">${matchingParis.length}</div>
+            <div class="kpi-cell-sub">${matchingEnCours} en cours maintenant</div>
+          </div>
+          <div class="kpi-cell">
+            <div class="kpi-cell-label">Fréquence (7 jours)</div>
+            <div class="kpi-cell-value">${avgPerDay.toFixed(1).replace(".", ",")} / j</div>
+            <div class="kpi-cell-sub">${recent7d} pari(s) sur les 7 derniers jours</div>
+          </div>
+          <div class="kpi-cell">
+            <div class="kpi-cell-label">ROI de cette sélection</div>
+            <div class="kpi-cell-value ${matchingRoi == null ? "muted" : (matchingRoi >= 0 ? "pos" : "neg")}">${matchingRoi == null ? "—" : fmtPct(matchingRoi)}</div>
+            <div class="kpi-cell-sub">Sur ${matchingDecides.length} pari(s) réglé(s)</div>
+          </div>
+          <div class="kpi-cell">
+            <div class="kpi-cell-label">Gain papier cumulé</div>
+            <div class="kpi-cell-value ${matchingProfit >= 0 ? "pos" : "neg"}">${matchingDecides.length ? fmtEur(matchingProfit) : "—"}</div>
+            <div class="kpi-cell-sub">Mise cumulée : ${fmtEur(matchingMise, false)}</div>
+          </div>
+        </div>
+
+        <div class="desktop-table table-scroll">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Détecté</th><th>Stratégie</th><th>Événement</th><th>Pari</th>
+                <th>Bookmaker</th><th class="num">Cote</th><th class="num">EV</th><th>Statut</th><th class="num">Profit</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${previewRows.map((p) => {
+                const fiche = FICHES[p.strategie] || {};
+                const prCls = p.profit > 0 ? "pos" : (p.profit < 0 ? "neg" : "muted");
+                return `
+                  <tr>
+                    <td class="mono small muted">${fmtDateParis(p.detecte_le)}</td>
+                    <td><a class="tag tag-plan" href="#/strategie/${esc(p.strategie)}">${esc(fiche.titre_court || p.strategie)}</a> ${v2BadgeHtml(p.strategie)}</td>
+                    <td><strong>${esc(titrePari(p))}</strong><div class="small muted">${esc(p.ligue || p.sport || "")}</div></td>
+                    <td><strong>${esc(libellePari(p))}</strong></td>
+                    <td class="small">${esc(p.bookmaker)}</td>
+                    <td class="num">${fmtCote(p.cote)}</td>
+                    <td class="num">${fmtPct(p.ev)}</td>
+                    <td>${tagStatutHtml(p.statut)}</td>
+                    <td class="num ${prCls}">${p.profit != null ? fmtEur(p.profit) : "—"}</td>
+                  </tr>`;
+              }).join("") || `<tr><td colspan="9" class="muted">Aucun pari enregistré ne correspond à ces filtres pour l'instant.</td></tr>`}
+            </tbody>
+          </table>
+        </div>
+
+        <div class="mobile-cards">
+          ${previewRows.length
+            ? previewRows.map((p) => renderBetCardMobile(p, true)).join("")
+            : `<div class="empty-state small soft">Aucun pari enregistré ne correspond à ces filtres pour l'instant.</div>`}
+        </div>
+
+        ${alertsLog.length ? `
+          <details style="margin-top:14px">
+            <summary class="small" style="cursor:pointer;font-weight:600">Historique des alertes navigateur reçues (${alertsLog.length})</summary>
+            <ul class="lead-steps" style="margin-top:8px">
+              ${alertsLog.slice(0, 10).map((it) => `
+                <li><span class="mono muted">${fmtDateParis(it.ts)}</span> — <strong>${esc(it.title)}</strong> · ${esc(String(it.body || "").replace(/\n/g, " — "))}</li>`).join("")}
+            </ul>
+          </details>` : ""}
+      </section>`;
   }
 
   // ---------- Contrôle des résultats (sources officielles + corrections) ----------
@@ -2282,6 +2949,7 @@
     if (clean === "/opportunites") return { page: "opportunites" };
     if (clean === "/guide-france") return { page: "guide-france" };
     if (clean === "/journal") return { page: "journal" };
+    if (clean === "/alertes") return { page: "alertes" };
     if (clean === "/sante") return { page: "sante" };
     return { page: "home" };
   }
@@ -2540,6 +3208,217 @@
       if (js) js.addEventListener("change", () => { state.journalStrat = js.value; state.journalLimit = 30; renderPreservingFocus(); });
       if (jst) jst.addEventListener("change", () => { state.journalStatus = jst.value; state.journalLimit = 30; renderPreservingFocus(); });
     }
+
+    if (route.page === "alertes") {
+      appEl.querySelectorAll("[data-alert-preset]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const key = btn.getAttribute("data-alert-preset");
+          const pr = ALERT_PRESETS[key];
+          if (!pr) return;
+          alertPrefs.strategies = pr.strategies.slice();
+          alertPrefs.sports = pr.sports.slice();
+          alertPrefs.evMin = pr.evMin;
+          saveAlertPrefs();
+          renderPreservingFocus();
+        });
+      });
+
+      appEl.querySelectorAll("[data-alert-strat]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          if (alertPrefs.strategies.includes("actives")) {
+            alertPrefs.strategies = ["props_us_v2", "props_us"];
+          } else {
+            alertPrefs.strategies = ["actives"];
+          }
+          saveAlertPrefs();
+          renderPreservingFocus();
+        });
+      });
+
+      appEl.querySelectorAll("[data-alert-strat-cb]").forEach((cb) => {
+        cb.addEventListener("change", () => {
+          const sid = cb.getAttribute("data-alert-strat-cb");
+          if (!sid) return;
+          let list = alertPrefs.strategies.slice();
+          if (list.includes("actives") || list.includes("toutes")) {
+            list = activeStrats().map((s) => s.id);
+          }
+          if (cb.checked) {
+            if (!list.includes(sid)) list.push(sid);
+          } else {
+            list = list.filter((x) => x !== sid);
+          }
+          alertPrefs.strategies = list;
+          saveAlertPrefs();
+          renderPreservingFocus();
+        });
+      });
+
+      appEl.querySelectorAll("[data-alert-sport]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const sp = btn.getAttribute("data-alert-sport");
+          if (!sp) return;
+          if (sp === "__clear__") {
+            alertPrefs.sports = [];
+          } else if (alertPrefs.sports.includes(sp)) {
+            alertPrefs.sports = alertPrefs.sports.filter((x) => x !== sp);
+          } else {
+            alertPrefs.sports = [...alertPrefs.sports, sp];
+          }
+          saveAlertPrefs();
+          renderPreservingFocus();
+        });
+      });
+
+      const evInput = document.getElementById("alert-ev-min");
+      if (evInput) {
+        evInput.addEventListener("input", () => {
+          alertPrefs.evMin = Math.max(0, Math.min(20, Number(evInput.value) || 0));
+          saveAlertPrefs();
+          renderPreservingFocus();
+        });
+      }
+
+      const soundCb = document.getElementById("alert-sound-toggle");
+      if (soundCb) {
+        soundCb.addEventListener("change", () => {
+          alertPrefs.sound = Boolean(soundCb.checked);
+          saveAlertPrefs();
+        });
+      }
+
+      const toggleBtn = document.getElementById("alert-browser-toggle");
+      if (toggleBtn) {
+        toggleBtn.addEventListener("click", async () => {
+          if (alertPrefs.enabled) {
+            alertPrefs.enabled = false;
+            saveAlertPrefs();
+            updateAlertsIndicator();
+            renderPreservingFocus();
+            return;
+          }
+          if (typeof window.Notification === "function" && window.Notification.permission === "default" && typeof window.Notification.requestPermission === "function") {
+            try { await window.Notification.requestPermission(); } catch (_) { /* noop */ }
+          }
+          alertPrefs.enabled = true;
+          saveAlertPrefs();
+          updateAlertsIndicator();
+          renderPreservingFocus();
+        });
+      }
+
+      const testBrowserBtn = document.getElementById("alert-browser-test");
+      if (testBrowserBtn) {
+        testBrowserBtn.addEventListener("click", async () => {
+          if (typeof window.Notification === "function" && window.Notification.permission === "default" && typeof window.Notification.requestPermission === "function") {
+            try { await window.Notification.requestPermission(); } catch (_) { /* noop */ }
+          }
+          notifyNewBets([{
+            id: `test-browser-${Date.now()}`,
+            strategie: "props_us_v2",
+            evenement: "Boston Celtics - Denver Nuggets",
+            libelle: "Nikola Jokic — Plus de 11,5 rebonds",
+            bookmaker: "Unibet FR",
+            cote: 2.15,
+            ev: 0.1438,
+            debut: new Date().toISOString(),
+          }], { forceTest: true });
+          renderPreservingFocus();
+        });
+      }
+
+      appEl.querySelectorAll("[data-alert-channel]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const ch = btn.getAttribute("data-alert-channel") || "ntfy";
+          alertPrefs.channelTab = ch;
+          saveAlertPrefs();
+          renderPreservingFocus();
+        });
+      });
+
+      const topicInput = document.getElementById("alert-ntfy-topic");
+      if (topicInput) {
+        topicInput.addEventListener("input", () => {
+          alertPrefs.ntfyTopic = topicInput.value.trim();
+          ntfyTestFeedback = "";
+          saveAlertPrefs();
+          renderPreservingFocus();
+        });
+      }
+
+      const genBtn = document.getElementById("alert-ntfy-gen");
+      if (genBtn) {
+        genBtn.addEventListener("click", () => {
+          alertPrefs.ntfyTopic = generateRandomTopic();
+          ntfyTestFeedback = "";
+          saveAlertPrefs();
+          renderPreservingFocus();
+        });
+      }
+
+      const ntfyTestBtn = document.getElementById("alert-ntfy-test");
+      if (ntfyTestBtn) {
+        ntfyTestBtn.addEventListener("click", async () => {
+          const topic = String((topicInput && topicInput.value) || alertPrefs.ntfyTopic || "").trim();
+          if (!/^[A-Za-z0-9_-]{4,64}$/.test(topic)) {
+            ntfyTestOk = false;
+            ntfyTestFeedback = "Topic invalide (4 à 64 caractères : lettres, chiffres, - ou _).";
+            renderPreservingFocus();
+            return;
+          }
+          alertPrefs.ntfyTopic = topic;
+          saveAlertPrefs();
+          if (typeof window.fetch !== "function") {
+            ntfyTestOk = false;
+            ntfyTestFeedback = "Test réseau indisponible hors navigateur.";
+            renderPreservingFocus();
+            return;
+          }
+          ntfyTestOk = null;
+          ntfyTestFeedback = "Envoi du test sur ntfy.sh…";
+          renderPreservingFocus();
+          try {
+            const resp = await window.fetch("https://ntfy.sh", {
+              method: "POST",
+              body: JSON.stringify({
+                topic,
+                title: "🏀 Props Joueurs V2 · EV +14,4 % · Unibet FR",
+                message: "Nikola Jokic — Plus de 11,5 rebonds @ 2.15\nBoston Celtics - Denver Nuggets · NBA\nTest COTES·LAB : tes notifications téléphone fonctionnent !",
+                click: `${PUBLIC_SITE_URL}#/strategie/props_us_v2`,
+                tags: ["basketball", "chart_with_upwards_trend"],
+                priority: 4,
+              }),
+            });
+            if (resp.ok) {
+              ntfyTestOk = true;
+              ntfyTestFeedback = `Notification envoyée sur le topic « ${topic} » ! Vérifie ton téléphone.`;
+            } else {
+              ntfyTestOk = false;
+              ntfyTestFeedback = `Échec ntfy (HTTP ${resp.status}). Vérifie le nom du topic.`;
+            }
+          } catch (_) {
+            ntfyTestOk = false;
+            ntfyTestFeedback = "Impossible de joindre ntfy.sh depuis ce navigateur.";
+          }
+          renderPreservingFocus();
+        });
+      }
+
+      appEl.querySelectorAll("[data-copy-val]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const val = btn.getAttribute("data-copy-val") || "";
+          if (!val) return;
+          try {
+            if (typeof navigator !== "undefined" && navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+              await navigator.clipboard.writeText(val);
+              const old = btn.textContent;
+              btn.textContent = "Copié ✓";
+              setTimeout(() => { btn.textContent = old; }, 1600);
+            }
+          } catch (_) { /* noop */ }
+        });
+      });
+    }
   }
 
   function render() {
@@ -2568,6 +3447,8 @@
       appEl.innerHTML = renderGuideFrance();
     } else if (route.page === "journal") {
       appEl.innerHTML = renderJournal();
+    } else if (route.page === "alertes") {
+      appEl.innerHTML = renderAlertes();
     } else if (route.page === "sante") {
       appEl.innerHTML = renderSante();
     } else {
@@ -2621,8 +3502,17 @@
         if (respData.ok) {
           const fresh = await respData.json();
           if (fresh && typeof fresh === "object") {
+            const freshParis = Array.isArray(fresh.paris) ? fresh.paris : [];
+            const newlyDetected = freshParis.filter((p) => p && p.id && !seenBetIds.has(p.id) && p.statut === "en_cours");
+            freshParis.forEach((p) => { if (p && p.id) seenBetIds.add(p.id); });
+
             hydrateData(fresh);
             updateTicker(true);
+            updateAlertsIndicator();
+            if (alertPrefs.enabled && newlyDetected.length) {
+              const matched = newlyDetected.filter((p) => betMatchesAlertPrefs(p, alertPrefs));
+              if (matched.length) notifyNewBets(matched);
+            }
             renderPreservingFocus();
             return;
           }

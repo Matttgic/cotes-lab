@@ -1,32 +1,374 @@
-"""Module d'alertes Pushover (inactif par défaut pendant la phase de test papier).
+"""Module d'alertes multi-canaux (ntfy, Telegram, Discord, Pushover) pour les nouveaux paris.
 
-Activation sélective via variables d'environnement :
-- ``PUSHOVER_TOKEN`` : jeton applicatif Pushover
-- ``PUSHOVER_USER`` : clé utilisateur Pushover
-- ``PUSHOVER_STRATEGIES`` : liste séparée par des virgules des identifiants de stratégies à alerter
-  (ou ``toutes`` pour tout envoyer). Vide par défaut -> aucune alerte envoyée.
+Inactif par défaut tant qu'aucun canal et aucun filtre de stratégies ne sont configurés.
+
+Canaux supportés (activables indépendamment ou ensemble via secrets / variables d'environnement) :
+- **ntfy** (gratuit, sans compte, iOS / Android / Desktop) :
+  - ``NTFY_TOPIC`` : nom de topic privé (ex. ``cotes-lab-a8f3k9x2``)
+  - ``NTFY_URL`` : serveur ntfy (défaut ``https://ntfy.sh``)
+  - ``NTFY_TOKEN`` : jeton Bearer optionnel si serveur privé
+- **Telegram** (gratuit) :
+  - ``TELEGRAM_BOT_TOKEN`` + ``TELEGRAM_CHAT_ID``
+- **Discord** (gratuit) :
+  - ``DISCORD_WEBHOOK_URL``
+- **Pushover** :
+  - ``PUSHOVER_TOKEN`` + ``PUSHOVER_USER``
+
+Filtres unifiés :
+- ``ALERTES_STRATEGIES`` (ou rétro-compatible ``PUSHOVER_STRATEGIES``) :
+  liste séparée par virgules d'IDs de stratégies (ex. ``props_us_v2,props_us``),
+  ou ``actives`` (toutes les stratégies actives), ou ``toutes``.
+- ``ALERTES_SPORTS`` (optionnel, vide = tous) :
+  ex. ``nba``, ``basket``, ``nhl``, ``hockey``, ``football``, ``tennis``, ``hippisme``.
+- ``ALERTES_EV_MIN`` (optionnel, défaut 0) :
+  seuil minimal d'EV en pourcentage (ex. ``6`` pour +6 %) ou décimal (``0.06``).
+- ``ALERTES_SITE_URL`` (défaut ``https://matttgic.github.io/cotes-lab/``) :
+  URL publique utilisée pour les liens cliquables dans les notifications.
 """
 from __future__ import annotations
 
+import html
 import logging
 import os
+from datetime import datetime, timezone
 from pathlib import Path
-from typing import Iterable
+from typing import Any, Iterable
+from zoneinfo import ZoneInfo
 
 import requests
 
+from .config import STRATEGIES_META
+from .correspondance import instant_utc
+from .libelles import evenement_pari, libelle_pari
+from .pedagogie import FICHES_STRATEGIES
 from .stockage import ecrire_json, lire_json
 
 logger = logging.getLogger(__name__)
+
 PUSHOVER_API = "https://api.pushover.net/1/messages.json"
+NTFY_DEFAULT_URL = "https://ntfy.sh"
+DEFAULT_SITE_URL = "https://matttgic.github.io/cotes-lab/"
+_TZ_PARIS = ZoneInfo("Europe/Paris")
+
+_ALIAS_SPORTS: dict[str, str] = {
+    "basket": "basket",
+    "basketball": "basket",
+    "foot": "football",
+    "football": "football",
+    "soccer": "football",
+    "hockey": "hockey",
+    "tennis": "tennis",
+    "turf": "hippisme",
+    "pmu": "hippisme",
+    "hippisme": "hippisme",
+    "nba": "nba",
+    "nhl": "nhl",
+}
+
+_EMOJI_SPORT: dict[str, str] = {
+    "basket": "🏀",
+    "football": "⚽",
+    "hockey": "🏒",
+    "tennis": "🎾",
+    "hippisme": "🐎",
+}
+
+_TAG_NTFY_SPORT: dict[str, str] = {
+    "basket": "basketball",
+    "football": "soccer",
+    "hockey": "ice_hockey",
+    "tennis": "tennis",
+    "hippisme": "horse_racing",
+}
 
 
 def strategies_actives(environ=None) -> set[str]:
+    """Retourne les identifiants de stratégies éligibles aux alertes (ou ``{"actives"}`` / ``{"toutes"}``)."""
     env = os.environ if environ is None else environ
-    brut = str(env.get("PUSHOVER_STRATEGIES", "")).strip()
+    brut = str(env.get("ALERTES_STRATEGIES") or env.get("PUSHOVER_STRATEGIES") or "").strip()
     if not brut:
         return set()
-    return {s.strip() for s in brut.split(",") if s.strip()}
+    return {s.strip().lower() for s in brut.split(",") if s.strip()}
+
+
+def sports_filtres(environ=None) -> set[str]:
+    """Retourne le filtre de sports/ligues normalisé (vide = tous les sports)."""
+    env = os.environ if environ is None else environ
+    brut = str(env.get("ALERTES_SPORTS") or "").strip()
+    if not brut:
+        return set()
+    out: set[str] = set()
+    for tok in brut.split(","):
+        k = tok.strip().lower()
+        if not k or k in ("tous", "all", "*"):
+            return set()
+        out.add(_ALIAS_SPORTS.get(k, k))
+    return out
+
+
+def ev_min_alerte(environ=None) -> float:
+    """Seuil EV minimal en décimal (ex. ``"6"`` ou ``"0.06"`` -> ``0.06``)."""
+    env = os.environ if environ is None else environ
+    brut = str(env.get("ALERTES_EV_MIN") or "").strip().replace(",", ".").replace("%", "")
+    if not brut:
+        return 0.0
+    try:
+        val = float(brut)
+    except ValueError:
+        return 0.0
+    if val <= 0.0:
+        return 0.0
+    return (val / 100.0) if val >= 1.0 else val
+
+
+def canaux_configures(environ=None) -> list[str]:
+    """Liste des canaux serveur prêts à envoyer (sans jamais exposer les secrets)."""
+    env = os.environ if environ is None else environ
+    canaux: list[str] = []
+    if str(env.get("NTFY_TOPIC") or "").strip():
+        canaux.append("ntfy")
+    if str(env.get("TELEGRAM_BOT_TOKEN") or "").strip() and str(env.get("TELEGRAM_CHAT_ID") or "").strip():
+        canaux.append("telegram")
+    if str(env.get("DISCORD_WEBHOOK_URL") or "").strip():
+        canaux.append("discord")
+    if str(env.get("PUSHOVER_TOKEN") or "").strip() and str(env.get("PUSHOVER_USER") or "").strip():
+        canaux.append("pushover")
+    return canaux
+
+
+def pari_correspond_filtres(
+    pari: dict[str, Any],
+    *,
+    strats: set[str],
+    sports: set[str] | None = None,
+    ev_min: float = 0.0,
+) -> bool:
+    """Vérifie si un pari satisfait les filtres de stratégie, sport/ligue et EV minimale."""
+    if not strats:
+        return False
+    strat = str(pari.get("strategie") or "").strip().lower()
+    if not strat:
+        return False
+    if "toutes" in strats:
+        pass
+    elif "actives" in strats:
+        meta = STRATEGIES_META.get(strat)
+        if not (meta and meta.active):
+            return False
+    elif strat not in strats:
+        return False
+
+    if sports:
+        sp = _ALIAS_SPORTS.get(str(pari.get("sport") or "").strip().lower(), str(pari.get("sport") or "").strip().lower())
+        ligue = str(pari.get("ligue") or "").strip().lower()
+        ok_sport = False
+        for cible in sports:
+            if cible == "nba":
+                if "nba" in ligue or sp == "nba":
+                    ok_sport = True
+                    break
+            elif cible == "nhl":
+                if "nhl" in ligue or sp == "nhl":
+                    ok_sport = True
+                    break
+            elif sp == cible or cible in ligue:
+                ok_sport = True
+                break
+        if not ok_sport:
+            return False
+
+    ev = float(pari.get("ev") or 0.0)
+    if ev_min > 0.0 and ev + 1e-9 < ev_min:
+        return False
+    return True
+
+
+def _heure_paris(iso_str: Any) -> str:
+    dt = instant_utc(iso_str)
+    if not dt:
+        return ""
+    return dt.astimezone(_TZ_PARIS).strftime("%d/%m %H:%M")
+
+
+def formater_message_alerte(pari: dict[str, Any], *, site_url: str = DEFAULT_SITE_URL) -> dict[str, Any]:
+    """Construit un message lisible en français clair + lien profond vers le tableau de bord."""
+    strat = str(pari.get("strategie") or "")
+    fiche = FICHES_STRATEGIES.get(strat) or {}
+    meta = STRATEGIES_META.get(strat)
+    nom_strat = str(fiche.get("titre_court") or (meta.nom if meta else strat) or strat)
+
+    sport = str(pari.get("sport") or "").lower()
+    emoji = _EMOJI_SPORT.get(sport, "🎯")
+    ev_pct = round(float(pari.get("ev") or 0.0) * 100.0, 1)
+    ev_txt = f"+{ev_pct:.1f}".replace(".", ",") + " %"
+
+    ev_titre = evenement_pari(pari) or str(pari.get("match_nom") or "")
+    lib = libelle_pari(pari) or str(pari.get("selection") or "")
+    bk = str(pari.get("bookmaker") or "FR")
+    cote = float(pari.get("cote") or 0.0)
+    cote_juste = pari.get("cote_juste")
+    proba = float(pari.get("proba_juste") or 0.0)
+    mise = float(pari.get("mise") or 0.0)
+    depart = _heure_paris(pari.get("debut"))
+    ligue = str(pari.get("ligue") or "").strip()
+
+    base_url = (site_url or DEFAULT_SITE_URL).rstrip("/")
+    url_fiche = f"{base_url}/#/strategie/{strat}" if strat else f"{base_url}/#/opportunites"
+
+    titre = f"{emoji} {nom_strat} · EV {ev_txt} · {bk}"
+    lignes = [
+        f"{lib} @ {cote:.2f} ({bk})",
+        f"{ev_titre}" + (f" · {ligue}" if ligue else "") + (f" · Départ {depart}" if depart else ""),
+    ]
+    if cote_juste and proba > 0:
+        lignes.append(f"Juste prix : {float(cote_juste):.2f} ({proba * 100:.1f} %) · Mise papier : {mise:.2f} €".replace(".", ","))
+    elif mise > 0:
+        lignes.append(f"Mise papier : {mise:.2f} €".replace(".", ","))
+    note = str(pari.get("note") or "").strip()
+    if note:
+        lignes.append(note[:220])
+
+    corps = "\n".join(lignes)
+
+    html_telegram = (
+        f"<b>{html.escape(titre)}</b>\n"
+        f"<b>{html.escape(lib)}</b> @ <code>{cote:.2f}</code> ({html.escape(bk)})\n"
+        f"{html.escape(ev_titre)}"
+        + (f" · <i>{html.escape(ligue)}</i>" if ligue else "")
+        + (f" · Départ {html.escape(depart)}" if depart else "")
+        + "\n"
+        + (
+            f"Juste prix <code>{float(cote_juste):.2f}</code> ({proba * 100:.1f} %) · Mise papier <code>{mise:.2f} €</code>\n"
+            if (cote_juste and proba > 0) else ""
+        )
+        + (f"<i>{html.escape(note[:200])}</i>\n" if note else "")
+        + f'<a href="{html.escape(url_fiche)}">Ouvrir dans COTES·LAB ↗</a>'
+    )
+
+    return {
+        "titre": titre,
+        "corps": corps,
+        "html_telegram": html_telegram,
+        "url": url_fiche,
+        "ev_pct": ev_pct,
+        "ev_txt": ev_txt,
+        "nom_strat": nom_strat,
+        "evenement": ev_titre,
+        "libelle": lib,
+        "bookmaker": bk,
+        "cote": cote,
+        "cote_juste": cote_juste,
+        "mise": mise,
+        "depart": depart,
+        "sport": sport,
+        "ntfy_tags": [_TAG_NTFY_SPORT.get(sport, "bell"), "chart_with_upwards_trend"],
+    }
+
+
+def _envoyer_ntfy(msg: dict[str, Any], env: dict[str, Any]) -> bool:
+    topic = str(env.get("NTFY_TOPIC") or "").strip().strip("/")
+    base = str(env.get("NTFY_URL") or NTFY_DEFAULT_URL).strip().rstrip("/")
+    token = str(env.get("NTFY_TOKEN") or "").strip()
+    headers = {"Content-Type": "application/json; charset=utf-8"}
+    if token:
+        headers["Authorization"] = f"Bearer {token}"
+    payload = {
+        "topic": topic,
+        "title": msg["titre"][:250],
+        "message": msg["corps"][:1500],
+        "click": msg["url"],
+        "tags": msg["ntfy_tags"],
+        "priority": 4 if msg["ev_pct"] >= 12.0 else 3,
+    }
+    r = requests.post(base, json=payload, headers=headers, timeout=10)
+    if 200 <= r.status_code < 300:
+        return True
+    logger.warning("ntfy HTTP %s", r.status_code)
+    return False
+
+
+def _envoyer_telegram(msg: dict[str, Any], env: dict[str, Any]) -> bool:
+    token = str(env.get("TELEGRAM_BOT_TOKEN") or "").strip()
+    chat_id = str(env.get("TELEGRAM_CHAT_ID") or "").strip()
+    url = f"https://api.telegram.org/bot{token}/sendMessage"
+    payload = {
+        "chat_id": chat_id,
+        "text": msg["html_telegram"][:4000],
+        "parse_mode": "HTML",
+        "disable_web_page_preview": True,
+    }
+    r = requests.post(url, json=payload, timeout=10)
+    if r.status_code == 200:
+        return True
+    logger.warning("Telegram HTTP %s", r.status_code)
+    return False
+
+
+def _envoyer_discord(msg: dict[str, Any], env: dict[str, Any]) -> bool:
+    webhook = str(env.get("DISCORD_WEBHOOK_URL") or "").strip()
+    couleur = 0x146346 if msg["ev_pct"] >= 10.0 else 0x6B21A8
+    fields = [
+        {"name": "Bookmaker & Cote", "value": f"{msg['bookmaker']} @ **{msg['cote']:.2f}**", "inline": True},
+        {"name": "EV estimée", "value": f"**{msg['ev_txt']}**", "inline": True},
+        {"name": "Mise papier", "value": f"{msg['mise']:.2f} €", "inline": True},
+    ]
+    if msg["depart"]:
+        fields.append({"name": "Départ (Paris)", "value": msg["depart"], "inline": True})
+    payload = {
+        "embeds": [{
+            "title": msg["titre"][:256],
+            "url": msg["url"],
+            "description": f"**{msg['libelle']}**\n{msg['evenement']}",
+            "color": couleur,
+            "fields": fields,
+            "footer": {"text": "COTES·LAB · Simulation papier ANJ"},
+        }]
+    }
+    r = requests.post(webhook, json=payload, timeout=10)
+    if 200 <= r.status_code < 300:
+        return True
+    logger.warning("Discord HTTP %s", r.status_code)
+    return False
+
+
+def _envoyer_pushover(msg: dict[str, Any], env: dict[str, Any]) -> bool:
+    token = str(env.get("PUSHOVER_TOKEN") or "").strip()
+    user = str(env.get("PUSHOVER_USER") or "").strip()
+    r = requests.post(
+        PUSHOVER_API,
+        data={
+            "token": token,
+            "user": user,
+            "title": msg["titre"][:250],
+            "message": msg["corps"][:1024],
+            "url": msg["url"],
+            "url_title": "Ouvrir dans COTES·LAB",
+        },
+        timeout=10,
+    )
+    if r.status_code == 200:
+        return True
+    logger.warning("Pushover HTTP %s", r.status_code)
+    return False
+
+
+_ENVOIS = {
+    "ntfy": _envoyer_ntfy,
+    "telegram": _envoyer_telegram,
+    "discord": _envoyer_discord,
+    "pushover": _envoyer_pushover,
+}
+
+
+def _charger_envoyes(dossier_donnees: Path) -> tuple[Path, set[str]]:
+    chemin = dossier_donnees / "alertes_envoyees.json"
+    cles = set(lire_json(chemin, []))
+    # Rétro-compatibilité : importe les anciens IDs Pushover pour éviter tout doublon
+    ancien = dossier_donnees / "pushover_envoyes.json"
+    if ancien.exists():
+        for pid in lire_json(ancien, []):
+            cles.add(f"pushover|{pid}")
+    return chemin, cles
 
 
 def envoyer_alertes(
@@ -34,53 +376,104 @@ def envoyer_alertes(
     dossier_donnees: Path,
     *,
     environ=None,
-) -> dict[str, int]:
-    """Envoie les alertes Pushover uniquement pour les stratégies explicitement activées."""
+) -> dict[str, Any]:
+    """Envoie les alertes sur tous les canaux configurés pour les paris correspondant aux filtres."""
     env = os.environ if environ is None else environ
-    token = str(env.get("PUSHOVER_TOKEN", "")).strip()
-    user = str(env.get("PUSHOVER_USER", "")).strip()
+    canaux = canaux_configures(env)
     actives = strategies_actives(env)
-    if not token or not user or not actives:
-        return {"envoyes": 0, "ignores": 0, "erreurs": 0}
+    sports = sports_filtres(env)
+    ev_min = ev_min_alerte(env)
+    site_url = str(env.get("ALERTES_SITE_URL") or DEFAULT_SITE_URL).strip() or DEFAULT_SITE_URL
 
-    chemin_envoyes = dossier_donnees / "pushover_envoyes.json"
-    envoyes_ids = set(lire_json(chemin_envoyes, []))
+    base_res: dict[str, Any] = {
+        "envoyes": 0,
+        "ignores": 0,
+        "erreurs": 0,
+        "canaux": canaux,
+        "strategies": sorted(actives),
+        "sports": sorted(sports),
+        "ev_min": round(ev_min, 4),
+    }
+    if not canaux or not actives:
+        if canaux and not actives:
+            base_res["avertissement"] = "Canal configuré mais ALERTES_STRATEGIES est vide (aucune alerte envoyée)."
+        return base_res
+
+    chemin_envoyes, envoyes_cles = _charger_envoyes(dossier_donnees)
     envoyes = ignores = erreurs = 0
+    modifie = False
 
     for p in nouveaux_paris:
-        strat = str(p.get("strategie") or "")
         pid = str(p.get("id") or "")
-        if not pid or pid in envoyes_ids:
+        if not pid:
             continue
-        if "toutes" not in actives and strat not in actives:
+        if not pari_correspond_filtres(p, strats=actives, sports=sports, ev_min=ev_min):
             ignores += 1
             continue
-        ev_pct = round(float(p.get("ev") or 0.0) * 100.0, 1)
-        titre = f"[Lab · {strat}] {p.get('match_nom', '')}"
-        corps = (
-            f"Pari : {p.get('selection', '')}\n"
-            f"Bookmaker : {p.get('bookmaker', '')} @ {p.get('cote', '')}\n"
-            f"Proba juste : {round(float(p.get('proba_juste') or 0) * 100, 1)} % "
-            f"(cote juste {p.get('cote_juste', '')})\n"
-            f"EV estimée : +{ev_pct} % · Mise papier : {p.get('mise', '')} €\n"
-            f"Détail : {p.get('note', '')}"
-        )
-        try:
-            r = requests.post(
-                PUSHOVER_API,
-                data={"token": token, "user": user, "title": titre[:250], "message": corps[:1024]},
-                timeout=10,
-            )
-            if r.status_code == 200:
-                envoyes_ids.add(pid)
+        msg = formater_message_alerte(p, site_url=site_url)
+        for canal in canaux:
+            cle = f"{canal}|{pid}"
+            if cle in envoyes_cles:
+                continue
+            try:
+                ok = _ENVOIS[canal](msg, env)
+            except requests.RequestException as exc:
+                ok = False
+                logger.warning("Alerte %s erreur réseau : %s", canal, exc)
+            if ok:
+                envoyes_cles.add(cle)
                 envoyes += 1
+                modifie = True
             else:
                 erreurs += 1
-                logger.warning("Pushover HTTP %s", r.status_code)
-        except requests.RequestException as exc:
-            erreurs += 1
-            logger.warning("Pushover erreur réseau : %s", exc)
 
-    if envoyes > 0:
-        ecrire_json(chemin_envoyes, sorted(envoyes_ids)[-5000:])
-    return {"envoyes": envoyes, "ignores": ignores, "erreurs": erreurs}
+    if modifie:
+        ecrire_json(chemin_envoyes, sorted(envoyes_cles)[-10000:])
+
+    base_res["envoyes"] = envoyes
+    base_res["ignores"] = ignores
+    base_res["erreurs"] = erreurs
+    return base_res
+
+
+def envoyer_alerte_test(*, environ=None) -> dict[str, Any]:
+    """Envoie une notification de test réaliste (exemple Prop NBA) sur tous les canaux configurés."""
+    env = os.environ if environ is None else environ
+    canaux = canaux_configures(env)
+    if not canaux:
+        return {"envoyes": 0, "erreurs": 0, "canaux": []}
+    site_url = str(env.get("ALERTES_SITE_URL") or DEFAULT_SITE_URL).strip() or DEFAULT_SITE_URL
+    pari_exemple = {
+        "id": f"test|{int(datetime.now(timezone.utc).timestamp())}",
+        "strategie": "props_us_v2",
+        "type_pari": "simple",
+        "sport": "basket",
+        "ligue": "NBA",
+        "domicile": "Boston Celtics",
+        "exterieur": "Denver Nuggets",
+        "debut": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "bookmaker": "Unibet FR",
+        "marche": "JOUEUR:Rebounds",
+        "joueur": "Nikola Jokic",
+        "ligne": 11.5,
+        "issue": "PLUS",
+        "cote": 2.15,
+        "cote_juste": 1.88,
+        "proba_juste": 0.532,
+        "ev": 0.1438,
+        "mise": 11.5,
+        "note": "Test COTES·LAB — vos notifications fonctionnent !",
+    }
+    msg = formater_message_alerte(pari_exemple, site_url=site_url)
+    envoyes = erreurs = 0
+    for canal in canaux:
+        try:
+            ok = _ENVOIS[canal](msg, env)
+        except requests.RequestException as exc:
+            ok = False
+            logger.warning("Test alerte %s erreur réseau : %s", canal, exc)
+        if ok:
+            envoyes += 1
+        else:
+            erreurs += 1
+    return {"envoyes": envoyes, "erreurs": erreurs, "canaux": canaux}

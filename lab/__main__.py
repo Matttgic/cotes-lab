@@ -35,6 +35,8 @@ def main(argv: list[str] | None = None) -> int:
     p_bilan = sub.add_parser("bilan", help="Affiche le bilan statistique JSON dans la console")
     p_bilan.add_argument("--donnees", default="donnees", help="Dossier de données")
 
+    sub.add_parser("tester-alerte", help="Envoie une alerte de test (exemple Prop NBA) sur les canaux configurés")
+
     args = parser.parse_args(argv)
     if args.cmd == "cycle":
         from .pipeline import executer_cycle
@@ -73,6 +75,11 @@ def main(argv: list[str] | None = None) -> int:
         bilan = calculer_bilans(paris)
         print(json.dumps(bilan, ensure_ascii=False, indent=2))
         return 0
+    if args.cmd == "tester-alerte":
+        from .alertes import envoyer_alerte_test
+        res = envoyer_alerte_test()
+        print(json.dumps(res, ensure_ascii=False))
+        return 0 if res["erreurs"] == 0 else 1
     return 1
 
 

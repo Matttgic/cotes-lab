@@ -143,6 +143,30 @@ def test_app_js_rendu_toutes_vues(tmp_path):
             "detecte_le": "2026-12-05T17:58:00+00:00",
             "regle_le": "2026-12-05T19:47:05+00:00",
         },
+        {
+            "id": "t5",
+            "strategie": "props_us_v2",
+            "type_pari": "simple",
+            "sport": "basket",
+            "ligue": "NBA",
+            "domicile": "Boston Celtics",
+            "exterieur": "Denver Nuggets",
+            "match_nom": "Boston Celtics - Denver Nuggets",
+            "joueur": "Nikola Jokic",
+            "marche": "JOUEUR:Rebounds",
+            "ligne": 11.5,
+            "issue": "PLUS",
+            "selection": "Nikola Jokic Over 11.5 Rebounds",
+            "bookmaker": "Unibet FR",
+            "cote": 2.15,
+            "proba_juste": 0.532,
+            "ev": 0.1438,
+            "mise": 11.5,
+            "statut": "gagne",
+            "profit": 13.23,
+            "detecte_le": "2026-12-05T21:00:00+00:00",
+            "regle_le": "2026-12-06T03:00:00+00:00",
+        },
     ]
     opps = [
         {
@@ -239,6 +263,15 @@ def test_app_js_rendu_toutes_vues(tmp_path):
     sante = {
         "dernier_cycle": "2026-12-05T20:31:35+00:00",
         "duree_s": 34.26,
+        "alertes": {
+            "envoyes": 1,
+            "ignores": 0,
+            "erreurs": 0,
+            "canaux": ["ntfy"],
+            "strategies": ["props_us", "props_us_v2"],
+            "sports": ["nba"],
+            "ev_min": 0.0,
+        },
         "sources": [
             {"source": "Pinnacle", "ok": True, "nb_items": 65000, "details": "OK", "erreurs": [], "duree_s": 3.5},
             {"source": "PMU Turf", "ok": True, "nb_items": 100, "details": "Betfair=8 courses", "erreurs": [], "duree_s": 4.2},
@@ -311,11 +344,16 @@ const byId = {
   "mobile-strat-link": makeEl("mobile-strat-link"),
   "mobile-search-toggle": makeEl("mobile-search-toggle"),
   "refresh-btn": makeEl("refresh-btn"),
+  "alerts-btn": makeEl("alerts-btn"),
+  "alerts-dot": makeEl("alerts-dot"),
+  "nav-alerts-badge": makeEl("nav-alerts-badge"),
+  "toast-stack": makeEl("toast-stack"),
+  "alert-browser-test": makeEl("alert-browser-test"),
   "global-search-form": makeEl("global-search-form"),
   "global-search-input": makeEl("global-search-input"),
 };
 
-const navLinks = ["home", "strategie", "opportunites", "guide-france", "journal", "sante"].map((r) => {
+const navLinks = ["home", "strategie", "opportunites", "guide-france", "journal", "alertes", "sante"].map((r) => {
   const e = makeEl();
   e.setAttribute("data-route", r);
   return e;
@@ -399,6 +437,7 @@ const routes = [
   "#/opportunites",
   "#/guide-france",
   "#/journal",
+  "#/alertes",
   "#/",
 ];
 for (const h of routes) {
@@ -464,6 +503,40 @@ for (const h of routes) {
     clickTab("[data-guide-tab]", "data-guide-tab", "lexique");
     if (!byId.app.innerHTML.includes("lexique-grid")) {
       throw new Error("Onglet lexique guide non rendu");
+    }
+  }
+  if (h === "#/alertes") {
+    for (const marker of [
+      "Notifications navigateur en direct",
+      "Push téléphone via GitHub Actions",
+      "Push 24h/24 actif :",
+      "NTFY_TOPIC",
+      "ALERTES_STRATEGIES",
+      "props_us_v2,props_us",
+      "Nikola Jokic",
+    ]) {
+      if (!html.includes(marker)) {
+        throw new Error(`Marqueur alertes manquant sur #/alertes: ${marker}`);
+      }
+    }
+    if (byId["nav-alerts-badge"].textContent !== "ON") {
+      throw new Error("Badge nav-alerts-badge attendu à ON quand sante.alertes.canaux est actif");
+    }
+    clickTab("[data-alert-channel]", "data-alert-channel", "telegram");
+    if (!byId.app.innerHTML.includes("TELEGRAM_BOT_TOKEN")) {
+      throw new Error("Onglet Telegram non rendu sur #/alertes");
+    }
+    clickTab("[data-alert-channel]", "data-alert-channel", "discord");
+    if (!byId.app.innerHTML.includes("DISCORD_WEBHOOK_URL")) {
+      throw new Error("Onglet Discord non rendu sur #/alertes");
+    }
+    clickTab("[data-alert-preset]", "data-alert-preset", "all_active");
+    if (!byId.app.innerHTML.includes("actives")) {
+      throw new Error("Préréglage Toutes actives non appliqué");
+    }
+    byId["alert-browser-test"].trigger("click");
+    if (!byId["toast-stack"].innerHTML.includes("Nikola Jokic")) {
+      throw new Error("Toast de test navigateur non affiché");
     }
   }
 }
