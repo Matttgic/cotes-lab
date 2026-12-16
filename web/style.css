@@ -2449,6 +2449,43 @@ button, input, select {
   flex-wrap: wrap;
 }
 
+.alerts-card-primary {
+  border-top: 3px solid var(--turf);
+}
+
+.webpush-sub-box {
+  background: var(--bg);
+  border: 1px solid var(--turf);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.webpush-sub-code {
+  width: 100%;
+  min-height: 70px;
+  max-height: 110px;
+  resize: vertical;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  padding: 7px 9px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--ink);
+  word-break: break-all;
+}
+
+.alerts-subdivider {
+  border-top: 1px solid var(--rule);
+  padding-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
 @media (max-width: 900px) {
   .alerts-two-col {
     grid-template-columns: minmax(0, 1fr);

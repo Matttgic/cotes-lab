@@ -626,6 +626,189 @@
     setTimeout(() => dismissToast(tid), 14000);
   }
 
+  function getVapidPublicKey() {
+    return String((DATA && DATA.vapid_public_key) || "").trim();
+  }
+
+  function urlBase64ToUint8Array(base64String) {
+    const pad = "=".repeat((4 - (base64String.length % 4)) % 4);
+    const b64 = (base64String + pad).replace(/-/g, "+").replace(/_/g, "/");
+    const raw = window.atob(b64);
+    const out = new Uint8Array(raw.length);
+    for (let i = 0; i < raw.length; i += 1) out[i] = raw.charCodeAt(i);
+    return out;
+  }
+
+  function isWebPushSupported() {
+    return (
+      typeof navigator !== "undefined" &&
+      Boolean(navigator.serviceWorker) &&
+      typeof window.PushManager !== "undefined" &&
+      typeof window.Notification === "function"
+    );
+  }
+
+  function isIosNotStandalone() {
+    if (typeof navigator === "undefined") return false;
+    const ua = String(navigator.userAgent || "");
+    const isIos = /iPhone|iPad|iPod/i.test(ua);
+    const standalone = Boolean(
+      (typeof window.matchMedia === "function" && window.matchMedia("(display-mode: standalone)").matches) ||
+      navigator.standalone
+    );
+    return isIos && !standalone;
+  }
+
+  let swReg = null;
+  let webPushSub = null;
+  let webPushBusy = false;
+  let webPushFeedback = "";
+  let webPushOk = null;
+
+  function buildWebPushSecretJson() {
+    if (!webPushSub || !webPushSub.endpoint || !webPushSub.keys) return "";
+    return JSON.stringify({
+      endpoint: webPushSub.endpoint,
+      keys: {
+        p256dh: webPushSub.keys.p256dh,
+        auth: webPushSub.keys.auth,
+      },
+      strategies: alertPrefs.strategies.slice(),
+      sports: alertPrefs.sports.slice(),
+      ev_min: Number(alertPrefs.evMin || 0),
+    });
+  }
+
+  async function ensureServiceWorker() {
+    if (!isWebPushSupported()) return null;
+    if (window.location.protocol !== "https:" && window.location.hostname !== "localhost" && window.location.hostname !== "127.0.0.1") {
+      return null;
+    }
+    try {
+      const reg = await navigator.serviceWorker.register("./sw.js", { scope: "./" });
+      swReg = (await navigator.serviceWorker.ready) || reg;
+      if (swReg && swReg.pushManager && typeof swReg.pushManager.getSubscription === "function") {
+        const existing = await swReg.pushManager.getSubscription();
+        webPushSub = existing ? existing.toJSON() : null;
+      }
+      return swReg;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  async function showSystemNotification(msg) {
+    if (typeof window.Notification !== "function" || window.Notification.permission !== "granted") return;
+    if (swReg && typeof swReg.showNotification === "function") {
+      try {
+        await swReg.showNotification(msg.title, {
+          body: msg.body,
+          icon: "./icon-192.png",
+          badge: "./icon-192.png",
+          tag: msg.id || "cotes-lab-alert",
+          renotify: true,
+          data: { url: msg.url || "./#/opportunites" },
+        });
+        return;
+      } catch (_) { /* fallback below */ }
+    }
+    try {
+      const n = new window.Notification(msg.title, { body: msg.body, tag: msg.id, icon: "./icon-192.png" });
+      n.onclick = () => {
+        try { if (typeof window.focus === "function") window.focus(); } catch (_) { /* noop */ }
+        if (msg.url) window.location.hash = msg.url;
+        if (typeof n.close === "function") n.close();
+      };
+    } catch (_) { /* noop */ }
+  }
+
+  async function subscribeChromeWebPush() {
+    if (webPushBusy) return;
+    const vapidKey = getVapidPublicKey();
+    if (!isWebPushSupported()) {
+      webPushOk = false;
+      webPushFeedback = isIosNotStandalone()
+        ? "Sur iPhone, touche Partager → « Sur l'écran d'accueil », puis ouvre l'icône COTES·LAB pour activer le Push."
+        : "Ce navigateur ne supporte pas l'API Web Push (utilise Chrome sur Android ou Desktop).";
+      renderPreservingFocus();
+      return;
+    }
+    if (!vapidKey) {
+      webPushOk = false;
+      webPushFeedback = "Clé publique VAPID absente du site (vérifie la variable GitHub VAPID_PUBLIC_KEY).";
+      renderPreservingFocus();
+      return;
+    }
+
+    webPushBusy = true;
+    webPushOk = null;
+    webPushFeedback = "Activation du Service Worker Chrome en cours…";
+    renderPreservingFocus();
+
+    try {
+      const perm = typeof window.Notification.requestPermission === "function"
+        ? await window.Notification.requestPermission()
+        : window.Notification.permission;
+      if (perm !== "granted") {
+        webPushOk = false;
+        webPushFeedback = "Permission refusée dans Chrome. Autorise les notifications dans les paramètres du site (icône cadenas).";
+        return;
+      }
+      const reg = await ensureServiceWorker();
+      if (!reg || !reg.pushManager) {
+        webPushOk = false;
+        webPushFeedback = "Impossible d'enregistrer le Service Worker (le site doit être ouvert en HTTPS).";
+        return;
+      }
+      let sub = await reg.pushManager.getSubscription();
+      if (!sub) {
+        sub = await reg.pushManager.subscribe({
+          userVisibleOnly: true,
+          applicationServerKey: urlBase64ToUint8Array(vapidKey),
+        });
+      }
+      webPushSub = sub ? sub.toJSON() : null;
+      alertPrefs.enabled = true;
+      saveAlertPrefs();
+      updateAlertsIndicator();
+      webPushOk = true;
+      webPushFeedback = "Chrome est abonné sur cet appareil ! Copie le bloc ci-dessous dans le Secret GitHub WEBPUSH_SUBSCRIPTIONS (1 seule fois) pour recevoir les alertes 24h/24 site fermé.";
+      await showSystemNotification({
+        id: `setup-${Date.now()}`,
+        title: "🔔 COTES·LAB · Notifications Chrome prêtes !",
+        body: "Dernière étape (15 s) : colle l'abonnement dans GitHub Secret WEBPUSH_SUBSCRIPTIONS pour recevoir les paris même site fermé.",
+        url: "./#/alertes",
+      });
+    } catch (err) {
+      webPushOk = false;
+      webPushFeedback = `Échec activation Web Push Chrome : ${err && err.message ? err.message : "erreur inconnue"}.`;
+    } finally {
+      webPushBusy = false;
+      renderPreservingFocus();
+    }
+  }
+
+  async function unsubscribeChromeWebPush() {
+    if (webPushBusy) return;
+    webPushBusy = true;
+    try {
+      const reg = swReg || (await ensureServiceWorker());
+      if (reg && reg.pushManager) {
+        const sub = await reg.pushManager.getSubscription();
+        if (sub) await sub.unsubscribe();
+      }
+      webPushSub = null;
+      webPushOk = null;
+      webPushFeedback = "Cet appareil est désabonné du Push Chrome.";
+    } catch (_) {
+      webPushOk = false;
+      webPushFeedback = "Impossible de désabonner cet appareil.";
+    } finally {
+      webPushBusy = false;
+      renderPreservingFocus();
+    }
+  }
+
   function browserNotificationPermission() {
     if (typeof window.Notification !== "function") return "unsupported";
     return window.Notification.permission || "default";
@@ -652,16 +835,7 @@
 
     toDisplay.forEach((msg) => {
       pushToast(msg);
-      if (typeof window.Notification === "function" && window.Notification.permission === "granted") {
-        try {
-          const n = new window.Notification(msg.title, { body: msg.body, tag: msg.id });
-          n.onclick = () => {
-            try { if (typeof window.focus === "function") window.focus(); } catch (_) { /* noop */ }
-            if (msg.url) window.location.hash = msg.url;
-            if (typeof n.close === "function") n.close();
-          };
-        } catch (_) { /* noop */ }
-      }
+      showSystemNotification(msg);
     });
 
     if (!forceTest) {
@@ -673,7 +847,7 @@
   function updateAlertsIndicator() {
     const serverCanaux = (sante.alertes && Array.isArray(sante.alertes.canaux)) ? sante.alertes.canaux : [];
     const serverReady = serverCanaux.length > 0 && (!sante.alertes.avertissement);
-    const browserOn = Boolean(alertPrefs.enabled);
+    const browserOn = Boolean(alertPrefs.enabled) || Boolean(webPushSub);
     const isOn = browserOn || serverReady;
     if (alertsBtn) alertsBtn.classList.toggle("is-on", isOn);
     if (alertsDotEl) alertsDotEl.classList.toggle("is-on", isOn);
@@ -689,6 +863,10 @@
 
   updateTicker(false);
   updateAlertsIndicator();
+  ensureServiceWorker().then(() => {
+    updateAlertsIndicator();
+    if (parseRoute().page === "alertes") renderPreservingFocus();
+  });
 
   // ---------- Recherche globale (/) & Recherche Mobile ----------
   const searchForm = document.getElementById("global-search-form");
@@ -2596,27 +2774,66 @@
       browserBadgeTxt = perm === "granted" ? "Actives (OS + toasts)" : "Actives (toasts)";
     }
 
-    // État serveur (depuis sante.json["alertes"])
     const srv = (sante && sante.alertes && typeof sante.alertes === "object") ? sante.alertes : null;
     const srvCanaux = (srv && Array.isArray(srv.canaux)) ? srv.canaux : [];
+    const wpServerActive = srvCanaux.includes("webpush");
+    const wpCount = Number((srv && srv.webpush_appareils) || 0);
+    const vapidReady = Boolean(getVapidPublicKey());
+    const wpSubJson = buildWebPushSecretJson();
+    const wpSupported = isWebPushSupported();
+    const iosTip = isIosNotStandalone();
+
+    let wpBadgeCls = "tag-ochre";
+    let wpBadgeTxt = "À activer";
+    if (wpServerActive) {
+      wpBadgeCls = "tag-turf";
+      wpBadgeTxt = `Actif 24h/24 (${wpCount || 1} appareil${wpCount > 1 ? "s" : ""})`;
+    } else if (webPushSub) {
+      wpBadgeCls = "tag-plan";
+      wpBadgeTxt = "Abonné · 1 étape restante";
+    } else if (perm === "denied") {
+      wpBadgeCls = "tag-terra";
+      wpBadgeTxt = "Bloquées dans Chrome";
+    }
+
+    let wpServerBannerHtml = "";
+    if (wpServerActive && srv) {
+      const srvStrats = (srv.strategies || []).join(", ") || "—";
+      const srvSports = (srv.sports || []).length ? srv.sports.join(", ") : "tous sports";
+      wpServerBannerHtml = `
+        <div class="alert-status-banner is-ok">
+          <strong>✅ Push Chrome 24h/24 actif !</strong> ${wpCount || 1} appareil(s) enregistré(s) sur GitHub Actions.
+          <div class="small soft" style="margin-top:4px">
+            Filtres actifs : <code>${esc(srvStrats)}</code> · ${esc(srvSports)}
+            · Dernier cycle : ${srv.envoyes || 0} envoyée(s), ${srv.erreurs || 0} erreur(s).
+          </div>
+        </div>`;
+    } else if (!vapidReady) {
+      wpServerBannerHtml = `
+        <div class="alert-status-banner is-warn">
+          Clé publique <code>VAPID_PUBLIC_KEY</code> non encore injectée dans ce build.
+        </div>`;
+    }
+
+    // État autres canaux serveur
+    const autresCanaux = srvCanaux.filter((c) => c !== "webpush");
     let serverBannerHtml = `
       <div class="alert-status-banner">
-        <strong>Push 24h/24 non encore activé</strong> sur GitHub Actions.
-        Configure un canal ci-dessous (30 secondes avec <strong>ntfy</strong> gratuit) pour recevoir chaque nouveau pari directement sur ton téléphone écran verrouillé.
+        Optionnel si tu préfères recevoir les alertes dans une messagerie (<strong>ntfy</strong>, <strong>Telegram</strong>, <strong>Discord</strong> ou <strong>Pushover</strong>) en plus ou à la place de Chrome.
       </div>`;
-    if (srvCanaux.length && srv && srv.avertissement) {
+    if (autresCanaux.length && srv && srv.avertissement) {
       serverBannerHtml = `
         <div class="alert-status-banner is-warn">
-          <strong>Canaux détectés (${esc(srvCanaux.join(", "))}) mais filtre vide :</strong> ${esc(srv.avertissement)}
+          <strong>Canaux détectés (${esc(autresCanaux.join(", "))}) mais filtre vide :</strong> ${esc(srv.avertissement)}
           Ajoute la variable <code>ALERTES_STRATEGIES</code> ci-dessous dans GitHub Variables.
         </div>`;
-    } else if (srvCanaux.length && srv) {
+    } else if (autresCanaux.length && srv) {
       const srvStrats = (srv.strategies || []).join(", ") || "—";
       const srvSports = (srv.sports || []).length ? srv.sports.join(", ") : "tous sports";
       const srvEv = srv.ev_min ? ` · EV ≥ ${(srv.ev_min * 100).toFixed(0)} %` : "";
       serverBannerHtml = `
         <div class="alert-status-banner is-ok">
-          <strong>Push 24h/24 actif :</strong> ${esc(srvCanaux.join(" + "))}
+          <strong>Push 24h/24 actif :</strong> ${esc(autresCanaux.join(" + "))}
           <div class="small soft" style="margin-top:4px">
             Filtres serveur : <code>${esc(srvStrats)}</code> · ${esc(srvSports)}${esc(srvEv)}
             · Dernier cycle : ${srv.envoyes || 0} envoyée(s), ${srv.erreurs || 0} erreur(s).
@@ -2684,12 +2901,12 @@
     return `
       <div class="section-header" style="margin-top:0">
         <h2>Alertes nouveaux paris</h2>
-        <span class="section-kicker">Navigateur : ${alertPrefs.enabled ? "Actives" : "Inactives"} · Push 24h/24 : ${srvCanaux.length ? esc(srvCanaux.join(" + ")) : "Non configuré"}</span>
+        <span class="section-kicker">Chrome Push : ${wpServerActive ? "Actif 24h/24" : (webPushSub ? "Abonné local" : "À activer")} · Canaux serveur : ${srvCanaux.length ? esc(srvCanaux.join(" + ")) : "Aucun"}</span>
       </div>
 
       <section class="paper-box" style="margin-bottom:16px">
         <div class="section-kicker">Étape 1 · Quels paris doivent déclencher une alerte ?</div>
-        <h3 style="margin:2px 0 6px;font-family:var(--font-serif)">Filtres partagés (navigateur + configuration téléphone)</h3>
+        <h3 style="margin:2px 0 6px;font-family:var(--font-serif)">Filtres partagés (Chrome téléphone + serveur 24h/24)</h3>
         <div class="small soft">Sélectionne un préréglage en 1 clic — par exemple <strong>Props NBA (V1 + V2)</strong> — ou coche précisément les stratégies, sports et EV minimale souhaités.</div>
 
         <div class="preset-bar">
@@ -2749,53 +2966,83 @@
       </section>
 
       <div class="alerts-two-col">
-        <section class="paper-box alerts-card">
+        <section class="paper-box alerts-card alerts-card-primary">
           <div class="alerts-card-head">
             <div>
-              <div class="section-kicker">Mode A · Immédiat (0 configuration)</div>
-              <h3>Notifications navigateur en direct</h3>
+              <div class="section-kicker">Mode A · Recommandé (0 appli · même site fermé)</div>
+              <h3>Notifications Push Chrome (téléphone)</h3>
             </div>
-            <span class="tag ${browserBadgeCls}">${esc(browserBadgeTxt)}</span>
+            <span class="tag ${wpBadgeCls}">${esc(wpBadgeTxt)}</span>
           </div>
 
           <div class="small soft">
-            Tant qu'un onglet COTES·LAB reste ouvert, la page vérifie toutes les <strong>30 secondes</strong> l'arrivée d'un nouveau cycle et déclenche instantanément une notification système + une bannière dans la page dès qu'un nouveau pari correspond à tes filtres.
+            Reçois une <strong>vraie notification Chrome</strong> sur ton téléphone <strong>même onglet fermé et écran verrouillé</strong>, toutes les 5 minutes dès qu'un nouveau pari correspond à tes filtres. Zéro appli tierce à installer.
           </div>
 
+          ${wpServerBannerHtml}
+
+          ${iosTip
+            ? `<div class="alert-status-banner is-warn"><strong>iPhone / iPad détecté :</strong> touche <strong>Partager</strong> → <strong>Sur l'écran d'accueil</strong>, puis ouvre l'icône <strong>COTES·LAB</strong> pour activer les notifications Push natives.</div>`
+            : ""}
+
           <div class="alerts-actions-row">
-            <button type="button" id="alert-browser-toggle" class="${alertPrefs.enabled ? "btn-outline" : "btn-primary"}">
-              ${alertPrefs.enabled ? "Désactiver les alertes navigateur" : "🔔 Activer les alertes navigateur"}
-            </button>
+            ${!webPushSub
+              ? `<button type="button" id="alert-webpush-sub" class="btn-primary" ${webPushBusy ? "disabled" : ""}>📱 Activer les notifications Chrome sur cet appareil</button>`
+              : `<button type="button" id="alert-webpush-unsub" class="btn-outline" ${webPushBusy ? "disabled" : ""}>Désabonner cet appareil</button>`}
             <button type="button" id="alert-browser-test" class="btn-subtle">Tester une notification</button>
           </div>
 
-          <label class="small" style="display:inline-flex;align-items:center;gap:8px;cursor:pointer">
-            <input id="alert-sound-toggle" type="checkbox" ${alertPrefs.sound ? "checked" : ""} />
-            <span>Jouer un son discret à chaque nouveau pari détecté</span>
-          </label>
+          ${webPushFeedback ? `<div class="small ${webPushOk === true ? "pos" : (webPushOk === false ? "neg" : "soft")}">${esc(webPushFeedback)}</div>` : ""}
+
+          ${webPushSub && wpSubJson ? `
+            <div class="webpush-sub-box">
+              <div class="small">
+                <strong>Dernière étape (1 seule fois, 15 s) :</strong> copie cet abonnement Chrome (tes filtres <code>${esc(stratValue || "aucun")}</code>${sportValue ? ` · <code>${esc(sportValue)}</code>` : ""} sont inclus dedans) et enregistre-le dans le Secret GitHub <code>WEBPUSH_SUBSCRIPTIONS</code> :
+              </div>
+              <textarea id="webpush-sub-text" class="webpush-sub-code" readonly aria-label="Abonnement Web Push Chrome">${esc(wpSubJson)}</textarea>
+              <div class="alerts-actions-row">
+                <button type="button" class="btn-primary btn-xs" data-copy-val="${esc(wpSubJson)}">📋 Copier l'abonnement Chrome</button>
+                <a class="btn-outline btn-xs" href="${REPO_URL}/settings/secrets/actions/new" target="_blank" rel="noopener">Ajouter Secret WEBPUSH_SUBSCRIPTIONS ↗</a>
+                <a class="btn-outline btn-xs" href="${REPO_URL}/actions/workflows/tester_alerte.yml" target="_blank" rel="noopener">Tester push site fermé ↗</a>
+              </div>
+            </div>` : `
+            <ol class="lead-steps">
+              <li>Clique sur <strong>Activer les notifications Chrome</strong> ci-dessus puis <strong>Autoriser</strong> dans la fenêtre Chrome.</li>
+              <li>Copie en 1 clic l'abonnement affiché (il contient déjà tes filtres <strong>Props NBA</strong>) et colle-le une seule fois dans le Secret GitHub <code>WEBPUSH_SUBSCRIPTIONS</code>.</li>
+              <li>Ferme Chrome : tu recevras désormais chaque nouveau pari directement dans la barre de notifications de ton téléphone !</li>
+            </ol>`}
 
           ${perm === "denied"
-            ? `<div class="alert-status-banner is-warn">Les notifications système sont bloquées pour ce site dans les paramètres de ton navigateur. Les bannières dans la page + le son restent toutefois actifs si tu actives le bouton ci-dessus.</div>`
+            ? `<div class="alert-status-banner is-warn">Les notifications Chrome sont bloquées pour ce site. Clique sur l'icône cadenas/réglages dans la barre d'adresse Chrome → <strong>Autorisations → Notifications → Autoriser</strong>.</div>`
             : ""}
 
-          <div class="small muted" style="margin-top:auto">
-            Note : un onglet fermé sur téléphone ne peut pas réveiller le navigateur tout seul. Pour recevoir les alertes <strong>24h/24 écran verrouillé</strong>, utilise le Mode B ci-contre.
+          <div class="alerts-subdivider">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap">
+              <span class="small soft"><strong>Bonus onglet ouvert (30 s) :</strong> ${alertPrefs.enabled ? "Actif" : "Inactif"}</span>
+              <button type="button" id="alert-browser-toggle" class="btn-outline btn-xs">
+                ${alertPrefs.enabled ? "Couper alertes onglet ouvert" : "Activer alertes onglet ouvert"}
+              </button>
+            </div>
+            <label class="small" style="display:inline-flex;align-items:center;gap:8px;cursor:pointer">
+              <input id="alert-sound-toggle" type="checkbox" ${alertPrefs.sound ? "checked" : ""} />
+              <span>Jouer un son discret quand l'onglet est ouvert</span>
+            </label>
           </div>
         </section>
 
         <section class="paper-box alerts-card">
           <div class="alerts-card-head">
             <div>
-              <div class="section-kicker">Mode B · 24h/24 écran verrouillé (toutes les 5 min)</div>
-              <h3>Push téléphone via GitHub Actions</h3>
+              <div class="section-kicker">Mode B · Alternatives 24h/24 (optionnel)</div>
+              <h3>Autres canaux (ntfy, Telegram, Discord, Pushover)</h3>
             </div>
-            <span class="tag ${srvCanaux.length ? "tag-turf" : "tag-ochre"}">${srvCanaux.length ? esc(srvCanaux.join(" + ")) : "À activer"}</span>
+            <span class="tag ${autresCanaux.length ? "tag-turf" : "tag-archive"}">${autresCanaux.length ? esc(autresCanaux.join(" + ")) : "Optionnel"}</span>
           </div>
 
           ${serverBannerHtml}
 
           <div class="alert-channel-tabs">
-            <button type="button" class="pill-btn ${tab === "ntfy" ? "active" : ""}" data-alert-channel="ntfy">ntfy · Gratuit (30 s)</button>
+            <button type="button" class="pill-btn ${tab === "ntfy" ? "active" : ""}" data-alert-channel="ntfy">ntfy · Gratuit</button>
             <button type="button" class="pill-btn ${tab === "telegram" ? "active" : ""}" data-alert-channel="telegram">Telegram</button>
             <button type="button" class="pill-btn ${tab === "discord" ? "active" : ""}" data-alert-channel="discord">Discord</button>
             <button type="button" class="pill-btn ${tab === "pushover" ? "active" : ""}" data-alert-channel="pushover">Pushover</button>
@@ -2804,7 +3051,7 @@
           ${channelGuideHtml}
 
           <div style="border-top:1px solid var(--rule);padding-top:10px">
-            <strong class="small">Variables GitHub synchronisées avec tes filtres ci-dessus :</strong>
+            <strong class="small">Variables GitHub globales (utilisées par Mode B, ou par Chrome si non incluses) :</strong>
             <div class="env-copy-list">
               ${renderCopyRow("ALERTES_STRATEGIES", stratValue, "var", "Coche au moins une stratégie ci-dessus")}
               ${renderCopyRow("ALERTES_SPORTS", sportValue, "var", "Optionnel — laisser vide pour tous les sports")}
@@ -3279,6 +3526,15 @@
         });
       }
 
+      const wpSubBtn = document.getElementById("alert-webpush-sub");
+      if (wpSubBtn) {
+        wpSubBtn.addEventListener("click", () => { subscribeChromeWebPush(); });
+      }
+      const wpUnsubBtn = document.getElementById("alert-webpush-unsub");
+      if (wpUnsubBtn) {
+        wpUnsubBtn.addEventListener("click", () => { unsubscribeChromeWebPush(); });
+      }
+
       const soundCb = document.getElementById("alert-sound-toggle");
       if (soundCb) {
         soundCb.addEventListener("change", () => {
@@ -3312,6 +3568,9 @@
         testBrowserBtn.addEventListener("click", async () => {
           if (typeof window.Notification === "function" && window.Notification.permission === "default" && typeof window.Notification.requestPermission === "function") {
             try { await window.Notification.requestPermission(); } catch (_) { /* noop */ }
+          }
+          if (!swReg && isWebPushSupported()) {
+            await ensureServiceWorker();
           }
           notifyNewBets([{
             id: `test-browser-${Date.now()}`,
@@ -3408,14 +3667,27 @@
         btn.addEventListener("click", async () => {
           const val = btn.getAttribute("data-copy-val") || "";
           if (!val) return;
+          let copied = false;
           try {
             if (typeof navigator !== "undefined" && navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
               await navigator.clipboard.writeText(val);
-              const old = btn.textContent;
-              btn.textContent = "Copié ✓";
-              setTimeout(() => { btn.textContent = old; }, 1600);
+              copied = true;
             }
-          } catch (_) { /* noop */ }
+          } catch (_) { /* fallback below */ }
+          if (!copied) {
+            const ta = document.getElementById("webpush-sub-text");
+            if (ta && typeof ta.select === "function") {
+              try {
+                ta.select();
+                if (typeof document.execCommand === "function") copied = document.execCommand("copy");
+              } catch (_) { /* noop */ }
+            }
+          }
+          if (copied) {
+            const old = btn.textContent;
+            btn.textContent = "Copié ✓";
+            setTimeout(() => { btn.textContent = old; }, 1600);
+          }
         });
       });
     }

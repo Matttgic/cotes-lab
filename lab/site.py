@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+import os
 import shutil
 from pathlib import Path
 
@@ -52,6 +53,7 @@ def construire_site(dossier_donnees: Path, dossier_sortie: Path) -> Path:
         "corrections": corrections[:100],
         "fiches": FICHES_STRATEGIES,
         "guide_france": GUIDE_FRANCE_ANJ,
+        "vapid_public_key": str(os.environ.get("VAPID_PUBLIC_KEY") or "").strip(),
     }
 
     template = (dossier_web / "template.html").read_text(encoding="utf-8")
@@ -74,6 +76,8 @@ def construire_site(dossier_donnees: Path, dossier_sortie: Path) -> Path:
         encoding="utf-8",
     )
     (dossier_sortie / ".nojekyll").write_text("", encoding="utf-8")
-    shutil.copy2(dossier_web / "style.css", dossier_sortie / "style.css")
-    shutil.copy2(dossier_web / "app.js", dossier_sortie / "app.js")
+    for fichier in ("style.css", "app.js", "sw.js", "manifest.webmanifest", "icon-192.png", "icon-512.png"):
+        src = dossier_web / fichier
+        if src.exists():
+            shutil.copy2(src, dossier_sortie / fichier)
     return dossier_sortie

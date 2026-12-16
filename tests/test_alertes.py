@@ -180,5 +180,81 @@ def test_avertissement_canal_sans_strategies_et_test_alerte(tmp_path):
     ok_resp = MagicMock(status_code=200)
     with patch("lab.alertes.requests.post", return_value=ok_resp) as mock_post:
         t_res = envoyer_alerte_test(environ={"NTFY_TOPIC": "cotes-lab-only"})
-        assert t_res == {"envoyes": 1, "erreurs": 0, "canaux": ["ntfy"]}
+        assert t_res == {"envoyes": 1, "erreurs": 0, "canaux": ["ntfy"], "webpush_appareils": 0}
         assert mock_post.call_count == 1
+
+
+def test_webpush_chrome_chiffrement_filtres_embarques_et_dedup_anonyme(tmp_path):
+    import base64
+    from cryptography.hazmat.primitives import serialization
+    from py_vapid import Vapid
+    from lab.alertes import abonnements_webpush
+
+    # Génère une vraie paire VAPID serveur + une vraie clé publique client P-256
+    srv_v = Vapid()
+    srv_v.generate_keys()
+    priv_b64 = base64.urlsafe_b64encode(
+        srv_v.private_key.private_numbers().private_value.to_bytes(32, "big")
+    ).rstrip(b"=").decode()
+
+    cli_v = Vapid()
+    cli_v.generate_keys()
+    cli_pub = base64.urlsafe_b64encode(
+        cli_v.public_key.public_bytes(serialization.Encoding.X962, serialization.PublicFormat.UncompressedPoint)
+    ).rstrip(b"=").decode()
+    cli_auth = base64.urlsafe_b64encode(b"0123456789abcdef").rstrip(b"=").decode()
+
+    endpoint_secret = "https://fcm.googleapis.com/fcm/send/secret-device-token-xyz"
+    sub_obj = {
+        "endpoint": endpoint_secret,
+        "keys": {"p256dh": cli_pub, "auth": cli_auth},
+        "strategies": ["props_us_v2"],
+        "sports": ["nba"],
+        "ev_min": 5,
+    }
+    env = {
+        "VAPID_PRIVATE_KEY": priv_b64,
+        "WEBPUSH_SUBSCRIPTIONS": json.dumps(sub_obj),
+        # Volontairement AUCUNE variable ALERTES_STRATEGIES : les filtres embarqués doivent suffire
+    }
+
+    assert len(abonnements_webpush(env)) == 1
+    assert canaux_configures(env) == ["webpush"]
+    # Alias singulier WEBPUSH_SUBSCRIPTION + rejet HTTP non sécurisé
+    assert len(abonnements_webpush({"WEBPUSH_SUBSCRIPTION": json.dumps(sub_obj)})) == 1
+    assert abonnements_webpush({"WEBPUSH_SUBSCRIPTIONS": json.dumps({**sub_obj, "endpoint": "http://insecure"})}) == []
+
+    p_nba = _pari_nba_prop("nba-wp-1", strategie="props_us_v2", ev=0.14)
+    p_nhl = {**_pari_nba_prop("nhl-wp-skip", strategie="props_us_v2", ev=0.14), "sport": "hockey", "ligue": "NHL"}
+
+    ok_resp = MagicMock(status_code=201)
+    with patch("requests.post", return_value=ok_resp) as mock_post:
+        res1 = envoyer_alertes([p_nba, p_nhl], tmp_path, environ=env)
+        assert res1["envoyes"] == 1
+        assert res1["ignores"] == 1
+        assert res1["erreurs"] == 0
+        assert res1["canaux"] == ["webpush"]
+        assert res1["webpush_appareils"] == 1
+        assert "avertissement" not in res1
+        assert mock_post.call_count == 1
+
+        # Vérifie chiffrement aes128gcm + en-tête Urgency: high (mode veille Android) + VAPID
+        headers = {k.lower(): v for k, v in mock_post.call_args.kwargs["headers"].items()}
+        assert headers.get("content-encoding") == "aes128gcm"
+        assert headers.get("urgency") == "high"
+        assert "authorization" in headers
+
+        # Vérifie que l'endpoint FCM brut n'est JAMAIS écrit dans alertes_envoyees.json
+        contenu_dedup = (tmp_path / "alertes_envoyees.json").read_text(encoding="utf-8")
+        assert endpoint_secret not in contenu_dedup
+        assert "webpush:" in contenu_dedup
+
+        # Deuxième passe : dédoublonné -> 0 envoi
+        res2 = envoyer_alertes([p_nba], tmp_path, environ=env)
+        assert res2["envoyes"] == 0
+        assert mock_post.call_count == 1
+
+        # Test alerte Web Push
+        t_res = envoyer_alerte_test(environ=env)
+        assert t_res == {"envoyes": 1, "erreurs": 0, "canaux": ["webpush"], "webpush_appareils": 1}
+        assert mock_post.call_count == 2

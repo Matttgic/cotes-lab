@@ -24,4 +24,6 @@ jobs:
       - name: Lancer pytest
         run: pytest -v
       - name: Vérifier syntaxe JS
-        run: node --check web/app.js
+        run: |
+          node --check web/app.js
+          node --check web/sw.js

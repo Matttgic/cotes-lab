@@ -56,6 +56,10 @@ def test_site_echappement_script(tmp_path):
     assert (sortie / ".nojekyll").exists()
     assert (sortie / "app.js").exists()
     assert (sortie / "style.css").exists()
+    assert (sortie / "sw.js").exists()
+    assert (sortie / "manifest.webmanifest").exists()
+    assert (sortie / "icon-192.png").exists()
+    assert (sortie / "icon-512.png").exists()
 
     assert (sortie / "version.json").exists()
     assert (sortie / "data.json").exists()
@@ -64,7 +68,7 @@ def test_site_echappement_script(tmp_path):
     assert ver["nb_paris"] == 1
     assert ver["nb_opportunites"] == 0
     data = json.loads((sortie / "data.json").read_text(encoding="utf-8"))
-    for cle in ("bilan", "sante", "opportunites", "paris"):
+    for cle in ("bilan", "sante", "opportunites", "paris", "vapid_public_key"):
         assert cle in data
     assert data["sante"]["dernier_cycle"] == "2026-12-05T19:00:00+00:00"
 
@@ -267,7 +271,8 @@ def test_app_js_rendu_toutes_vues(tmp_path):
             "envoyes": 1,
             "ignores": 0,
             "erreurs": 0,
-            "canaux": ["ntfy"],
+            "canaux": ["webpush", "ntfy"],
+            "webpush_appareils": 1,
             "strategies": ["props_us", "props_us_v2"],
             "sports": ["nba"],
             "ev_min": 0.0,
@@ -507,8 +512,9 @@ for (const h of routes) {
   }
   if (h === "#/alertes") {
     for (const marker of [
-      "Notifications navigateur en direct",
-      "Push téléphone via GitHub Actions",
+      "Notifications Push Chrome (téléphone)",
+      "Push Chrome 24h/24 actif !",
+      "WEBPUSH_SUBSCRIPTIONS",
       "Push 24h/24 actif :",
       "NTFY_TOPIC",
       "ALERTES_STRATEGIES",

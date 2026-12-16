@@ -37,8 +37,13 @@ jobs:
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
         with:
           python-version: "3.12"
-      - run: python -m lab site --donnees donnees --sortie site
-      - run: node --check site/app.js
+      - name: Générer le site statique
+        env:
+          VAPID_PUBLIC_KEY: ${{ vars.VAPID_PUBLIC_KEY }}
+        run: |
+          python -m lab site --donnees donnees --sortie site
+          node --check site/app.js
+          node --check site/sw.js
       - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9
         with:
           include-hidden-files: true
