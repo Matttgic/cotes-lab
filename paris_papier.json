@@ -85,12 +85,23 @@
   "cote_juste": 4.05,
   "ev": 0.1328,
   "mise": 2.99,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "gagne",
+  "profit": 9.87,
   "detecte_le": "2026-12-16T16:11:08+00:00",
   "betfair_cote": 4.05,
   "note": "V2 Betfair 4.05 (liq 710 €) vs PMU 5.60 (attendue 4.59 après -22% slippage) | T-9m",
-  "betfair_matched": 711.0
+  "betfair_matched": 711.0,
+  "cote_cloture": 4.3,
+  "resultat": {
+   "source": "PMU (rapports définitifs)",
+   "url": "https://www.pmu.fr/turf/16122026/R4/C3/",
+   "api": "https://online.turfinfo.api.pmu.fr/rest/client/61/programme/16122026/R4/C3/rapports-definitifs?specialisation=INTERNET",
+   "evenement": "R4C3 PORNICHET (FRA)",
+   "score": "n°13 JOURDEGLOIREDARMOR 1er",
+   "detail": "Arrivée officielle : 13-3-2-4-1 · Rapports Simple Gagnant (pour 1 €) : n°13 : 4,30 €",
+   "verifie_le": "2026-12-16T16:34:48+00:00"
+  },
+  "regle_le": "2026-12-16T16:34:48+00:00"
  },
  {
   "id": "props_us_v2|basket|giddey|j||Assists|9.5|MOINS",
