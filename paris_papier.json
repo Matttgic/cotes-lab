@@ -1679,165 +1679,26 @@
   "pactole_eur": 0.0,
   "ratio_pq": 6.35,
   "heures_restantes": 4.0,
-  "events_detail": [
-   {
-    "num": 1,
-    "domicile": "Paris SG",
-    "exterieur": "Mamelodi",
-    "debut": "2026-12-16T16:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.8933,
-     "2": 0.0343,
-     "N": 0.0724
-    },
-    "q_pub": {
-     "1": 0.89,
-     "N": 0.07,
-     "2": 0.04
-    },
-    "choix": "1",
-    "ratio_choix": 1.0
-   },
-   {
-    "num": 2,
-    "domicile": "Liverpool",
-    "exterieur": "Bournemouth",
-    "debut": "2026-12-16T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.482,
-     "2": 0.2766,
-     "N": 0.2414
-    },
-    "q_pub": {
-     "1": 0.65,
-     "N": 0.2,
-     "2": 0.15
-    },
-    "choix": "2",
-    "ratio_choix": 1.84
-   },
-   {
-    "num": 3,
-    "domicile": "Crystal Palace",
-    "exterieur": "Sunderland",
-    "debut": "2026-12-16T19:30:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.4727,
-     "2": 0.2651,
-     "N": 0.2621
-    },
-    "q_pub": {
-     "1": 0.51,
-     "N": 0.27,
-     "2": 0.22
-    },
-    "choix": "2",
-    "ratio_choix": 1.21
-   },
-   {
-    "num": 4,
-    "domicile": "Mirandes",
-    "exterieur": "La Corogne",
-    "debut": "2026-12-16T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": false,
-    "p_pin": null,
-    "q_pub": {
-     "1": 0.17,
-     "N": 0.23,
-     "2": 0.6
-    },
-    "choix": "2",
-    "ratio_choix": 1.0
-   },
-   {
-    "num": 5,
-    "domicile": "Sant Andreu",
-    "exterieur": "CF Valence",
-    "debut": "2026-12-16T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.2147,
-     "2": 0.5345,
-     "N": 0.2508
-    },
-    "q_pub": {
-     "1": 0.09,
-     "N": 0.15,
-     "2": 0.76
-    },
-    "choix": "1",
-    "ratio_choix": 2.39
-   },
-   {
-    "num": 6,
-    "domicile": "Castellon",
-    "exterieur": "Albacete",
-    "debut": "2026-12-16T18:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.6177,
-     "2": 0.167,
-     "N": 0.2153
-    },
-    "q_pub": {
-     "1": 0.64,
-     "N": 0.22,
-     "2": 0.14
-    },
-    "choix": "2",
-    "ratio_choix": 1.19
-   },
-   {
-    "num": 7,
-    "domicile": "Gérone",
-    "exterieur": "Alaves",
-    "debut": "2026-12-16T18:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": false,
-    "p_pin": null,
-    "q_pub": {
-     "1": 0.35,
-     "N": 0.3,
-     "2": 0.35
-    },
-    "choix": "1",
-    "ratio_choix": 1.0
-   },
-   {
-    "num": 8,
-    "domicile": "Naples",
-    "exterieur": "Fiorentina",
-    "debut": "2026-12-16T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": false,
-    "p_pin": null,
-    "q_pub": {
-     "1": 0.69,
-     "N": 0.19,
-     "2": 0.12
-    },
-    "choix": "1",
-    "ratio_choix": 1.0
-   }
-  ],
   "cote": 6437.7,
   "proba_juste": 0.00034024,
   "cote_juste": 2939.08,
   "ev": 1.1904,
   "mise": 1.0,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -1.0,
   "detecte_le": "2026-12-16T11:53:34+00:00",
-  "note": "V2 discipliné (cap 4, H-4.0h) | P/Q=6.35x | Pin=5/8 | Pactole=0€"
+  "note": "V2 discipliné (cap 4, H-4.0h) | P/Q=6.35x | Pin=5/8 | Pactole=0€",
+  "bonnes_reponses": 2,
+  "resultat": {
+   "source": "FDJ (résultats officiels)",
+   "url": "https://www.pointdevente.parionssport.fdj.fr/grilles/resultats",
+   "api": "https://www.pointdevente.parionssport.fdj.fr/grilles/resultats",
+   "evenement": "Loto Foot 8 n°175",
+   "score": "2/8 bons pronostics",
+   "detail": "Résultats : 1-1-1-2-2-1-2-N · Rangs payés : 8 bons : 61,00 €, 7 bons : 6,50 € · Paris SG–Mamelodi 1 ✓ · Liverpool–Bournemouth 1 ✗ · Crystal Palace–Sunderland 1 ✗ · Mirandes–La Corogne 2 ✓ · Sant Andreu–CF Valence 2 ✗ · Castellon–Albacete 1 ✗ · Gérone–Alaves 2 ✗ · Naples–Fiorentina N ✗",
+   "verifie_le": "2026-12-16T22:38:05+00:00"
+  },
+  "regle_le": "2026-12-16T22:38:05+00:00"
  },
  {
   "id": "mutualise_fdj_v2|Loto Foot 8|175|12221N21",
@@ -1873,165 +1734,26 @@
   "pactole_eur": 0.0,
   "ratio_pq": 5.21,
   "heures_restantes": 4.0,
-  "events_detail": [
-   {
-    "num": 1,
-    "domicile": "Paris SG",
-    "exterieur": "Mamelodi",
-    "debut": "2026-12-16T16:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.8933,
-     "2": 0.0343,
-     "N": 0.0724
-    },
-    "q_pub": {
-     "1": 0.89,
-     "N": 0.07,
-     "2": 0.04
-    },
-    "choix": "1",
-    "ratio_choix": 1.0
-   },
-   {
-    "num": 2,
-    "domicile": "Liverpool",
-    "exterieur": "Bournemouth",
-    "debut": "2026-12-16T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.482,
-     "2": 0.2766,
-     "N": 0.2414
-    },
-    "q_pub": {
-     "1": 0.65,
-     "N": 0.2,
-     "2": 0.15
-    },
-    "choix": "2",
-    "ratio_choix": 1.84
-   },
-   {
-    "num": 3,
-    "domicile": "Crystal Palace",
-    "exterieur": "Sunderland",
-    "debut": "2026-12-16T19:30:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.4727,
-     "2": 0.2651,
-     "N": 0.2621
-    },
-    "q_pub": {
-     "1": 0.51,
-     "N": 0.27,
-     "2": 0.22
-    },
-    "choix": "2",
-    "ratio_choix": 1.21
-   },
-   {
-    "num": 4,
-    "domicile": "Mirandes",
-    "exterieur": "La Corogne",
-    "debut": "2026-12-16T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": false,
-    "p_pin": null,
-    "q_pub": {
-     "1": 0.17,
-     "N": 0.23,
-     "2": 0.6
-    },
-    "choix": "2",
-    "ratio_choix": 1.0
-   },
-   {
-    "num": 5,
-    "domicile": "Sant Andreu",
-    "exterieur": "CF Valence",
-    "debut": "2026-12-16T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.2147,
-     "2": 0.5345,
-     "N": 0.2508
-    },
-    "q_pub": {
-     "1": 0.09,
-     "N": 0.15,
-     "2": 0.76
-    },
-    "choix": "1",
-    "ratio_choix": 2.39
-   },
-   {
-    "num": 6,
-    "domicile": "Castellon",
-    "exterieur": "Albacete",
-    "debut": "2026-12-16T18:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.6177,
-     "2": 0.167,
-     "N": 0.2153
-    },
-    "q_pub": {
-     "1": 0.64,
-     "N": 0.22,
-     "2": 0.14
-    },
-    "choix": "N",
-    "ratio_choix": 0.98
-   },
-   {
-    "num": 7,
-    "domicile": "Gérone",
-    "exterieur": "Alaves",
-    "debut": "2026-12-16T18:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": false,
-    "p_pin": null,
-    "q_pub": {
-     "1": 0.35,
-     "N": 0.3,
-     "2": 0.35
-    },
-    "choix": "2",
-    "ratio_choix": 1.0
-   },
-   {
-    "num": 8,
-    "domicile": "Naples",
-    "exterieur": "Fiorentina",
-    "debut": "2026-12-16T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": false,
-    "p_pin": null,
-    "q_pub": {
-     "1": 0.69,
-     "N": 0.19,
-     "2": 0.12
-    },
-    "choix": "1",
-    "ratio_choix": 1.0
-   }
-  ],
   "cote": 4148.75,
   "proba_juste": 0.00043879,
   "cote_juste": 2279.0,
   "ev": 0.8204,
   "mise": 1.0,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -1.0,
   "detecte_le": "2026-12-16T11:53:34+00:00",
-  "note": "V2 discipliné (cap 4, H-4.0h) | P/Q=5.21x | Pin=5/8 | Pactole=0€"
+  "note": "V2 discipliné (cap 4, H-4.0h) | P/Q=5.21x | Pin=5/8 | Pactole=0€",
+  "bonnes_reponses": 3,
+  "resultat": {
+   "source": "FDJ (résultats officiels)",
+   "url": "https://www.pointdevente.parionssport.fdj.fr/grilles/resultats",
+   "api": "https://www.pointdevente.parionssport.fdj.fr/grilles/resultats",
+   "evenement": "Loto Foot 8 n°175",
+   "score": "3/8 bons pronostics",
+   "detail": "Résultats : 1-1-1-2-2-1-2-N · Rangs payés : 8 bons : 61,00 €, 7 bons : 6,50 € · Paris SG–Mamelodi 1 ✓ · Liverpool–Bournemouth 1 ✗ · Crystal Palace–Sunderland 1 ✗ · Mirandes–La Corogne 2 ✓ · Sant Andreu–CF Valence 2 ✗ · Castellon–Albacete 1 ✗ · Gérone–Alaves 2 ✓ · Naples–Fiorentina N ✗",
+   "verifie_le": "2026-12-16T22:38:05+00:00"
+  },
+  "regle_le": "2026-12-16T22:38:05+00:00"
  },
  {
   "id": "mutualise_fdj_v2|Loto Foot 8|175|122N11N1",
@@ -2067,165 +1789,26 @@
   "pactole_eur": 0.0,
   "ratio_pq": 5.14,
   "heures_restantes": 4.0,
-  "events_detail": [
-   {
-    "num": 1,
-    "domicile": "Paris SG",
-    "exterieur": "Mamelodi",
-    "debut": "2026-12-16T16:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.8933,
-     "2": 0.0343,
-     "N": 0.0724
-    },
-    "q_pub": {
-     "1": 0.89,
-     "N": 0.07,
-     "2": 0.04
-    },
-    "choix": "1",
-    "ratio_choix": 1.0
-   },
-   {
-    "num": 2,
-    "domicile": "Liverpool",
-    "exterieur": "Bournemouth",
-    "debut": "2026-12-16T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.482,
-     "2": 0.2766,
-     "N": 0.2414
-    },
-    "q_pub": {
-     "1": 0.65,
-     "N": 0.2,
-     "2": 0.15
-    },
-    "choix": "2",
-    "ratio_choix": 1.84
-   },
-   {
-    "num": 3,
-    "domicile": "Crystal Palace",
-    "exterieur": "Sunderland",
-    "debut": "2026-12-16T19:30:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.4727,
-     "2": 0.2651,
-     "N": 0.2621
-    },
-    "q_pub": {
-     "1": 0.51,
-     "N": 0.27,
-     "2": 0.22
-    },
-    "choix": "2",
-    "ratio_choix": 1.21
-   },
-   {
-    "num": 4,
-    "domicile": "Mirandes",
-    "exterieur": "La Corogne",
-    "debut": "2026-12-16T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": false,
-    "p_pin": null,
-    "q_pub": {
-     "1": 0.17,
-     "N": 0.23,
-     "2": 0.6
-    },
-    "choix": "N",
-    "ratio_choix": 1.0
-   },
-   {
-    "num": 5,
-    "domicile": "Sant Andreu",
-    "exterieur": "CF Valence",
-    "debut": "2026-12-16T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.2147,
-     "2": 0.5345,
-     "N": 0.2508
-    },
-    "q_pub": {
-     "1": 0.09,
-     "N": 0.15,
-     "2": 0.76
-    },
-    "choix": "1",
-    "ratio_choix": 2.39
-   },
-   {
-    "num": 6,
-    "domicile": "Castellon",
-    "exterieur": "Albacete",
-    "debut": "2026-12-16T18:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.6177,
-     "2": 0.167,
-     "N": 0.2153
-    },
-    "q_pub": {
-     "1": 0.64,
-     "N": 0.22,
-     "2": 0.14
-    },
-    "choix": "1",
-    "ratio_choix": 0.97
-   },
-   {
-    "num": 7,
-    "domicile": "Gérone",
-    "exterieur": "Alaves",
-    "debut": "2026-12-16T18:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": false,
-    "p_pin": null,
-    "q_pub": {
-     "1": 0.35,
-     "N": 0.3,
-     "2": 0.35
-    },
-    "choix": "N",
-    "ratio_choix": 1.0
-   },
-   {
-    "num": 8,
-    "domicile": "Naples",
-    "exterieur": "Fiorentina",
-    "debut": "2026-12-16T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": false,
-    "p_pin": null,
-    "q_pub": {
-     "1": 0.69,
-     "N": 0.19,
-     "2": 0.12
-    },
-    "choix": "1",
-    "ratio_choix": 1.0
-   }
-  ],
   "cote": 4338.62,
   "proba_juste": 0.0004136,
   "cote_juste": 2417.81,
   "ev": 0.7944,
   "mise": 1.0,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -1.0,
   "detecte_le": "2026-12-16T11:53:34+00:00",
-  "note": "V2 discipliné (cap 4, H-4.0h) | P/Q=5.14x | Pin=5/8 | Pactole=0€"
+  "note": "V2 discipliné (cap 4, H-4.0h) | P/Q=5.14x | Pin=5/8 | Pactole=0€",
+  "bonnes_reponses": 2,
+  "resultat": {
+   "source": "FDJ (résultats officiels)",
+   "url": "https://www.pointdevente.parionssport.fdj.fr/grilles/resultats",
+   "api": "https://www.pointdevente.parionssport.fdj.fr/grilles/resultats",
+   "evenement": "Loto Foot 8 n°175",
+   "score": "2/8 bons pronostics",
+   "detail": "Résultats : 1-1-1-2-2-1-2-N · Rangs payés : 8 bons : 61,00 €, 7 bons : 6,50 € · Paris SG–Mamelodi 1 ✓ · Liverpool–Bournemouth 1 ✗ · Crystal Palace–Sunderland 1 ✗ · Mirandes–La Corogne 2 ✗ · Sant Andreu–CF Valence 2 ✗ · Castellon–Albacete 1 ✓ · Gérone–Alaves 2 ✗ · Naples–Fiorentina N ✗",
+   "verifie_le": "2026-12-16T22:38:05+00:00"
+  },
+  "regle_le": "2026-12-16T22:38:05+00:00"
  },
  {
   "id": "mutualise_fdj_v2|Loto Foot 8|175|12211111",
@@ -2261,165 +1844,26 @@
   "pactole_eur": 0.0,
   "ratio_pq": 5.14,
   "heures_restantes": 4.0,
-  "events_detail": [
-   {
-    "num": 1,
-    "domicile": "Paris SG",
-    "exterieur": "Mamelodi",
-    "debut": "2026-12-16T16:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.8933,
-     "2": 0.0343,
-     "N": 0.0724
-    },
-    "q_pub": {
-     "1": 0.89,
-     "N": 0.07,
-     "2": 0.04
-    },
-    "choix": "1",
-    "ratio_choix": 1.0
-   },
-   {
-    "num": 2,
-    "domicile": "Liverpool",
-    "exterieur": "Bournemouth",
-    "debut": "2026-12-16T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.482,
-     "2": 0.2766,
-     "N": 0.2414
-    },
-    "q_pub": {
-     "1": 0.65,
-     "N": 0.2,
-     "2": 0.15
-    },
-    "choix": "2",
-    "ratio_choix": 1.84
-   },
-   {
-    "num": 3,
-    "domicile": "Crystal Palace",
-    "exterieur": "Sunderland",
-    "debut": "2026-12-16T19:30:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.4727,
-     "2": 0.2651,
-     "N": 0.2621
-    },
-    "q_pub": {
-     "1": 0.51,
-     "N": 0.27,
-     "2": 0.22
-    },
-    "choix": "2",
-    "ratio_choix": 1.21
-   },
-   {
-    "num": 4,
-    "domicile": "Mirandes",
-    "exterieur": "La Corogne",
-    "debut": "2026-12-16T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": false,
-    "p_pin": null,
-    "q_pub": {
-     "1": 0.17,
-     "N": 0.23,
-     "2": 0.6
-    },
-    "choix": "1",
-    "ratio_choix": 1.0
-   },
-   {
-    "num": 5,
-    "domicile": "Sant Andreu",
-    "exterieur": "CF Valence",
-    "debut": "2026-12-16T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.2147,
-     "2": 0.5345,
-     "N": 0.2508
-    },
-    "q_pub": {
-     "1": 0.09,
-     "N": 0.15,
-     "2": 0.76
-    },
-    "choix": "1",
-    "ratio_choix": 2.39
-   },
-   {
-    "num": 6,
-    "domicile": "Castellon",
-    "exterieur": "Albacete",
-    "debut": "2026-12-16T18:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.6177,
-     "2": 0.167,
-     "N": 0.2153
-    },
-    "q_pub": {
-     "1": 0.64,
-     "N": 0.22,
-     "2": 0.14
-    },
-    "choix": "1",
-    "ratio_choix": 0.97
-   },
-   {
-    "num": 7,
-    "domicile": "Gérone",
-    "exterieur": "Alaves",
-    "debut": "2026-12-16T18:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": false,
-    "p_pin": null,
-    "q_pub": {
-     "1": 0.35,
-     "N": 0.3,
-     "2": 0.35
-    },
-    "choix": "1",
-    "ratio_choix": 1.0
-   },
-   {
-    "num": 8,
-    "domicile": "Naples",
-    "exterieur": "Fiorentina",
-    "debut": "2026-12-16T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": false,
-    "p_pin": null,
-    "q_pub": {
-     "1": 0.69,
-     "N": 0.19,
-     "2": 0.12
-    },
-    "choix": "1",
-    "ratio_choix": 1.0
-   }
-  ],
   "cote": 5019.89,
   "proba_juste": 0.00035665,
   "cote_juste": 2803.84,
   "ev": 0.7904,
   "mise": 1.0,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -1.0,
   "detecte_le": "2026-12-16T11:53:34+00:00",
-  "note": "V2 discipliné (cap 4, H-4.0h) | P/Q=5.14x | Pin=5/8 | Pactole=0€"
+  "note": "V2 discipliné (cap 4, H-4.0h) | P/Q=5.14x | Pin=5/8 | Pactole=0€",
+  "bonnes_reponses": 2,
+  "resultat": {
+   "source": "FDJ (résultats officiels)",
+   "url": "https://www.pointdevente.parionssport.fdj.fr/grilles/resultats",
+   "api": "https://www.pointdevente.parionssport.fdj.fr/grilles/resultats",
+   "evenement": "Loto Foot 8 n°175",
+   "score": "2/8 bons pronostics",
+   "detail": "Résultats : 1-1-1-2-2-1-2-N · Rangs payés : 8 bons : 61,00 €, 7 bons : 6,50 € · Paris SG–Mamelodi 1 ✓ · Liverpool–Bournemouth 1 ✗ · Crystal Palace–Sunderland 1 ✗ · Mirandes–La Corogne 2 ✗ · Sant Andreu–CF Valence 2 ✗ · Castellon–Albacete 1 ✓ · Gérone–Alaves 2 ✗ · Naples–Fiorentina N ✗",
+   "verifie_le": "2026-12-16T22:38:05+00:00"
+  },
+  "regle_le": "2026-12-16T22:38:05+00:00"
  },
  {
   "id": "live_pauses_v2|pinnacle|1641925150|timeout|VAINQUEUR|None|EXT",
@@ -3043,301 +2487,26 @@
   "pactole_eur": 0.0,
   "ratio_pq": 7.88,
   "heures_restantes": 4.0,
-  "events_detail": [
-   {
-    "num": 1,
-    "domicile": "Man. City",
-    "exterieur": "Bradford",
-    "debut": "2026-12-15T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.8763,
-     "2": 0.0452,
-     "N": 0.0784
-    },
-    "q_pub": {
-     "1": 0.91,
-     "N": 0.05,
-     "2": 0.04
-    },
-    "choix": "1",
-    "ratio_choix": 0.96
-   },
-   {
-    "num": 2,
-    "domicile": "Bologne",
-    "exterieur": "Palerme",
-    "debut": "2026-12-15T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.6061,
-     "2": 0.1728,
-     "N": 0.2211
-    },
-    "q_pub": {
-     "1": 0.73,
-     "N": 0.18,
-     "2": 0.09
-    },
-    "choix": "1",
-    "ratio_choix": 0.83
-   },
-   {
-    "num": 3,
-    "domicile": "Antequera CF",
-    "exterieur": "Villarreal",
-    "debut": "2026-12-15T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.0997,
-     "2": 0.7468,
-     "N": 0.1535
-    },
-    "q_pub": {
-     "1": 0.04,
-     "N": 0.06,
-     "2": 0.9
-    },
-    "choix": "2",
-    "ratio_choix": 0.83
-   },
-   {
-    "num": 4,
-    "domicile": "Carthagène",
-    "exterieur": "FC Séville",
-    "debut": "2026-12-15T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.1808,
-     "2": 0.6131,
-     "N": 0.2061
-    },
-    "q_pub": {
-     "1": 0.08,
-     "N": 0.13,
-     "2": 0.79
-    },
-    "choix": "1",
-    "ratio_choix": 2.26
-   },
-   {
-    "num": 5,
-    "domicile": "CE Europa",
-    "exterieur": "Malaga",
-    "debut": "2026-12-15T18:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.3021,
-     "2": 0.4211,
-     "N": 0.2767
-    },
-    "q_pub": {
-     "1": 0.22,
-     "N": 0.22,
-     "2": 0.56
-    },
-    "choix": "1",
-    "ratio_choix": 1.37
-   },
-   {
-    "num": 6,
-    "domicile": "Zamora CF",
-    "exterieur": "Betis Séville",
-    "debut": "2026-12-15T18:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.1138,
-     "2": 0.7088,
-     "N": 0.1775
-    },
-    "q_pub": {
-     "1": 0.04,
-     "N": 0.06,
-     "2": 0.9
-    },
-    "choix": "2",
-    "ratio_choix": 0.79
-   },
-   {
-    "num": 7,
-    "domicile": "Saragosse",
-    "exterieur": "FC Barcelone",
-    "debut": "2026-12-15T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": false,
-    "p_pin": null,
-    "q_pub": {
-     "1": 0.03,
-     "N": 0.04,
-     "2": 0.93
-    },
-    "choix": "2",
-    "ratio_choix": 1.0
-   },
-   {
-    "num": 8,
-    "domicile": "Gérone",
-    "exterieur": "Alaves",
-    "debut": "2026-12-16T18:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": false,
-    "p_pin": null,
-    "q_pub": {
-     "1": 0.39,
-     "N": 0.28,
-     "2": 0.33
-    },
-    "choix": "1",
-    "ratio_choix": 1.0
-   },
-   {
-    "num": 9,
-    "domicile": "Castellon",
-    "exterieur": "Albacete",
-    "debut": "2026-12-16T18:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.6291,
-     "2": 0.1594,
-     "N": 0.2115
-    },
-    "q_pub": {
-     "1": 0.65,
-     "N": 0.21,
-     "2": 0.14
-    },
-    "choix": "1",
-    "ratio_choix": 0.97
-   },
-   {
-    "num": 10,
-    "domicile": "Mirandes",
-    "exterieur": "La Corogne",
-    "debut": "2026-12-16T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": false,
-    "p_pin": null,
-    "q_pub": {
-     "1": 0.14,
-     "N": 0.17,
-     "2": 0.69
-    },
-    "choix": "2",
-    "ratio_choix": 1.0
-   },
-   {
-    "num": 11,
-    "domicile": "Sant Andreu",
-    "exterieur": "CF Valence",
-    "debut": "2026-12-16T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.2496,
-     "2": 0.4978,
-     "N": 0.2526
-    },
-    "q_pub": {
-     "1": 0.08,
-     "N": 0.1,
-     "2": 0.82
-    },
-    "choix": "1",
-    "ratio_choix": 3.12
-   },
-   {
-    "num": 12,
-    "domicile": "Crystal Palace",
-    "exterieur": "Sunderland",
-    "debut": "2026-12-16T19:30:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.4716,
-     "2": 0.2549,
-     "N": 0.2735
-    },
-    "q_pub": {
-     "1": 0.56,
-     "N": 0.24,
-     "2": 0.2
-    },
-    "choix": "1",
-    "ratio_choix": 0.84
-   },
-   {
-    "num": 13,
-    "domicile": "Liverpool",
-    "exterieur": "Bournemouth",
-    "debut": "2026-12-16T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.5204,
-     "2": 0.244,
-     "N": 0.2356
-    },
-    "q_pub": {
-     "1": 0.72,
-     "N": 0.16,
-     "2": 0.12
-    },
-    "choix": "2",
-    "ratio_choix": 2.03
-   },
-   {
-    "num": 14,
-    "domicile": "Naples",
-    "exterieur": "Fiorentina",
-    "debut": "2026-12-16T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": false,
-    "p_pin": null,
-    "q_pub": {
-     "1": 0.77,
-     "N": 0.15,
-     "2": 0.08
-    },
-    "choix": "1",
-    "ratio_choix": 1.0
-   },
-   {
-    "num": 15,
-    "domicile": "Paris SG",
-    "exterieur": "Mamelodi",
-    "debut": "2026-12-16T16:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.893,
-     "2": 0.0327,
-     "N": 0.0743
-    },
-    "q_pub": {
-     "1": 0.95,
-     "N": 0.03,
-     "2": 0.02
-    },
-    "choix": "1",
-    "ratio_choix": 0.94
-   }
-  ],
   "cote": 25000.0,
   "proba_juste": 4.776e-05,
   "cote_juste": 20939.45,
   "ev": 1.6862,
   "mise": 1.0,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -1.0,
   "detecte_le": "2026-12-15T13:53:29+00:00",
-  "note": "V2 discipliné (cap 4, H-4.0h) | P/Q=7.88x | Pin=11/15 | Pactole=0€"
+  "note": "V2 discipliné (cap 4, H-4.0h) | P/Q=7.88x | Pin=11/15 | Pactole=0€",
+  "bonnes_reponses": 8,
+  "resultat": {
+   "source": "FDJ (résultats officiels)",
+   "url": "https://www.pointdevente.parionssport.fdj.fr/grilles/resultats",
+   "api": "https://www.pointdevente.parionssport.fdj.fr/grilles/resultats",
+   "evenement": "Loto Foot 15 n°103",
+   "score": "8/15 bons pronostics",
+   "detail": "Résultats : 1-N-N-N-1-2-2-2-1-2-2-1-1-N-1 · Rangs payés : 14 bons : 2 536,60 €, 13 bons : 146,10 €, 12 bons : 17,30 € · Man. City–Bradford 1 ✓ · Bologne–Palerme N ✗ · Antequera CF–Villarreal N ✗ · Carthagène–FC Séville N ✗ · CE Europa–Malaga 1 ✓ · Zamora CF–Betis Séville 2 ✓ · Saragosse–FC Barcelone 2 ✓ · Gérone–Alaves 2 ✗ · Castellon–Albacete 1 ✓ · Mirandes–La Corogne 2 ✓ · Sant Andreu–CF Valence 2 ✗ · Crystal Palace–Sunderland 1 ✓ · Liverpool–Bournemouth 1 ✗ · Naples–Fiorentina N ✗ · Paris SG–Mamelodi 1 ✓",
+   "verifie_le": "2026-12-16T22:38:05+00:00"
+  },
+  "regle_le": "2026-12-16T22:38:05+00:00"
  },
  {
   "id": "mutualise_fdj_v2|Loto Foot 15|103|11221221121121N",
@@ -3380,301 +2549,26 @@
   "pactole_eur": 0.0,
   "ratio_pq": 7.13,
   "heures_restantes": 4.0,
-  "events_detail": [
-   {
-    "num": 1,
-    "domicile": "Man. City",
-    "exterieur": "Bradford",
-    "debut": "2026-12-15T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.8763,
-     "2": 0.0452,
-     "N": 0.0784
-    },
-    "q_pub": {
-     "1": 0.91,
-     "N": 0.05,
-     "2": 0.04
-    },
-    "choix": "1",
-    "ratio_choix": 0.96
-   },
-   {
-    "num": 2,
-    "domicile": "Bologne",
-    "exterieur": "Palerme",
-    "debut": "2026-12-15T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.6061,
-     "2": 0.1728,
-     "N": 0.2211
-    },
-    "q_pub": {
-     "1": 0.73,
-     "N": 0.18,
-     "2": 0.09
-    },
-    "choix": "1",
-    "ratio_choix": 0.83
-   },
-   {
-    "num": 3,
-    "domicile": "Antequera CF",
-    "exterieur": "Villarreal",
-    "debut": "2026-12-15T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.0997,
-     "2": 0.7468,
-     "N": 0.1535
-    },
-    "q_pub": {
-     "1": 0.04,
-     "N": 0.06,
-     "2": 0.9
-    },
-    "choix": "2",
-    "ratio_choix": 0.83
-   },
-   {
-    "num": 4,
-    "domicile": "Carthagène",
-    "exterieur": "FC Séville",
-    "debut": "2026-12-15T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.1808,
-     "2": 0.6131,
-     "N": 0.2061
-    },
-    "q_pub": {
-     "1": 0.08,
-     "N": 0.13,
-     "2": 0.79
-    },
-    "choix": "2",
-    "ratio_choix": 0.78
-   },
-   {
-    "num": 5,
-    "domicile": "CE Europa",
-    "exterieur": "Malaga",
-    "debut": "2026-12-15T18:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.3021,
-     "2": 0.4211,
-     "N": 0.2767
-    },
-    "q_pub": {
-     "1": 0.22,
-     "N": 0.22,
-     "2": 0.56
-    },
-    "choix": "1",
-    "ratio_choix": 1.37
-   },
-   {
-    "num": 6,
-    "domicile": "Zamora CF",
-    "exterieur": "Betis Séville",
-    "debut": "2026-12-15T18:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.1138,
-     "2": 0.7088,
-     "N": 0.1775
-    },
-    "q_pub": {
-     "1": 0.04,
-     "N": 0.06,
-     "2": 0.9
-    },
-    "choix": "2",
-    "ratio_choix": 0.79
-   },
-   {
-    "num": 7,
-    "domicile": "Saragosse",
-    "exterieur": "FC Barcelone",
-    "debut": "2026-12-15T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": false,
-    "p_pin": null,
-    "q_pub": {
-     "1": 0.03,
-     "N": 0.04,
-     "2": 0.93
-    },
-    "choix": "2",
-    "ratio_choix": 1.0
-   },
-   {
-    "num": 8,
-    "domicile": "Gérone",
-    "exterieur": "Alaves",
-    "debut": "2026-12-16T18:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": false,
-    "p_pin": null,
-    "q_pub": {
-     "1": 0.39,
-     "N": 0.28,
-     "2": 0.33
-    },
-    "choix": "1",
-    "ratio_choix": 1.0
-   },
-   {
-    "num": 9,
-    "domicile": "Castellon",
-    "exterieur": "Albacete",
-    "debut": "2026-12-16T18:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.6291,
-     "2": 0.1594,
-     "N": 0.2115
-    },
-    "q_pub": {
-     "1": 0.65,
-     "N": 0.21,
-     "2": 0.14
-    },
-    "choix": "1",
-    "ratio_choix": 0.97
-   },
-   {
-    "num": 10,
-    "domicile": "Mirandes",
-    "exterieur": "La Corogne",
-    "debut": "2026-12-16T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": false,
-    "p_pin": null,
-    "q_pub": {
-     "1": 0.14,
-     "N": 0.17,
-     "2": 0.69
-    },
-    "choix": "2",
-    "ratio_choix": 1.0
-   },
-   {
-    "num": 11,
-    "domicile": "Sant Andreu",
-    "exterieur": "CF Valence",
-    "debut": "2026-12-16T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.2496,
-     "2": 0.4978,
-     "N": 0.2526
-    },
-    "q_pub": {
-     "1": 0.08,
-     "N": 0.1,
-     "2": 0.82
-    },
-    "choix": "1",
-    "ratio_choix": 3.12
-   },
-   {
-    "num": 12,
-    "domicile": "Crystal Palace",
-    "exterieur": "Sunderland",
-    "debut": "2026-12-16T19:30:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.4716,
-     "2": 0.2549,
-     "N": 0.2735
-    },
-    "q_pub": {
-     "1": 0.56,
-     "N": 0.24,
-     "2": 0.2
-    },
-    "choix": "1",
-    "ratio_choix": 0.84
-   },
-   {
-    "num": 13,
-    "domicile": "Liverpool",
-    "exterieur": "Bournemouth",
-    "debut": "2026-12-16T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.5204,
-     "2": 0.244,
-     "N": 0.2356
-    },
-    "q_pub": {
-     "1": 0.72,
-     "N": 0.16,
-     "2": 0.12
-    },
-    "choix": "2",
-    "ratio_choix": 2.03
-   },
-   {
-    "num": 14,
-    "domicile": "Naples",
-    "exterieur": "Fiorentina",
-    "debut": "2026-12-16T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": false,
-    "p_pin": null,
-    "q_pub": {
-     "1": 0.77,
-     "N": 0.15,
-     "2": 0.08
-    },
-    "choix": "1",
-    "ratio_choix": 1.0
-   },
-   {
-    "num": 15,
-    "domicile": "Paris SG",
-    "exterieur": "Mamelodi",
-    "debut": "2026-12-16T16:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.893,
-     "2": 0.0327,
-     "N": 0.0743
-    },
-    "q_pub": {
-     "1": 0.95,
-     "N": 0.03,
-     "2": 0.02
-    },
-    "choix": "N",
-    "ratio_choix": 2.48
-   }
-  ],
   "cote": 25000.0,
   "proba_juste": 1.347e-05,
   "cote_juste": 74235.7,
   "ev": 0.6923,
   "mise": 1.0,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -1.0,
   "detecte_le": "2026-12-15T13:53:29+00:00",
-  "note": "V2 discipliné (cap 4, H-4.0h) | P/Q=7.13x | Pin=11/15 | Pactole=0€"
+  "note": "V2 discipliné (cap 4, H-4.0h) | P/Q=7.13x | Pin=11/15 | Pactole=0€",
+  "bonnes_reponses": 7,
+  "resultat": {
+   "source": "FDJ (résultats officiels)",
+   "url": "https://www.pointdevente.parionssport.fdj.fr/grilles/resultats",
+   "api": "https://www.pointdevente.parionssport.fdj.fr/grilles/resultats",
+   "evenement": "Loto Foot 15 n°103",
+   "score": "7/15 bons pronostics",
+   "detail": "Résultats : 1-N-N-N-1-2-2-2-1-2-2-1-1-N-1 · Rangs payés : 14 bons : 2 536,60 €, 13 bons : 146,10 €, 12 bons : 17,30 € · Man. City–Bradford 1 ✓ · Bologne–Palerme N ✗ · Antequera CF–Villarreal N ✗ · Carthagène–FC Séville N ✗ · CE Europa–Malaga 1 ✓ · Zamora CF–Betis Séville 2 ✓ · Saragosse–FC Barcelone 2 ✓ · Gérone–Alaves 2 ✗ · Castellon–Albacete 1 ✓ · Mirandes–La Corogne 2 ✓ · Sant Andreu–CF Valence 2 ✗ · Crystal Palace–Sunderland 1 ✓ · Liverpool–Bournemouth 1 ✗ · Naples–Fiorentina N ✗ · Paris SG–Mamelodi 1 ✗",
+   "verifie_le": "2026-12-16T22:38:05+00:00"
+  },
+  "regle_le": "2026-12-16T22:38:05+00:00"
  },
  {
   "id": "mutualise_fdj_v2|Loto Foot 15|103|122212211211211",
@@ -3717,301 +2611,26 @@
   "pactole_eur": 0.0,
   "ratio_pq": 6.26,
   "heures_restantes": 4.0,
-  "events_detail": [
-   {
-    "num": 1,
-    "domicile": "Man. City",
-    "exterieur": "Bradford",
-    "debut": "2026-12-15T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.8763,
-     "2": 0.0452,
-     "N": 0.0784
-    },
-    "q_pub": {
-     "1": 0.91,
-     "N": 0.05,
-     "2": 0.04
-    },
-    "choix": "1",
-    "ratio_choix": 0.96
-   },
-   {
-    "num": 2,
-    "domicile": "Bologne",
-    "exterieur": "Palerme",
-    "debut": "2026-12-15T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.6061,
-     "2": 0.1728,
-     "N": 0.2211
-    },
-    "q_pub": {
-     "1": 0.73,
-     "N": 0.18,
-     "2": 0.09
-    },
-    "choix": "2",
-    "ratio_choix": 1.92
-   },
-   {
-    "num": 3,
-    "domicile": "Antequera CF",
-    "exterieur": "Villarreal",
-    "debut": "2026-12-15T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.0997,
-     "2": 0.7468,
-     "N": 0.1535
-    },
-    "q_pub": {
-     "1": 0.04,
-     "N": 0.06,
-     "2": 0.9
-    },
-    "choix": "2",
-    "ratio_choix": 0.83
-   },
-   {
-    "num": 4,
-    "domicile": "Carthagène",
-    "exterieur": "FC Séville",
-    "debut": "2026-12-15T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.1808,
-     "2": 0.6131,
-     "N": 0.2061
-    },
-    "q_pub": {
-     "1": 0.08,
-     "N": 0.13,
-     "2": 0.79
-    },
-    "choix": "2",
-    "ratio_choix": 0.78
-   },
-   {
-    "num": 5,
-    "domicile": "CE Europa",
-    "exterieur": "Malaga",
-    "debut": "2026-12-15T18:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.3021,
-     "2": 0.4211,
-     "N": 0.2767
-    },
-    "q_pub": {
-     "1": 0.22,
-     "N": 0.22,
-     "2": 0.56
-    },
-    "choix": "1",
-    "ratio_choix": 1.37
-   },
-   {
-    "num": 6,
-    "domicile": "Zamora CF",
-    "exterieur": "Betis Séville",
-    "debut": "2026-12-15T18:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.1138,
-     "2": 0.7088,
-     "N": 0.1775
-    },
-    "q_pub": {
-     "1": 0.04,
-     "N": 0.06,
-     "2": 0.9
-    },
-    "choix": "2",
-    "ratio_choix": 0.79
-   },
-   {
-    "num": 7,
-    "domicile": "Saragosse",
-    "exterieur": "FC Barcelone",
-    "debut": "2026-12-15T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": false,
-    "p_pin": null,
-    "q_pub": {
-     "1": 0.03,
-     "N": 0.04,
-     "2": 0.93
-    },
-    "choix": "2",
-    "ratio_choix": 1.0
-   },
-   {
-    "num": 8,
-    "domicile": "Gérone",
-    "exterieur": "Alaves",
-    "debut": "2026-12-16T18:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": false,
-    "p_pin": null,
-    "q_pub": {
-     "1": 0.39,
-     "N": 0.28,
-     "2": 0.33
-    },
-    "choix": "1",
-    "ratio_choix": 1.0
-   },
-   {
-    "num": 9,
-    "domicile": "Castellon",
-    "exterieur": "Albacete",
-    "debut": "2026-12-16T18:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.6291,
-     "2": 0.1594,
-     "N": 0.2115
-    },
-    "q_pub": {
-     "1": 0.65,
-     "N": 0.21,
-     "2": 0.14
-    },
-    "choix": "1",
-    "ratio_choix": 0.97
-   },
-   {
-    "num": 10,
-    "domicile": "Mirandes",
-    "exterieur": "La Corogne",
-    "debut": "2026-12-16T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": false,
-    "p_pin": null,
-    "q_pub": {
-     "1": 0.14,
-     "N": 0.17,
-     "2": 0.69
-    },
-    "choix": "2",
-    "ratio_choix": 1.0
-   },
-   {
-    "num": 11,
-    "domicile": "Sant Andreu",
-    "exterieur": "CF Valence",
-    "debut": "2026-12-16T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.2496,
-     "2": 0.4978,
-     "N": 0.2526
-    },
-    "q_pub": {
-     "1": 0.08,
-     "N": 0.1,
-     "2": 0.82
-    },
-    "choix": "1",
-    "ratio_choix": 3.12
-   },
-   {
-    "num": 12,
-    "domicile": "Crystal Palace",
-    "exterieur": "Sunderland",
-    "debut": "2026-12-16T19:30:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.4716,
-     "2": 0.2549,
-     "N": 0.2735
-    },
-    "q_pub": {
-     "1": 0.56,
-     "N": 0.24,
-     "2": 0.2
-    },
-    "choix": "1",
-    "ratio_choix": 0.84
-   },
-   {
-    "num": 13,
-    "domicile": "Liverpool",
-    "exterieur": "Bournemouth",
-    "debut": "2026-12-16T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.5204,
-     "2": 0.244,
-     "N": 0.2356
-    },
-    "q_pub": {
-     "1": 0.72,
-     "N": 0.16,
-     "2": 0.12
-    },
-    "choix": "2",
-    "ratio_choix": 2.03
-   },
-   {
-    "num": 14,
-    "domicile": "Naples",
-    "exterieur": "Fiorentina",
-    "debut": "2026-12-16T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": false,
-    "p_pin": null,
-    "q_pub": {
-     "1": 0.77,
-     "N": 0.15,
-     "2": 0.08
-    },
-    "choix": "1",
-    "ratio_choix": 1.0
-   },
-   {
-    "num": 15,
-    "domicile": "Paris SG",
-    "exterieur": "Mamelodi",
-    "debut": "2026-12-16T16:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.893,
-     "2": 0.0327,
-     "N": 0.0743
-    },
-    "q_pub": {
-     "1": 0.95,
-     "N": 0.03,
-     "2": 0.02
-    },
-    "choix": "1",
-    "ratio_choix": 0.94
-   }
-  ],
   "cote": 25000.0,
   "proba_juste": 4.617e-05,
   "cote_juste": 21659.15,
   "ev": 1.1647,
   "mise": 1.0,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -1.0,
   "detecte_le": "2026-12-15T13:53:29+00:00",
-  "note": "V2 discipliné (cap 4, H-4.0h) | P/Q=6.26x | Pin=11/15 | Pactole=0€"
+  "note": "V2 discipliné (cap 4, H-4.0h) | P/Q=6.26x | Pin=11/15 | Pactole=0€",
+  "bonnes_reponses": 8,
+  "resultat": {
+   "source": "FDJ (résultats officiels)",
+   "url": "https://www.pointdevente.parionssport.fdj.fr/grilles/resultats",
+   "api": "https://www.pointdevente.parionssport.fdj.fr/grilles/resultats",
+   "evenement": "Loto Foot 15 n°103",
+   "score": "8/15 bons pronostics",
+   "detail": "Résultats : 1-N-N-N-1-2-2-2-1-2-2-1-1-N-1 · Rangs payés : 14 bons : 2 536,60 €, 13 bons : 146,10 €, 12 bons : 17,30 € · Man. City–Bradford 1 ✓ · Bologne–Palerme N ✗ · Antequera CF–Villarreal N ✗ · Carthagène–FC Séville N ✗ · CE Europa–Malaga 1 ✓ · Zamora CF–Betis Séville 2 ✓ · Saragosse–FC Barcelone 2 ✓ · Gérone–Alaves 2 ✗ · Castellon–Albacete 1 ✓ · Mirandes–La Corogne 2 ✓ · Sant Andreu–CF Valence 2 ✗ · Crystal Palace–Sunderland 1 ✓ · Liverpool–Bournemouth 1 ✗ · Naples–Fiorentina N ✗ · Paris SG–Mamelodi 1 ✓",
+   "verifie_le": "2026-12-16T22:38:05+00:00"
+  },
+  "regle_le": "2026-12-16T22:38:05+00:00"
  },
  {
   "id": "mutualise_fdj_v2|Loto Foot 15|103|11222N211211211",
@@ -4054,301 +2673,26 @@
   "pactole_eur": 0.0,
   "ratio_pq": 5.57,
   "heures_restantes": 4.0,
-  "events_detail": [
-   {
-    "num": 1,
-    "domicile": "Man. City",
-    "exterieur": "Bradford",
-    "debut": "2026-12-15T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.8763,
-     "2": 0.0452,
-     "N": 0.0784
-    },
-    "q_pub": {
-     "1": 0.91,
-     "N": 0.05,
-     "2": 0.04
-    },
-    "choix": "1",
-    "ratio_choix": 0.96
-   },
-   {
-    "num": 2,
-    "domicile": "Bologne",
-    "exterieur": "Palerme",
-    "debut": "2026-12-15T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.6061,
-     "2": 0.1728,
-     "N": 0.2211
-    },
-    "q_pub": {
-     "1": 0.73,
-     "N": 0.18,
-     "2": 0.09
-    },
-    "choix": "1",
-    "ratio_choix": 0.83
-   },
-   {
-    "num": 3,
-    "domicile": "Antequera CF",
-    "exterieur": "Villarreal",
-    "debut": "2026-12-15T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.0997,
-     "2": 0.7468,
-     "N": 0.1535
-    },
-    "q_pub": {
-     "1": 0.04,
-     "N": 0.06,
-     "2": 0.9
-    },
-    "choix": "2",
-    "ratio_choix": 0.83
-   },
-   {
-    "num": 4,
-    "domicile": "Carthagène",
-    "exterieur": "FC Séville",
-    "debut": "2026-12-15T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.1808,
-     "2": 0.6131,
-     "N": 0.2061
-    },
-    "q_pub": {
-     "1": 0.08,
-     "N": 0.13,
-     "2": 0.79
-    },
-    "choix": "2",
-    "ratio_choix": 0.78
-   },
-   {
-    "num": 5,
-    "domicile": "CE Europa",
-    "exterieur": "Malaga",
-    "debut": "2026-12-15T18:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.3021,
-     "2": 0.4211,
-     "N": 0.2767
-    },
-    "q_pub": {
-     "1": 0.22,
-     "N": 0.22,
-     "2": 0.56
-    },
-    "choix": "2",
-    "ratio_choix": 0.75
-   },
-   {
-    "num": 6,
-    "domicile": "Zamora CF",
-    "exterieur": "Betis Séville",
-    "debut": "2026-12-15T18:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.1138,
-     "2": 0.7088,
-     "N": 0.1775
-    },
-    "q_pub": {
-     "1": 0.04,
-     "N": 0.06,
-     "2": 0.9
-    },
-    "choix": "N",
-    "ratio_choix": 2.96
-   },
-   {
-    "num": 7,
-    "domicile": "Saragosse",
-    "exterieur": "FC Barcelone",
-    "debut": "2026-12-15T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": false,
-    "p_pin": null,
-    "q_pub": {
-     "1": 0.03,
-     "N": 0.04,
-     "2": 0.93
-    },
-    "choix": "2",
-    "ratio_choix": 1.0
-   },
-   {
-    "num": 8,
-    "domicile": "Gérone",
-    "exterieur": "Alaves",
-    "debut": "2026-12-16T18:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": false,
-    "p_pin": null,
-    "q_pub": {
-     "1": 0.39,
-     "N": 0.28,
-     "2": 0.33
-    },
-    "choix": "1",
-    "ratio_choix": 1.0
-   },
-   {
-    "num": 9,
-    "domicile": "Castellon",
-    "exterieur": "Albacete",
-    "debut": "2026-12-16T18:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.6291,
-     "2": 0.1594,
-     "N": 0.2115
-    },
-    "q_pub": {
-     "1": 0.65,
-     "N": 0.21,
-     "2": 0.14
-    },
-    "choix": "1",
-    "ratio_choix": 0.97
-   },
-   {
-    "num": 10,
-    "domicile": "Mirandes",
-    "exterieur": "La Corogne",
-    "debut": "2026-12-16T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": false,
-    "p_pin": null,
-    "q_pub": {
-     "1": 0.14,
-     "N": 0.17,
-     "2": 0.69
-    },
-    "choix": "2",
-    "ratio_choix": 1.0
-   },
-   {
-    "num": 11,
-    "domicile": "Sant Andreu",
-    "exterieur": "CF Valence",
-    "debut": "2026-12-16T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.2496,
-     "2": 0.4978,
-     "N": 0.2526
-    },
-    "q_pub": {
-     "1": 0.08,
-     "N": 0.1,
-     "2": 0.82
-    },
-    "choix": "1",
-    "ratio_choix": 3.12
-   },
-   {
-    "num": 12,
-    "domicile": "Crystal Palace",
-    "exterieur": "Sunderland",
-    "debut": "2026-12-16T19:30:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.4716,
-     "2": 0.2549,
-     "N": 0.2735
-    },
-    "q_pub": {
-     "1": 0.56,
-     "N": 0.24,
-     "2": 0.2
-    },
-    "choix": "1",
-    "ratio_choix": 0.84
-   },
-   {
-    "num": 13,
-    "domicile": "Liverpool",
-    "exterieur": "Bournemouth",
-    "debut": "2026-12-16T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.5204,
-     "2": 0.244,
-     "N": 0.2356
-    },
-    "q_pub": {
-     "1": 0.72,
-     "N": 0.16,
-     "2": 0.12
-    },
-    "choix": "2",
-    "ratio_choix": 2.03
-   },
-   {
-    "num": 14,
-    "domicile": "Naples",
-    "exterieur": "Fiorentina",
-    "debut": "2026-12-16T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": false,
-    "p_pin": null,
-    "q_pub": {
-     "1": 0.77,
-     "N": 0.15,
-     "2": 0.08
-    },
-    "choix": "1",
-    "ratio_choix": 1.0
-   },
-   {
-    "num": 15,
-    "domicile": "Paris SG",
-    "exterieur": "Mamelodi",
-    "debut": "2026-12-16T16:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.893,
-     "2": 0.0327,
-     "N": 0.0743
-    },
-    "q_pub": {
-     "1": 0.95,
-     "N": 0.03,
-     "2": 0.02
-    },
-    "choix": "1",
-    "ratio_choix": 0.94
-   }
-  ],
   "cote": 25000.0,
   "proba_juste": 5.651e-05,
   "cote_juste": 17696.32,
   "ev": 0.9438,
   "mise": 1.0,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -1.0,
   "detecte_le": "2026-12-15T13:53:29+00:00",
-  "note": "V2 discipliné (cap 4, H-4.0h) | P/Q=5.57x | Pin=11/15 | Pactole=0€"
+  "note": "V2 discipliné (cap 4, H-4.0h) | P/Q=5.57x | Pin=11/15 | Pactole=0€",
+  "bonnes_reponses": 6,
+  "resultat": {
+   "source": "FDJ (résultats officiels)",
+   "url": "https://www.pointdevente.parionssport.fdj.fr/grilles/resultats",
+   "api": "https://www.pointdevente.parionssport.fdj.fr/grilles/resultats",
+   "evenement": "Loto Foot 15 n°103",
+   "score": "6/15 bons pronostics",
+   "detail": "Résultats : 1-N-N-N-1-2-2-2-1-2-2-1-1-N-1 · Rangs payés : 14 bons : 2 536,60 €, 13 bons : 146,10 €, 12 bons : 17,30 € · Man. City–Bradford 1 ✓ · Bologne–Palerme N ✗ · Antequera CF–Villarreal N ✗ · Carthagène–FC Séville N ✗ · CE Europa–Malaga 1 ✗ · Zamora CF–Betis Séville 2 ✗ · Saragosse–FC Barcelone 2 ✓ · Gérone–Alaves 2 ✗ · Castellon–Albacete 1 ✓ · Mirandes–La Corogne 2 ✓ · Sant Andreu–CF Valence 2 ✗ · Crystal Palace–Sunderland 1 ✓ · Liverpool–Bournemouth 1 ✗ · Naples–Fiorentina N ✗ · Paris SG–Mamelodi 1 ✓",
+   "verifie_le": "2026-12-16T22:38:05+00:00"
+  },
+  "regle_le": "2026-12-16T22:38:05+00:00"
  },
  {
   "id": "mutualise_pmu_turf_v2|15122026|R1C2|2|SG",
@@ -5131,285 +3475,26 @@
   "pactole_eur": 0.0,
   "ratio_pq": 7.2,
   "heures_restantes": 25.1,
-  "events_detail": [
-   {
-    "num": 1,
-    "domicile": "Man. City",
-    "exterieur": "Bradford",
-    "debut": "2026-12-15T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.8923,
-     "2": 0.0399,
-     "N": 0.0678
-    },
-    "q_pub": {
-     "1": 0.89,
-     "N": 0.06,
-     "2": 0.05
-    },
-    "choix": "1",
-    "ratio_choix": 1.0
-   },
-   {
-    "num": 2,
-    "domicile": "Bologne",
-    "exterieur": "Palerme",
-    "debut": "2026-12-15T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.6211,
-     "2": 0.1578,
-     "N": 0.2211
-    },
-    "q_pub": {
-     "1": 0.77,
-     "N": 0.15,
-     "2": 0.08
-    },
-    "choix": "1",
-    "ratio_choix": 0.81
-   },
-   {
-    "num": 3,
-    "domicile": "Antequera CF",
-    "exterieur": "Villarreal",
-    "debut": "2026-12-15T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.1296,
-     "2": 0.6922,
-     "N": 0.1781
-    },
-    "q_pub": {
-     "1": 0.07,
-     "N": 0.06,
-     "2": 0.87
-    },
-    "choix": "N",
-    "ratio_choix": 2.97
-   },
-   {
-    "num": 4,
-    "domicile": "Carthagène",
-    "exterieur": "FC Séville",
-    "debut": "2026-12-15T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.1525,
-     "2": 0.6619,
-     "N": 0.1856
-    },
-    "q_pub": {
-     "1": 0.09,
-     "N": 0.08,
-     "2": 0.83
-    },
-    "choix": "N",
-    "ratio_choix": 2.32
-   },
-   {
-    "num": 5,
-    "domicile": "CE Europa",
-    "exterieur": "Malaga",
-    "debut": "2026-12-15T18:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.2873,
-     "2": 0.4392,
-     "N": 0.2735
-    },
-    "q_pub": {
-     "1": 0.17,
-     "N": 0.2,
-     "2": 0.63
-    },
-    "choix": "1",
-    "ratio_choix": 1.69
-   },
-   {
-    "num": 6,
-    "domicile": "Zamora CF",
-    "exterieur": "Betis Séville",
-    "debut": "2026-12-15T18:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.1253,
-     "2": 0.6923,
-     "N": 0.1824
-    },
-    "q_pub": {
-     "1": 0.07,
-     "N": 0.07,
-     "2": 0.86
-    },
-    "choix": "2",
-    "ratio_choix": 0.81
-   },
-   {
-    "num": 7,
-    "domicile": "Saragosse",
-    "exterieur": "FC Barcelone",
-    "debut": "2026-12-15T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": false,
-    "p_pin": null,
-    "q_pub": {
-     "1": 0.04,
-     "N": 0.04,
-     "2": 0.92
-    },
-    "choix": "2",
-    "ratio_choix": 1.0
-   },
-   {
-    "num": 8,
-    "domicile": "Gérone",
-    "exterieur": "Alaves",
-    "debut": "2026-12-16T18:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": false,
-    "p_pin": null,
-    "q_pub": {
-     "1": 0.43,
-     "N": 0.29,
-     "2": 0.28
-    },
-    "choix": "2",
-    "ratio_choix": 1.0
-   },
-   {
-    "num": 9,
-    "domicile": "Castellon",
-    "exterieur": "Albacete",
-    "debut": "2026-12-16T18:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": false,
-    "p_pin": null,
-    "q_pub": {
-     "1": 0.52,
-     "N": 0.27,
-     "2": 0.21
-    },
-    "choix": "1",
-    "ratio_choix": 1.0
-   },
-   {
-    "num": 10,
-    "domicile": "Mirandes",
-    "exterieur": "La Corogne",
-    "debut": "2026-12-16T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": false,
-    "p_pin": null,
-    "q_pub": {
-     "1": 0.13,
-     "N": 0.16,
-     "2": 0.71
-    },
-    "choix": "2",
-    "ratio_choix": 1.0
-   },
-   {
-    "num": 11,
-    "domicile": "Sant Andreu",
-    "exterieur": "CF Valence",
-    "debut": "2026-12-16T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": false,
-    "p_pin": null,
-    "q_pub": {
-     "1": 0.08,
-     "N": 0.06,
-     "2": 0.86
-    },
-    "choix": "2",
-    "ratio_choix": 1.0
-   },
-   {
-    "num": 12,
-    "domicile": "Crystal Palace",
-    "exterieur": "Sunderland",
-    "debut": "2026-12-16T19:30:00+00:00",
-    "handicap": 0,
-    "pin_trouve": false,
-    "p_pin": null,
-    "q_pub": {
-     "1": 0.62,
-     "N": 0.2,
-     "2": 0.18
-    },
-    "choix": "1",
-    "ratio_choix": 1.0
-   },
-   {
-    "num": 13,
-    "domicile": "Liverpool",
-    "exterieur": "Bournemouth",
-    "debut": "2026-12-16T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": false,
-    "p_pin": null,
-    "q_pub": {
-     "1": 0.74,
-     "N": 0.16,
-     "2": 0.1
-    },
-    "choix": "1",
-    "ratio_choix": 1.0
-   },
-   {
-    "num": 14,
-    "domicile": "Naples",
-    "exterieur": "Fiorentina",
-    "debut": "2026-12-16T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": false,
-    "p_pin": null,
-    "q_pub": {
-     "1": 0.79,
-     "N": 0.11,
-     "2": 0.1
-    },
-    "choix": "1",
-    "ratio_choix": 1.0
-   },
-   {
-    "num": 15,
-    "domicile": "Paris SG",
-    "exterieur": "Mamelodi",
-    "debut": "2026-12-16T16:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.8931,
-     "2": 0.0313,
-     "N": 0.0756
-    },
-    "q_pub": {
-     "1": 0.94,
-     "N": 0.03,
-     "2": 0.03
-    },
-    "choix": "1",
-    "ratio_choix": 0.95
-   }
-  ],
   "cote": 25000.0,
   "proba_juste": 9.65e-05,
   "cote_juste": 10362.69,
   "ev": 1.5194,
   "mise": 1.0,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "gagne",
+  "profit": 145.1,
   "detecte_le": "2026-12-14T16:51:03+00:00",
-  "note": "P/Q=7.20x | Couverture Pin=7/15 | Pactole=0€ | H-25.1h"
+  "note": "P/Q=7.20x | Couverture Pin=7/15 | Pactole=0€ | H-25.1h",
+  "bonnes_reponses": 13,
+  "resultat": {
+   "source": "FDJ (résultats officiels)",
+   "url": "https://www.pointdevente.parionssport.fdj.fr/grilles/resultats",
+   "api": "https://www.pointdevente.parionssport.fdj.fr/grilles/resultats",
+   "evenement": "Loto Foot 15 n°103",
+   "score": "13/15 bons pronostics",
+   "detail": "Résultats : 1-N-N-N-1-2-2-2-1-2-2-1-1-N-1 · Rangs payés : 14 bons : 2 536,60 €, 13 bons : 146,10 €, 12 bons : 17,30 € · Man. City–Bradford 1 ✓ · Bologne–Palerme N ✗ · Antequera CF–Villarreal N ✓ · Carthagène–FC Séville N ✓ · CE Europa–Malaga 1 ✓ · Zamora CF–Betis Séville 2 ✓ · Saragosse–FC Barcelone 2 ✓ · Gérone–Alaves 2 ✓ · Castellon–Albacete 1 ✓ · Mirandes–La Corogne 2 ✓ · Sant Andreu–CF Valence 2 ✓ · Crystal Palace–Sunderland 1 ✓ · Liverpool–Bournemouth 1 ✓ · Naples–Fiorentina N ✗ · Paris SG–Mamelodi 1 ✓",
+   "verifie_le": "2026-12-16T22:38:05+00:00"
+  },
+  "regle_le": "2026-12-16T22:38:05+00:00"
  },
  {
   "id": "mutualise_fdj|wina|7004304|22112N1",
@@ -5617,285 +3702,26 @@
   "pactole_eur": 0.0,
   "ratio_pq": 8.91,
   "heures_restantes": 25.4,
-  "events_detail": [
-   {
-    "num": 1,
-    "domicile": "Man. City",
-    "exterieur": "Bradford",
-    "debut": "2026-12-15T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.8923,
-     "2": 0.0399,
-     "N": 0.0678
-    },
-    "q_pub": {
-     "1": 0.88,
-     "N": 0.07,
-     "2": 0.05
-    },
-    "choix": "1",
-    "ratio_choix": 1.01
-   },
-   {
-    "num": 2,
-    "domicile": "Bologne",
-    "exterieur": "Palerme",
-    "debut": "2026-12-15T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.6211,
-     "2": 0.1578,
-     "N": 0.2211
-    },
-    "q_pub": {
-     "1": 0.77,
-     "N": 0.15,
-     "2": 0.08
-    },
-    "choix": "1",
-    "ratio_choix": 0.81
-   },
-   {
-    "num": 3,
-    "domicile": "Antequera CF",
-    "exterieur": "Villarreal",
-    "debut": "2026-12-15T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.1369,
-     "2": 0.6809,
-     "N": 0.1822
-    },
-    "q_pub": {
-     "1": 0.07,
-     "N": 0.06,
-     "2": 0.87
-    },
-    "choix": "N",
-    "ratio_choix": 3.04
-   },
-   {
-    "num": 4,
-    "domicile": "Carthagène",
-    "exterieur": "FC Séville",
-    "debut": "2026-12-15T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.1525,
-     "2": 0.6619,
-     "N": 0.1856
-    },
-    "q_pub": {
-     "1": 0.1,
-     "N": 0.08,
-     "2": 0.82
-    },
-    "choix": "2",
-    "ratio_choix": 0.81
-   },
-   {
-    "num": 5,
-    "domicile": "CE Europa",
-    "exterieur": "Malaga",
-    "debut": "2026-12-15T18:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.2873,
-     "2": 0.4392,
-     "N": 0.2735
-    },
-    "q_pub": {
-     "1": 0.16,
-     "N": 0.2,
-     "2": 0.64
-    },
-    "choix": "1",
-    "ratio_choix": 1.8
-   },
-   {
-    "num": 6,
-    "domicile": "Zamora CF",
-    "exterieur": "Betis Séville",
-    "debut": "2026-12-15T18:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.1253,
-     "2": 0.6923,
-     "N": 0.1824
-    },
-    "q_pub": {
-     "1": 0.07,
-     "N": 0.07,
-     "2": 0.86
-    },
-    "choix": "N",
-    "ratio_choix": 2.61
-   },
-   {
-    "num": 7,
-    "domicile": "Saragosse",
-    "exterieur": "FC Barcelone",
-    "debut": "2026-12-15T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": false,
-    "p_pin": null,
-    "q_pub": {
-     "1": 0.04,
-     "N": 0.04,
-     "2": 0.92
-    },
-    "choix": "2",
-    "ratio_choix": 1.0
-   },
-   {
-    "num": 8,
-    "domicile": "Gérone",
-    "exterieur": "Alaves",
-    "debut": "2026-12-16T18:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": false,
-    "p_pin": null,
-    "q_pub": {
-     "1": 0.43,
-     "N": 0.29,
-     "2": 0.28
-    },
-    "choix": "N",
-    "ratio_choix": 1.0
-   },
-   {
-    "num": 9,
-    "domicile": "Castellon",
-    "exterieur": "Albacete",
-    "debut": "2026-12-16T18:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": false,
-    "p_pin": null,
-    "q_pub": {
-     "1": 0.52,
-     "N": 0.27,
-     "2": 0.21
-    },
-    "choix": "1",
-    "ratio_choix": 1.0
-   },
-   {
-    "num": 10,
-    "domicile": "Mirandes",
-    "exterieur": "La Corogne",
-    "debut": "2026-12-16T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": false,
-    "p_pin": null,
-    "q_pub": {
-     "1": 0.13,
-     "N": 0.16,
-     "2": 0.71
-    },
-    "choix": "2",
-    "ratio_choix": 1.0
-   },
-   {
-    "num": 11,
-    "domicile": "Sant Andreu",
-    "exterieur": "CF Valence",
-    "debut": "2026-12-16T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": false,
-    "p_pin": null,
-    "q_pub": {
-     "1": 0.08,
-     "N": 0.06,
-     "2": 0.86
-    },
-    "choix": "2",
-    "ratio_choix": 1.0
-   },
-   {
-    "num": 12,
-    "domicile": "Crystal Palace",
-    "exterieur": "Sunderland",
-    "debut": "2026-12-16T19:30:00+00:00",
-    "handicap": 0,
-    "pin_trouve": false,
-    "p_pin": null,
-    "q_pub": {
-     "1": 0.62,
-     "N": 0.2,
-     "2": 0.18
-    },
-    "choix": "1",
-    "ratio_choix": 1.0
-   },
-   {
-    "num": 13,
-    "domicile": "Liverpool",
-    "exterieur": "Bournemouth",
-    "debut": "2026-12-16T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": false,
-    "p_pin": null,
-    "q_pub": {
-     "1": 0.74,
-     "N": 0.16,
-     "2": 0.1
-    },
-    "choix": "1",
-    "ratio_choix": 1.0
-   },
-   {
-    "num": 14,
-    "domicile": "Naples",
-    "exterieur": "Fiorentina",
-    "debut": "2026-12-16T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": false,
-    "p_pin": null,
-    "q_pub": {
-     "1": 0.79,
-     "N": 0.11,
-     "2": 0.1
-    },
-    "choix": "1",
-    "ratio_choix": 1.0
-   },
-   {
-    "num": 15,
-    "domicile": "Paris SG",
-    "exterieur": "Mamelodi",
-    "debut": "2026-12-16T16:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.8931,
-     "2": 0.0313,
-     "N": 0.0756
-    },
-    "q_pub": {
-     "1": 0.94,
-     "N": 0.03,
-     "2": 0.03
-    },
-    "choix": "1",
-    "ratio_choix": 0.95
-   }
-  ],
   "cote": 25000.0,
   "proba_juste": 9.607e-05,
   "cote_juste": 10409.45,
   "ev": 2.1152,
   "mise": 1.0,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -1.0,
   "detecte_le": "2026-12-14T16:32:33+00:00",
-  "note": "P/Q=8.91x | Couverture Pin=7/15 | Pactole=0€ | H-25.4h"
+  "note": "P/Q=8.91x | Couverture Pin=7/15 | Pactole=0€ | H-25.4h",
+  "bonnes_reponses": 10,
+  "resultat": {
+   "source": "FDJ (résultats officiels)",
+   "url": "https://www.pointdevente.parionssport.fdj.fr/grilles/resultats",
+   "api": "https://www.pointdevente.parionssport.fdj.fr/grilles/resultats",
+   "evenement": "Loto Foot 15 n°103",
+   "score": "10/15 bons pronostics",
+   "detail": "Résultats : 1-N-N-N-1-2-2-2-1-2-2-1-1-N-1 · Rangs payés : 14 bons : 2 536,60 €, 13 bons : 146,10 €, 12 bons : 17,30 € · Man. City–Bradford 1 ✓ · Bologne–Palerme N ✗ · Antequera CF–Villarreal N ✓ · Carthagène–FC Séville N ✗ · CE Europa–Malaga 1 ✓ · Zamora CF–Betis Séville 2 ✗ · Saragosse–FC Barcelone 2 ✓ · Gérone–Alaves 2 ✗ · Castellon–Albacete 1 ✓ · Mirandes–La Corogne 2 ✓ · Sant Andreu–CF Valence 2 ✓ · Crystal Palace–Sunderland 1 ✓ · Liverpool–Bournemouth 1 ✓ · Naples–Fiorentina N ✗ · Paris SG–Mamelodi 1 ✓",
+   "verifie_le": "2026-12-16T22:38:05+00:00"
+  },
+  "regle_le": "2026-12-16T22:38:05+00:00"
  },
  {
   "id": "mutualise_fdj|Loto Foot 15|103|11N21N211221111",
@@ -5938,285 +3764,26 @@
   "pactole_eur": 0.0,
   "ratio_pq": 8.91,
   "heures_restantes": 25.4,
-  "events_detail": [
-   {
-    "num": 1,
-    "domicile": "Man. City",
-    "exterieur": "Bradford",
-    "debut": "2026-12-15T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.8923,
-     "2": 0.0399,
-     "N": 0.0678
-    },
-    "q_pub": {
-     "1": 0.88,
-     "N": 0.07,
-     "2": 0.05
-    },
-    "choix": "1",
-    "ratio_choix": 1.01
-   },
-   {
-    "num": 2,
-    "domicile": "Bologne",
-    "exterieur": "Palerme",
-    "debut": "2026-12-15T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.6211,
-     "2": 0.1578,
-     "N": 0.2211
-    },
-    "q_pub": {
-     "1": 0.77,
-     "N": 0.15,
-     "2": 0.08
-    },
-    "choix": "1",
-    "ratio_choix": 0.81
-   },
-   {
-    "num": 3,
-    "domicile": "Antequera CF",
-    "exterieur": "Villarreal",
-    "debut": "2026-12-15T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.1369,
-     "2": 0.6809,
-     "N": 0.1822
-    },
-    "q_pub": {
-     "1": 0.07,
-     "N": 0.06,
-     "2": 0.87
-    },
-    "choix": "N",
-    "ratio_choix": 3.04
-   },
-   {
-    "num": 4,
-    "domicile": "Carthagène",
-    "exterieur": "FC Séville",
-    "debut": "2026-12-15T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.1525,
-     "2": 0.6619,
-     "N": 0.1856
-    },
-    "q_pub": {
-     "1": 0.1,
-     "N": 0.08,
-     "2": 0.82
-    },
-    "choix": "2",
-    "ratio_choix": 0.81
-   },
-   {
-    "num": 5,
-    "domicile": "CE Europa",
-    "exterieur": "Malaga",
-    "debut": "2026-12-15T18:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.2873,
-     "2": 0.4392,
-     "N": 0.2735
-    },
-    "q_pub": {
-     "1": 0.16,
-     "N": 0.2,
-     "2": 0.64
-    },
-    "choix": "1",
-    "ratio_choix": 1.8
-   },
-   {
-    "num": 6,
-    "domicile": "Zamora CF",
-    "exterieur": "Betis Séville",
-    "debut": "2026-12-15T18:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.1253,
-     "2": 0.6923,
-     "N": 0.1824
-    },
-    "q_pub": {
-     "1": 0.07,
-     "N": 0.07,
-     "2": 0.86
-    },
-    "choix": "N",
-    "ratio_choix": 2.61
-   },
-   {
-    "num": 7,
-    "domicile": "Saragosse",
-    "exterieur": "FC Barcelone",
-    "debut": "2026-12-15T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": false,
-    "p_pin": null,
-    "q_pub": {
-     "1": 0.04,
-     "N": 0.04,
-     "2": 0.92
-    },
-    "choix": "2",
-    "ratio_choix": 1.0
-   },
-   {
-    "num": 8,
-    "domicile": "Gérone",
-    "exterieur": "Alaves",
-    "debut": "2026-12-16T18:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": false,
-    "p_pin": null,
-    "q_pub": {
-     "1": 0.43,
-     "N": 0.29,
-     "2": 0.28
-    },
-    "choix": "1",
-    "ratio_choix": 1.0
-   },
-   {
-    "num": 9,
-    "domicile": "Castellon",
-    "exterieur": "Albacete",
-    "debut": "2026-12-16T18:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": false,
-    "p_pin": null,
-    "q_pub": {
-     "1": 0.52,
-     "N": 0.27,
-     "2": 0.21
-    },
-    "choix": "1",
-    "ratio_choix": 1.0
-   },
-   {
-    "num": 10,
-    "domicile": "Mirandes",
-    "exterieur": "La Corogne",
-    "debut": "2026-12-16T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": false,
-    "p_pin": null,
-    "q_pub": {
-     "1": 0.13,
-     "N": 0.16,
-     "2": 0.71
-    },
-    "choix": "2",
-    "ratio_choix": 1.0
-   },
-   {
-    "num": 11,
-    "domicile": "Sant Andreu",
-    "exterieur": "CF Valence",
-    "debut": "2026-12-16T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": false,
-    "p_pin": null,
-    "q_pub": {
-     "1": 0.08,
-     "N": 0.06,
-     "2": 0.86
-    },
-    "choix": "2",
-    "ratio_choix": 1.0
-   },
-   {
-    "num": 12,
-    "domicile": "Crystal Palace",
-    "exterieur": "Sunderland",
-    "debut": "2026-12-16T19:30:00+00:00",
-    "handicap": 0,
-    "pin_trouve": false,
-    "p_pin": null,
-    "q_pub": {
-     "1": 0.62,
-     "N": 0.2,
-     "2": 0.18
-    },
-    "choix": "1",
-    "ratio_choix": 1.0
-   },
-   {
-    "num": 13,
-    "domicile": "Liverpool",
-    "exterieur": "Bournemouth",
-    "debut": "2026-12-16T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": false,
-    "p_pin": null,
-    "q_pub": {
-     "1": 0.74,
-     "N": 0.16,
-     "2": 0.1
-    },
-    "choix": "1",
-    "ratio_choix": 1.0
-   },
-   {
-    "num": 14,
-    "domicile": "Naples",
-    "exterieur": "Fiorentina",
-    "debut": "2026-12-16T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": false,
-    "p_pin": null,
-    "q_pub": {
-     "1": 0.79,
-     "N": 0.11,
-     "2": 0.1
-    },
-    "choix": "1",
-    "ratio_choix": 1.0
-   },
-   {
-    "num": 15,
-    "domicile": "Paris SG",
-    "exterieur": "Mamelodi",
-    "debut": "2026-12-16T16:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.8931,
-     "2": 0.0313,
-     "N": 0.0756
-    },
-    "q_pub": {
-     "1": 0.94,
-     "N": 0.03,
-     "2": 0.03
-    },
-    "choix": "1",
-    "ratio_choix": 0.95
-   }
-  ],
   "cote": 21902.16,
   "proba_juste": 0.00014244,
   "cote_juste": 7020.33,
   "ev": 2.1198,
   "mise": 1.0,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -1.0,
   "detecte_le": "2026-12-14T16:32:33+00:00",
-  "note": "P/Q=8.91x | Couverture Pin=7/15 | Pactole=0€ | H-25.4h"
+  "note": "P/Q=8.91x | Couverture Pin=7/15 | Pactole=0€ | H-25.4h",
+  "bonnes_reponses": 10,
+  "resultat": {
+   "source": "FDJ (résultats officiels)",
+   "url": "https://www.pointdevente.parionssport.fdj.fr/grilles/resultats",
+   "api": "https://www.pointdevente.parionssport.fdj.fr/grilles/resultats",
+   "evenement": "Loto Foot 15 n°103",
+   "score": "10/15 bons pronostics",
+   "detail": "Résultats : 1-N-N-N-1-2-2-2-1-2-2-1-1-N-1 · Rangs payés : 14 bons : 2 536,60 €, 13 bons : 146,10 €, 12 bons : 17,30 € · Man. City–Bradford 1 ✓ · Bologne–Palerme N ✗ · Antequera CF–Villarreal N ✓ · Carthagène–FC Séville N ✗ · CE Europa–Malaga 1 ✓ · Zamora CF–Betis Séville 2 ✗ · Saragosse–FC Barcelone 2 ✓ · Gérone–Alaves 2 ✗ · Castellon–Albacete 1 ✓ · Mirandes–La Corogne 2 ✓ · Sant Andreu–CF Valence 2 ✓ · Crystal Palace–Sunderland 1 ✓ · Liverpool–Bournemouth 1 ✓ · Naples–Fiorentina N ✗ · Paris SG–Mamelodi 1 ✓",
+   "verifie_le": "2026-12-16T22:38:05+00:00"
+  },
+  "regle_le": "2026-12-16T22:38:05+00:00"
  },
  {
   "id": "mutualise_fdj|Loto Foot 15|103|11N21N221221111",
@@ -6259,285 +3826,26 @@
   "pactole_eur": 0.0,
   "ratio_pq": 8.91,
   "heures_restantes": 25.4,
-  "events_detail": [
-   {
-    "num": 1,
-    "domicile": "Man. City",
-    "exterieur": "Bradford",
-    "debut": "2026-12-15T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.8923,
-     "2": 0.0399,
-     "N": 0.0678
-    },
-    "q_pub": {
-     "1": 0.88,
-     "N": 0.07,
-     "2": 0.05
-    },
-    "choix": "1",
-    "ratio_choix": 1.01
-   },
-   {
-    "num": 2,
-    "domicile": "Bologne",
-    "exterieur": "Palerme",
-    "debut": "2026-12-15T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.6211,
-     "2": 0.1578,
-     "N": 0.2211
-    },
-    "q_pub": {
-     "1": 0.77,
-     "N": 0.15,
-     "2": 0.08
-    },
-    "choix": "1",
-    "ratio_choix": 0.81
-   },
-   {
-    "num": 3,
-    "domicile": "Antequera CF",
-    "exterieur": "Villarreal",
-    "debut": "2026-12-15T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.1369,
-     "2": 0.6809,
-     "N": 0.1822
-    },
-    "q_pub": {
-     "1": 0.07,
-     "N": 0.06,
-     "2": 0.87
-    },
-    "choix": "N",
-    "ratio_choix": 3.04
-   },
-   {
-    "num": 4,
-    "domicile": "Carthagène",
-    "exterieur": "FC Séville",
-    "debut": "2026-12-15T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.1525,
-     "2": 0.6619,
-     "N": 0.1856
-    },
-    "q_pub": {
-     "1": 0.1,
-     "N": 0.08,
-     "2": 0.82
-    },
-    "choix": "2",
-    "ratio_choix": 0.81
-   },
-   {
-    "num": 5,
-    "domicile": "CE Europa",
-    "exterieur": "Malaga",
-    "debut": "2026-12-15T18:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.2873,
-     "2": 0.4392,
-     "N": 0.2735
-    },
-    "q_pub": {
-     "1": 0.16,
-     "N": 0.2,
-     "2": 0.64
-    },
-    "choix": "1",
-    "ratio_choix": 1.8
-   },
-   {
-    "num": 6,
-    "domicile": "Zamora CF",
-    "exterieur": "Betis Séville",
-    "debut": "2026-12-15T18:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.1253,
-     "2": 0.6923,
-     "N": 0.1824
-    },
-    "q_pub": {
-     "1": 0.07,
-     "N": 0.07,
-     "2": 0.86
-    },
-    "choix": "N",
-    "ratio_choix": 2.61
-   },
-   {
-    "num": 7,
-    "domicile": "Saragosse",
-    "exterieur": "FC Barcelone",
-    "debut": "2026-12-15T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": false,
-    "p_pin": null,
-    "q_pub": {
-     "1": 0.04,
-     "N": 0.04,
-     "2": 0.92
-    },
-    "choix": "2",
-    "ratio_choix": 1.0
-   },
-   {
-    "num": 8,
-    "domicile": "Gérone",
-    "exterieur": "Alaves",
-    "debut": "2026-12-16T18:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": false,
-    "p_pin": null,
-    "q_pub": {
-     "1": 0.43,
-     "N": 0.29,
-     "2": 0.28
-    },
-    "choix": "2",
-    "ratio_choix": 1.0
-   },
-   {
-    "num": 9,
-    "domicile": "Castellon",
-    "exterieur": "Albacete",
-    "debut": "2026-12-16T18:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": false,
-    "p_pin": null,
-    "q_pub": {
-     "1": 0.52,
-     "N": 0.27,
-     "2": 0.21
-    },
-    "choix": "1",
-    "ratio_choix": 1.0
-   },
-   {
-    "num": 10,
-    "domicile": "Mirandes",
-    "exterieur": "La Corogne",
-    "debut": "2026-12-16T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": false,
-    "p_pin": null,
-    "q_pub": {
-     "1": 0.13,
-     "N": 0.16,
-     "2": 0.71
-    },
-    "choix": "2",
-    "ratio_choix": 1.0
-   },
-   {
-    "num": 11,
-    "domicile": "Sant Andreu",
-    "exterieur": "CF Valence",
-    "debut": "2026-12-16T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": false,
-    "p_pin": null,
-    "q_pub": {
-     "1": 0.08,
-     "N": 0.06,
-     "2": 0.86
-    },
-    "choix": "2",
-    "ratio_choix": 1.0
-   },
-   {
-    "num": 12,
-    "domicile": "Crystal Palace",
-    "exterieur": "Sunderland",
-    "debut": "2026-12-16T19:30:00+00:00",
-    "handicap": 0,
-    "pin_trouve": false,
-    "p_pin": null,
-    "q_pub": {
-     "1": 0.62,
-     "N": 0.2,
-     "2": 0.18
-    },
-    "choix": "1",
-    "ratio_choix": 1.0
-   },
-   {
-    "num": 13,
-    "domicile": "Liverpool",
-    "exterieur": "Bournemouth",
-    "debut": "2026-12-16T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": false,
-    "p_pin": null,
-    "q_pub": {
-     "1": 0.74,
-     "N": 0.16,
-     "2": 0.1
-    },
-    "choix": "1",
-    "ratio_choix": 1.0
-   },
-   {
-    "num": 14,
-    "domicile": "Naples",
-    "exterieur": "Fiorentina",
-    "debut": "2026-12-16T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": false,
-    "p_pin": null,
-    "q_pub": {
-     "1": 0.79,
-     "N": 0.11,
-     "2": 0.1
-    },
-    "choix": "1",
-    "ratio_choix": 1.0
-   },
-   {
-    "num": 15,
-    "domicile": "Paris SG",
-    "exterieur": "Mamelodi",
-    "debut": "2026-12-16T16:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.8931,
-     "2": 0.0313,
-     "N": 0.0756
-    },
-    "q_pub": {
-     "1": 0.94,
-     "N": 0.03,
-     "2": 0.03
-    },
-    "choix": "1",
-    "ratio_choix": 0.95
-   }
-  ],
   "cote": 25000.0,
   "proba_juste": 9.275e-05,
   "cote_juste": 10781.22,
   "ev": 2.114,
   "mise": 1.0,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -1.0,
   "detecte_le": "2026-12-14T16:32:33+00:00",
-  "note": "P/Q=8.91x | Couverture Pin=7/15 | Pactole=0€ | H-25.4h"
+  "note": "P/Q=8.91x | Couverture Pin=7/15 | Pactole=0€ | H-25.4h",
+  "bonnes_reponses": 11,
+  "resultat": {
+   "source": "FDJ (résultats officiels)",
+   "url": "https://www.pointdevente.parionssport.fdj.fr/grilles/resultats",
+   "api": "https://www.pointdevente.parionssport.fdj.fr/grilles/resultats",
+   "evenement": "Loto Foot 15 n°103",
+   "score": "11/15 bons pronostics",
+   "detail": "Résultats : 1-N-N-N-1-2-2-2-1-2-2-1-1-N-1 · Rangs payés : 14 bons : 2 536,60 €, 13 bons : 146,10 €, 12 bons : 17,30 € · Man. City–Bradford 1 ✓ · Bologne–Palerme N ✗ · Antequera CF–Villarreal N ✓ · Carthagène–FC Séville N ✗ · CE Europa–Malaga 1 ✓ · Zamora CF–Betis Séville 2 ✗ · Saragosse–FC Barcelone 2 ✓ · Gérone–Alaves 2 ✓ · Castellon–Albacete 1 ✓ · Mirandes–La Corogne 2 ✓ · Sant Andreu–CF Valence 2 ✓ · Crystal Palace–Sunderland 1 ✓ · Liverpool–Bournemouth 1 ✓ · Naples–Fiorentina N ✗ · Paris SG–Mamelodi 1 ✓",
+   "verifie_le": "2026-12-16T22:38:05+00:00"
+  },
+  "regle_le": "2026-12-16T22:38:05+00:00"
  },
  {
   "id": "mutualise_fdj|Loto Foot 15|103|11NN12211221111",
@@ -6580,285 +3888,26 @@
   "pactole_eur": 0.0,
   "ratio_pq": 7.91,
   "heures_restantes": 25.4,
-  "events_detail": [
-   {
-    "num": 1,
-    "domicile": "Man. City",
-    "exterieur": "Bradford",
-    "debut": "2026-12-15T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.8923,
-     "2": 0.0399,
-     "N": 0.0678
-    },
-    "q_pub": {
-     "1": 0.88,
-     "N": 0.07,
-     "2": 0.05
-    },
-    "choix": "1",
-    "ratio_choix": 1.01
-   },
-   {
-    "num": 2,
-    "domicile": "Bologne",
-    "exterieur": "Palerme",
-    "debut": "2026-12-15T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.6211,
-     "2": 0.1578,
-     "N": 0.2211
-    },
-    "q_pub": {
-     "1": 0.77,
-     "N": 0.15,
-     "2": 0.08
-    },
-    "choix": "1",
-    "ratio_choix": 0.81
-   },
-   {
-    "num": 3,
-    "domicile": "Antequera CF",
-    "exterieur": "Villarreal",
-    "debut": "2026-12-15T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.1369,
-     "2": 0.6809,
-     "N": 0.1822
-    },
-    "q_pub": {
-     "1": 0.07,
-     "N": 0.06,
-     "2": 0.87
-    },
-    "choix": "N",
-    "ratio_choix": 3.04
-   },
-   {
-    "num": 4,
-    "domicile": "Carthagène",
-    "exterieur": "FC Séville",
-    "debut": "2026-12-15T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.1525,
-     "2": 0.6619,
-     "N": 0.1856
-    },
-    "q_pub": {
-     "1": 0.1,
-     "N": 0.08,
-     "2": 0.82
-    },
-    "choix": "N",
-    "ratio_choix": 2.32
-   },
-   {
-    "num": 5,
-    "domicile": "CE Europa",
-    "exterieur": "Malaga",
-    "debut": "2026-12-15T18:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.2873,
-     "2": 0.4392,
-     "N": 0.2735
-    },
-    "q_pub": {
-     "1": 0.16,
-     "N": 0.2,
-     "2": 0.64
-    },
-    "choix": "1",
-    "ratio_choix": 1.8
-   },
-   {
-    "num": 6,
-    "domicile": "Zamora CF",
-    "exterieur": "Betis Séville",
-    "debut": "2026-12-15T18:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.1253,
-     "2": 0.6923,
-     "N": 0.1824
-    },
-    "q_pub": {
-     "1": 0.07,
-     "N": 0.07,
-     "2": 0.86
-    },
-    "choix": "2",
-    "ratio_choix": 0.81
-   },
-   {
-    "num": 7,
-    "domicile": "Saragosse",
-    "exterieur": "FC Barcelone",
-    "debut": "2026-12-15T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": false,
-    "p_pin": null,
-    "q_pub": {
-     "1": 0.04,
-     "N": 0.04,
-     "2": 0.92
-    },
-    "choix": "2",
-    "ratio_choix": 1.0
-   },
-   {
-    "num": 8,
-    "domicile": "Gérone",
-    "exterieur": "Alaves",
-    "debut": "2026-12-16T18:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": false,
-    "p_pin": null,
-    "q_pub": {
-     "1": 0.43,
-     "N": 0.29,
-     "2": 0.28
-    },
-    "choix": "1",
-    "ratio_choix": 1.0
-   },
-   {
-    "num": 9,
-    "domicile": "Castellon",
-    "exterieur": "Albacete",
-    "debut": "2026-12-16T18:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": false,
-    "p_pin": null,
-    "q_pub": {
-     "1": 0.52,
-     "N": 0.27,
-     "2": 0.21
-    },
-    "choix": "1",
-    "ratio_choix": 1.0
-   },
-   {
-    "num": 10,
-    "domicile": "Mirandes",
-    "exterieur": "La Corogne",
-    "debut": "2026-12-16T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": false,
-    "p_pin": null,
-    "q_pub": {
-     "1": 0.13,
-     "N": 0.16,
-     "2": 0.71
-    },
-    "choix": "2",
-    "ratio_choix": 1.0
-   },
-   {
-    "num": 11,
-    "domicile": "Sant Andreu",
-    "exterieur": "CF Valence",
-    "debut": "2026-12-16T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": false,
-    "p_pin": null,
-    "q_pub": {
-     "1": 0.08,
-     "N": 0.06,
-     "2": 0.86
-    },
-    "choix": "2",
-    "ratio_choix": 1.0
-   },
-   {
-    "num": 12,
-    "domicile": "Crystal Palace",
-    "exterieur": "Sunderland",
-    "debut": "2026-12-16T19:30:00+00:00",
-    "handicap": 0,
-    "pin_trouve": false,
-    "p_pin": null,
-    "q_pub": {
-     "1": 0.62,
-     "N": 0.2,
-     "2": 0.18
-    },
-    "choix": "1",
-    "ratio_choix": 1.0
-   },
-   {
-    "num": 13,
-    "domicile": "Liverpool",
-    "exterieur": "Bournemouth",
-    "debut": "2026-12-16T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": false,
-    "p_pin": null,
-    "q_pub": {
-     "1": 0.74,
-     "N": 0.16,
-     "2": 0.1
-    },
-    "choix": "1",
-    "ratio_choix": 1.0
-   },
-   {
-    "num": 14,
-    "domicile": "Naples",
-    "exterieur": "Fiorentina",
-    "debut": "2026-12-16T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": false,
-    "p_pin": null,
-    "q_pub": {
-     "1": 0.79,
-     "N": 0.11,
-     "2": 0.1
-    },
-    "choix": "1",
-    "ratio_choix": 1.0
-   },
-   {
-    "num": 15,
-    "domicile": "Paris SG",
-    "exterieur": "Mamelodi",
-    "debut": "2026-12-16T16:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.8931,
-     "2": 0.0313,
-     "N": 0.0756
-    },
-    "q_pub": {
-     "1": 0.94,
-     "N": 0.03,
-     "2": 0.03
-    },
-    "choix": "1",
-    "ratio_choix": 0.95
-   }
-  ],
   "cote": 18274.09,
   "proba_juste": 0.00015159,
   "cote_juste": 6596.89,
   "ev": 1.7701,
   "mise": 1.0,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "gagne",
+  "profit": 16.3,
   "detecte_le": "2026-12-14T16:32:33+00:00",
-  "note": "P/Q=7.91x | Couverture Pin=7/15 | Pactole=0€ | H-25.4h"
+  "note": "P/Q=7.91x | Couverture Pin=7/15 | Pactole=0€ | H-25.4h",
+  "bonnes_reponses": 12,
+  "resultat": {
+   "source": "FDJ (résultats officiels)",
+   "url": "https://www.pointdevente.parionssport.fdj.fr/grilles/resultats",
+   "api": "https://www.pointdevente.parionssport.fdj.fr/grilles/resultats",
+   "evenement": "Loto Foot 15 n°103",
+   "score": "12/15 bons pronostics",
+   "detail": "Résultats : 1-N-N-N-1-2-2-2-1-2-2-1-1-N-1 · Rangs payés : 14 bons : 2 536,60 €, 13 bons : 146,10 €, 12 bons : 17,30 € · Man. City–Bradford 1 ✓ · Bologne–Palerme N ✗ · Antequera CF–Villarreal N ✓ · Carthagène–FC Séville N ✓ · CE Europa–Malaga 1 ✓ · Zamora CF–Betis Séville 2 ✓ · Saragosse–FC Barcelone 2 ✓ · Gérone–Alaves 2 ✗ · Castellon–Albacete 1 ✓ · Mirandes–La Corogne 2 ✓ · Sant Andreu–CF Valence 2 ✓ · Crystal Palace–Sunderland 1 ✓ · Liverpool–Bournemouth 1 ✓ · Naples–Fiorentina N ✗ · Paris SG–Mamelodi 1 ✓",
+   "verifie_le": "2026-12-16T22:38:05+00:00"
+  },
+  "regle_le": "2026-12-16T22:38:05+00:00"
  },
  {
   "id": "mutualise_fdj|Loto Foot 8|174|NNN11222",
