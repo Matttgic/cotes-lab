@@ -1185,7 +1185,20 @@
     "issue": "MOINS",
     "cote": 1.54,
     "proba_juste": 0.652255,
-    "ev_simple": 0.004472699999999996
+    "ev_simple": 0.004472699999999996,
+    "statut": "perdu",
+    "resultat": {
+     "source": "ESPN",
+     "url": "https://www.espn.com/soccer/match/_/gameId/401938088/albacete-castellon",
+     "api": "https://site.api.espn.com/apis/site/v2/sports/soccer/all/scoreboard?dates=20261216",
+     "competition": null,
+     "evenement": "Castellón – Albacete",
+     "debut_source": "2026-12-16T18:00Z",
+     "statut_source": "STATUS_FULL_TIME",
+     "inverse": false,
+     "score": "3-1",
+     "detail": null
+    }
    },
    {
     "sport": "football",
@@ -1243,10 +1256,19 @@
   "cote_juste": 3.26,
   "ev": 0.0489,
   "mise": 2.03,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -2.03,
   "detecte_le": "2026-12-16T17:40:40+00:00",
-  "note": "Cote brute 3.20 -> 3.42 (+10% cash)"
+  "note": "Cote brute 3.20 -> 3.42 (+10% cash)",
+  "resultat": {
+   "source": "Multi-sources (voir chaque sélection)",
+   "url": null,
+   "evenement": "Combiné 4 sélections",
+   "score": "0 gagnée(s) / 4",
+   "detail": "CD Castellon–Albacete Balompie : perdu (3-1) · Arosa SC–Atlético Madrid : en attente · Olimpija Ljubljana–Milano HC : en attente · Reus FC Reddis–Real Sociedad : en attente",
+   "verifie_le": "2026-12-16T19:54:45+00:00"
+  },
+  "regle_le": "2026-12-16T19:54:45+00:00"
  },
  {
   "id": "mutualise_pmu_place_v2|16122026|R5C4|4|SP",
