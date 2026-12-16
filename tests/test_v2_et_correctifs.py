@@ -677,3 +677,160 @@ def test_stats_roi_fixe_glissement_pmu_fdj_et_comparatif_v1_v2():
     duel_props = next(d for d in bilan["comparatif_v1_v2"] if d["base_id"] == "props_us")
     assert duel_props["v1_active"] is True
     assert duel_props["v2_active"] is True
+
+
+# ---------------------------------------------------------------------------
+# 5. Parseurs de props joueurs : rejet strict des combos & périodes partielles
+# ---------------------------------------------------------------------------
+
+
+def test_kambi_pmu_stat_prop_rejette_combos_et_periodes():
+    from lab.sources import kambi_pmu
+
+    # Marchés uniques match entier -> acceptés
+    assert kambi_pmu._stat_prop_fr("Rebonds du joueur - Prolongations incluses", "basket") == "Rebounds"
+    assert kambi_pmu._stat_prop_fr("Points marqués par le joueur - Prolongations incluses", "basket") == "Points"
+    assert kambi_pmu._stat_prop_fr("Passes décisives du joueur - Prolongations incluses", "basket") == "Assists"
+    assert kambi_pmu._stat_prop_fr(
+        "Paniers à 3 points du joueur - Prolongations incluses",
+        "basket",
+        english_label="3-point field goals made by the player - Including Overtime",
+    ) == "ThreePoints"
+    assert kambi_pmu._stat_prop_fr("Tirs au but du joueur", "hockey") == "ShotsOnGoal"
+
+    # Combos, quart-temps, paliers '+' et stats non suivies -> strictement rejetés
+    rejets = [
+        ("Rebonds & passes décisives du joueur - Prolongations incluses", "Rebounds & Assists by the player - Including Overtime"),
+        ("Points & rebonds du joueur - Prolongations incluses", "Points & Rebounds by the player - Including Overtime"),
+        ("Points, rebonds & passes décisives du joueur - Prolongations incluses", "Points, rebounds & assists by the player - Including Overtime"),
+        ("Points & passes décisives du joueur - Prolongations incluses", "Points & Assists by the player - Including Overtime"),
+        ("Points, rebonds, passes décisives du joueur", "Points, Rebounds, Assists"),
+        ("Points marqués par le joueur - 1er quart-temps", "Points Scored by the Player - Quarter 1"),
+        ("Rebonds du joueur - 1ère mi-temps", "Rebounds - 1st Half"),
+        ("5+ rebonds par le joueur - Prolongations incluses", "5+ Rebounds By The Player - Including Overtime"),
+        ("Contres du joueur - Prolongations incluses", "Blocks by the player - Including Overtime"),
+        ("Interceptions & contres du joueur - Prolongations incluses", "Steals & Blocks by the player - Including Overtime"),
+        ("Effectue un double-double - Prolongations incluses", "To record a double-double - Including Overtime"),
+        ("Rebonds offensifs du joueur - Prolongations incluses", "Offensive rebounds by the player"),
+        ("1er buteur - Prolongations incluses", "1st Goalscorer - Including Overtime"),
+    ]
+    for lbl_fr, lbl_en in rejets:
+        assert kambi_pmu._stat_prop_fr(lbl_fr, "basket", english_label=lbl_en) is None, lbl_fr
+
+    # Cas réel Tristan da Silva : 4.5 Rebonds retenu, 6.5 Rebonds & passes + Q1 Points rejetés
+    ev = {
+        "id": 999001,
+        "homeName": "Orlando Magic",
+        "awayName": "Cleveland Cavaliers",
+        "start": "2026-12-17T00:00:00Z",
+        "group": "NBA",
+    }
+    bet_offers = [
+        {
+            "betOfferType": {"name": "Player Occurrence Line"},
+            "criterion": {
+                "label": "Rebonds du joueur - Prolongations incluses",
+                "englishLabel": "Rebounds by the player - Including Overtime",
+            },
+            "outcomes": [
+                {"participant": "Tristan da Silva", "type": "OT_OVER", "line": 4500, "odds": 1770},
+                {"participant": "Tristan da Silva", "type": "OT_UNDER", "line": 4500, "odds": 1460},
+            ],
+        },
+        {
+            "betOfferType": {"name": "Player Occurrence Line"},
+            "criterion": {
+                "label": "Rebonds & passes décisives du joueur - Prolongations incluses",
+                "englishLabel": "Rebounds & Assists by the player - Including Overtime",
+            },
+            "outcomes": [
+                {"participant": "Tristan da Silva", "type": "OT_OVER", "line": 6500, "odds": 1710},
+                {"participant": "Tristan da Silva", "type": "OT_UNDER", "line": 6500, "odds": 1400},
+            ],
+        },
+        {
+            "betOfferType": {"name": "Player Occurrence Line"},
+            "criterion": {
+                "label": "Points marqués par le joueur - 1er quart-temps",
+                "englishLabel": "Points Scored by the Player - Quarter 1",
+            },
+            "outcomes": [
+                {"participant": "Tristan da Silva", "type": "OT_OVER", "line": 4500, "odds": 1850},
+                {"participant": "Tristan da Silva", "type": "OT_UNDER", "line": 4500, "odds": 1850},
+            ],
+        },
+    ]
+    _std, props, _sgp = kambi_pmu._parser_betoffers(ev, bet_offers, "basket", "2026-12-16T20:00:00+00:00")
+    assert len(props) == 2
+    assert all(p["marche"] == "JOUEUR:Rebounds" and p["ligne"] == 4.5 for p in props)
+    assert all(p["critere"] == "Rebonds du joueur - Prolongations incluses" for p in props)
+
+
+def test_pinnacle_et_fanduel_stat_prop_rejette_combos_et_periodes():
+    from lab.sources import fanduel_dk, pinnacle
+
+    # Pinnacle : simples acceptés, combos & non suivies -> ''
+    assert pinnacle._stat_canonique("Points Points") == "Points"
+    assert pinnacle._stat_canonique("Rebounds Rebounds") == "Rebounds"
+    assert pinnacle._stat_canonique("Assists Assists") == "Assists"
+    assert pinnacle._stat_canonique("Threes Made Threes Made") == "ThreePoints"
+    assert pinnacle._stat_canonique("Shots On Goal Shots On Goal") == "ShotsOnGoal"
+    assert pinnacle._stat_canonique("Goals Goals") == "Goals"
+    for bad in (
+        "Pts & Rebs & Asts Pts & Rebs & Asts",
+        "Points + Rebounds",
+        "Rebs + Asts",
+        "Saves Saves",
+        "Blocked Shots Blocked Shots",
+        "1st Quarter Points",
+        "Double Double",
+        "Field Goals Made",
+    ):
+        assert pinnacle._stat_canonique(bad) == "", bad
+
+    # _parser_special ignore proprement un prop combo Pinnacle
+    parent = {
+        "id": 42,
+        "startTime": "2026-12-17T00:00:00Z",
+        "league": {"name": "NBA"},
+        "participants": [
+            {"alignment": "home", "name": "Orlando Magic"},
+            {"alignment": "away", "name": "Cleveland Cavaliers"},
+        ],
+    }
+    mu_combo = {
+        "id": 1001,
+        "parentId": 42,
+        "units": "Pts & Rebs & Asts",
+        "special": {"category": "Player Props", "description": "Paolo Banchero Total Pts & Rebs & Asts"},
+        "participants": [{"id": 1, "name": "Over"}, {"id": 2, "name": "Under"}],
+    }
+    mk = {
+        "key": "s;0;ou;35.5",
+        "prices": [
+            {"participantId": 1, "points": 35.5, "price": -110},
+            {"participantId": 2, "points": 35.5, "price": -110},
+        ],
+    }
+    assert pinnacle._parser_special(mu_combo, mk, {42: parent}, "basket", "2026-12-16T20:00:00+00:00") == []
+
+    # FanDuel : simples acceptés (y compris Shots on Goal sans collision Goals), combos rejetés
+    assert fanduel_dk._stat_fd("Points", "basket") == "Points"
+    assert fanduel_dk._stat_fd("Rebounds", "basket") == "Rebounds"
+    assert fanduel_dk._stat_fd("Assists", "basket") == "Assists"
+    assert fanduel_dk._stat_fd("Made Threes", "basket") == "ThreePoints"
+    assert fanduel_dk._stat_fd("Shots on Goal", "hockey") == "ShotsOnGoal"
+    assert fanduel_dk._stat_fd("Goals", "hockey") == "Goals"
+    for bad_fd in (
+        "Pts + Reb + Ast",
+        "Reb + Ast",
+        "Points & Rebounds",
+        "Points / Assists",
+        "1st Quarter Points",
+        "Steals",
+        "Blocks",
+        "Double Double",
+        "Saves",
+    ):
+        assert fanduel_dk._stat_fd(bad_fd, "basket") is None, bad_fd
+

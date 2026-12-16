@@ -65,21 +65,70 @@ def _ligne_kambi(line_val) -> float | None:
     return round(float(line_val) / 1000.0, 3)
 
 
-def _stat_prop_fr(label: str, sport: str) -> str | None:
+_MOTS_PERIODE_PROP = (
+    "quart temps", "quart", "mi temps", "tiers", "periode",
+    "quarter", "half", "period",
+    "1er", "2e", "3e", "4e", "1ere", "2eme", "1st", "2nd", "3rd", "4th",
+)
+
+_MOTS_EXCLURE_PROP = (
+    "double", "triple", "contre", "interception", "block", "steal",
+    "turnover", "perte", "faute", "offensif", "defensif",
+    "offensive", "defensive", "premier", "dernier", "first", "last",
+    "lancer franc", "free throw",
+)
+
+
+def _stat_prop_fr(label: str, sport: str, english_label: str = "") -> str | None:
+    """Identifie une statistique joueur UNIQUE sur match entier (rejette combos et quart-temps)."""
+    brut = f"{label or ''} {english_label or ''}"
+    # Rejette tout marché combiné (« Points & rebonds », « Rebonds & passes ») ou palier (« 5+ rebonds »)
+    if "&" in brut or "+" in brut:
+        return None
     bas = normaliser_nom(label)
-    if "3 point" in bas or "panier a 3" in bas or "3 pts" in bas:
-        return "ThreePoints"
+    bas_en = normaliser_nom(english_label)
+    if not bas:
+        return None
+    # Rejette quart-temps, mi-temps et périodes partielles
+    for mot in _MOTS_PERIODE_PROP:
+        if re.search(rf"\b{re.escape(mot)}\b", bas) or (bas_en and re.search(rf"\b{re.escape(mot)}\b", bas_en)):
+            return None
+    # Rejette stats non suivies (contres, interceptions, double-double, rebonds off/def)
+    for mot in _MOTS_EXCLURE_PROP:
+        if mot in bas or (bas_en and mot in bas_en):
+            return None
+
+    familles: list[str] = []
+    if any(k in bas for k in ("3 point", "trois point", "panier a 3", "3 pts")):
+        familles.append("ThreePoints")
     if "rebond" in bas:
-        return "Rebounds"
+        familles.append("Rebounds")
     if "passe decisive" in bas or "passes decisives" in bas:
-        return "Assists" if sport != "hockey" else "HockeyAssists"
+        familles.append("Assists" if sport != "hockey" else "HockeyAssists")
     if "tirs cadres" in bas or "tirs au but" in bas:
-        return "ShotsOnGoal"
+        familles.append("ShotsOnGoal")
     if bas == "marque" or "buteur" in bas:
-        return "Goals"
-    if "point" in bas and "marque" in bas or "nombre de points" in bas or "total de points" in bas:
-        return "Points" if sport != "hockey" else "HockeyPoints"
-    return None
+        familles.append("Goals")
+    bas_sans_3pt = re.sub(
+        r"\bpaniers?\s+a\s+(?:3|trois)\s+points?\b|\b(?:3|trois)\s+points?\b|\b3\s+pts?\b",
+        "",
+        bas,
+    )
+    if (
+        "point" in bas_sans_3pt
+        and (
+            "marque" in bas_sans_3pt
+            or "nombre de points" in bas_sans_3pt
+            or "total de points" in bas_sans_3pt
+            or "points" in bas_sans_3pt
+        )
+    ):
+        familles.append("Points" if sport != "hockey" else "HockeyPoints")
+
+    # Refuse toute ambiguïté (ex. « Points, rebonds » sans '&')
+    if len(familles) != 1:
+        return None
+    return familles[0]
 
 
 def _parser_betoffers(
@@ -131,7 +180,9 @@ def _parser_betoffers(
     for bo in bet_offers or []:
         if not isinstance(bo, dict) or bo.get("suspended"):
             continue
-        crit = str((bo.get("criterion") or {}).get("label") or "").strip()
+        crit_obj = bo.get("criterion") or {}
+        crit = str(crit_obj.get("label") or "").strip()
+        crit_en = str(crit_obj.get("englishLabel") or "").strip()
         crit_n = normaliser_nom(crit)
         bo_type = str((bo.get("betOfferType") or {}).get("name") or "")
         outcomes = bo.get("outcomes") or []
@@ -152,7 +203,7 @@ def _parser_betoffers(
                     add_line(props, "JOUEUR:But", "YES", cote, ligne=0.5, joueur=participant,
                              extra={"critere": crit, "regle_super_sub": True})
                     continue
-                stat = _stat_prop_fr(crit, sport)
+                stat = _stat_prop_fr(crit, sport, english_label=crit_en)
                 if stat and ligne is not None and otype in ("OT_OVER", "OT_UNDER"):
                     issue = "PLUS" if otype == "OT_OVER" else "MOINS"
                     add_line(props, f"JOUEUR:{stat}", issue, cote, ligne=ligne, joueur=participant,

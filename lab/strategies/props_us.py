@@ -225,6 +225,8 @@ def detecter(contexte: dict, bankroll: float = 1000.0) -> list[dict]:
             "detecte_le": maintenant_iso,
             "note": best["methode"],
         }
+        if fr.get("critere"):
+            pari["critere"] = str(fr["critere"])
         if len(comp) >= 2:
             pari["comparaison_books"] = comp
 

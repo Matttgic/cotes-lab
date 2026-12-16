@@ -82,21 +82,47 @@ def _equipes(mu: dict) -> tuple[str | None, str | None]:
     return parts.get("home") or None, parts.get("away") or None
 
 
+_MOTS_EXCLURE_PINNACLE = {
+    "1st", "2nd", "3rd", "4th", "quarter", "half", "period",
+    "pra", "double", "triple", "steal", "steals", "block", "blocks", "blocked",
+    "turnover", "turnovers", "save", "saves", "offensive", "defensive",
+    "first", "last",
+}
+
+
 def _stat_canonique(texte: str) -> str:
-    bas = re.sub(r"[^a-z0-9]+", " ", (texte or "").lower()).strip()
-    if "three" in bas or "3 point" in bas or "3pt" in bas:
-        return "ThreePoints"
-    if "rebound" in bas:
-        return "Rebounds"
-    if "assist" in bas:
-        return "Assists"
-    if "shot" in bas:
-        return "ShotsOnGoal"
-    if "goal" in bas:
-        return "Goals"
-    if "point" in bas:
-        return "Points"
-    return re.sub(r"\s+", "", texte.title()) or "Autre"
+    """Identifie une stat joueur unique sur match entier ; retourne '' si combo ou non suivie."""
+    brut = str(texte or "")
+    if "&" in brut or "+" in brut or "/" in brut:
+        return ""
+    bas = re.sub(r"[^a-z0-9]+", " ", brut.lower()).strip()
+    if not bas:
+        return ""
+    mots = set(bas.split())
+    if mots & _MOTS_EXCLURE_PINNACLE:
+        return ""
+    if "field goal" in bas or "free throw" in bas:
+        return ""
+
+    familles: list[str] = []
+    if "three" in bas or "3 point" in bas or "3pt" in mots or "3pts" in mots:
+        familles.append("ThreePoints")
+    if "rebound" in bas or "reb" in mots or "rebs" in mots:
+        familles.append("Rebounds")
+    if "assist" in bas or "ast" in mots or "asts" in mots:
+        familles.append("Assists")
+    if "shot" in bas or "sog" in mots:
+        familles.append("ShotsOnGoal")
+    bas_sans_sog = re.sub(r"\bshots?\s+on\s+goals?\b", "", bas)
+    if "goal" in bas_sans_sog:
+        familles.append("Goals")
+    bas_sans_3pt = re.sub(r"\b(?:3|three)\s*points?(?:\s*fgs?)?\b|\bthrees?\b|\b3pts?\b", "", bas)
+    if "point" in bas_sans_3pt or "pts" in bas_sans_3pt.split():
+        familles.append("Points")
+
+    if len(familles) != 1:
+        return ""
+    return familles[0]
 
 
 def _parser_match_market(
@@ -213,6 +239,8 @@ def _parser_special(mu: dict, mk: dict, par_id: dict, sport: str, maintenant: st
         joueur = (m.group(1) if m else desc).strip()
         joueur = re.sub(r"\s*\([^)]*\)\s*$", "", joueur).strip() or joueur
         stat = _stat_canonique(f"{mu.get('units') or ''} {m.group(2) if m else desc}")
+        if not stat:
+            return []
         if sport == "hockey" and stat == "Points":
             stat = "HockeyPoints"
         elif sport == "hockey" and stat == "Assists":

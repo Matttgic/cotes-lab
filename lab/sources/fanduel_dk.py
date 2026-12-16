@@ -44,22 +44,38 @@ def _americaine_vers_dec(p) -> float | None:
 
 
 def _stat_fd(texte: str, sport: str) -> str | None:
-    bas = re.sub(r"[^a-z0-9]+", " ", (texte or "").lower()).strip()
-    if any(w in bas for w in ("1st", "2nd", "3rd", "4th", "quarter", "half", "period")):
+    brut = str(texte or "")
+    if "&" in brut or "+" in brut or "/" in brut:
         return None
-    if "three" in bas or "3 pointer" in bas or "made threes" in bas:
-        return "ThreePoints"
-    if "rebound" in bas:
-        return "Rebounds"
-    if "assist" in bas:
-        return "HockeyAssists" if sport == "hockey" else "Assists"
-    if "shot" in bas or "sog" in bas:
-        return "ShotsOnGoal"
-    if "goal" in bas:
-        return "Goals"
-    if "point" in bas:
-        return "HockeyPoints" if sport == "hockey" else "Points"
-    return None
+    bas = re.sub(r"[^a-z0-9]+", " ", brut.lower()).strip()
+    mots = set(bas.split())
+    if mots & {
+        "1st", "2nd", "3rd", "4th", "quarter", "half", "period",
+        "pra", "double", "triple", "steal", "steals", "block", "blocks", "blocked",
+        "turnover", "turnovers", "save", "saves", "offensive", "defensive",
+        "first", "last",
+    }:
+        return None
+    if "field goal" in bas or "free throw" in bas:
+        return None
+    familles: list[str] = []
+    if "three" in bas or "3 pointer" in bas or "made threes" in bas or "3pt" in mots:
+        familles.append("ThreePoints")
+    if "rebound" in bas or "reb" in mots or "rebs" in mots:
+        familles.append("Rebounds")
+    if "assist" in bas or "ast" in mots or "asts" in mots:
+        familles.append("HockeyAssists" if sport == "hockey" else "Assists")
+    if "shot" in bas or "sog" in mots:
+        familles.append("ShotsOnGoal")
+    bas_sans_sog = re.sub(r"\bshots?\s+on\s+goals?\b", "", bas)
+    if "goal" in bas_sans_sog:
+        familles.append("Goals")
+    bas_sans_3pt = re.sub(r"\b3\s*pointers?\b|\bthree\s*pointers?\b|\bmade\s*threes\b|\b3\s*pts?\b", "", bas)
+    if "point" in bas_sans_3pt or "pts" in bas_sans_3pt.split():
+        familles.append("HockeyPoints" if sport == "hockey" else "Points")
+    if len(familles) != 1:
+        return None
+    return familles[0]
 
 
 def _equipes_us(nom: str) -> tuple[str, str] | None:
