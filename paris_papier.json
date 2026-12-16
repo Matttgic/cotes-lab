@@ -1,5 +1,32 @@
 [
  {
+  "id": "props_us|basket|gordon|a||Rebounds|6.5|MOINS",
+  "strategie": "props_us",
+  "type_pari": "simple",
+  "sport": "basket",
+  "ligue": "NBA",
+  "match_nom": "Portland Trail Blazers - Denver Nuggets",
+  "domicile": "Portland Trail Blazers",
+  "exterieur": "Denver Nuggets",
+  "debut": "2026-12-16T04:00:00+00:00",
+  "bookmaker": "PMU",
+  "marche": "JOUEUR:Rebounds",
+  "periode": "MATCH",
+  "ligne": 6.5,
+  "issue": "MOINS",
+  "joueur": "Aaron Gordon",
+  "selection": "Aaron Gordon · Rebounds MOINS 6.5",
+  "cote": 1.66,
+  "proba_juste": 0.7707,
+  "cote_juste": 1.298,
+  "ev": 0.2794,
+  "mise": 19.04,
+  "statut": "en_cours",
+  "profit": null,
+  "detecte_le": "2026-12-16T03:51:43+00:00",
+  "note": "Interpolé NegBin (draftkings@4.5,pinnacle@4.5)"
+ },
+ {
   "id": "live_pauses_v2|pinnacle|1641925150|timeout|VAINQUEUR|None|EXT",
   "strategie": "live_pauses_v2",
   "type_pari": "simple",
@@ -433,10 +460,25 @@
   "cote_juste": 1.278,
   "ev": 0.2593,
   "mise": 19.04,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -19.04,
   "detecte_le": "2026-12-16T00:03:56+00:00",
-  "note": "Interpolé NegBin (fanduel@3.5,draftkings@3.5)"
+  "note": "Interpolé NegBin (fanduel@3.5,draftkings@3.5)",
+  "resultat": {
+   "source": "ESPN",
+   "url": "https://www.espn.com/nba/game/_/gameId/401910115/spurs-cavaliers",
+   "api": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261215",
+   "competition": null,
+   "evenement": "Cleveland Cavaliers – San Antonio Spurs",
+   "debut_source": "2026-12-16T01:00Z",
+   "statut_source": "STATUS_FINAL",
+   "inverse": false,
+   "score": "113-117",
+   "detail": "Tobias Harris (San Antonio Spurs) : 6 rebonds en 22 min",
+   "stat_joueur": 6.0,
+   "verifie_le": "2026-12-16T03:51:43+00:00"
+  },
+  "regle_le": "2026-12-16T03:51:43+00:00"
  },
  {
   "id": "props_us_v2|basket|harris|t||Rebounds|5.5|MOINS",
@@ -460,10 +502,25 @@
   "cote_juste": 1.345,
   "ev": 0.1974,
   "mise": 17.56,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -17.56,
   "detecte_le": "2026-12-16T00:03:56+00:00",
-  "note": "V2 NegBin d=1.60 (fanduel@3.5,draftkings@3.5)"
+  "note": "V2 NegBin d=1.60 (fanduel@3.5,draftkings@3.5)",
+  "resultat": {
+   "source": "ESPN",
+   "url": "https://www.espn.com/nba/game/_/gameId/401910115/spurs-cavaliers",
+   "api": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261215",
+   "competition": null,
+   "evenement": "Cleveland Cavaliers – San Antonio Spurs",
+   "debut_source": "2026-12-16T01:00Z",
+   "statut_source": "STATUS_FINAL",
+   "inverse": false,
+   "score": "113-117",
+   "detail": "Tobias Harris (San Antonio Spurs) : 6 rebonds en 22 min",
+   "stat_joueur": 6.0,
+   "verifie_le": "2026-12-16T03:51:43+00:00"
+  },
+  "regle_le": "2026-12-16T03:51:43+00:00"
  },
  {
   "id": "props_us|basket|mobley|e||Rebounds|10.5|MOINS",
@@ -487,10 +544,25 @@
   "cote_juste": 1.325,
   "ev": 0.2454,
   "mise": 19.04,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "gagne",
+  "profit": 12.38,
   "detecte_le": "2026-12-15T23:50:10+00:00",
-  "note": "Interpolé NegBin (draftkings@8.5)"
+  "note": "Interpolé NegBin (draftkings@8.5)",
+  "resultat": {
+   "source": "ESPN",
+   "url": "https://www.espn.com/nba/game/_/gameId/401910115/spurs-cavaliers",
+   "api": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261215",
+   "competition": null,
+   "evenement": "Cleveland Cavaliers – San Antonio Spurs",
+   "debut_source": "2026-12-16T01:00Z",
+   "statut_source": "STATUS_FINAL",
+   "inverse": false,
+   "score": "113-117",
+   "detail": "Evan Mobley (Cleveland Cavaliers) : 8 rebonds en 35 min",
+   "stat_joueur": 8.0,
+   "verifie_le": "2026-12-16T03:51:43+00:00"
+  },
+  "regle_le": "2026-12-16T03:51:43+00:00"
  },
  {
   "id": "props_us_v2|basket|mobley|e||Rebounds|10.5|MOINS",
@@ -514,10 +586,25 @@
   "cote_juste": 1.385,
   "ev": 0.1916,
   "mise": 17.56,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "gagne",
+  "profit": 11.41,
   "detecte_le": "2026-12-15T23:50:10+00:00",
-  "note": "V2 NegBin d=1.60 (draftkings@8.5)"
+  "note": "V2 NegBin d=1.60 (draftkings@8.5)",
+  "resultat": {
+   "source": "ESPN",
+   "url": "https://www.espn.com/nba/game/_/gameId/401910115/spurs-cavaliers",
+   "api": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261215",
+   "competition": null,
+   "evenement": "Cleveland Cavaliers – San Antonio Spurs",
+   "debut_source": "2026-12-16T01:00Z",
+   "statut_source": "STATUS_FINAL",
+   "inverse": false,
+   "score": "113-117",
+   "detail": "Evan Mobley (Cleveland Cavaliers) : 8 rebonds en 35 min",
+   "stat_joueur": 8.0,
+   "verifie_le": "2026-12-16T03:51:43+00:00"
+  },
+  "regle_le": "2026-12-16T03:51:43+00:00"
  },
  {
   "id": "props_us|basket|champagnie|j||Points|10.5|PLUS",
@@ -541,10 +628,25 @@
   "cote_juste": 1.745,
   "ev": 0.0429,
   "mise": 5.32,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -5.32,
   "detecte_le": "2026-12-15T23:45:17+00:00",
-  "note": "Interpolé NegBin (fanduel@11.5,draftkings@11.5) [Choc NBA: Nae'Qwan Tomlin, Dylan Harper OUT]"
+  "note": "Interpolé NegBin (fanduel@11.5,draftkings@11.5) [Choc NBA: Nae'Qwan Tomlin, Dylan Harper OUT]",
+  "resultat": {
+   "source": "ESPN",
+   "url": "https://www.espn.com/nba/game/_/gameId/401910115/spurs-cavaliers",
+   "api": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261215",
+   "competition": null,
+   "evenement": "Cleveland Cavaliers – San Antonio Spurs",
+   "debut_source": "2026-12-16T01:00Z",
+   "statut_source": "STATUS_FINAL",
+   "inverse": false,
+   "score": "113-117",
+   "detail": "Julian Champagnie (San Antonio Spurs) : 6 points en 32 min",
+   "stat_joueur": 6.0,
+   "verifie_le": "2026-12-16T03:51:43+00:00"
+  },
+  "regle_le": "2026-12-16T03:51:43+00:00"
  },
  {
   "id": "props_us|basket|wembanyama|v||Points|31.5|PLUS",
@@ -568,10 +670,25 @@
   "cote_juste": 1.637,
   "ev": 0.0508,
   "mise": 7.16,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "gagne",
+  "profit": 5.16,
   "detecte_le": "2026-12-15T23:45:17+00:00",
-  "note": "Interpolé NegBin (fanduel@33.5,draftkings@33.5) [Choc NBA: Nae'Qwan Tomlin, Dylan Harper OUT]"
+  "note": "Interpolé NegBin (fanduel@33.5,draftkings@33.5) [Choc NBA: Nae'Qwan Tomlin, Dylan Harper OUT]",
+  "resultat": {
+   "source": "ESPN",
+   "url": "https://www.espn.com/nba/game/_/gameId/401910115/spurs-cavaliers",
+   "api": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261215",
+   "competition": null,
+   "evenement": "Cleveland Cavaliers – San Antonio Spurs",
+   "debut_source": "2026-12-16T01:00Z",
+   "statut_source": "STATUS_FINAL",
+   "inverse": false,
+   "score": "113-117",
+   "detail": "Victor Wembanyama (San Antonio Spurs) : 39 points en 31 min",
+   "stat_joueur": 39.0,
+   "verifie_le": "2026-12-16T03:51:43+00:00"
+  },
+  "regle_le": "2026-12-16T03:51:43+00:00"
  },
  {
   "id": "mutualise_pmu_turf_v2|15122026|R5C8|7|SG",
@@ -745,10 +862,25 @@
   "cote_juste": 1.171,
   "ev": 0.1789,
   "mise": 19.04,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "gagne",
+  "profit": 7.24,
   "detecte_le": "2026-12-15T19:43:42+00:00",
-  "note": "Interpolé NegBin (fanduel@2.5,draftkings@2.5)"
+  "note": "Interpolé NegBin (fanduel@2.5,draftkings@2.5)",
+  "resultat": {
+   "source": "ESPN",
+   "url": "https://www.espn.com/nba/game/_/gameId/401910115/spurs-cavaliers",
+   "api": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261215",
+   "competition": null,
+   "evenement": "Cleveland Cavaliers – San Antonio Spurs",
+   "debut_source": "2026-12-16T01:00Z",
+   "statut_source": "STATUS_FINAL",
+   "inverse": false,
+   "score": "113-117",
+   "detail": "Sam Merrill (Cleveland Cavaliers) : 2 rebonds en 30 min",
+   "stat_joueur": 2.0,
+   "verifie_le": "2026-12-16T03:51:43+00:00"
+  },
+  "regle_le": "2026-12-16T03:51:43+00:00"
  },
  {
   "id": "props_us|basket|champagnie|j||Rebounds|7.5|MOINS",
@@ -772,10 +904,25 @@
   "cote_juste": 1.237,
   "ev": 0.1152,
   "mise": 19.04,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "gagne",
+  "profit": 7.24,
   "detecte_le": "2026-12-15T19:43:42+00:00",
-  "note": "Interpolé NegBin (draftkings@5.5)"
+  "note": "Interpolé NegBin (draftkings@5.5)",
+  "resultat": {
+   "source": "ESPN",
+   "url": "https://www.espn.com/nba/game/_/gameId/401910115/spurs-cavaliers",
+   "api": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261215",
+   "competition": null,
+   "evenement": "Cleveland Cavaliers – San Antonio Spurs",
+   "debut_source": "2026-12-16T01:00Z",
+   "statut_source": "STATUS_FINAL",
+   "inverse": false,
+   "score": "113-117",
+   "detail": "Julian Champagnie (San Antonio Spurs) : 4 rebonds en 32 min",
+   "stat_joueur": 4.0,
+   "verifie_le": "2026-12-16T03:51:43+00:00"
+  },
+  "regle_le": "2026-12-16T03:51:43+00:00"
  },
  {
   "id": "props_us_v2|basket|merrill|s||Rebounds|4.5|MOINS",
@@ -799,10 +946,25 @@
   "cote_juste": 1.218,
   "ev": 0.1331,
   "mise": 17.56,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "gagne",
+  "profit": 6.67,
   "detecte_le": "2026-12-15T19:43:42+00:00",
-  "note": "V2 NegBin d=1.60 (fanduel@2.5,draftkings@2.5)"
+  "note": "V2 NegBin d=1.60 (fanduel@2.5,draftkings@2.5)",
+  "resultat": {
+   "source": "ESPN",
+   "url": "https://www.espn.com/nba/game/_/gameId/401910115/spurs-cavaliers",
+   "api": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261215",
+   "competition": null,
+   "evenement": "Cleveland Cavaliers – San Antonio Spurs",
+   "debut_source": "2026-12-16T01:00Z",
+   "statut_source": "STATUS_FINAL",
+   "inverse": false,
+   "score": "113-117",
+   "detail": "Sam Merrill (Cleveland Cavaliers) : 2 rebonds en 30 min",
+   "stat_joueur": 2.0,
+   "verifie_le": "2026-12-16T03:51:43+00:00"
+  },
+  "regle_le": "2026-12-16T03:51:43+00:00"
  },
  {
   "id": "props_us_v2|basket|champagnie|j||Rebounds|7.5|MOINS",
@@ -826,10 +988,25 @@
   "cote_juste": 1.275,
   "ev": 0.0823,
   "mise": 15.22,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "gagne",
+  "profit": 5.78,
   "detecte_le": "2026-12-15T19:43:42+00:00",
-  "note": "V2 NegBin d=1.60 (draftkings@5.5)"
+  "note": "V2 NegBin d=1.60 (draftkings@5.5)",
+  "resultat": {
+   "source": "ESPN",
+   "url": "https://www.espn.com/nba/game/_/gameId/401910115/spurs-cavaliers",
+   "api": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261215",
+   "competition": null,
+   "evenement": "Cleveland Cavaliers – San Antonio Spurs",
+   "debut_source": "2026-12-16T01:00Z",
+   "statut_source": "STATUS_FINAL",
+   "inverse": false,
+   "score": "113-117",
+   "detail": "Julian Champagnie (San Antonio Spurs) : 4 rebonds en 32 min",
+   "stat_joueur": 4.0,
+   "verifie_le": "2026-12-16T03:51:43+00:00"
+  },
+  "regle_le": "2026-12-16T03:51:43+00:00"
  },
  {
   "id": "props_us_v2|basket|watson|p||Rebounds|6.5|MOINS",
@@ -853,10 +1030,25 @@
   "cote_juste": 1.308,
   "ev": 0.1008,
   "mise": 16.1,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "gagne",
+  "profit": 7.08,
   "detecte_le": "2026-12-15T19:43:42+00:00",
-  "note": "V2 NegBin d=1.60 (fanduel@4.5,draftkings@4.5)"
+  "note": "V2 NegBin d=1.60 (fanduel@4.5,draftkings@4.5)",
+  "resultat": {
+   "source": "ESPN",
+   "url": "https://www.espn.com/nba/game/_/gameId/401910115/spurs-cavaliers",
+   "api": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261215",
+   "competition": null,
+   "evenement": "Cleveland Cavaliers – San Antonio Spurs",
+   "debut_source": "2026-12-16T01:00Z",
+   "statut_source": "STATUS_FINAL",
+   "inverse": false,
+   "score": "113-117",
+   "detail": "Peyton Watson (Cleveland Cavaliers) : 2 rebonds en 21 min",
+   "stat_joueur": 2.0,
+   "verifie_le": "2026-12-16T03:51:43+00:00"
+  },
+  "regle_le": "2026-12-16T03:51:43+00:00"
  },
  {
   "id": "live_pauses_v2|pinnacle|1641897784|1ère mi-temps|RESULTAT_1N2|None|NUL",
