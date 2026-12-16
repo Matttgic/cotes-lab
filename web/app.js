@@ -547,21 +547,54 @@
     return true;
   }
 
+  const ALERT_SPORT_EMOJI = {
+    basket: "🏀",
+    football: "⚽",
+    hockey: "🏒",
+    tennis: "🎾",
+    hippisme: "🐎",
+  };
+
+  function shortBookmakerName(bk) {
+    let nom = String(bk || "FR").replace(/\s*\([^)]*\)/g, "").trim();
+    nom = nom.replace(/\s+en\s+ligne$/i, "").replace(/\s+FR$/i, "").trim();
+    if (nom.toLowerCase() === "pmu sport") return "PMU";
+    return nom || "FR";
+  }
+
+  function ceilStakeEur(mise) {
+    const n = Number(mise || 0);
+    if (!Number.isFinite(n) || n <= 0) return 0;
+    return Math.ceil(n - 1e-9);
+  }
+
   function formatBetAlert(p) {
     const strat = String(p.strategie || "");
     const fiche = FICHES[strat] || {};
     const stratNom = fiche.titre_court || strat || "COTES·LAB";
     const evTxt = fmtPct(p.ev);
-    const bk = p.bookmaker || "FR";
+    const bkCourt = shortBookmakerName(p.bookmaker);
     const cote = fmtCote(p.cote);
+    const miseArr = ceilStakeEur(p.mise);
     const lib = libellePari(p);
     const evt = titrePari(p);
-    const depart = p.debut ? ` · ${fmtDateParis(p.debut)}` : "";
+    const depart = p.debut ? ` · Départ ${fmtDateParis(p.debut)}` : "";
+    const emoji = ALERT_SPORT_EMOJI[normalizeSportKey(p.sport)] || "🎯";
+
+    let title = "";
+    if (miseArr > 0) {
+      const fullTitle = `${emoji} @${cote} · Mise ${miseArr} € · ${bkCourt}`;
+      title = fullTitle.length <= 30 ? fullTitle : `${emoji} @${cote} · ${miseArr} € · ${bkCourt}`;
+    } else {
+      title = `${emoji} @${cote} · ${bkCourt} · EV ${evTxt}`;
+    }
+
+    const body = `${lib} · EV ${evTxt}\n${stratNom} · ${evt}${depart}`;
     return {
       id: p.id || `alert-${Date.now()}`,
       strat,
-      title: `🔔 ${stratNom} · EV ${evTxt} · ${bk}`,
-      body: `${lib} @ ${cote}\n${evt}${depart}`,
+      title,
+      body,
       url: strat ? `#/strategie/${encodeURIComponent(strat)}` : "#/opportunites",
     };
   }
@@ -697,6 +730,19 @@
     }
   }
 
+  let deferredInstallPrompt = null;
+  if (typeof window.addEventListener === "function") {
+    window.addEventListener("beforeinstallprompt", (ev) => {
+      try { ev.preventDefault(); } catch (_) { /* noop */ }
+      deferredInstallPrompt = ev;
+      if (parseRoute().page === "alertes") renderPreservingFocus();
+    });
+    window.addEventListener("appinstalled", () => {
+      deferredInstallPrompt = null;
+      if (parseRoute().page === "alertes") renderPreservingFocus();
+    });
+  }
+
   async function showSystemNotification(msg) {
     if (typeof window.Notification !== "function" || window.Notification.permission !== "granted") return;
     if (swReg && typeof swReg.showNotification === "function") {
@@ -704,7 +750,7 @@
         await swReg.showNotification(msg.title, {
           body: msg.body,
           icon: "./icon-192.png",
-          badge: "./icon-192.png",
+          badge: "./badge-96.png",
           tag: msg.id || "cotes-lab-alert",
           renotify: true,
           data: { url: msg.url || "./#/opportunites" },
@@ -713,7 +759,7 @@
       } catch (_) { /* fallback below */ }
     }
     try {
-      const n = new window.Notification(msg.title, { body: msg.body, tag: msg.id, icon: "./icon-192.png" });
+      const n = new window.Notification(msg.title, { body: msg.body, tag: msg.id, icon: "./icon-192.png", badge: "./badge-96.png" });
       n.onclick = () => {
         try { if (typeof window.focus === "function") window.focus(); } catch (_) { /* noop */ }
         if (msg.url) window.location.hash = msg.url;
@@ -2990,6 +3036,9 @@
               ? `<button type="button" id="alert-webpush-sub" class="btn-primary" ${webPushBusy ? "disabled" : ""}>📱 Activer les notifications Chrome sur cet appareil</button>`
               : `<button type="button" id="alert-webpush-unsub" class="btn-outline" ${webPushBusy ? "disabled" : ""}>Désabonner cet appareil</button>`}
             <button type="button" id="alert-browser-test" class="btn-subtle">Tester une notification</button>
+            ${deferredInstallPrompt
+              ? `<button type="button" id="alert-pwa-install" class="btn-outline">📲 Installer l'appli COTES·LAB</button>`
+              : ""}
           </div>
 
           ${webPushFeedback ? `<div class="small ${webPushOk === true ? "pos" : (webPushOk === false ? "neg" : "soft")}">${esc(webPushFeedback)}</div>` : ""}
@@ -3563,6 +3612,19 @@
         });
       }
 
+      const pwaInstallBtn = document.getElementById("alert-pwa-install");
+      if (pwaInstallBtn) {
+        pwaInstallBtn.addEventListener("click", async () => {
+          if (!deferredInstallPrompt) return;
+          try {
+            await deferredInstallPrompt.prompt();
+            await deferredInstallPrompt.userChoice;
+          } catch (_) { /* noop */ }
+          deferredInstallPrompt = null;
+          renderPreservingFocus();
+        });
+      }
+
       const testBrowserBtn = document.getElementById("alert-browser-test");
       if (testBrowserBtn) {
         testBrowserBtn.addEventListener("click", async () => {
@@ -3575,10 +3637,13 @@
           notifyNewBets([{
             id: `test-browser-${Date.now()}`,
             strategie: "props_us_v2",
+            sport: "basket",
+            ligue: "NBA",
             evenement: "Boston Celtics - Denver Nuggets",
             libelle: "Nikola Jokic — Plus de 11,5 rebonds",
             bookmaker: "Unibet FR",
             cote: 2.15,
+            mise: 11.5,
             ev: 0.1438,
             debut: new Date().toISOString(),
           }], { forceTest: true });

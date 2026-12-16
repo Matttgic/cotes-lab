@@ -76,7 +76,7 @@ def construire_site(dossier_donnees: Path, dossier_sortie: Path) -> Path:
         encoding="utf-8",
     )
     (dossier_sortie / ".nojekyll").write_text("", encoding="utf-8")
-    for fichier in ("style.css", "app.js", "sw.js", "manifest.webmanifest", "icon-192.png", "icon-512.png"):
+    for fichier in ("style.css", "app.js", "sw.js", "manifest.webmanifest", "icon-192.png", "icon-512.png", "badge-96.png"):
         src = dossier_web / fichier
         if src.exists():
             shutil.copy2(src, dossier_sortie / fichier)

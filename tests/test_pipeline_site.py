@@ -60,6 +60,7 @@ def test_site_echappement_script(tmp_path):
     assert (sortie / "manifest.webmanifest").exists()
     assert (sortie / "icon-192.png").exists()
     assert (sortie / "icon-512.png").exists()
+    assert (sortie / "badge-96.png").exists()
 
     assert (sortie / "version.json").exists()
     assert (sortie / "data.json").exists()
@@ -541,8 +542,8 @@ for (const h of routes) {
       throw new Error("Préréglage Toutes actives non appliqué");
     }
     byId["alert-browser-test"].trigger("click");
-    if (!byId["toast-stack"].innerHTML.includes("Nikola Jokic")) {
-      throw new Error("Toast de test navigateur non affiché");
+    if (!byId["toast-stack"].innerHTML.includes("Nikola Jokic") || !byId["toast-stack"].innerHTML.includes("Mise 12 €") || !byId["toast-stack"].innerHTML.includes("@2.15")) {
+      throw new Error("Toast de test navigateur incomplet (pari + cote + mise arrondie attendus)");
     }
   }
 }

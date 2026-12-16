@@ -34,7 +34,9 @@ import hashlib
 import html
 import json
 import logging
+import math
 import os
+import re
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Iterable
@@ -263,8 +265,25 @@ def _heure_paris(iso_str: Any) -> str:
     return dt.astimezone(_TZ_PARIS).strftime("%d/%m %H:%M")
 
 
+def _bookmaker_court(bk: str) -> str:
+    """Nom court du bookmaker pour tenir sur 1 ligne de prévisualisation mobile."""
+    nom = re.sub(r"\s*\([^)]*\)", "", str(bk or "FR")).strip()
+    nom = re.sub(r"\s+en\s+ligne$", "", nom, flags=re.IGNORECASE).strip()
+    nom = re.sub(r"\s+FR$", "", nom, flags=re.IGNORECASE).strip()
+    if nom.lower() == "pmu sport":
+        return "PMU"
+    return nom or "FR"
+
+
+def _mise_arrondie_dessus(mise: float) -> int:
+    """Arrondit la mise papier à l'euro supérieur (ex. 11,50 € -> 12 €)."""
+    if mise <= 0.0:
+        return 0
+    return int(math.ceil(mise - 1e-9))
+
+
 def formater_message_alerte(pari: dict[str, Any], *, site_url: str = DEFAULT_SITE_URL) -> dict[str, Any]:
-    """Construit un message lisible en français clair + lien profond vers le tableau de bord."""
+    """Construit un message lisible en français clair optimisé pour la prévisualisation mobile + lien profond."""
     strat = str(pari.get("strategie") or "")
     fiche = FICHES_STRATEGIES.get(strat) or {}
     meta = STRATEGIES_META.get(strat)
@@ -278,25 +297,35 @@ def formater_message_alerte(pari: dict[str, Any], *, site_url: str = DEFAULT_SIT
     ev_titre = evenement_pari(pari) or str(pari.get("match_nom") or "")
     lib = libelle_pari(pari) or str(pari.get("selection") or "")
     bk = str(pari.get("bookmaker") or "FR")
+    bk_court = _bookmaker_court(bk)
     cote = float(pari.get("cote") or 0.0)
     cote_juste = pari.get("cote_juste")
     proba = float(pari.get("proba_juste") or 0.0)
     mise = float(pari.get("mise") or 0.0)
+    mise_arr = _mise_arrondie_dessus(mise)
     depart = _heure_paris(pari.get("debut"))
     ligue = str(pari.get("ligue") or "").strip()
 
     base_url = (site_url or DEFAULT_SITE_URL).rstrip("/")
     url_fiche = f"{base_url}/#/strategie/{strat}" if strat else f"{base_url}/#/opportunites"
 
-    titre = f"{emoji} {nom_strat} · EV {ev_txt} · {bk}"
+    # Titre compact (<= 30 car.) : cote + mise arrondie au-dessus + bookmaker directement visibles sur l'écran verrouillé
+    if mise_arr > 0:
+        titre_complet = f"{emoji} @{cote:.2f} · Mise {mise_arr} € · {bk_court}"
+        titre = titre_complet if len(titre_complet) <= 30 else f"{emoji} @{cote:.2f} · {mise_arr} € · {bk_court}"
+    else:
+        titre = f"{emoji} @{cote:.2f} · {bk_court} · EV {ev_txt}"
+
+    # 1re ligne continue sans saut de ligne prématuré : le pari complet + l'EV tiennent dans la prévisualisation repliée
     lignes = [
-        f"{lib} @ {cote:.2f} ({bk})",
-        f"{ev_titre}" + (f" · {ligue}" if ligue else "") + (f" · Départ {depart}" if depart else ""),
+        f"{lib} · EV {ev_txt}",
+        f"{nom_strat} · {ev_titre}" + (f" · {ligue}" if ligue else "") + (f" · Départ {depart}" if depart else ""),
     ]
     if cote_juste and proba > 0:
-        lignes.append(f"Juste prix : {float(cote_juste):.2f} ({proba * 100:.1f} %) · Mise papier : {mise:.2f} €".replace(".", ","))
-    elif mise > 0:
-        lignes.append(f"Mise papier : {mise:.2f} €".replace(".", ","))
+        mise_txt = f" · Mise exacte : {mise:.2f} € (arr. {mise_arr} €)" if mise_arr > 0 else ""
+        lignes.append(f"Juste prix : {float(cote_juste):.2f} ({proba * 100:.1f} %){mise_txt}".replace(".", ","))
+    elif mise_arr > 0:
+        lignes.append(f"Mise papier : {mise:.2f} € (arr. {mise_arr} €)".replace(".", ","))
     note = str(pari.get("note") or "").strip()
     if note:
         lignes.append(note[:220])
@@ -305,13 +334,13 @@ def formater_message_alerte(pari: dict[str, Any], *, site_url: str = DEFAULT_SIT
 
     html_telegram = (
         f"<b>{html.escape(titre)}</b>\n"
-        f"<b>{html.escape(lib)}</b> @ <code>{cote:.2f}</code> ({html.escape(bk)})\n"
-        f"{html.escape(ev_titre)}"
+        f"<b>{html.escape(lib)}</b> · EV <code>{html.escape(ev_txt)}</code>\n"
+        f"{html.escape(nom_strat)} · {html.escape(ev_titre)}"
         + (f" · <i>{html.escape(ligue)}</i>" if ligue else "")
         + (f" · Départ {html.escape(depart)}" if depart else "")
         + "\n"
         + (
-            f"Juste prix <code>{float(cote_juste):.2f}</code> ({proba * 100:.1f} %) · Mise papier <code>{mise:.2f} €</code>\n"
+            f"Juste prix <code>{float(cote_juste):.2f}</code> ({proba * 100:.1f} %) · Mise papier <code>{mise:.2f} €</code> (arr. <b>{mise_arr} €</b>)\n"
             if (cote_juste and proba > 0) else ""
         )
         + (f"<i>{html.escape(note[:200])}</i>\n" if note else "")
@@ -333,6 +362,7 @@ def formater_message_alerte(pari: dict[str, Any], *, site_url: str = DEFAULT_SIT
         "cote": cote,
         "cote_juste": cote_juste,
         "mise": mise,
+        "mise_arrondie": mise_arr,
         "depart": depart,
         "sport": sport,
         "ntfy_tags": [_TAG_NTFY_SPORT.get(sport, "bell"), "chart_with_upwards_trend"],

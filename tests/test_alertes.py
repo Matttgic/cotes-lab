@@ -98,14 +98,26 @@ def test_pari_correspond_filtres_nba_actives_ev():
 
 def test_formater_message_alerte_fr_et_lien():
     msg = formater_message_alerte(_pari_nba_prop(), site_url="https://example.test/lab/")
-    assert "🏀" in msg["titre"]
-    assert "Unibet FR" in msg["titre"]
-    assert "+14,0 %" in msg["titre"]
-    assert "Nikola Jokic" in msg["libelle"]
-    assert "11.5" in msg["libelle"] or "11,5" in msg["libelle"]
+    assert msg["titre"] == "🏀 @2.15 · Mise 12 € · Unibet"
+    assert len(msg["titre"]) <= 30
+    assert msg["mise_arrondie"] == 12
+    premiere_ligne = msg["corps"].splitlines()[0]
+    assert "Nikola Jokic" in premiere_ligne
+    assert "+14,0 %" in premiere_ligne
     assert "Boston Celtics" in msg["corps"]
     assert msg["url"] == "https://example.test/lab/#/strategie/props_us_v2"
     assert '<a href="https://example.test/lab/#/strategie/props_us_v2">' in msg["html_telegram"]
+
+    # Arrondi au-dessus exact (10.0 -> 10, 7.01 -> 8) + bookmaker long compacté
+    p_exact = {**_pari_nba_prop(), "mise": 10.0, "bookmaker": "ParionsSport en Ligne"}
+    msg_ex = formater_message_alerte(p_exact)
+    assert msg_ex["mise_arrondie"] == 10
+    assert msg_ex["titre"] == "🏀 @2.15 · 10 € · ParionsSport"
+    assert len(msg_ex["titre"]) <= 30
+    p_ceil = {**_pari_nba_prop(), "mise": 7.01, "bookmaker": "Winamax (Garantie Remplaçant)"}
+    msg_c = formater_message_alerte(p_ceil)
+    assert msg_c["mise_arrondie"] == 8
+    assert msg_c["titre"] == "🏀 @2.15 · Mise 8 € · Winamax"
 
 
 def test_envoyer_alertes_multi_canaux_et_dedoublonnage(tmp_path):

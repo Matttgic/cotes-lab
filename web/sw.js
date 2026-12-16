@@ -27,7 +27,7 @@ self.addEventListener("push", (event) => {
   const options = {
     body: String(payload.body || "Ouvre COTES·LAB pour voir le détail du pari."),
     icon: "./icon-192.png",
-    badge: "./icon-192.png",
+    badge: "./badge-96.png",
     tag: String(payload.tag || "cotes-lab-alert"),
     renotify: true,
     vibrate: [140, 60, 140],
