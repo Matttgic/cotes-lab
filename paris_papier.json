@@ -1,5 +1,81 @@
 [
  {
+  "id": "live_pauses_v2|pinnacle|1641919732|timeout|RESULTAT_1N2|None|NUL",
+  "strategie": "live_pauses_v2",
+  "type_pari": "simple",
+  "sport": "hockey",
+  "ligue": "",
+  "match_nom": "Pittsburgh Penguins - Tampa Bay Lightning",
+  "domicile": "Pittsburgh Penguins",
+  "exterieur": "Tampa Bay Lightning",
+  "debut": "2026-12-16T00:07:00+00:00",
+  "bookmaker": "OlyBet Live",
+  "marche": "RESULTAT_1N2",
+  "periode": "TEMPS_REG",
+  "ligne": null,
+  "issue": "NUL",
+  "selection": "[PAUSE: timeout] RESULTAT_1N2 NUL ()",
+  "cote": 4.75,
+  "proba_juste": 0.24223,
+  "cote_juste": 4.128,
+  "ev": 0.1506,
+  "mise": 3.94,
+  "statut": "en_cours",
+  "profit": null,
+  "detecte_le": "2026-12-16T00:54:58+00:00",
+  "note": "V2 (EV>=10%, 1/match) | Pause=timeout | Score=2-0 | vs Pinnacle Live",
+  "comparaison_books": [
+   {
+    "bookmaker": "OlyBet Live",
+    "cote": 4.75,
+    "ev": 0.1506
+   },
+   {
+    "bookmaker": "Vbet Live",
+    "cote": 4.0,
+    "ev": -0.0311
+   }
+  ]
+ },
+ {
+  "id": "live_pauses_v2|pinnacle|1641919731|timeout|RESULTAT_1N2|None|DOM",
+  "strategie": "live_pauses_v2",
+  "type_pari": "simple",
+  "sport": "hockey",
+  "ligue": "",
+  "match_nom": "Boston Bruins - FLA Panthers",
+  "domicile": "Boston Bruins",
+  "exterieur": "FLA Panthers",
+  "debut": "2026-12-16T00:07:00+00:00",
+  "bookmaker": "OlyBet Live",
+  "marche": "RESULTAT_1N2",
+  "periode": "TEMPS_REG",
+  "ligne": null,
+  "issue": "DOM",
+  "selection": "[PAUSE: timeout] RESULTAT_1N2 DOM ()",
+  "cote": 4.0,
+  "proba_juste": 0.31798,
+  "cote_juste": 3.145,
+  "ev": 0.2719,
+  "mise": 8.89,
+  "statut": "en_cours",
+  "profit": null,
+  "detecte_le": "2026-12-16T00:54:58+00:00",
+  "note": "V2 (EV>=10%, 1/match) | Pause=timeout | Score=1-2 | vs Pinnacle Live",
+  "comparaison_books": [
+   {
+    "bookmaker": "OlyBet Live",
+    "cote": 4.0,
+    "ev": 0.2719
+   },
+   {
+    "bookmaker": "Vbet Live",
+    "cote": 3.5,
+    "ev": 0.1129
+   }
+  ]
+ },
+ {
   "id": "props_us_v2|basket|strawther|j||Rebounds|4.5|MOINS",
   "strategie": "props_us_v2",
   "type_pari": "simple",
