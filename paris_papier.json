@@ -155,11 +155,25 @@
   "cote_juste": 1.872,
   "ev": 0.0524,
   "mise": 7.35,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -7.35,
   "detecte_le": "2026-12-16T19:17:09+00:00",
   "note": "Steam Pinnacle 2.04->1.75 (-14.1%, +9.0 pts en 27 min) | T-0.7h vs PMU 1.97",
-  "cote_cloture": 2.0088
+  "cote_cloture": 2.0088,
+  "resultat": {
+   "source": "ESPN",
+   "url": "https://www.espn.com/soccer/match/_/gameId/401932557/vitesse-psv-eindhoven",
+   "api": "https://site.api.espn.com/apis/site/v2/sports/soccer/all/scoreboard?dates=20261216",
+   "competition": null,
+   "evenement": "PSV Eindhoven – Vitesse",
+   "debut_source": "2026-12-16T20:00Z",
+   "statut_source": "STATUS_FULL_TIME",
+   "inverse": false,
+   "score": "3-0",
+   "detail": null,
+   "verifie_le": "2026-12-16T21:51:06+00:00"
+  },
+  "regle_le": "2026-12-16T21:51:06+00:00"
  },
  {
   "id": "mutualise_pmu_place_v2|16122026|R5C7|3|SP",
