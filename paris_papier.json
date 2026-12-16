@@ -47,8 +47,8 @@
   "cote_juste": 4.128,
   "ev": 0.1506,
   "mise": 3.94,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -3.94,
   "detecte_le": "2026-12-16T00:54:58+00:00",
   "note": "V2 (EV>=10%, 1/match) | Pause=timeout | Score=2-0 | vs Pinnacle Live",
   "comparaison_books": [
@@ -62,7 +62,21 @@
     "cote": 4.0,
     "ev": -0.0311
    }
-  ]
+  ],
+  "resultat": {
+   "source": "ESPN",
+   "url": "https://www.espn.com/nhl/game/_/gameId/401892935/lightning-penguins",
+   "api": "https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/scoreboard?dates=20261215",
+   "competition": null,
+   "evenement": "Pittsburgh Penguins – Tampa Bay Lightning",
+   "debut_source": "2026-12-16T00:00Z",
+   "statut_source": "STATUS_FINAL",
+   "inverse": false,
+   "score": "6-2",
+   "detail": null,
+   "verifie_le": "2026-12-16T02:55:59+00:00"
+  },
+  "regle_le": "2026-12-16T02:55:59+00:00"
  },
  {
   "id": "live_pauses_v2|pinnacle|1641919731|timeout|RESULTAT_1N2|None|DOM",
