@@ -85,8 +85,8 @@
   "cote_juste": 3.145,
   "ev": 0.2719,
   "mise": 8.89,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -8.89,
   "detecte_le": "2026-12-16T00:54:58+00:00",
   "note": "V2 (EV>=10%, 1/match) | Pause=timeout | Score=1-2 | vs Pinnacle Live",
   "comparaison_books": [
@@ -100,7 +100,21 @@
     "cote": 3.5,
     "ev": 0.1129
    }
-  ]
+  ],
+  "resultat": {
+   "source": "ESPN",
+   "url": "https://www.espn.com/nhl/game/_/gameId/401892931/panthers-bruins",
+   "api": "https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/scoreboard?dates=20261215",
+   "competition": null,
+   "evenement": "Boston Bruins – Florida Panthers",
+   "debut_source": "2026-12-16T00:00Z",
+   "statut_source": "STATUS_FINAL",
+   "inverse": false,
+   "score": "4-3",
+   "detail": "Temps réglementaire 3-3",
+   "verifie_le": "2026-12-16T02:51:26+00:00"
+  },
+  "regle_le": "2026-12-16T02:51:26+00:00"
  },
  {
   "id": "props_us_v2|basket|strawther|j||Rebounds|4.5|MOINS",
