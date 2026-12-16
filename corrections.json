@@ -1,5 +1,21 @@
 [
  {
+  "id": "audit|2026-12-16|purge-pmu-rebonds-passes",
+  "strategie": "props_us",
+  "evenement": "Audit Props US — Purge PMU Rebonds & passes",
+  "libelle": "186 paris fantômes purgés (119 V1 + 67 V2, dont 20 en cours) : marché PMU « Rebonds & passes décisives » classé à tort en Rebonds seuls",
+  "selection": "PMU JOUEUR:Rebounds MOINS (166 réglés + 20 en cours)",
+  "score": "186 purgés",
+  "detail": "Faux profit retiré : V1 +234.38 €, V2 +165.69 €",
+  "source": "Audit parseur Kambi PMU (aff5bf5)",
+  "url": "https://github.com/Matttgic/cotes-lab/commit/aff5bf5",
+  "ancien_statut": "166 réglés + 20 en cours",
+  "ancien_profit": 400.07,
+  "nouveau_statut": "purgé",
+  "nouveau_profit": 0.0,
+  "corrige_le": "2026-12-16T21:28:05+00:00"
+ },
+ {
   "id": "live_pauses|pinnacle|1641055087|1ère mi-temps|TOTAL|6.5|PLUS",
   "strategie": "live_pauses",
   "evenement": "Villarreal – Sabah FK",
