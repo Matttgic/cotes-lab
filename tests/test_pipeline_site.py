@@ -542,8 +542,8 @@ for (const h of routes) {
       throw new Error("Préréglage Toutes actives non appliqué");
     }
     byId["alert-browser-test"].trigger("click");
-    if (!byId["toast-stack"].innerHTML.includes("Nikola Jokic") || !byId["toast-stack"].innerHTML.includes("Mise 12 €") || !byId["toast-stack"].innerHTML.includes("@2.15")) {
-      throw new Error("Toast de test navigateur incomplet (pari + cote + mise arrondie attendus)");
+    if (!byId["toast-stack"].innerHTML.includes("Nikola Jokic +11,5 rebonds") || !byId["toast-stack"].innerHTML.includes("Mise 12 €") || !byId["toast-stack"].innerHTML.includes("@2.15")) {
+      throw new Error("Toast de test navigateur incomplet (pari compact + cote + mise arrondie attendus)");
     }
   }
 }

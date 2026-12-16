@@ -568,6 +568,19 @@
     return Math.ceil(n - 1e-9);
   }
 
+  function compactAlertLabel(lib) {
+    let txt = String(lib || "").trim();
+    if (!txt) return "";
+    txt = txt.replace(/\s*(?::|—|–|-)\s*plus\s+de\s+/gi, " +");
+    txt = txt.replace(/\s*(?::|—|–|-)\s*moins\s+de\s+/gi, " -");
+    txt = txt.replace(/\bplus\s+de\s+/gi, "+");
+    txt = txt.replace(/\bmoins\s+de\s+/gi, "-");
+    txt = txt.replace(/\bpasses\s+décisives\b/gi, "passes");
+    txt = txt.replace(/\bpaniers\s+à\s+3\s+points\b/gi, "3 pts");
+    txt = txt.replace(/\s+dans\s+le\s+match\b/gi, "");
+    return txt.replace(/\s{2,}/g, " ").trim();
+  }
+
   function formatBetAlert(p) {
     const strat = String(p.strategie || "");
     const fiche = FICHES[strat] || {};
@@ -576,7 +589,7 @@
     const bkCourt = shortBookmakerName(p.bookmaker);
     const cote = fmtCote(p.cote);
     const miseArr = ceilStakeEur(p.mise);
-    const lib = libellePari(p);
+    const lib = compactAlertLabel(libellePari(p));
     const evt = titrePari(p);
     const depart = p.debut ? ` · Départ ${fmtDateParis(p.debut)}` : "";
     const emoji = ALERT_SPORT_EMOJI[normalizeSportKey(p.sport)] || "🎯";
@@ -3706,8 +3719,8 @@
               method: "POST",
               body: JSON.stringify({
                 topic,
-                title: "🏀 Props Joueurs V2 · EV +14,4 % · Unibet FR",
-                message: "Nikola Jokic — Plus de 11,5 rebonds @ 2.15\nBoston Celtics - Denver Nuggets · NBA\nTest COTES·LAB : tes notifications téléphone fonctionnent !",
+                title: "🏀 @2.15 · Mise 12 € · Unibet",
+                message: "Nikola Jokic +11,5 rebonds · EV +14,4 %\nProps US V2 · Boston Celtics - Denver Nuggets · NBA\nTest COTES·LAB : tes notifications téléphone fonctionnent !",
                 click: `${PUBLIC_SITE_URL}#/strategie/props_us_v2`,
                 tags: ["basketball", "chart_with_upwards_trend"],
                 priority: 4,

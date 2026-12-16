@@ -101,12 +101,20 @@ def test_formater_message_alerte_fr_et_lien():
     assert msg["titre"] == "🏀 @2.15 · Mise 12 € · Unibet"
     assert len(msg["titre"]) <= 30
     assert msg["mise_arrondie"] == 12
+    assert msg["libelle"] == "Nikola Jokic +11,5 rebonds"
     premiere_ligne = msg["corps"].splitlines()[0]
-    assert "Nikola Jokic" in premiere_ligne
-    assert "+14,0 %" in premiere_ligne
+    assert premiere_ligne == "Nikola Jokic +11,5 rebonds · EV +14,0 %"
     assert "Boston Celtics" in msg["corps"]
     assert msg["url"] == "https://example.test/lab/#/strategie/props_us_v2"
     assert '<a href="https://example.test/lab/#/strategie/props_us_v2">' in msg["html_telegram"]
+
+    # Moins de -> "-" + abréviation passes décisives / 3 points
+    p_moins = {**_pari_nba_prop(), "joueur": "LeBron James", "marche": "JOUEUR:Assists", "ligne": 7.5, "issue": "MOINS"}
+    msg_m = formater_message_alerte(p_moins)
+    assert msg_m["libelle"] == "LeBron James -7,5 passes"
+    p_3pts = {**_pari_nba_prop(), "joueur": "Stephen Curry", "marche": "JOUEUR:ThreePoints", "ligne": 3.5, "issue": "PLUS"}
+    msg_3 = formater_message_alerte(p_3pts)
+    assert msg_3["libelle"] == "Stephen Curry +3,5 3 pts"
 
     # Arrondi au-dessus exact (10.0 -> 10, 7.01 -> 8) + bookmaker long compacté
     p_exact = {**_pari_nba_prop(), "mise": 10.0, "bookmaker": "ParionsSport en Ligne"}

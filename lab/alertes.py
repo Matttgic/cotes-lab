@@ -282,6 +282,21 @@ def _mise_arrondie_dessus(mise: float) -> int:
     return int(math.ceil(mise - 1e-9))
 
 
+def _compacter_libelle_notif(lib: str) -> str:
+    """Compacte « plus de » / « moins de » en « + » / « - » pour afficher tout le pari en prévisualisation mobile."""
+    txt = str(lib or "").strip()
+    if not txt:
+        return ""
+    txt = re.sub(r"\s*(?::|—|–|-)\s*plus\s+de\s+", " +", txt, flags=re.IGNORECASE)
+    txt = re.sub(r"\s*(?::|—|–|-)\s*moins\s+de\s+", " -", txt, flags=re.IGNORECASE)
+    txt = re.sub(r"\bplus\s+de\s+", "+", txt, flags=re.IGNORECASE)
+    txt = re.sub(r"\bmoins\s+de\s+", "-", txt, flags=re.IGNORECASE)
+    txt = re.sub(r"\bpasses\s+décisives\b", "passes", txt, flags=re.IGNORECASE)
+    txt = re.sub(r"\bpaniers\s+à\s+3\s+points\b", "3 pts", txt, flags=re.IGNORECASE)
+    txt = re.sub(r"\s+dans\s+le\s+match\b", "", txt, flags=re.IGNORECASE)
+    return re.sub(r"\s{2,}", " ", txt).strip()
+
+
 def formater_message_alerte(pari: dict[str, Any], *, site_url: str = DEFAULT_SITE_URL) -> dict[str, Any]:
     """Construit un message lisible en français clair optimisé pour la prévisualisation mobile + lien profond."""
     strat = str(pari.get("strategie") or "")
@@ -295,7 +310,8 @@ def formater_message_alerte(pari: dict[str, Any], *, site_url: str = DEFAULT_SIT
     ev_txt = f"+{ev_pct:.1f}".replace(".", ",") + " %"
 
     ev_titre = evenement_pari(pari) or str(pari.get("match_nom") or "")
-    lib = libelle_pari(pari) or str(pari.get("selection") or "")
+    lib_brut = libelle_pari(pari) or str(pari.get("selection") or "")
+    lib = _compacter_libelle_notif(lib_brut)
     bk = str(pari.get("bookmaker") or "FR")
     bk_court = _bookmaker_court(bk)
     cote = float(pari.get("cote") or 0.0)
@@ -316,7 +332,7 @@ def formater_message_alerte(pari: dict[str, Any], *, site_url: str = DEFAULT_SIT
     else:
         titre = f"{emoji} @{cote:.2f} · {bk_court} · EV {ev_txt}"
 
-    # 1re ligne continue sans saut de ligne prématuré : le pari complet + l'EV tiennent dans la prévisualisation repliée
+    # 1re ligne continue sans saut de ligne prématuré : le pari compact (+ / -) + l'EV tiennent dans la prévisualisation repliée
     lignes = [
         f"{lib} · EV {ev_txt}",
         f"{nom_strat} · {ev_titre}" + (f" · {ligue}" if ligue else "") + (f" · Départ {depart}" if depart else ""),
