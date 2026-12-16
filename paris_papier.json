@@ -232,12 +232,23 @@
   "cote_juste": 2.49,
   "ev": 0.2787,
   "mise": 10.26,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -10.26,
   "detecte_le": "2026-12-16T18:50:10+00:00",
   "betfair_cote": 2.49,
   "note": "V2 Betfair 2.49 (liq 726 €) vs PMU 3.80 (attendue 3.18 après -22% slippage) | T-10m",
-  "betfair_matched": 727.0
+  "betfair_matched": 727.0,
+  "cote_cloture": 3.3,
+  "resultat": {
+   "source": "PMU (rapports définitifs)",
+   "url": "https://www.pmu.fr/turf/16122026/R4/C8/",
+   "api": "https://online.turfinfo.api.pmu.fr/rest/client/61/programme/16122026/R4/C8/rapports-definitifs?specialisation=INTERNET",
+   "evenement": "R4C8 PORNICHET (FRA)",
+   "score": "n°2 LILLY'S LIGHT 3e",
+   "detail": "Arrivée officielle : 1-6-2-3-5 · Rapports Simple Gagnant (pour 1 €) : n°1 : 4,70 €",
+   "verifie_le": "2026-12-16T19:12:30+00:00"
+  },
+  "regle_le": "2026-12-16T19:12:30+00:00"
  },
  {
   "id": "mutualise_pmu_turf_v2|16122026|R5C6|7|SG",
