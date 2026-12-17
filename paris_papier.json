@@ -31,12 +31,23 @@
   "cote_juste": 6.45,
   "ev": 0.2192,
   "mise": 2.54,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -2.54,
   "detecte_le": "2026-12-17T13:14:06+00:00",
   "betfair_cote": 6.45,
   "note": "V2 Betfair 6.45 (liq 2 128 €) vs PMU 9.80 (attendue 7.86 après -22% slippage) | T-3m",
-  "betfair_matched": 2128.0
+  "betfair_matched": 2128.0,
+  "cote_cloture": 7.0,
+  "resultat": {
+   "source": "PMU (rapports définitifs)",
+   "url": "https://www.pmu.fr/turf/17122026/R3/C6/",
+   "api": "https://online.turfinfo.api.pmu.fr/rest/client/61/programme/17122026/R3/C6/rapports-definitifs?specialisation=INTERNET",
+   "evenement": "R3C6 PAU (FRA)",
+   "score": "n°2 SOUVENIR D'ECAJEUL 3e",
+   "detail": "Arrivée officielle : 6-8-2-15-5 · Rapports Simple Gagnant (pour 1 €) : n°6 : 10,00 €",
+   "verifie_le": "2026-12-17T13:32:31+00:00"
+  },
+  "regle_le": "2026-12-17T13:32:31+00:00"
  },
  {
   "id": "derives_modeles|pinnacle|1641985912|WIN_TO_NIL|MATCH|None|DOM",
