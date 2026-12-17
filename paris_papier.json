@@ -1499,8 +1499,8 @@
   "cote_juste": 1.617,
   "ev": 0.0513,
   "mise": 8.83,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "gagne",
+  "profit": 6.18,
   "detecte_le": "2026-12-17T12:18:11+00:00",
   "note": "Dixon-Coles (λ=3.62/0.46, ρ=0.250, mae=0.0116)",
   "comparaison_books": [
@@ -1519,7 +1519,21 @@
     "cote": 1.42,
     "ev": -0.1218
    }
-  ]
+  ],
+  "resultat": {
+   "source": "ESPN",
+   "url": "https://www.espn.com/soccer/match/_/gameId/401900850/abha-al-hilal",
+   "api": "https://site.api.espn.com/apis/site/v2/sports/soccer/all/scoreboard?dates=20261217",
+   "competition": null,
+   "evenement": "Al Hilal – Abha",
+   "debut_source": "2026-12-17T16:00Z",
+   "statut_source": "STATUS_FULL_TIME",
+   "inverse": false,
+   "score": "1-0",
+   "detail": null,
+   "verifie_le": "2026-12-17T18:02:00+00:00"
+  },
+  "regle_le": "2026-12-17T18:02:00+00:00"
  },
  {
   "id": "mutualise_pmu_turf_v2|17122026|R3C4|4|SG",
