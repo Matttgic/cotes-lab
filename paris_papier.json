@@ -234,149 +234,26 @@
   "source_tendance": "32 grilles collectives Winamax",
   "ratio_pq": 7.39,
   "heures_restantes": 1.0,
-  "events_detail": [
-   {
-    "num": 1,
-    "domicile": "Ajax Amsterdam",
-    "exterieur": "Getafe",
-    "debut": "2026-12-17T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.6657,
-     "2": 0.1434,
-     "N": 0.1909
-    },
-    "q_pub": {
-     "1": 0.6706,
-     "N": 0.1693,
-     "2": 0.1601
-    },
-    "choix": "N",
-    "ratio_choix": 1.13
-   },
-   {
-    "num": 2,
-    "domicile": "Monaco",
-    "exterieur": "Lincoln Red Imps",
-    "debut": "2026-12-17T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.9721,
-     "2": 0.0095,
-     "N": 0.0184
-    },
-    "q_pub": {
-     "1": 0.9678,
-     "N": 0.0173,
-     "2": 0.0149
-    },
-    "choix": "2",
-    "ratio_choix": 0.63
-   },
-   {
-    "num": 3,
-    "domicile": "Atalanta Bergame",
-    "exterieur": "Mjallby",
-    "debut": "2026-12-17T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.8635,
-     "2": 0.0466,
-     "N": 0.09
-    },
-    "q_pub": {
-     "1": 0.8916,
-     "N": 0.034,
-     "2": 0.0744
-    },
-    "choix": "N",
-    "ratio_choix": 2.65
-   },
-   {
-    "num": 4,
-    "domicile": "Midtjylland",
-    "exterieur": "Hajduk Split",
-    "debut": "2026-12-17T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.6412,
-     "2": 0.1572,
-     "N": 0.2016
-    },
-    "q_pub": {
-     "1": 0.5822,
-     "N": 0.2405,
-     "2": 0.1772
-    },
-    "choix": "1",
-    "ratio_choix": 1.1
-   },
-   {
-    "num": 5,
-    "domicile": "Étoile Rouge Belgrade",
-    "exterieur": "Trabzonspor",
-    "debut": "2026-12-17T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": false,
-    "p_pin": null,
-    "q_pub": {
-     "1": 0.3891,
-     "N": 0.2296,
-     "2": 0.3812
-    },
-    "choix": "1",
-    "ratio_choix": 1.0
-   },
-   {
-    "num": 6,
-    "domicile": "La Gantoise",
-    "exterieur": "Brann",
-    "debut": "2026-12-17T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": false,
-    "p_pin": null,
-    "q_pub": {
-     "1": 0.4426,
-     "N": 0.2647,
-     "2": 0.2926
-    },
-    "choix": "1",
-    "ratio_choix": 1.0
-   },
-   {
-    "num": 7,
-    "domicile": "Panathinaïkos FC",
-    "exterieur": "Brighton",
-    "debut": "2026-12-17T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.2018,
-     "2": 0.5558,
-     "N": 0.2424
-    },
-    "q_pub": {
-     "1": 0.2354,
-     "N": 0.2878,
-     "2": 0.4768
-    },
-    "choix": "2",
-    "ratio_choix": 1.17
-   }
-  ],
   "cote": 25000.0,
   "proba_juste": 3.049e-05,
   "cote_juste": 32801.05,
   "ev": 0.6585,
   "mise": 1.0,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -1.0,
   "detecte_le": "2026-12-17T18:58:15+00:00",
-  "note": "V2 discipliné (cap 4, H-1.0h) | P/Q=7.39x | Pin=5/7 | 32 grilles pub. | Garanti=5,000€"
+  "note": "V2 discipliné (cap 4, H-1.0h) | P/Q=7.39x | Pin=5/7 | 32 grilles pub. | Garanti=5,000€",
+  "bonnes_reponses": 2,
+  "resultat": {
+   "source": "Winamax (pool clôturé)",
+   "url": "https://www.winamax.fr/paris-sportifs",
+   "api": "winamax getPool 7004307",
+   "evenement": "Winamax Grille 7 n°4307",
+   "score": "2/7 bons pronostics",
+   "detail": "Résultats : 2-1-1-N-1-1-N · Rangs payés : 7 bons : 419,25 €, 6 bons : 24,03 € · Ajax Amsterdam–Getafe 2 ✗ · Monaco–Lincoln Red Imps 1 ✗ · Atalanta Bergame–Mjallby 1 ✗ · Midtjylland–Hajduk Split N ✗ · Étoile Rouge Belgrade–Trabzonspor 1 ✓ · La Gantoise–Brann 1 ✓ · Panathinaïkos FC–Brighton N ✗",
+   "verifie_le": "2026-12-17T22:01:58+00:00"
+  },
+  "regle_le": "2026-12-17T22:01:58+00:00"
  },
  {
   "id": "mutualise_fdj_v2|wina|7004307|1NN1112",
@@ -416,149 +293,26 @@
   "source_tendance": "32 grilles collectives Winamax",
   "ratio_pq": 5.64,
   "heures_restantes": 1.0,
-  "events_detail": [
-   {
-    "num": 1,
-    "domicile": "Ajax Amsterdam",
-    "exterieur": "Getafe",
-    "debut": "2026-12-17T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.6657,
-     "2": 0.1434,
-     "N": 0.1909
-    },
-    "q_pub": {
-     "1": 0.6706,
-     "N": 0.1693,
-     "2": 0.1601
-    },
-    "choix": "1",
-    "ratio_choix": 0.99
-   },
-   {
-    "num": 2,
-    "domicile": "Monaco",
-    "exterieur": "Lincoln Red Imps",
-    "debut": "2026-12-17T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.9721,
-     "2": 0.0095,
-     "N": 0.0184
-    },
-    "q_pub": {
-     "1": 0.9678,
-     "N": 0.0173,
-     "2": 0.0149
-    },
-    "choix": "N",
-    "ratio_choix": 1.06
-   },
-   {
-    "num": 3,
-    "domicile": "Atalanta Bergame",
-    "exterieur": "Mjallby",
-    "debut": "2026-12-17T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.8635,
-     "2": 0.0466,
-     "N": 0.09
-    },
-    "q_pub": {
-     "1": 0.8916,
-     "N": 0.034,
-     "2": 0.0744
-    },
-    "choix": "N",
-    "ratio_choix": 2.65
-   },
-   {
-    "num": 4,
-    "domicile": "Midtjylland",
-    "exterieur": "Hajduk Split",
-    "debut": "2026-12-17T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.6412,
-     "2": 0.1572,
-     "N": 0.2016
-    },
-    "q_pub": {
-     "1": 0.5822,
-     "N": 0.2405,
-     "2": 0.1772
-    },
-    "choix": "1",
-    "ratio_choix": 1.1
-   },
-   {
-    "num": 5,
-    "domicile": "Étoile Rouge Belgrade",
-    "exterieur": "Trabzonspor",
-    "debut": "2026-12-17T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": false,
-    "p_pin": null,
-    "q_pub": {
-     "1": 0.3891,
-     "N": 0.2296,
-     "2": 0.3812
-    },
-    "choix": "1",
-    "ratio_choix": 1.0
-   },
-   {
-    "num": 6,
-    "domicile": "La Gantoise",
-    "exterieur": "Brann",
-    "debut": "2026-12-17T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": false,
-    "p_pin": null,
-    "q_pub": {
-     "1": 0.4426,
-     "N": 0.2647,
-     "2": 0.2926
-    },
-    "choix": "1",
-    "ratio_choix": 1.0
-   },
-   {
-    "num": 7,
-    "domicile": "Panathinaïkos FC",
-    "exterieur": "Brighton",
-    "debut": "2026-12-17T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.2018,
-     "2": 0.5558,
-     "N": 0.2424
-    },
-    "q_pub": {
-     "1": 0.2354,
-     "N": 0.2878,
-     "2": 0.4768
-    },
-    "choix": "2",
-    "ratio_choix": 1.17
-   }
-  ],
   "cote": 15979.27,
   "proba_juste": 0.00010633,
   "cote_juste": 9404.35,
   "ev": 0.6991,
   "mise": 1.0,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -1.0,
   "detecte_le": "2026-12-17T18:58:15+00:00",
-  "note": "V2 discipliné (cap 4, H-1.0h) | P/Q=5.64x | Pin=5/7 | 32 grilles pub. | Garanti=5,000€"
+  "note": "V2 discipliné (cap 4, H-1.0h) | P/Q=5.64x | Pin=5/7 | 32 grilles pub. | Garanti=5,000€",
+  "bonnes_reponses": 2,
+  "resultat": {
+   "source": "Winamax (pool clôturé)",
+   "url": "https://www.winamax.fr/paris-sportifs",
+   "api": "winamax getPool 7004307",
+   "evenement": "Winamax Grille 7 n°4307",
+   "score": "2/7 bons pronostics",
+   "detail": "Résultats : 2-1-1-N-1-1-N · Rangs payés : 7 bons : 419,25 €, 6 bons : 24,03 € · Ajax Amsterdam–Getafe 2 ✗ · Monaco–Lincoln Red Imps 1 ✗ · Atalanta Bergame–Mjallby 1 ✗ · Midtjylland–Hajduk Split N ✗ · Étoile Rouge Belgrade–Trabzonspor 1 ✓ · La Gantoise–Brann 1 ✓ · Panathinaïkos FC–Brighton N ✗",
+   "verifie_le": "2026-12-17T22:01:58+00:00"
+  },
+  "regle_le": "2026-12-17T22:01:58+00:00"
  },
  {
   "id": "mutualise_fdj_v2|wina|7004307|12N2112",
@@ -598,149 +352,26 @@
   "source_tendance": "32 grilles collectives Winamax",
   "ratio_pq": 5.24,
   "heures_restantes": 1.0,
-  "events_detail": [
-   {
-    "num": 1,
-    "domicile": "Ajax Amsterdam",
-    "exterieur": "Getafe",
-    "debut": "2026-12-17T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.6657,
-     "2": 0.1434,
-     "N": 0.1909
-    },
-    "q_pub": {
-     "1": 0.6706,
-     "N": 0.1693,
-     "2": 0.1601
-    },
-    "choix": "1",
-    "ratio_choix": 0.99
-   },
-   {
-    "num": 2,
-    "domicile": "Monaco",
-    "exterieur": "Lincoln Red Imps",
-    "debut": "2026-12-17T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.9721,
-     "2": 0.0095,
-     "N": 0.0184
-    },
-    "q_pub": {
-     "1": 0.9678,
-     "N": 0.0173,
-     "2": 0.0149
-    },
-    "choix": "2",
-    "ratio_choix": 0.63
-   },
-   {
-    "num": 3,
-    "domicile": "Atalanta Bergame",
-    "exterieur": "Mjallby",
-    "debut": "2026-12-17T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.8635,
-     "2": 0.0466,
-     "N": 0.09
-    },
-    "q_pub": {
-     "1": 0.8916,
-     "N": 0.034,
-     "2": 0.0744
-    },
-    "choix": "N",
-    "ratio_choix": 2.65
-   },
-   {
-    "num": 4,
-    "domicile": "Midtjylland",
-    "exterieur": "Hajduk Split",
-    "debut": "2026-12-17T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.6412,
-     "2": 0.1572,
-     "N": 0.2016
-    },
-    "q_pub": {
-     "1": 0.5822,
-     "N": 0.2405,
-     "2": 0.1772
-    },
-    "choix": "2",
-    "ratio_choix": 0.89
-   },
-   {
-    "num": 5,
-    "domicile": "Étoile Rouge Belgrade",
-    "exterieur": "Trabzonspor",
-    "debut": "2026-12-17T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": false,
-    "p_pin": null,
-    "q_pub": {
-     "1": 0.3891,
-     "N": 0.2296,
-     "2": 0.3812
-    },
-    "choix": "1",
-    "ratio_choix": 1.0
-   },
-   {
-    "num": 6,
-    "domicile": "La Gantoise",
-    "exterieur": "Brann",
-    "debut": "2026-12-17T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": false,
-    "p_pin": null,
-    "q_pub": {
-     "1": 0.4426,
-     "N": 0.2647,
-     "2": 0.2926
-    },
-    "choix": "1",
-    "ratio_choix": 1.0
-   },
-   {
-    "num": 7,
-    "domicile": "Panathinaïkos FC",
-    "exterieur": "Brighton",
-    "debut": "2026-12-17T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.2018,
-     "2": 0.5558,
-     "N": 0.2424
-    },
-    "q_pub": {
-     "1": 0.2354,
-     "N": 0.2878,
-     "2": 0.4768
-    },
-    "choix": "2",
-    "ratio_choix": 1.17
-   }
-  ],
   "cote": 25000.0,
   "proba_juste": 2.607e-05,
   "cote_juste": 38361.09,
   "ev": 0.2299,
   "mise": 1.0,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -1.0,
   "detecte_le": "2026-12-17T18:58:15+00:00",
-  "note": "V2 discipliné (cap 4, H-1.0h) | P/Q=5.24x | Pin=5/7 | 32 grilles pub. | Garanti=5,000€"
+  "note": "V2 discipliné (cap 4, H-1.0h) | P/Q=5.24x | Pin=5/7 | 32 grilles pub. | Garanti=5,000€",
+  "bonnes_reponses": 2,
+  "resultat": {
+   "source": "Winamax (pool clôturé)",
+   "url": "https://www.winamax.fr/paris-sportifs",
+   "api": "winamax getPool 7004307",
+   "evenement": "Winamax Grille 7 n°4307",
+   "score": "2/7 bons pronostics",
+   "detail": "Résultats : 2-1-1-N-1-1-N · Rangs payés : 7 bons : 419,25 €, 6 bons : 24,03 € · Ajax Amsterdam–Getafe 2 ✗ · Monaco–Lincoln Red Imps 1 ✗ · Atalanta Bergame–Mjallby 1 ✗ · Midtjylland–Hajduk Split N ✗ · Étoile Rouge Belgrade–Trabzonspor 1 ✓ · La Gantoise–Brann 1 ✓ · Panathinaïkos FC–Brighton N ✗",
+   "verifie_le": "2026-12-17T22:01:58+00:00"
+  },
+  "regle_le": "2026-12-17T22:01:58+00:00"
  },
  {
   "id": "mutualise_fdj_v2|wina|7004307|12N1N12",
@@ -780,149 +411,26 @@
   "source_tendance": "32 grilles collectives Winamax",
   "ratio_pq": 5.23,
   "heures_restantes": 1.0,
-  "events_detail": [
-   {
-    "num": 1,
-    "domicile": "Ajax Amsterdam",
-    "exterieur": "Getafe",
-    "debut": "2026-12-17T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.6657,
-     "2": 0.1434,
-     "N": 0.1909
-    },
-    "q_pub": {
-     "1": 0.6706,
-     "N": 0.1693,
-     "2": 0.1601
-    },
-    "choix": "1",
-    "ratio_choix": 0.99
-   },
-   {
-    "num": 2,
-    "domicile": "Monaco",
-    "exterieur": "Lincoln Red Imps",
-    "debut": "2026-12-17T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.9721,
-     "2": 0.0095,
-     "N": 0.0184
-    },
-    "q_pub": {
-     "1": 0.9678,
-     "N": 0.0173,
-     "2": 0.0149
-    },
-    "choix": "2",
-    "ratio_choix": 0.63
-   },
-   {
-    "num": 3,
-    "domicile": "Atalanta Bergame",
-    "exterieur": "Mjallby",
-    "debut": "2026-12-17T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.8635,
-     "2": 0.0466,
-     "N": 0.09
-    },
-    "q_pub": {
-     "1": 0.8916,
-     "N": 0.034,
-     "2": 0.0744
-    },
-    "choix": "N",
-    "ratio_choix": 2.65
-   },
-   {
-    "num": 4,
-    "domicile": "Midtjylland",
-    "exterieur": "Hajduk Split",
-    "debut": "2026-12-17T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.6412,
-     "2": 0.1572,
-     "N": 0.2016
-    },
-    "q_pub": {
-     "1": 0.5822,
-     "N": 0.2405,
-     "2": 0.1772
-    },
-    "choix": "1",
-    "ratio_choix": 1.1
-   },
-   {
-    "num": 5,
-    "domicile": "Étoile Rouge Belgrade",
-    "exterieur": "Trabzonspor",
-    "debut": "2026-12-17T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": false,
-    "p_pin": null,
-    "q_pub": {
-     "1": 0.3891,
-     "N": 0.2296,
-     "2": 0.3812
-    },
-    "choix": "N",
-    "ratio_choix": 1.0
-   },
-   {
-    "num": 6,
-    "domicile": "La Gantoise",
-    "exterieur": "Brann",
-    "debut": "2026-12-17T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": false,
-    "p_pin": null,
-    "q_pub": {
-     "1": 0.4426,
-     "N": 0.2647,
-     "2": 0.2926
-    },
-    "choix": "1",
-    "ratio_choix": 1.0
-   },
-   {
-    "num": 7,
-    "domicile": "Panathinaïkos FC",
-    "exterieur": "Brighton",
-    "debut": "2026-12-17T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.2018,
-     "2": 0.5558,
-     "N": 0.2424
-    },
-    "q_pub": {
-     "1": 0.2354,
-     "N": 0.2878,
-     "2": 0.4768
-    },
-    "choix": "2",
-    "ratio_choix": 1.17
-   }
-  ],
   "cote": 25000.0,
   "proba_juste": 5.041e-05,
   "cote_juste": 19837.56,
   "ev": 0.2906,
   "mise": 1.0,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -1.0,
   "detecte_le": "2026-12-17T18:58:15+00:00",
-  "note": "V2 discipliné (cap 4, H-1.0h) | P/Q=5.23x | Pin=5/7 | 32 grilles pub. | Garanti=5,000€"
+  "note": "V2 discipliné (cap 4, H-1.0h) | P/Q=5.23x | Pin=5/7 | 32 grilles pub. | Garanti=5,000€",
+  "bonnes_reponses": 1,
+  "resultat": {
+   "source": "Winamax (pool clôturé)",
+   "url": "https://www.winamax.fr/paris-sportifs",
+   "api": "winamax getPool 7004307",
+   "evenement": "Winamax Grille 7 n°4307",
+   "score": "1/7 bons pronostics",
+   "detail": "Résultats : 2-1-1-N-1-1-N · Rangs payés : 7 bons : 419,25 €, 6 bons : 24,03 € · Ajax Amsterdam–Getafe 2 ✗ · Monaco–Lincoln Red Imps 1 ✗ · Atalanta Bergame–Mjallby 1 ✗ · Midtjylland–Hajduk Split N ✗ · Étoile Rouge Belgrade–Trabzonspor 1 ✗ · La Gantoise–Brann 1 ✓ · Panathinaïkos FC–Brighton N ✗",
+   "verifie_le": "2026-12-17T22:01:58+00:00"
+  },
+  "regle_le": "2026-12-17T22:01:58+00:00"
  },
  {
   "id": "combo_freebets_outrights|FREEBET|pinnacle|1642008718|CS|0-0",
