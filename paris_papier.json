@@ -1,5 +1,48 @@
 [
  {
+  "id": "derives_modeles|pinnacle|1641985912|WIN_TO_NIL|MATCH|None|DOM",
+  "strategie": "derives_modeles",
+  "type_pari": "simple",
+  "sport": "football",
+  "ligue": "Arabie Saoudite PL",
+  "match_nom": "Al-Hilal - Abha",
+  "domicile": "Al-Hilal",
+  "exterieur": "Abha",
+  "debut": "2026-12-17T16:00:00+00:00",
+  "bookmaker": "Betclic",
+  "marche": "WIN_TO_NIL",
+  "periode": "MATCH",
+  "ligne": null,
+  "issue": "DOM",
+  "selection": "Al-Hilal / Non",
+  "cote": 1.7,
+  "proba_juste": 0.61843,
+  "cote_juste": 1.617,
+  "ev": 0.0513,
+  "mise": 8.83,
+  "statut": "en_cours",
+  "profit": null,
+  "detecte_le": "2026-12-17T12:18:11+00:00",
+  "note": "Dixon-Coles (λ=3.62/0.46, ρ=0.250, mae=0.0116)",
+  "comparaison_books": [
+   {
+    "bookmaker": "Betclic",
+    "cote": 1.7,
+    "ev": 0.0513
+   },
+   {
+    "bookmaker": "Winamax",
+    "cote": 1.68,
+    "ev": 0.039
+   },
+   {
+    "bookmaker": "PMU",
+    "cote": 1.42,
+    "ev": -0.1218
+   }
+  ]
+ },
+ {
   "id": "mutualise_pmu_turf_v2|17122026|R3C4|4|SG",
   "strategie": "mutualise_pmu_turf_v2",
   "sous_signal": "betfair_exchange",
@@ -31,12 +74,23 @@
   "cote_juste": 5.2,
   "ev": 0.2873,
   "mise": 4.07,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -4.07,
   "detecte_le": "2026-12-17T11:54:51+00:00",
   "betfair_cote": 5.2,
   "note": "V2 Betfair 5.20 (liq 1 318 €) vs PMU 8.30 (attendue 6.69 après -22% slippage) | T-5m",
-  "betfair_matched": 1319.0
+  "betfair_matched": 1319.0,
+  "cote_cloture": 4.6,
+  "resultat": {
+   "source": "PMU (rapports définitifs)",
+   "url": "https://www.pmu.fr/turf/17122026/R3/C4/",
+   "api": "https://online.turfinfo.api.pmu.fr/rest/client/61/programme/17122026/R3/C4/rapports-definitifs?specialisation=INTERNET",
+   "evenement": "R3C4 PAU (FRA)",
+   "score": "n°4 KARANDASH 2e",
+   "detail": "Arrivée officielle : 2-4-3-14-8 · Rapports Simple Gagnant (pour 1 €) : n°2 : 5,30 €",
+   "verifie_le": "2026-12-17T12:18:12+00:00"
+  },
+  "regle_le": "2026-12-17T12:18:12+00:00"
  },
  {
   "id": "mutualise_pmu_turf_v2|17122026|R3C4|3|SG",
@@ -70,12 +124,23 @@
   "cote_juste": 2.4,
   "ev": 0.2292,
   "mise": 9.48,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -9.48,
   "detecte_le": "2026-12-17T11:50:14+00:00",
   "betfair_cote": 2.4,
   "note": "V2 Betfair 2.40 (liq 389 €) vs PMU 3.50 (attendue 2.95 après -22% slippage) | T-10m",
-  "betfair_matched": 390.0
+  "betfair_matched": 390.0,
+  "cote_cloture": 3.2,
+  "resultat": {
+   "source": "PMU (rapports définitifs)",
+   "url": "https://www.pmu.fr/turf/17122026/R3/C4/",
+   "api": "https://online.turfinfo.api.pmu.fr/rest/client/61/programme/17122026/R3/C4/rapports-definitifs?specialisation=INTERNET",
+   "evenement": "R3C4 PAU (FRA)",
+   "score": "n°3 ZIPI 3e",
+   "detail": "Arrivée officielle : 2-4-3-14-8 · Rapports Simple Gagnant (pour 1 €) : n°2 : 5,30 €",
+   "verifie_le": "2026-12-17T12:18:12+00:00"
+  },
+  "regle_le": "2026-12-17T12:18:12+00:00"
  },
  {
   "id": "live_pauses_v2|pinnacle|1641985884|1ère mi-temps|TOTAL|5.5|MOINS",
