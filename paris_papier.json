@@ -1,5 +1,43 @@
 [
  {
+  "id": "live_pauses_v2|pinnacle|1641985800|timeout|VAINQUEUR|None|EXT",
+  "strategie": "live_pauses_v2",
+  "type_pari": "simple",
+  "sport": "hockey",
+  "ligue": "",
+  "match_nom": "Colorado Avalanche - New York Islanders",
+  "domicile": "Colorado Avalanche",
+  "exterieur": "New York Islanders",
+  "debut": "2026-12-17T02:07:00+00:00",
+  "bookmaker": "OlyBet Live",
+  "marche": "VAINQUEUR",
+  "periode": "MATCH",
+  "ligne": null,
+  "issue": "EXT",
+  "selection": "[PAUSE: timeout] VAINQUEUR EXT ()",
+  "cote": 2.55,
+  "proba_juste": 0.47309,
+  "cote_juste": 2.114,
+  "ev": 0.2064,
+  "mise": 13.07,
+  "statut": "en_cours",
+  "profit": null,
+  "detecte_le": "2026-12-17T02:47:00+00:00",
+  "note": "V2 (EV>=10%, 1/match) | Pause=timeout | Score=1-1 | vs Pinnacle Live",
+  "comparaison_books": [
+   {
+    "bookmaker": "OlyBet Live",
+    "cote": 2.55,
+    "ev": 0.2064
+   },
+   {
+    "bookmaker": "Vbet Live",
+    "cote": 2.25,
+    "ev": 0.0645
+   }
+  ]
+ },
+ {
   "id": "live_pauses_v2|pinnacle|1641979932|timeout|RESULTAT_1N2|None|NUL",
   "strategie": "live_pauses_v2",
   "type_pari": "simple",
@@ -111,8 +149,8 @@
   "cote_juste": 1.491,
   "ev": 0.14,
   "mise": 15.61,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "gagne",
+  "profit": 10.93,
   "detecte_le": "2026-12-16T23:43:22+00:00",
   "note": "Interpolé NegBin (draftkings@9.5) [Choc NBA: Derrick White, Tristan Vukcevic OUT]",
   "comparaison_books": [
@@ -126,7 +164,22 @@
     "cote": 1.65,
     "ev": 0.1064
    }
-  ]
+  ],
+  "resultat": {
+   "source": "ESPN",
+   "url": "https://www.espn.com/nba/game/_/gameId/401910117/wizards-celtics",
+   "api": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261216",
+   "competition": null,
+   "evenement": "Boston Celtics – Washington Wizards",
+   "debut_source": "2026-12-17T00:00Z",
+   "statut_source": "STATUS_FINAL",
+   "inverse": false,
+   "score": "119-114",
+   "detail": "Sam Hauser (Boston Celtics) : 13 points en 34 min",
+   "stat_joueur": 13.0,
+   "verifie_le": "2026-12-17T02:47:00+00:00"
+  },
+  "regle_le": "2026-12-17T02:47:00+00:00"
  },
  {
   "id": "props_us|basket|queta|n||Points|10.5|PLUS",
@@ -150,8 +203,8 @@
   "cote_juste": 1.618,
   "ev": 0.0506,
   "mise": 6.02,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "gagne",
+  "profit": 4.21,
   "detecte_le": "2026-12-16T23:43:22+00:00",
   "note": "Interpolé NegBin (draftkings@11.5) [Choc NBA: Derrick White, Tristan Vukcevic OUT]",
   "comparaison_books": [
@@ -165,7 +218,22 @@
     "cote": 1.68,
     "ev": 0.0382
    }
-  ]
+  ],
+  "resultat": {
+   "source": "ESPN",
+   "url": "https://www.espn.com/nba/game/_/gameId/401910117/wizards-celtics",
+   "api": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261216",
+   "competition": null,
+   "evenement": "Boston Celtics – Washington Wizards",
+   "debut_source": "2026-12-17T00:00Z",
+   "statut_source": "STATUS_FINAL",
+   "inverse": false,
+   "score": "119-114",
+   "detail": "Neemias Queta (Boston Celtics) : 18 points en 28 min",
+   "stat_joueur": 18.0,
+   "verifie_le": "2026-12-17T02:47:00+00:00"
+  },
+  "regle_le": "2026-12-17T02:47:00+00:00"
  },
  {
   "id": "props_us|basket|scheierman|b||Points|7.5|PLUS",
@@ -189,8 +257,8 @@
   "cote_juste": 1.494,
   "ev": 0.1916,
   "mise": 15.61,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "gagne",
+  "profit": 12.18,
   "detecte_le": "2026-12-16T23:43:22+00:00",
   "note": "Interpolé NegBin (draftkings@9.5) [Choc NBA: Derrick White, Tristan Vukcevic OUT]",
   "comparaison_books": [
@@ -204,7 +272,22 @@
     "cote": 1.65,
     "ev": 0.1046
    }
-  ]
+  ],
+  "resultat": {
+   "source": "ESPN",
+   "url": "https://www.espn.com/nba/game/_/gameId/401910117/wizards-celtics",
+   "api": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261216",
+   "competition": null,
+   "evenement": "Boston Celtics – Washington Wizards",
+   "debut_source": "2026-12-17T00:00Z",
+   "statut_source": "STATUS_FINAL",
+   "inverse": false,
+   "score": "119-114",
+   "detail": "Baylor Scheierman (Boston Celtics) : 14 points en 30 min",
+   "stat_joueur": 14.0,
+   "verifie_le": "2026-12-17T02:47:00+00:00"
+  },
+  "regle_le": "2026-12-17T02:47:00+00:00"
  },
  {
   "id": "props_us_v2|basket|hauser|s||Points|7.5|PLUS",
@@ -228,8 +311,8 @@
   "cote_juste": 1.529,
   "ev": 0.1119,
   "mise": 9.58,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "gagne",
+  "profit": 6.71,
   "detecte_le": "2026-12-16T23:43:22+00:00",
   "note": "V2 NegBin d=1.85 (draftkings@9.5) [Choc NBA: Derrick White, Tristan Vukcevic OUT]",
   "comparaison_books": [
@@ -243,7 +326,22 @@
     "cote": 1.65,
     "ev": 0.0836
    }
-  ]
+  ],
+  "resultat": {
+   "source": "ESPN",
+   "url": "https://www.espn.com/nba/game/_/gameId/401910117/wizards-celtics",
+   "api": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261216",
+   "competition": null,
+   "evenement": "Boston Celtics – Washington Wizards",
+   "debut_source": "2026-12-17T00:00Z",
+   "statut_source": "STATUS_FINAL",
+   "inverse": false,
+   "score": "119-114",
+   "detail": "Sam Hauser (Boston Celtics) : 13 points en 34 min",
+   "stat_joueur": 13.0,
+   "verifie_le": "2026-12-17T02:47:00+00:00"
+  },
+  "regle_le": "2026-12-17T02:47:00+00:00"
  },
  {
   "id": "props_us_v2|basket|scheierman|b||Points|7.5|PLUS",
@@ -267,8 +365,8 @@
   "cote_juste": 1.541,
   "ev": 0.1554,
   "mise": 11.95,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "gagne",
+  "profit": 9.32,
   "detecte_le": "2026-12-16T23:43:22+00:00",
   "note": "V2 NegBin d=1.85 (draftkings@9.5) [Choc NBA: Derrick White, Tristan Vukcevic OUT]",
   "comparaison_books": [
@@ -282,7 +380,22 @@
     "cote": 1.65,
     "ev": 0.082
    }
-  ]
+  ],
+  "resultat": {
+   "source": "ESPN",
+   "url": "https://www.espn.com/nba/game/_/gameId/401910117/wizards-celtics",
+   "api": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261216",
+   "competition": null,
+   "evenement": "Boston Celtics – Washington Wizards",
+   "debut_source": "2026-12-17T00:00Z",
+   "statut_source": "STATUS_FINAL",
+   "inverse": false,
+   "score": "119-114",
+   "detail": "Baylor Scheierman (Boston Celtics) : 14 points en 30 min",
+   "stat_joueur": 14.0,
+   "verifie_le": "2026-12-17T02:47:00+00:00"
+  },
+  "regle_le": "2026-12-17T02:47:00+00:00"
  },
  {
   "id": "combo_freebets_outrights|FREEBET|pinnacle|1641985827|CS|0-0",
