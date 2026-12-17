@@ -1,5 +1,81 @@
 [
  {
+  "id": "derives_modeles|pinnacle|1642008673|WIN_TO_NIL|MATCH|None|DOM",
+  "strategie": "derives_modeles",
+  "type_pari": "simple",
+  "sport": "football",
+  "ligue": "Azerbaïdjan Première Ligue",
+  "match_nom": "Qarabağ - Kapaz",
+  "domicile": "Qarabağ",
+  "exterieur": "Kapaz",
+  "debut": "2026-12-17T14:30:00+00:00",
+  "bookmaker": "Betclic",
+  "marche": "WIN_TO_NIL",
+  "periode": "MATCH",
+  "ligne": null,
+  "issue": "DOM",
+  "selection": "Qarabağ / Non",
+  "cote": 2.35,
+  "proba_juste": 0.45911,
+  "cote_juste": 2.178,
+  "ev": 0.0789,
+  "mise": 7.04,
+  "statut": "en_cours",
+  "profit": null,
+  "detecte_le": "2026-12-17T14:00:26+00:00",
+  "note": "Dixon-Coles (λ=2.65/0.71, ρ=0.029, mae=0.0057)",
+  "comparaison_books": [
+   {
+    "bookmaker": "Betclic",
+    "cote": 2.35,
+    "ev": 0.0789
+   },
+   {
+    "bookmaker": "Winamax",
+    "cote": 2.2,
+    "ev": 0.01
+   }
+  ]
+ },
+ {
+  "id": "derives_modeles|pinnacle|1642008673|DC_OVER25|MATCH|None|DC_1X_OVER25",
+  "strategie": "derives_modeles",
+  "type_pari": "simple",
+  "sport": "football",
+  "ligue": "Azerbaïdjan Première Ligue",
+  "match_nom": "Qarabağ - Kapaz",
+  "domicile": "Qarabağ",
+  "exterieur": "Kapaz",
+  "debut": "2026-12-17T14:30:00+00:00",
+  "bookmaker": "Betclic",
+  "marche": "DC_OVER25",
+  "periode": "MATCH",
+  "ligne": null,
+  "issue": "DC_1X_OVER25",
+  "selection": "Qarabağ / Nul & + de 2,5",
+  "cote": 1.7,
+  "proba_juste": 0.6094,
+  "cote_juste": 1.641,
+  "ev": 0.036,
+  "mise": 6.19,
+  "statut": "en_cours",
+  "profit": null,
+  "detecte_le": "2026-12-17T14:00:26+00:00",
+  "note": "Dixon-Coles (λ=2.65/0.71, ρ=0.029, mae=0.0057)",
+  "comparaison_books": [
+   {
+    "bookmaker": "Betclic",
+    "cote": 1.7,
+    "ev": 0.036
+   },
+   {
+    "bookmaker": "Winamax",
+    "cote": 1.6,
+    "ev": -0.025
+   }
+  ]
+ },
+ {
   "id": "mutualise_pmu_turf_v2|17122026|R3C6|2|SG",
   "strategie": "mutualise_pmu_turf_v2",
   "sous_signal": "betfair_exchange",
