@@ -20,10 +20,24 @@
   "cote_juste": 1.338,
   "ev": 0.2778,
   "mise": 19.94,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -19.94,
   "detecte_le": "2026-12-17T20:50:55+00:00",
-  "note": "V2 (EV>=10%, 1/match) | Pause=1ère mi-temps | Score=1-0 | vs Pinnacle Live"
+  "note": "V2 (EV>=10%, 1/match) | Pause=1ère mi-temps | Score=1-0 | vs Pinnacle Live",
+  "resultat": {
+   "source": "ESPN",
+   "url": "https://www.espn.com/soccer/match/_/gameId/401915615/fc-thun-cska-sofia",
+   "api": "https://site.api.espn.com/apis/site/v2/sports/soccer/all/scoreboard?dates=20261217",
+   "competition": null,
+   "evenement": "CSKA Sofia – FC Thun",
+   "debut_source": "2026-12-17T20:00Z",
+   "statut_source": "STATUS_FULL_TIME",
+   "inverse": false,
+   "score": "4-1",
+   "detail": null,
+   "verifie_le": "2026-12-17T21:57:06+00:00"
+  },
+  "regle_le": "2026-12-17T21:57:06+00:00"
  },
  {
   "id": "combo_freebets_outrights|COMBO4|2026-12-17|1d5322fba2",
@@ -931,10 +945,24 @@
   "cote_juste": 17.13,
   "ev": 0.0508,
   "mise": 10.0,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -10.0,
   "detecte_le": "2026-12-17T17:42:50+00:00",
-  "note": "Conversion Freebet = 99.2% (DC)"
+  "note": "Conversion Freebet = 99.2% (DC)",
+  "resultat": {
+   "source": "ESPN",
+   "url": "https://www.espn.com/soccer/match/_/gameId/401915625/sint-truidense-fc-lugano",
+   "api": "https://site.api.espn.com/apis/site/v2/sports/soccer/all/scoreboard?dates=20261217",
+   "competition": null,
+   "evenement": "FC Lugano – Sint-Truidense",
+   "debut_source": "2026-12-17T20:00Z",
+   "statut_source": "STATUS_FULL_TIME",
+   "inverse": false,
+   "score": "2-0",
+   "detail": null,
+   "verifie_le": "2026-12-17T21:57:06+00:00"
+  },
+  "regle_le": "2026-12-17T21:57:06+00:00"
  },
  {
   "id": "derives_modeles|pinnacle|1641985906|WIN_TO_NIL|MATCH|None|EXT",
