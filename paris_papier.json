@@ -812,8 +812,8 @@
   "cote_juste": 1.892,
   "ev": 0.0362,
   "mise": 4.47,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -4.47,
   "detecte_le": "2026-12-17T17:28:40+00:00",
   "note": "Dixon-Coles (λ=0.63/4.33, ρ=0.128, mae=0.0022)",
   "comparaison_books": [
@@ -832,7 +832,21 @@
     "cote": 1.87,
     "ev": -0.0114
    }
-  ]
+  ],
+  "resultat": {
+   "source": "ESPN",
+   "url": "https://www.espn.com/soccer/match/_/gameId/401932627/nec-nijmegen-excelsior-31",
+   "api": "https://site.api.espn.com/apis/site/v2/sports/soccer/all/scoreboard?dates=20261217",
+   "competition": null,
+   "evenement": "Excelsior '31 – NEC Nijmegen",
+   "debut_source": "2026-12-17T17:45Z",
+   "statut_source": "STATUS_FULL_TIME",
+   "inverse": false,
+   "score": "3-4",
+   "detail": null,
+   "verifie_le": "2026-12-17T19:35:32+00:00"
+  },
+  "regle_le": "2026-12-17T19:35:32+00:00"
  },
  {
   "id": "mutualise_pmu_turf_v2|17122026|R4C4|4|SG",
