@@ -1,5 +1,43 @@
 [
  {
+  "id": "live_pauses_v2|pinnacle|1641979926|timeout|VAINQUEUR|None|EXT",
+  "strategie": "live_pauses_v2",
+  "type_pari": "simple",
+  "sport": "hockey",
+  "ligue": "",
+  "match_nom": "Rochester Americans - Syracuse Crunch",
+  "domicile": "Rochester Americans",
+  "exterieur": "Syracuse Crunch",
+  "debut": "2026-12-17T00:05:00+00:00",
+  "bookmaker": "OlyBet Live",
+  "marche": "VAINQUEUR",
+  "periode": "MATCH",
+  "ligne": null,
+  "issue": "EXT",
+  "selection": "[PAUSE: timeout] VAINQUEUR EXT ()",
+  "cote": 2.9,
+  "proba_juste": 0.42392,
+  "cote_juste": 2.359,
+  "ev": 0.2294,
+  "mise": 11.99,
+  "statut": "en_cours",
+  "profit": null,
+  "detecte_le": "2026-12-17T00:40:14+00:00",
+  "note": "V2 (EV>=10%, 1/match) | Pause=timeout | Score=1-0 | vs Pinnacle Live",
+  "comparaison_books": [
+   {
+    "bookmaker": "OlyBet Live",
+    "cote": 2.9,
+    "ev": 0.2294
+   },
+   {
+    "bookmaker": "Vbet Live",
+    "cote": 2.55,
+    "ev": 0.081
+   }
+  ]
+ },
+ {
   "id": "props_us|basket|hauser|s||Points|7.5|PLUS",
   "strategie": "props_us",
   "type_pari": "simple",
