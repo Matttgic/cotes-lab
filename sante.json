@@ -1,6 +1,6 @@
 {
- "dernier_cycle": "2026-12-17T05:43:44+00:00",
- "duree_s": 18.87,
+ "dernier_cycle": "2026-12-17T05:48:20+00:00",
+ "duree_s": 18.29,
  "nb_opportunites_cycle": 0,
  "nb_nouveaux_paris": 0,
  "nb_paris_regles": 0,
@@ -34,23 +34,25 @@
    "nb_items": 32039,
    "details": "31661 pré-match, 0 live, 378 props",
    "erreurs": [],
-   "duree_s": 3.57
+   "duree_s": 2.1
   },
   {
    "source": "PMU Kambi",
    "ok": true,
    "nb_items": 2167,
    "details": "150 matchs, 1393 lignes, 498 props, 276 outrights, 0 matchs en pause",
-   "erreurs": [],
-   "duree_s": 6.02
+   "erreurs": [
+    "live: HTTP 404"
+   ],
+   "duree_s": 5.8
   },
   {
    "source": "Winamax Direct",
    "ok": true,
-   "nb_items": 6686,
-   "details": "197 matchs (84 EP), 5631 lignes, 84 SGP, 968 buteurs, 3 grilles",
+   "nb_items": 6556,
+   "details": "197 matchs (84 EP), 5549 lignes, 80 SGP, 924 buteurs, 3 grilles",
    "erreurs": [],
-   "duree_s": 11.33
+   "duree_s": 12.33
   },
   {
    "source": "Betclic Direct",
@@ -58,7 +60,7 @@
    "nb_items": 1401,
    "details": "34 matchs lus, 1333 lignes (dont EarlyWin +2), 68 SGP",
    "erreurs": [],
-   "duree_s": 7.5
+   "duree_s": 4.18
   },
   {
    "source": "OlyBet Swarm",
@@ -66,7 +68,7 @@
    "nb_items": 1661,
    "details": "35 matchs, 1651 lignes, 10 SGP, 0 pauses live",
    "erreurs": [],
-   "duree_s": 1.81
+   "duree_s": 1.32
   },
   {
    "source": "Vbet Swarm",
@@ -74,7 +76,7 @@
    "nb_items": 1749,
    "details": "36 matchs, 1739 lignes, 10 SGP, 0 pauses live",
    "erreurs": [],
-   "duree_s": 1.77
+   "duree_s": 1.43
   },
   {
    "source": "FDJ Grilles",
@@ -82,31 +84,31 @@
    "nb_items": 23,
    "details": "5 grilles ouvertes, 18 grilles réglées",
    "erreurs": [],
-   "duree_s": 1.7
+   "duree_s": 1.62
   },
   {
    "source": "PMU Turf",
    "ok": true,
-   "nb_items": 39,
-   "details": "0 courses à venir (0 partants), Betfair=16 WIN / 0 PLACE (39 partants)",
+   "nb_items": 34,
+   "details": "0 courses à venir (0 partants), Betfair=16 WIN / 0 PLACE (34 partants)",
    "erreurs": [],
-   "duree_s": 2.31
+   "duree_s": 1.66
   },
   {
    "source": "Props US (FD/DK)",
    "ok": true,
-   "nb_items": 348,
-   "details": "FanDuel=138, DraftKings=210, FR(cotes-value)=0",
+   "nb_items": 316,
+   "details": "FanDuel=138, DraftKings=178, FR(cotes-value)=0",
    "erreurs": [],
-   "duree_s": 7.26
+   "duree_s": 4.2
   },
   {
    "source": "Polymarket",
    "ok": true,
-   "nb_items": 814,
-   "details": "814 sélections outrights liquides",
+   "nb_items": 825,
+   "details": "825 sélections outrights liquides",
    "erreurs": [],
-   "duree_s": 1.29
+   "duree_s": 1.2
   },
   {
    "source": "News (ESPN / DailyFaceoff)",
@@ -114,7 +116,7 @@
    "nb_items": 117,
    "details": "NBA injuries=101, NHL goalies=4, Foot infos=12",
    "erreurs": [],
-   "duree_s": 0.43
+   "duree_s": 0.97
   }
  ]
 }
