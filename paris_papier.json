@@ -31,12 +31,23 @@
   "cote_juste": 3.9,
   "ev": 0.1764,
   "mise": 3.9,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -3.9,
   "detecte_le": "2026-12-17T14:21:57+00:00",
   "betfair_cote": 3.9,
   "note": "V2 Betfair 3.90 (liq 416 €) vs PMU 5.60 (attendue 4.59 après -22% slippage) | T-3m",
-  "betfair_matched": 416.0
+  "betfair_matched": 416.0,
+  "cote_cloture": 4.4,
+  "resultat": {
+   "source": "PMU (rapports définitifs)",
+   "url": "https://www.pmu.fr/turf/17122026/R3/C8/",
+   "api": "https://online.turfinfo.api.pmu.fr/rest/client/61/programme/17122026/R3/C8/rapports-definitifs?specialisation=INTERNET",
+   "evenement": "R3C8 PAU (FRA)",
+   "score": "n°10 MALICIA 3e",
+   "detail": "Arrivée officielle : 14-11-10-5-9 · Rapports Simple Gagnant (pour 1 €) : n°14 : 24,50 €",
+   "verifie_le": "2026-12-17T14:40:35+00:00"
+  },
+  "regle_le": "2026-12-17T14:40:35+00:00"
  },
  {
   "id": "derives_modeles|pinnacle|1642008673|WIN_TO_NIL|MATCH|None|DOM",
