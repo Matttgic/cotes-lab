@@ -1,19 +1,19 @@
 {
  "global": {
   "nb_paris": 1979,
-  "nb_regles": 1966,
-  "nb_en_cours": 13,
-  "mises_totales": 6920.37,
-  "gain_net": -686.91,
-  "roi": -0.0993
+  "nb_regles": 1968,
+  "nb_en_cours": 11,
+  "mises_totales": 6939.24,
+  "gain_net": -672.19,
+  "roi": -0.0969
  },
  "global_actives": {
   "nb_paris": 143,
-  "nb_regles": 133,
-  "nb_en_cours": 10,
-  "mises_totales": 1080.33,
-  "gain_net": 63.72,
-  "roi": 0.059
+  "nb_regles": 135,
+  "nb_en_cours": 8,
+  "mises_totales": 1099.2,
+  "gain_net": 78.44,
+  "roi": 0.0714
  },
  "global_archives": {
   "nb_paris": 1836,
@@ -25,19 +25,19 @@
  },
  "global_v1": {
   "nb_paris": 1910,
-  "nb_regles": 1899,
-  "nb_en_cours": 11,
-  "mises_totales": 6469.84,
-  "gain_net": -636.02,
-  "roi": -0.0983
+  "nb_regles": 1900,
+  "nb_en_cours": 10,
+  "mises_totales": 6480.74,
+  "gain_net": -627.52,
+  "roi": -0.0968
  },
  "global_v2": {
   "nb_paris": 69,
-  "nb_regles": 67,
-  "nb_en_cours": 2,
-  "mises_totales": 450.53,
-  "gain_net": -50.89,
-  "roi": -0.113
+  "nb_regles": 68,
+  "nb_en_cours": 1,
+  "mises_totales": 458.5,
+  "gain_net": -44.67,
+  "roi": -0.0974
  },
  "comparatif_v1_v2": [
   {
@@ -101,16 +101,16 @@
    "nom_v2": "Props Joueurs V2 (NegBin recalibré)",
    "v1_active": true,
    "v2_active": true,
-   "v1_decides": 14,
-   "v2_decides": 5,
-   "v1_gain": 59.81,
-   "v2_gain": 9.13,
-   "v1_roi": 0.3894,
-   "v2_roi": 0.2288,
-   "v1_roi_fixe": 0.1271,
-   "v2_roi_fixe": 0.04,
-   "v1_z": 1.46,
-   "v2_z": 0.56
+   "v1_decides": 15,
+   "v2_decides": 6,
+   "v1_gain": 68.31,
+   "v2_gain": 15.35,
+   "v1_roi": 0.4153,
+   "v2_roi": 0.3207,
+   "v1_roi_fixe": 0.1707,
+   "v2_roi_fixe": 0.1633,
+   "v1_z": 1.62,
+   "v2_z": 0.86
   },
   {
    "base_id": "live_pauses",
@@ -9194,21 +9194,21 @@
    "remplacee_par": null,
    "motif_arret": null,
    "nb_paris": 15,
-   "nb_regles": 14,
-   "nb_decides": 14,
-   "nb_en_cours": 1,
-   "mises_totales": 153.59,
-   "gain_net": 59.81,
-   "bankroll_actuelle": 1059.81,
-   "roi": 0.3894,
-   "roi_fixe": 0.1271,
-   "z_score_fixe": 0.5,
+   "nb_regles": 15,
+   "nb_decides": 15,
+   "nb_en_cours": 0,
+   "mises_totales": 164.49,
+   "gain_net": 68.31,
+   "bankroll_actuelle": 1068.31,
+   "roi": 0.4153,
+   "roi_fixe": 0.1707,
+   "z_score_fixe": 0.7,
    "ev_moyenne": 0.0902,
-   "gagnes_reels": 9,
-   "gagnes_attendus": 8.34,
-   "brier_score": 0.1886,
-   "z_score": 1.46,
-   "p_value": 0.1453,
+   "gagnes_reels": 10,
+   "gagnes_attendus": 8.93,
+   "brier_score": 0.1871,
+   "z_score": 1.62,
+   "p_value": 0.1053,
    "clv_moyenne": 0.0451,
    "nb_clv": 4,
    "glissement_pmu": null,
@@ -9289,6 +9289,11 @@
      "t": "2026-12-17T02:47",
      "bankroll": 1059.81,
      "profit_cumule": 59.81
+    },
+    {
+     "t": "2026-12-17T03:28",
+     "bankroll": 1068.31,
+     "profit_cumule": 68.31
     }
    ]
   },
@@ -9304,21 +9309,21 @@
    "remplacee_par": null,
    "motif_arret": null,
    "nb_paris": 6,
-   "nb_regles": 5,
-   "nb_decides": 5,
-   "nb_en_cours": 1,
-   "mises_totales": 39.9,
-   "gain_net": 9.13,
-   "bankroll_actuelle": 1009.13,
-   "roi": 0.2288,
-   "roi_fixe": 0.04,
-   "z_score_fixe": 0.1,
+   "nb_regles": 6,
+   "nb_decides": 6,
+   "nb_en_cours": 0,
+   "mises_totales": 47.87,
+   "gain_net": 15.35,
+   "bankroll_actuelle": 1015.35,
+   "roi": 0.3207,
+   "roi_fixe": 0.1633,
+   "z_score_fixe": 0.45,
    "ev_moyenne": 0.077,
-   "gagnes_reels": 3,
-   "gagnes_attendus": 3.04,
-   "brier_score": 0.2059,
-   "z_score": 0.56,
-   "p_value": 0.5759,
+   "gagnes_reels": 4,
+   "gagnes_attendus": 3.63,
+   "brier_score": 0.1993,
+   "z_score": 0.86,
+   "p_value": 0.3878,
    "clv_moyenne": 0.0451,
    "nb_clv": 4,
    "glissement_pmu": null,
@@ -9354,6 +9359,11 @@
      "t": "2026-12-17T02:47",
      "bankroll": 1009.13,
      "profit_cumule": 9.13
+    },
+    {
+     "t": "2026-12-17T03:28",
+     "bankroll": 1015.35,
+     "profit_cumule": 15.35
     }
    ]
   },
