@@ -20,8 +20,8 @@
   "cote_juste": 2.114,
   "ev": 0.2064,
   "mise": 13.07,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -13.07,
   "detecte_le": "2026-12-17T02:47:00+00:00",
   "note": "V2 (EV>=10%, 1/match) | Pause=timeout | Score=1-1 | vs Pinnacle Live",
   "comparaison_books": [
@@ -35,7 +35,21 @@
     "cote": 2.25,
     "ev": 0.0645
    }
-  ]
+  ],
+  "resultat": {
+   "source": "ESPN",
+   "url": "https://www.espn.com/nhl/game/_/gameId/401892943/islanders-avalanche",
+   "api": "https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/scoreboard?dates=20261216",
+   "competition": null,
+   "evenement": "Colorado Avalanche – New York Islanders",
+   "debut_source": "2026-12-17T02:00Z",
+   "statut_source": "STATUS_FINAL",
+   "inverse": false,
+   "score": "5-3",
+   "detail": null,
+   "verifie_le": "2026-12-17T04:48:14+00:00"
+  },
+  "regle_le": "2026-12-17T04:48:14+00:00"
  },
  {
   "id": "live_pauses_v2|pinnacle|1641979932|timeout|RESULTAT_1N2|None|NUL",
