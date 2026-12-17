@@ -1,6 +1,6 @@
 {
- "dernier_cycle": "2026-12-17T20:31:52+00:00",
- "duree_s": 11.57,
+ "dernier_cycle": "2026-12-17T20:36:32+00:00",
+ "duree_s": 23.9,
  "nb_opportunites_cycle": 0,
  "nb_nouveaux_paris": 0,
  "nb_paris_regles": 0,
@@ -30,27 +30,19 @@
  "sources": [
   {
    "source": "Pinnacle",
-   "ok": false,
-   "nb_items": 0,
-   "details": "0 pré-match, 0 live, 0 props",
-   "erreurs": [
-    "football matchups: HTTP 403",
-    "tennis matchups: HTTP 403",
-    "basket matchups: HTTP 403",
-    "hockey matchups: HTTP 403",
-    "rugby matchups: HTTP 403"
-   ],
-   "duree_s": 0.23
+   "ok": true,
+   "nb_items": 62203,
+   "details": "57697 pré-match, 3410 live, 1096 props",
+   "erreurs": [],
+   "duree_s": 4.8
   },
   {
    "source": "PMU Kambi",
-   "ok": false,
-   "nb_items": 0,
-   "details": "0 matchs, 0 lignes, 0 props, 0 outrights, 0 matchs en pause",
-   "erreurs": [
-    "live: HTTP 410"
-   ],
-   "duree_s": 0.11
+   "ok": true,
+   "nb_items": 2315,
+   "details": "275 matchs, 1425 lignes, 513 props, 377 outrights, 0 matchs en pause",
+   "erreurs": [],
+   "duree_s": 7.04
   },
   {
    "source": "Winamax Direct",
@@ -58,31 +50,31 @@
    "nb_items": 11899,
    "details": "345 matchs (191 EP), 11125 lignes, 88 SGP, 682 buteurs, 4 grilles",
    "erreurs": [],
-   "duree_s": 8.49
+   "duree_s": 11.39
   },
   {
    "source": "Betclic Direct",
    "ok": true,
-   "nb_items": 1218,
-   "details": "31 matchs lus, 1158 lignes (dont EarlyWin +2), 60 SGP",
+   "nb_items": 1271,
+   "details": "32 matchs lus, 1207 lignes (dont EarlyWin +2), 64 SGP",
    "erreurs": [],
-   "duree_s": 4.0
+   "duree_s": 6.8
   },
   {
    "source": "OlyBet Swarm",
    "ok": true,
    "nb_items": 4118,
-   "details": "85 matchs, 4056 lignes, 62 SGP, 0 pauses live",
+   "details": "84 matchs, 4056 lignes, 62 SGP, 0 pauses live",
    "erreurs": [],
-   "duree_s": 1.24
+   "duree_s": 2.63
   },
   {
    "source": "Vbet Swarm",
    "ok": true,
    "nb_items": 4227,
-   "details": "85 matchs, 4165 lignes, 62 SGP, 0 pauses live",
+   "details": "84 matchs, 4165 lignes, 62 SGP, 0 pauses live",
    "erreurs": [],
-   "duree_s": 1.17
+   "duree_s": 2.47
   },
   {
    "source": "FDJ Grilles",
@@ -90,41 +82,39 @@
    "nb_items": 19,
    "details": "2 grilles ouvertes, 17 grilles réglées",
    "erreurs": [],
-   "duree_s": 0.9
+   "duree_s": 1.58
   },
   {
    "source": "PMU Turf",
    "ok": true,
-   "nb_items": 22,
-   "details": "0 courses à venir (0 partants), Betfair=3 WIN / 1 PLACE (22 partants)",
+   "nb_items": 5,
+   "details": "0 courses à venir (0 partants), Betfair=2 WIN / 0 PLACE (5 partants)",
    "erreurs": [],
-   "duree_s": 2.02
+   "duree_s": 2.58
   },
   {
    "source": "Props US (FD/DK)",
    "ok": true,
    "nb_items": 1372,
-   "details": "FanDuel=254, DraftKings=1118, FR(cotes-value)=577",
+   "details": "FanDuel=254, DraftKings=1118, FR(cotes-value)=231",
    "erreurs": [],
-   "duree_s": 4.37
+   "duree_s": 10.05
   },
   {
    "source": "Polymarket",
    "ok": true,
-   "nb_items": 1355,
-   "details": "1355 sélections outrights liquides",
+   "nb_items": 1391,
+   "details": "1391 sélections outrights liquides",
    "erreurs": [],
-   "duree_s": 0.82
+   "duree_s": 1.15
   },
   {
    "source": "News (ESPN / DailyFaceoff)",
    "ok": true,
-   "nb_items": 124,
-   "details": "NBA injuries=112, NHL goalies=0, Foot infos=12",
-   "erreurs": [
-    "NHL goalies: HTTP 403"
-   ],
-   "duree_s": 0.34
+   "nb_items": 132,
+   "details": "NBA injuries=112, NHL goalies=8, Foot infos=12",
+   "erreurs": [],
+   "duree_s": 0.66
   }
  ]
 }
