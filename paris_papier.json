@@ -125,8 +125,8 @@
   "cote_juste": 1.223,
   "ev": 0.2508,
   "mise": 19.73,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "gagne",
+  "profit": 10.46,
   "detecte_le": "2026-12-17T19:21:16+00:00",
   "note": "V2 (EV>=10%, 1/match) | Pause=timeout | Score=1-2 | vs Pinnacle Live",
   "comparaison_books": [
@@ -140,7 +140,21 @@
     "cote": 1.47,
     "ev": 0.2017
    }
-  ]
+  ],
+  "resultat": {
+   "source": "LiveScore",
+   "url": "https://www.livescore.com/en/hockey/sweden/shl/linkoeping-vs-djurgaarden/1778817/",
+   "api": "https://prod-public-api.livescore.com/v1/api/app/date/hockey/20261217/0?locale=en",
+   "competition": "Sweden · SHL",
+   "evenement": "Linkoeping – Djurgaarden",
+   "debut_source": "2026-12-17T18:00:00+00:00",
+   "statut_source": "FT",
+   "inverse": false,
+   "score": "1-2",
+   "detail": null,
+   "verifie_le": "2026-12-17T20:12:46+00:00"
+  },
+  "regle_le": "2026-12-17T20:12:46+00:00"
  },
  {
   "id": "mutualise_fdj_v2|wina|7004307|N2N1112",
