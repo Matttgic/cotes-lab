@@ -31,12 +31,23 @@
   "cote_juste": 3.18,
   "ev": 0.2485,
   "mise": 6.44,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -6.44,
   "detecte_le": "2026-12-18T15:01:50+00:00",
   "betfair_cote": 3.18,
   "note": "V2 Betfair 3.18 (liq 2 129 €) vs PMU 4.80 (attendue 3.96 après -22% slippage) | T-4m",
-  "betfair_matched": 2129.0
+  "betfair_matched": 2129.0,
+  "cote_cloture": 3.4,
+  "resultat": {
+   "source": "PMU (rapports définitifs)",
+   "url": "https://www.pmu.fr/turf/18122026/R1/C1/",
+   "api": "https://online.turfinfo.api.pmu.fr/rest/client/61/programme/18122026/R1/C1/rapports-definitifs?specialisation=INTERNET",
+   "evenement": "R1C1 DEAUVILLE (FRA)",
+   "score": "n°2 SKY DREAM 5e",
+   "detail": "Arrivée officielle : 4-6-10-8-2 · Rapports Simple Gagnant (pour 1 €) : n°4 : 14,20 €",
+   "verifie_le": "2026-12-18T15:20:46+00:00"
+  },
+  "regle_le": "2026-12-18T15:20:46+00:00"
  },
  {
   "id": "live_pauses_v2|pinnacle|1642041685|1ère mi-temps|TOTAL|2.5|PLUS",
