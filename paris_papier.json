@@ -164,8 +164,8 @@
   "cote_juste": 1.625,
   "ev": 0.2064,
   "mise": 19.09,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -19.09,
   "detecte_le": "2026-12-18T19:18:46+00:00",
   "note": "V2 (EV>=10%, 1/match) | Pause=timeout | Score=1-1 | vs Pinnacle Live",
   "comparaison_books": [
@@ -179,7 +179,21 @@
     "cote": 1.86,
     "ev": 0.1449
    }
-  ]
+  ],
+  "resultat": {
+   "source": "LiveScore",
+   "url": "https://www.livescore.com/en/hockey/switzerland/national-league/ajoie-vs-ehc-kloten/1791241/",
+   "api": "https://prod-public-api.livescore.com/v1/api/app/date/hockey/20261218/0?locale=en",
+   "competition": "Switzerland · National League",
+   "evenement": "Ajoie – EHC Kloten",
+   "debut_source": "2026-12-18T18:45:00+00:00",
+   "statut_source": "FT",
+   "inverse": false,
+   "score": "7-4",
+   "detail": null,
+   "verifie_le": "2026-12-18T21:04:18+00:00"
+  },
+  "regle_le": "2026-12-18T21:04:18+00:00"
  },
  {
   "id": "live_pauses_v2|pinnacle|1642077266|timeout|VAINQUEUR|None|EXT",
