@@ -2653,8 +2653,8 @@
   "cote_juste": 23.28,
   "ev": 0.0741,
   "mise": 10.0,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -10.0,
   "detecte_le": "2026-12-18T11:20:36+00:00",
   "note": "Conversion Freebet = 103.1% (DC)",
   "comparaison_books": [
@@ -2673,7 +2673,21 @@
     "cote": 12.5,
     "ev": -0.463
    }
-  ]
+  ],
+  "resultat": {
+   "source": "ESPN",
+   "url": "https://www.espn.com/soccer/match/_/gameId/401875016/lazio-frosinone",
+   "api": "https://site.api.espn.com/apis/site/v2/sports/soccer/all/scoreboard?dates=20261218",
+   "competition": null,
+   "evenement": "Frosinone – Lazio",
+   "debut_source": "2026-12-18T17:30Z",
+   "statut_source": "STATUS_FULL_TIME",
+   "inverse": false,
+   "score": "2-6",
+   "detail": null,
+   "verifie_le": "2026-12-18T19:23:22+00:00"
+  },
+  "regle_le": "2026-12-18T19:23:22+00:00"
  },
  {
   "id": "mutualise_pmu_turf_v2|18122026|R2C2|5|SG",
