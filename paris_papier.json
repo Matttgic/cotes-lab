@@ -31,12 +31,23 @@
   "cote_juste": 5.75,
   "ev": 0.6661,
   "mise": 6.03,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -6.03,
   "detecte_le": "2026-12-18T17:57:53+00:00",
   "betfair_cote": 5.75,
   "note": "V2 Betfair 5.75 (liq 2 252 €) vs PMU 12.00 (attendue 9.58 après -22% slippage) | T-5m",
-  "betfair_matched": 2252.0
+  "betfair_matched": 2252.0,
+  "cote_cloture": 5.1,
+  "resultat": {
+   "source": "PMU (rapports définitifs)",
+   "url": "https://www.pmu.fr/turf/18122026/R1/C6/",
+   "api": "https://online.turfinfo.api.pmu.fr/rest/client/61/programme/18122026/R1/C6/rapports-definitifs?specialisation=INTERNET",
+   "evenement": "R1C6 DEAUVILLE (FRA)",
+   "score": "n°4 GRAND MARRAKCHI 4e",
+   "detail": "Arrivée officielle : 9-10-14-4-8 · Rapports Simple Gagnant (pour 1 €) : n°9 : 22,50 €",
+   "verifie_le": "2026-12-18T18:16:57+00:00"
+  },
+  "regle_le": "2026-12-18T18:16:57+00:00"
  },
  {
   "id": "live_pauses_v2|pinnacle|1641690777|1ère mi-temps|TOTAL|2.5|MOINS",
