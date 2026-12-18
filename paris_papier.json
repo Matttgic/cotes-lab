@@ -1006,10 +1006,24 @@
   "cote_juste": 1.604,
   "ev": 0.2029,
   "mise": 19.91,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -19.91,
   "detecte_le": "2026-12-18T17:48:11+00:00",
-  "note": "V2 (EV>=10%, 1/match) | Pause=1ère mi-temps | Score=1-0 | vs Pinnacle Live"
+  "note": "V2 (EV>=10%, 1/match) | Pause=1ère mi-temps | Score=1-0 | vs Pinnacle Live",
+  "resultat": {
+   "source": "ESPN",
+   "url": "https://www.espn.com/soccer/match/_/gameId/401937565/toulouse-nice",
+   "api": "https://site.api.espn.com/apis/site/v2/sports/soccer/all/scoreboard?dates=20261218",
+   "competition": null,
+   "evenement": "Nice – Toulouse",
+   "debut_source": "2026-12-18T17:00Z",
+   "statut_source": "STATUS_FULL_TIME",
+   "inverse": false,
+   "score": "3-1",
+   "detail": null,
+   "verifie_le": "2026-12-18T18:54:56+00:00"
+  },
+  "regle_le": "2026-12-18T18:54:56+00:00"
  },
  {
   "id": "live_pauses_v2|pinnacle|1641413657|1ère mi-temps|TOTAL|2.5|PLUS",
@@ -1032,10 +1046,24 @@
   "cote_juste": 2.358,
   "ev": 0.2214,
   "mise": 11.73,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -11.73,
   "detecte_le": "2026-12-18T17:48:11+00:00",
-  "note": "V2 (EV>=14%, 1/match) | Pause=1ère mi-temps | Score=0-0 | vs Pinnacle Live"
+  "note": "V2 (EV>=14%, 1/match) | Pause=1ère mi-temps | Score=0-0 | vs Pinnacle Live",
+  "resultat": {
+   "source": "LiveScore",
+   "url": "https://www.livescore.com/en/football/turkey/super-lig/kasmpasa-vs-fenerbahce/1821091/",
+   "api": "https://prod-public-api.livescore.com/v1/api/app/date/soccer/20261218/0?locale=en",
+   "competition": "Turkiye · Süper Lig",
+   "evenement": "Kasımpaşa – Fenerbahçe",
+   "debut_source": "2026-12-18T17:00:00+00:00",
+   "statut_source": "FT",
+   "inverse": false,
+   "score": "0-0",
+   "detail": "Mi-temps 0-0",
+   "verifie_le": "2026-12-18T18:54:56+00:00"
+  },
+  "regle_le": "2026-12-18T18:54:56+00:00"
  },
  {
   "id": "live_pauses_v2|pinnacle|1642029286|1ère mi-temps|RESULTAT_1N2|None|NUL",
@@ -1058,10 +1086,24 @@
   "cote_juste": 2.762,
   "ev": 0.231,
   "mise": 9.58,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -9.58,
   "detecte_le": "2026-12-18T17:48:11+00:00",
-  "note": "V2 (EV>=10%, 1/match) | Pause=1ère mi-temps | Score=0-1 | vs Pinnacle Live"
+  "note": "V2 (EV>=10%, 1/match) | Pause=1ère mi-temps | Score=0-1 | vs Pinnacle Live",
+  "resultat": {
+   "source": "LiveScore",
+   "url": "https://www.livescore.com/en/football/croatia/1st-league/nk-istra-1961-vs-osijek/1787224/",
+   "api": "https://prod-public-api.livescore.com/v1/api/app/date/soccer/20261218/0?locale=en",
+   "competition": "Croatia · HNL",
+   "evenement": "NK Istra 1961 – Osijek",
+   "debut_source": "2026-12-18T17:00:00+00:00",
+   "statut_source": "FT",
+   "inverse": false,
+   "score": "1-3",
+   "detail": "Mi-temps 0-1",
+   "verifie_le": "2026-12-18T18:54:56+00:00"
+  },
+  "regle_le": "2026-12-18T18:54:56+00:00"
  },
  {
   "id": "props_us|basket|smith|j||Points|11.5|MOINS",
