@@ -31,12 +31,23 @@
   "cote_juste": 3.22,
   "ev": 0.3259,
   "mise": 7.58,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "gagne",
+  "profit": 18.95,
   "detecte_le": "2026-12-18T15:30:25+00:00",
   "betfair_cote": 3.22,
   "note": "V2 Betfair 3.22 (liq 611 €) vs PMU 5.20 (attendue 4.28 après -22% slippage) | T-9m",
-  "betfair_matched": 611.0
+  "betfair_matched": 611.0,
+  "cote_cloture": 3.5,
+  "resultat": {
+   "source": "PMU (rapports définitifs)",
+   "url": "https://www.pmu.fr/turf/18122026/R1/C2/",
+   "api": "https://online.turfinfo.api.pmu.fr/rest/client/61/programme/18122026/R1/C2/rapports-definitifs?specialisation=INTERNET",
+   "evenement": "R1C2 DEAUVILLE (FRA)",
+   "score": "n°7 DRYAS 1er",
+   "detail": "Arrivée officielle : 7-3-4-5-6 · Rapports Simple Gagnant (pour 1 €) : n°7 : 3,50 €",
+   "verifie_le": "2026-12-18T15:54:04+00:00"
+  },
+  "regle_le": "2026-12-18T15:54:04+00:00"
  },
  {
   "id": "mutualise_pmu_turf_v2|18122026|R1C1|2|SG",
