@@ -85,12 +85,23 @@
   "cote_juste": 6.2,
   "ev": 0.2935,
   "mise": 3.26,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -3.26,
   "detecte_le": "2026-12-18T17:20:00+00:00",
   "betfair_cote": 6.2,
   "note": "V2 Betfair 6.20 (liq 1 882 €) vs PMU 10.00 (attendue 8.02 après -22% slippage) | T-3m",
-  "betfair_matched": 1882.0
+  "betfair_matched": 1882.0,
+  "cote_cloture": 5.8,
+  "resultat": {
+   "source": "PMU (rapports définitifs)",
+   "url": "https://www.pmu.fr/turf/18122026/R1/C5/",
+   "api": "https://online.turfinfo.api.pmu.fr/rest/client/61/programme/18122026/R1/C5/rapports-definitifs?specialisation=INTERNET",
+   "evenement": "R1C5 DEAUVILLE (FRA)",
+   "score": "n°8 STRATOVULCANO 3e",
+   "detail": "Arrivée officielle : 7-3-8-9-2 · Rapports Simple Gagnant (pour 1 €) : n°7 : 8,40 €",
+   "verifie_le": "2026-12-18T17:43:37+00:00"
+  },
+  "regle_le": "2026-12-18T17:43:37+00:00"
  },
  {
   "id": "mutualise_pmu_turf_v2|18122026|R1C4|15|SG",
