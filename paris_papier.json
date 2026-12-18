@@ -1,5 +1,119 @@
 [
  {
+  "id": "combo_freebets_outrights|FREEBET|pinnacle|1642100519|CS|0-3",
+  "strategie": "combo_freebets_outrights",
+  "type_pari": "simple",
+  "sport": "football",
+  "ligue": "Galles Premier League",
+  "match_nom": "Ammanford - Barry Town",
+  "domicile": "Ammanford",
+  "exterieur": "Barry Town",
+  "debut": "2026-12-18T19:45:00+00:00",
+  "bookmaker": "Betclic (Freebet)",
+  "marche": "CORRECT_SCORE",
+  "periode": "MATCH",
+  "ligne": null,
+  "issue": "0-3",
+  "selection": "[Freebet 97%] Score exact 0-3",
+  "cote": 12.25,
+  "proba_juste": 0.08642,
+  "cote_juste": 11.57,
+  "ev": 0.0586,
+  "mise": 10.0,
+  "statut": "en_cours",
+  "profit": null,
+  "detecte_le": "2026-12-18T18:21:41+00:00",
+  "note": "Conversion Freebet = 97.2% (DC)",
+  "comparaison_books": [
+   {
+    "bookmaker": "Betclic (Freebet)",
+    "cote": 12.25,
+    "ev": 0.0586
+   },
+   {
+    "bookmaker": "Winamax (Freebet)",
+    "cote": 9.5,
+    "ev": -0.179
+   }
+  ]
+ },
+ {
+  "id": "combo_freebets_outrights|FREEBET|pinnacle|1642100519|CS|0-4",
+  "strategie": "combo_freebets_outrights",
+  "type_pari": "simple",
+  "sport": "football",
+  "ligue": "Galles Premier League",
+  "match_nom": "Ammanford - Barry Town",
+  "domicile": "Ammanford",
+  "exterieur": "Barry Town",
+  "debut": "2026-12-18T19:45:00+00:00",
+  "bookmaker": "Betclic (Freebet)",
+  "marche": "CORRECT_SCORE",
+  "periode": "MATCH",
+  "ligne": null,
+  "issue": "0-4",
+  "selection": "[Freebet 101%] Score exact 0-4",
+  "cote": 22.0,
+  "proba_juste": 0.04828,
+  "cote_juste": 20.71,
+  "ev": 0.0621,
+  "mise": 10.0,
+  "statut": "en_cours",
+  "profit": null,
+  "detecte_le": "2026-12-18T18:21:41+00:00",
+  "note": "Conversion Freebet = 101.4% (DC)",
+  "comparaison_books": [
+   {
+    "bookmaker": "Betclic (Freebet)",
+    "cote": 22.0,
+    "ev": 0.0621
+   },
+   {
+    "bookmaker": "Winamax (Freebet)",
+    "cote": 16.0,
+    "ev": -0.2275
+   }
+  ]
+ },
+ {
+  "id": "derives_modeles|pinnacle|1642100519|WIN_TO_NIL|MATCH|None|EXT",
+  "strategie": "derives_modeles",
+  "type_pari": "simple",
+  "sport": "football",
+  "ligue": "Galles Premier League",
+  "match_nom": "Ammanford - Barry Town",
+  "domicile": "Ammanford",
+  "exterieur": "Barry Town",
+  "debut": "2026-12-18T19:45:00+00:00",
+  "bookmaker": "Betclic",
+  "marche": "WIN_TO_NIL",
+  "periode": "MATCH",
+  "ligne": null,
+  "issue": "EXT",
+  "selection": "Barry Town / Non",
+  "cote": 2.72,
+  "proba_juste": 0.38849,
+  "cote_juste": 2.574,
+  "ev": 0.0567,
+  "mise": 3.87,
+  "statut": "en_cours",
+  "profit": null,
+  "detecte_le": "2026-12-18T18:21:40+00:00",
+  "note": "Dixon-Coles (λ=0.83/2.23, ρ=0.009, mae=0.0050)",
+  "comparaison_books": [
+   {
+    "bookmaker": "Betclic",
+    "cote": 2.72,
+    "ev": 0.0567
+   },
+   {
+    "bookmaker": "Winamax",
+    "cote": 2.45,
+    "ev": -0.0482
+   }
+  ]
+ },
+ {
   "id": "mutualise_pmu_turf_v2|18122026|R1C6|4|SG",
   "strategie": "mutualise_pmu_turf_v2",
   "sous_signal": "betfair_exchange",
