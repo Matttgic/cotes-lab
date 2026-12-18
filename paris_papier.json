@@ -31,12 +31,23 @@
   "cote_juste": 4.7,
   "ev": 1.0383,
   "mise": 9.38,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -9.38,
   "detecte_le": "2026-12-18T11:44:46+00:00",
   "betfair_cote": 4.7,
   "note": "V2 Betfair 4.70 (liq 846 €) vs PMU 12.00 (attendue 9.58 après -22% slippage) | T-8m",
-  "betfair_matched": 846.0
+  "betfair_matched": 846.0,
+  "cote_cloture": 5.8,
+  "resultat": {
+   "source": "PMU (rapports définitifs)",
+   "url": "https://www.pmu.fr/turf/18122026/R2/C3/",
+   "api": "https://online.turfinfo.api.pmu.fr/rest/client/61/programme/18122026/R2/C3/rapports-definitifs?specialisation=INTERNET",
+   "evenement": "R2C3 CAGNES/MER (FRA)",
+   "score": "n°2 STYLE D'EMIRS 2e",
+   "detail": "Arrivée officielle : 4-2-3-1-6 · Rapports Simple Gagnant (pour 1 €) : n°4 : 2,40 €",
+   "verifie_le": "2026-12-18T12:12:38+00:00"
+  },
+  "regle_le": "2026-12-18T12:12:38+00:00"
  },
  {
   "id": "regles_speciales|pinnacle|1641749627|EP2|DOM",
