@@ -3040,7 +3040,20 @@
     "issue": "EXT",
     "cote": 2.04,
     "proba_juste": 0.532138,
-    "ev_simple": 0.08556151999999995
+    "ev_simple": 0.08556151999999995,
+    "statut": "perdu",
+    "resultat": {
+     "source": "LiveScore",
+     "url": "https://www.livescore.com/en/basketball/bnxt-league/bnxt-league/limburg-united-vs-oostende/1854618/",
+     "api": "https://prod-public-api.livescore.com/v1/api/app/date/basketball/20261218/0?locale=en",
+     "competition": "BNXT League · BNXT League",
+     "evenement": "Limburg United – Oostende",
+     "debut_source": "2026-12-18T19:30:00+00:00",
+     "statut_source": "FT",
+     "inverse": false,
+     "score": "92-72",
+     "detail": null
+    }
    },
    {
     "sport": "basket",
@@ -3082,8 +3095,8 @@
   "cote_juste": 8.89,
   "ev": 0.4191,
   "mise": 3.63,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -3.63,
   "detecte_le": "2026-12-17T20:03:16+00:00",
   "note": "Cote brute 11.56 -> 12.61 (+10% cash)",
   "comparaison_books": [
@@ -3097,7 +3110,16 @@
     "cote": 12.46,
     "ev": 0.4017
    }
-  ]
+  ],
+  "resultat": {
+   "source": "Multi-sources (voir chaque sélection)",
+   "url": null,
+   "evenement": "Combiné 4 sélections",
+   "score": "0 gagnée(s) / 4",
+   "detail": "Mykonos BC–AS Karditsas : en attente · Limburg United–Coretec Oostende : perdu (92-72) · HKK Siroki–KK Igokea : en attente · KK Bosna–KK Spartak Subotica : en attente",
+   "verifie_le": "2026-12-18T21:14:09+00:00"
+  },
+  "regle_le": "2026-12-18T21:14:09+00:00"
  },
  {
   "id": "live_pauses_v2|pinnacle|1642004203|timeout|RESULTAT_1N2|None|EXT",
