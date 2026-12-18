@@ -1,5 +1,31 @@
 [
  {
+  "id": "live_pauses_v2|pinnacle|1642041685|1ère mi-temps|TOTAL|2.5|PLUS",
+  "strategie": "live_pauses_v2",
+  "type_pari": "simple",
+  "sport": "football",
+  "ligue": "Ligue 1",
+  "match_nom": "Olympique Akbou - ES Sétif",
+  "domicile": "Olympique Akbou",
+  "exterieur": "ES Sétif",
+  "debut": "2026-12-18T14:00:00+00:00",
+  "bookmaker": "PMU",
+  "marche": "TOTAL",
+  "periode": "MATCH",
+  "ligne": 2.5,
+  "issue": "PLUS",
+  "selection": "[PAUSE: 1ère mi-temps] TOTAL PLUS (2.5)",
+  "cote": 3.05,
+  "proba_juste": 0.38954,
+  "cote_juste": 2.567,
+  "ev": 0.1881,
+  "mise": 8.97,
+  "statut": "en_cours",
+  "profit": null,
+  "detecte_le": "2026-12-18T14:49:53+00:00",
+  "note": "V2 (EV>=14%, 1/match) | Pause=1ère mi-temps | Score=1-0 | vs Pinnacle Live"
+ },
+ {
   "id": "combo_freebets_outrights|FREEBET|pinnacle|1641690713|CS|0-0",
   "strategie": "combo_freebets_outrights",
   "type_pari": "simple",
@@ -14,31 +40,31 @@
   "periode": "MATCH",
   "ligne": null,
   "issue": "0-0",
-  "selection": "[Freebet 102%] Score exact 0-0",
+  "selection": "[Freebet 103%] Score exact 0-0",
   "cote": 25.0,
-  "proba_juste": 0.04245,
-  "cote_juste": 23.56,
-  "ev": 0.0611,
+  "proba_juste": 0.04312,
+  "cote_juste": 23.19,
+  "ev": 0.078,
   "mise": 10.0,
   "statut": "en_cours",
   "profit": null,
-  "detecte_le": "2026-12-18T14:45:09+00:00",
-  "note": "Conversion Freebet = 101.9% (DC)",
+  "detecte_le": "2026-12-18T14:49:53+00:00",
+  "note": "Conversion Freebet = 103.5% (DC)",
   "comparaison_books": [
    {
     "bookmaker": "Betclic (Freebet)",
     "cote": 25.0,
-    "ev": 0.0611
+    "ev": 0.078
    },
    {
     "bookmaker": "Winamax (Freebet)",
     "cote": 19.0,
-    "ev": -0.1935
+    "ev": -0.1807
    },
    {
     "bookmaker": "PMU (Freebet)",
-    "cote": 11.5,
-    "ev": -0.5119
+    "cote": 11.0,
+    "ev": -0.5257
    }
   ]
  }
