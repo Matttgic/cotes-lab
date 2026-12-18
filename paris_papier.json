@@ -20,10 +20,24 @@
   "cote_juste": 1.585,
   "ev": 0.2869,
   "mise": 18.83,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "gagne",
+  "profit": 19.58,
   "detecte_le": "2026-12-18T20:50:11+00:00",
-  "note": "V2 (EV>=10%, 1/match) | Pause=1ère mi-temps | Score=0-1 | vs Pinnacle Live"
+  "note": "V2 (EV>=10%, 1/match) | Pause=1ère mi-temps | Score=0-1 | vs Pinnacle Live",
+  "resultat": {
+   "source": "ESPN",
+   "url": "https://www.espn.com/soccer/match/_/gameId/401937563/saint-etienne-pontarlier",
+   "api": "https://site.api.espn.com/apis/site/v2/sports/soccer/all/scoreboard?dates=20261218",
+   "competition": null,
+   "evenement": "Pontarlier – Saint-Étienne",
+   "debut_source": "2026-12-18T20:00Z",
+   "statut_source": "STATUS_FULL_TIME",
+   "inverse": false,
+   "score": "1-2",
+   "detail": null,
+   "verifie_le": "2026-12-18T21:56:55+00:00"
+  },
+  "regle_le": "2026-12-18T21:56:55+00:00"
  },
  {
   "id": "live_pauses_v2|pinnacle|1641689067|1ère mi-temps|TOTAL|4.5|MOINS",
@@ -457,153 +471,26 @@
   "source_tendance": "30 grilles collectives Winamax",
   "ratio_pq": 3.65,
   "heures_restantes": 1.1,
-  "events_detail": [
-   {
-    "num": 1,
-    "domicile": "Bayern Munich",
-    "exterieur": "Werder Brême",
-    "debut": "2026-12-18T19:30:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.7632,
-     "2": 0.0965,
-     "N": 0.1404
-    },
-    "q_pub": {
-     "1": 0.6954,
-     "N": 0.1836,
-     "2": 0.121
-    },
-    "choix": "1",
-    "ratio_choix": 1.1
-   },
-   {
-    "num": 2,
-    "domicile": "Lecce",
-    "exterieur": "Inter Milan",
-    "debut": "2026-12-18T19:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.0805,
-     "2": 0.7688,
-     "N": 0.1507
-    },
-    "q_pub": {
-     "1": 0.0628,
-     "N": 0.0936,
-     "2": 0.8436
-    },
-    "choix": "N",
-    "ratio_choix": 1.61
-   },
-   {
-    "num": 3,
-    "domicile": "Clermont",
-    "exterieur": "Red Star",
-    "debut": "2026-12-18T19:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.2508,
-     "2": 0.4856,
-     "N": 0.2636
-    },
-    "q_pub": {
-     "1": 0.2253,
-     "N": 0.2939,
-     "2": 0.4808
-    },
-    "choix": "1",
-    "ratio_choix": 1.11
-   },
-   {
-    "num": 4,
-    "domicile": "Versailles",
-    "exterieur": "Nantes",
-    "debut": "2026-12-18T19:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.3218,
-     "2": 0.3869,
-     "N": 0.2913
-    },
-    "q_pub": {
-     "1": 0.3227,
-     "N": 0.2644,
-     "2": 0.4129
-    },
-    "choix": "N",
-    "ratio_choix": 1.1
-   },
-   {
-    "num": 5,
-    "domicile": "US Oberlauterbach",
-    "exterieur": "Strasbourg",
-    "debut": "2026-12-18T19:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": false,
-    "p_pin": null,
-    "q_pub": {
-     "1": 0.0364,
-     "N": 0.1023,
-     "2": 0.8613
-    },
-    "choix": "2",
-    "ratio_choix": 1.0
-   },
-   {
-    "num": 6,
-    "domicile": "West Bromwich",
-    "exterieur": "Sheffield United",
-    "debut": "2026-12-18T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.4612,
-     "2": 0.2508,
-     "N": 0.2879
-    },
-    "q_pub": {
-     "1": 0.4487,
-     "N": 0.2595,
-     "2": 0.2918
-    },
-    "choix": "N",
-    "ratio_choix": 1.11
-   },
-   {
-    "num": 7,
-    "domicile": "CA Pontarlier",
-    "exterieur": "Saint-Étienne",
-    "debut": "2026-12-18T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.0902,
-     "2": 0.7353,
-     "N": 0.1744
-    },
-    "q_pub": {
-     "1": 0.068,
-     "N": 0.1983,
-     "2": 0.7337
-    },
-    "choix": "1",
-    "ratio_choix": 1.33
-   }
-  ],
   "cote": 6783.51,
   "proba_juste": 0.00021503,
   "cote_juste": 4650.6,
   "ev": 0.4586,
   "mise": 1.0,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -1.0,
   "detecte_le": "2026-12-18T18:26:12+00:00",
-  "note": "V2 discipliné (cap 4, H-1.1h) | P/Q=3.65x | Pin=6/7 | 30 grilles pub. | Garanti=5,000€"
+  "note": "V2 discipliné (cap 4, H-1.1h) | P/Q=3.65x | Pin=6/7 | 30 grilles pub. | Garanti=5,000€",
+  "bonnes_reponses": 3,
+  "resultat": {
+   "source": "Winamax (pool clôturé)",
+   "url": "https://www.winamax.fr/paris-sportifs",
+   "api": "winamax getPool 7004308",
+   "evenement": "Winamax Grille 7 n°4308",
+   "score": "3/7 bons pronostics",
+   "detail": "Résultats : 1-2-1-1-2-1-2 · Rangs payés : 7 bons : 29,54 €, 6 bons : 3,71 € · Bayern Munich–Werder Brême 1 ✓ · Lecce–Inter Milan 2 ✗ · Clermont–Red Star 1 ✓ · Versailles–Nantes 1 ✗ · US Oberlauterbach–Strasbourg 2 ✓ · West Bromwich–Sheffield United 1 ✗ · CA Pontarlier–Saint-Étienne 2 ✗",
+   "verifie_le": "2026-12-18T21:56:55+00:00"
+  },
+  "regle_le": "2026-12-18T21:56:55+00:00"
  },
  {
   "id": "mutualise_fdj_v2|wina|7004308|1N2N211",
@@ -643,153 +530,26 @@
   "source_tendance": "30 grilles collectives Winamax",
   "ratio_pq": 3.07,
   "heures_restantes": 1.1,
-  "events_detail": [
-   {
-    "num": 1,
-    "domicile": "Bayern Munich",
-    "exterieur": "Werder Brême",
-    "debut": "2026-12-18T19:30:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.7632,
-     "2": 0.0965,
-     "N": 0.1404
-    },
-    "q_pub": {
-     "1": 0.6954,
-     "N": 0.1836,
-     "2": 0.121
-    },
-    "choix": "1",
-    "ratio_choix": 1.1
-   },
-   {
-    "num": 2,
-    "domicile": "Lecce",
-    "exterieur": "Inter Milan",
-    "debut": "2026-12-18T19:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.0805,
-     "2": 0.7688,
-     "N": 0.1507
-    },
-    "q_pub": {
-     "1": 0.0628,
-     "N": 0.0936,
-     "2": 0.8436
-    },
-    "choix": "N",
-    "ratio_choix": 1.61
-   },
-   {
-    "num": 3,
-    "domicile": "Clermont",
-    "exterieur": "Red Star",
-    "debut": "2026-12-18T19:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.2508,
-     "2": 0.4856,
-     "N": 0.2636
-    },
-    "q_pub": {
-     "1": 0.2253,
-     "N": 0.2939,
-     "2": 0.4808
-    },
-    "choix": "2",
-    "ratio_choix": 1.01
-   },
-   {
-    "num": 4,
-    "domicile": "Versailles",
-    "exterieur": "Nantes",
-    "debut": "2026-12-18T19:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.3218,
-     "2": 0.3869,
-     "N": 0.2913
-    },
-    "q_pub": {
-     "1": 0.3227,
-     "N": 0.2644,
-     "2": 0.4129
-    },
-    "choix": "N",
-    "ratio_choix": 1.1
-   },
-   {
-    "num": 5,
-    "domicile": "US Oberlauterbach",
-    "exterieur": "Strasbourg",
-    "debut": "2026-12-18T19:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": false,
-    "p_pin": null,
-    "q_pub": {
-     "1": 0.0364,
-     "N": 0.1023,
-     "2": 0.8613
-    },
-    "choix": "2",
-    "ratio_choix": 1.0
-   },
-   {
-    "num": 6,
-    "domicile": "West Bromwich",
-    "exterieur": "Sheffield United",
-    "debut": "2026-12-18T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.4612,
-     "2": 0.2508,
-     "N": 0.2879
-    },
-    "q_pub": {
-     "1": 0.4487,
-     "N": 0.2595,
-     "2": 0.2918
-    },
-    "choix": "1",
-    "ratio_choix": 1.03
-   },
-   {
-    "num": 7,
-    "domicile": "CA Pontarlier",
-    "exterieur": "Saint-Étienne",
-    "debut": "2026-12-18T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.0902,
-     "2": 0.7353,
-     "N": 0.1744
-    },
-    "q_pub": {
-     "1": 0.068,
-     "N": 0.1983,
-     "2": 0.7337
-    },
-    "choix": "1",
-    "ratio_choix": 1.33
-   }
-  ],
   "cote": 2584.36,
   "proba_juste": 0.00066695,
   "cote_juste": 1499.37,
   "ev": 0.7236,
   "mise": 1.0,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -1.0,
   "detecte_le": "2026-12-18T18:26:12+00:00",
-  "note": "V2 discipliné (cap 4, H-1.1h) | P/Q=3.07x | Pin=6/7 | 30 grilles pub. | Garanti=5,000€"
+  "note": "V2 discipliné (cap 4, H-1.1h) | P/Q=3.07x | Pin=6/7 | 30 grilles pub. | Garanti=5,000€",
+  "bonnes_reponses": 3,
+  "resultat": {
+   "source": "Winamax (pool clôturé)",
+   "url": "https://www.winamax.fr/paris-sportifs",
+   "api": "winamax getPool 7004308",
+   "evenement": "Winamax Grille 7 n°4308",
+   "score": "3/7 bons pronostics",
+   "detail": "Résultats : 1-2-1-1-2-1-2 · Rangs payés : 7 bons : 29,54 €, 6 bons : 3,71 € · Bayern Munich–Werder Brême 1 ✓ · Lecce–Inter Milan 2 ✗ · Clermont–Red Star 1 ✗ · Versailles–Nantes 1 ✗ · US Oberlauterbach–Strasbourg 2 ✓ · West Bromwich–Sheffield United 1 ✓ · CA Pontarlier–Saint-Étienne 2 ✗",
+   "verifie_le": "2026-12-18T21:56:55+00:00"
+  },
+  "regle_le": "2026-12-18T21:56:55+00:00"
  },
  {
   "id": "mutualise_fdj_v2|wina|7004308|1N11211",
@@ -829,153 +589,26 @@
   "source_tendance": "30 grilles collectives Winamax",
   "ratio_pq": 3.06,
   "heures_restantes": 1.1,
-  "events_detail": [
-   {
-    "num": 1,
-    "domicile": "Bayern Munich",
-    "exterieur": "Werder Brême",
-    "debut": "2026-12-18T19:30:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.7632,
-     "2": 0.0965,
-     "N": 0.1404
-    },
-    "q_pub": {
-     "1": 0.6954,
-     "N": 0.1836,
-     "2": 0.121
-    },
-    "choix": "1",
-    "ratio_choix": 1.1
-   },
-   {
-    "num": 2,
-    "domicile": "Lecce",
-    "exterieur": "Inter Milan",
-    "debut": "2026-12-18T19:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.0805,
-     "2": 0.7688,
-     "N": 0.1507
-    },
-    "q_pub": {
-     "1": 0.0628,
-     "N": 0.0936,
-     "2": 0.8436
-    },
-    "choix": "N",
-    "ratio_choix": 1.61
-   },
-   {
-    "num": 3,
-    "domicile": "Clermont",
-    "exterieur": "Red Star",
-    "debut": "2026-12-18T19:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.2508,
-     "2": 0.4856,
-     "N": 0.2636
-    },
-    "q_pub": {
-     "1": 0.2253,
-     "N": 0.2939,
-     "2": 0.4808
-    },
-    "choix": "1",
-    "ratio_choix": 1.11
-   },
-   {
-    "num": 4,
-    "domicile": "Versailles",
-    "exterieur": "Nantes",
-    "debut": "2026-12-18T19:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.3218,
-     "2": 0.3869,
-     "N": 0.2913
-    },
-    "q_pub": {
-     "1": 0.3227,
-     "N": 0.2644,
-     "2": 0.4129
-    },
-    "choix": "1",
-    "ratio_choix": 1.0
-   },
-   {
-    "num": 5,
-    "domicile": "US Oberlauterbach",
-    "exterieur": "Strasbourg",
-    "debut": "2026-12-18T19:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": false,
-    "p_pin": null,
-    "q_pub": {
-     "1": 0.0364,
-     "N": 0.1023,
-     "2": 0.8613
-    },
-    "choix": "2",
-    "ratio_choix": 1.0
-   },
-   {
-    "num": 6,
-    "domicile": "West Bromwich",
-    "exterieur": "Sheffield United",
-    "debut": "2026-12-18T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.4612,
-     "2": 0.2508,
-     "N": 0.2879
-    },
-    "q_pub": {
-     "1": 0.4487,
-     "N": 0.2595,
-     "2": 0.2918
-    },
-    "choix": "1",
-    "ratio_choix": 1.03
-   },
-   {
-    "num": 7,
-    "domicile": "CA Pontarlier",
-    "exterieur": "Saint-Étienne",
-    "debut": "2026-12-18T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.0902,
-     "2": 0.7353,
-     "N": 0.1744
-    },
-    "q_pub": {
-     "1": 0.068,
-     "N": 0.1983,
-     "2": 0.7337
-    },
-    "choix": "1",
-    "ratio_choix": 1.33
-   }
-  ],
   "cote": 3955.95,
   "proba_juste": 0.00038051,
   "cote_juste": 2628.06,
   "ev": 0.5053,
   "mise": 1.0,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -1.0,
   "detecte_le": "2026-12-18T18:26:12+00:00",
-  "note": "V2 discipliné (cap 4, H-1.1h) | P/Q=3.06x | Pin=6/7 | 30 grilles pub. | Garanti=5,000€"
+  "note": "V2 discipliné (cap 4, H-1.1h) | P/Q=3.06x | Pin=6/7 | 30 grilles pub. | Garanti=5,000€",
+  "bonnes_reponses": 5,
+  "resultat": {
+   "source": "Winamax (pool clôturé)",
+   "url": "https://www.winamax.fr/paris-sportifs",
+   "api": "winamax getPool 7004308",
+   "evenement": "Winamax Grille 7 n°4308",
+   "score": "5/7 bons pronostics",
+   "detail": "Résultats : 1-2-1-1-2-1-2 · Rangs payés : 7 bons : 29,54 €, 6 bons : 3,71 € · Bayern Munich–Werder Brême 1 ✓ · Lecce–Inter Milan 2 ✗ · Clermont–Red Star 1 ✓ · Versailles–Nantes 1 ✓ · US Oberlauterbach–Strasbourg 2 ✓ · West Bromwich–Sheffield United 1 ✓ · CA Pontarlier–Saint-Étienne 2 ✗",
+   "verifie_le": "2026-12-18T21:56:55+00:00"
+  },
+  "regle_le": "2026-12-18T21:56:55+00:00"
  },
  {
   "id": "mutualise_fdj_v2|wina|7004308|1N212N1",
@@ -1015,153 +648,26 @@
   "source_tendance": "30 grilles collectives Winamax",
   "ratio_pq": 3.0,
   "heures_restantes": 1.1,
-  "events_detail": [
-   {
-    "num": 1,
-    "domicile": "Bayern Munich",
-    "exterieur": "Werder Brême",
-    "debut": "2026-12-18T19:30:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.7632,
-     "2": 0.0965,
-     "N": 0.1404
-    },
-    "q_pub": {
-     "1": 0.6954,
-     "N": 0.1836,
-     "2": 0.121
-    },
-    "choix": "1",
-    "ratio_choix": 1.1
-   },
-   {
-    "num": 2,
-    "domicile": "Lecce",
-    "exterieur": "Inter Milan",
-    "debut": "2026-12-18T19:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.0805,
-     "2": 0.7688,
-     "N": 0.1507
-    },
-    "q_pub": {
-     "1": 0.0628,
-     "N": 0.0936,
-     "2": 0.8436
-    },
-    "choix": "N",
-    "ratio_choix": 1.61
-   },
-   {
-    "num": 3,
-    "domicile": "Clermont",
-    "exterieur": "Red Star",
-    "debut": "2026-12-18T19:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.2508,
-     "2": 0.4856,
-     "N": 0.2636
-    },
-    "q_pub": {
-     "1": 0.2253,
-     "N": 0.2939,
-     "2": 0.4808
-    },
-    "choix": "2",
-    "ratio_choix": 1.01
-   },
-   {
-    "num": 4,
-    "domicile": "Versailles",
-    "exterieur": "Nantes",
-    "debut": "2026-12-18T19:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.3218,
-     "2": 0.3869,
-     "N": 0.2913
-    },
-    "q_pub": {
-     "1": 0.3227,
-     "N": 0.2644,
-     "2": 0.4129
-    },
-    "choix": "1",
-    "ratio_choix": 1.0
-   },
-   {
-    "num": 5,
-    "domicile": "US Oberlauterbach",
-    "exterieur": "Strasbourg",
-    "debut": "2026-12-18T19:45:00+00:00",
-    "handicap": 0,
-    "pin_trouve": false,
-    "p_pin": null,
-    "q_pub": {
-     "1": 0.0364,
-     "N": 0.1023,
-     "2": 0.8613
-    },
-    "choix": "2",
-    "ratio_choix": 1.0
-   },
-   {
-    "num": 6,
-    "domicile": "West Bromwich",
-    "exterieur": "Sheffield United",
-    "debut": "2026-12-18T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.4612,
-     "2": 0.2508,
-     "N": 0.2879
-    },
-    "q_pub": {
-     "1": 0.4487,
-     "N": 0.2595,
-     "2": 0.2918
-    },
-    "choix": "N",
-    "ratio_choix": 1.11
-   },
-   {
-    "num": 7,
-    "domicile": "CA Pontarlier",
-    "exterieur": "Saint-Étienne",
-    "debut": "2026-12-18T20:00:00+00:00",
-    "handicap": 0,
-    "pin_trouve": true,
-    "p_pin": {
-     "1": 0.0902,
-     "2": 0.7353,
-     "N": 0.1744
-    },
-    "q_pub": {
-     "1": 0.068,
-     "N": 0.1983,
-     "2": 0.7337
-    },
-    "choix": "1",
-    "ratio_choix": 1.33
-   }
-  ],
   "cote": 3386.64,
   "proba_juste": 0.00045992,
   "cote_juste": 2174.28,
   "ev": 0.5576,
   "mise": 1.0,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -1.0,
   "detecte_le": "2026-12-18T18:26:12+00:00",
-  "note": "V2 discipliné (cap 4, H-1.1h) | P/Q=3.00x | Pin=6/7 | 30 grilles pub. | Garanti=5,000€"
+  "note": "V2 discipliné (cap 4, H-1.1h) | P/Q=3.00x | Pin=6/7 | 30 grilles pub. | Garanti=5,000€",
+  "bonnes_reponses": 3,
+  "resultat": {
+   "source": "Winamax (pool clôturé)",
+   "url": "https://www.winamax.fr/paris-sportifs",
+   "api": "winamax getPool 7004308",
+   "evenement": "Winamax Grille 7 n°4308",
+   "score": "3/7 bons pronostics",
+   "detail": "Résultats : 1-2-1-1-2-1-2 · Rangs payés : 7 bons : 29,54 €, 6 bons : 3,71 € · Bayern Munich–Werder Brême 1 ✓ · Lecce–Inter Milan 2 ✗ · Clermont–Red Star 1 ✗ · Versailles–Nantes 1 ✓ · US Oberlauterbach–Strasbourg 2 ✓ · West Bromwich–Sheffield United 1 ✗ · CA Pontarlier–Saint-Étienne 2 ✗",
+   "verifie_le": "2026-12-18T21:56:55+00:00"
+  },
+  "regle_le": "2026-12-18T21:56:55+00:00"
  },
  {
   "id": "combo_freebets_outrights|FREEBET|pinnacle|1642100519|CS|0-3",
