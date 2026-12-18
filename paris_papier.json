@@ -46,10 +46,24 @@
   "cote_juste": 1.664,
   "ev": 0.1358,
   "mise": 14.37,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -14.37,
   "detecte_le": "2026-12-18T20:35:44+00:00",
-  "note": "V2 (EV>=10%, 1/match) | Pause=1ère mi-temps | Score=0-3 | vs Pinnacle Live"
+  "note": "V2 (EV>=10%, 1/match) | Pause=1ère mi-temps | Score=0-3 | vs Pinnacle Live",
+  "resultat": {
+   "source": "ESPN",
+   "url": "https://www.espn.com/soccer/match/_/gameId/401937579/lorient-stade-bordelais",
+   "api": "https://site.api.espn.com/apis/site/v2/sports/soccer/all/scoreboard?dates=20261218",
+   "competition": null,
+   "evenement": "Stade Bordelais – Lorient",
+   "debut_source": "2026-12-18T19:45Z",
+   "statut_source": "STATUS_FULL_TIME",
+   "inverse": false,
+   "score": "1-5",
+   "detail": null,
+   "verifie_le": "2026-12-18T21:42:47+00:00"
+  },
+  "regle_le": "2026-12-18T21:42:47+00:00"
  },
  {
   "id": "live_pauses_v2|pinnacle|1641690290|1ère mi-temps|TOTAL|4.5|MOINS",
@@ -72,10 +86,24 @@
   "cote_juste": 1.606,
   "ev": 0.1019,
   "mise": 12.46,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -12.46,
   "detecte_le": "2026-12-18T20:35:44+00:00",
-  "note": "V2 (EV>=10%, 1/match) | Pause=1ère mi-temps | Score=0-3 | vs Pinnacle Live"
+  "note": "V2 (EV>=10%, 1/match) | Pause=1ère mi-temps | Score=0-3 | vs Pinnacle Live",
+  "resultat": {
+   "source": "ESPN",
+   "url": "https://www.espn.com/soccer/match/_/gameId/401874996/internazionale-lecce",
+   "api": "https://site.api.espn.com/apis/site/v2/sports/soccer/all/scoreboard?dates=20261218",
+   "competition": null,
+   "evenement": "Lecce – Internazionale",
+   "debut_source": "2026-12-18T19:45Z",
+   "statut_source": "STATUS_FULL_TIME",
+   "inverse": false,
+   "score": "1-5",
+   "detail": null,
+   "verifie_le": "2026-12-18T21:42:47+00:00"
+  },
+  "regle_le": "2026-12-18T21:42:47+00:00"
  },
  {
   "id": "live_pauses_v2|pinnacle|1641836152|1ère mi-temps|HANDICAP|-1.5|EXT",
