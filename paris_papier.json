@@ -404,10 +404,24 @@
   "cote_juste": 12.31,
   "ev": 0.0561,
   "mise": 10.0,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -10.0,
   "detecte_le": "2026-12-18T15:58:36+00:00",
-  "note": "Conversion Freebet = 97.5% (DC)"
+  "note": "Conversion Freebet = 97.5% (DC)",
+  "resultat": {
+   "source": "ESPN",
+   "url": "https://www.espn.com/soccer/match/_/gameId/401932134/al-hilal-omdurman-pyramids-fc",
+   "api": "https://site.api.espn.com/apis/site/v2/sports/soccer/all/scoreboard?dates=20261218",
+   "competition": null,
+   "evenement": "Pyramids FC – Al Hilal Omdurman",
+   "debut_source": "2026-12-18T16:00Z",
+   "statut_source": "STATUS_FULL_TIME",
+   "inverse": false,
+   "score": "1-1",
+   "detail": null,
+   "verifie_le": "2026-12-18T17:52:57+00:00"
+  },
+  "regle_le": "2026-12-18T17:52:57+00:00"
  },
  {
   "id": "derives_modeles|pinnacle|1642179513|WIN_TO_NIL|MATCH|None|DOM",
@@ -430,10 +444,24 @@
   "cote_juste": 1.691,
   "ev": 0.0825,
   "mise": 11.83,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -11.83,
   "detecte_le": "2026-12-18T15:58:35+00:00",
-  "note": "Dixon-Coles (λ=2.39/0.43, ρ=0.001, mae=0.0023)"
+  "note": "Dixon-Coles (λ=2.39/0.43, ρ=0.001, mae=0.0023)",
+  "resultat": {
+   "source": "ESPN",
+   "url": "https://www.espn.com/soccer/match/_/gameId/401932134/al-hilal-omdurman-pyramids-fc",
+   "api": "https://site.api.espn.com/apis/site/v2/sports/soccer/all/scoreboard?dates=20261218",
+   "competition": null,
+   "evenement": "Pyramids FC – Al Hilal Omdurman",
+   "debut_source": "2026-12-18T16:00Z",
+   "statut_source": "STATUS_FULL_TIME",
+   "inverse": false,
+   "score": "1-1",
+   "detail": null,
+   "verifie_le": "2026-12-18T17:52:57+00:00"
+  },
+  "regle_le": "2026-12-18T17:52:57+00:00"
  },
  {
   "id": "mutualise_pmu_turf_v2|18122026|R1C2|7|SG",
