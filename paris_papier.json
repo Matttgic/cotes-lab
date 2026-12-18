@@ -122,8 +122,8 @@
   "cote_juste": 2.164,
   "ev": 0.2199,
   "mise": 12.8,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -12.8,
   "detecte_le": "2026-12-18T19:04:31+00:00",
   "note": "V2 (EV>=10%, 1/match) | Pause=timeout | Score=0-1 | vs Pinnacle Live",
   "comparaison_books": [
@@ -137,7 +137,21 @@
     "cote": 2.3,
     "ev": 0.0628
    }
-  ]
+  ],
+  "resultat": {
+   "source": "LiveScore",
+   "url": "https://www.livescore.com/en/hockey/finland/liiga/tappara-vs-kalpa/1789737/",
+   "api": "https://prod-public-api.livescore.com/v1/api/app/date/hockey/20261218/0?locale=en",
+   "competition": "Finland · Liiga",
+   "evenement": "Tappara – KalPa",
+   "debut_source": "2026-12-18T17:30:00+00:00",
+   "statut_source": "OT",
+   "inverse": false,
+   "score": "1-2",
+   "detail": "Temps réglementaire 1-1 · après prolongation",
+   "verifie_le": "2026-12-18T20:07:27+00:00"
+  },
+  "regle_le": "2026-12-18T20:07:27+00:00"
  },
  {
   "id": "props_us_v2|basket|duren|j||Rebounds|7.5|MOINS",
