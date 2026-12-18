@@ -74,12 +74,23 @@
   "cote_juste": 3.35,
   "ev": 0.7887,
   "mise": 12.4,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -12.4,
   "detecte_le": "2026-12-18T11:15:54+00:00",
   "betfair_cote": 3.35,
   "note": "V2 Betfair 3.35 (liq 872 €) vs PMU 7.40 (attendue 5.99 après -22% slippage) | T-5m",
-  "betfair_matched": 872.0
+  "betfair_matched": 872.0,
+  "cote_cloture": 4.1,
+  "resultat": {
+   "source": "PMU (rapports définitifs)",
+   "url": "https://www.pmu.fr/turf/18122026/R2/C2/",
+   "api": "https://online.turfinfo.api.pmu.fr/rest/client/61/programme/18122026/R2/C2/rapports-definitifs?specialisation=INTERNET",
+   "evenement": "R2C2 CAGNES/MER (FRA)",
+   "detail": "Arrivée officielle : 2-6-3 · Rapports Simple Gagnant (pour 1 €) : n°2 : 1,90 €",
+   "score": "n°5 ROI DANAOS non classé",
+   "verifie_le": "2026-12-18T11:35:23+00:00"
+  },
+  "regle_le": "2026-12-18T11:35:23+00:00"
  },
  {
   "id": "regles_speciales|pinnacle|1642070192|EP2|EXT",
