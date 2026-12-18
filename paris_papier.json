@@ -98,10 +98,24 @@
   "cote_juste": 2.15,
   "ev": 0.2095,
   "mise": 12.33,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -12.33,
   "detecte_le": "2026-12-18T20:21:33+00:00",
-  "note": "V2 (EV>=10%, 1/match) | Pause=1ère mi-temps | Score=1-0 | vs Pinnacle Live"
+  "note": "V2 (EV>=10%, 1/match) | Pause=1ère mi-temps | Score=1-0 | vs Pinnacle Live",
+  "resultat": {
+   "source": "ESPN",
+   "url": "https://www.espn.com/soccer/match/_/gameId/401884700/werder-bremen-bayern-munich",
+   "api": "https://site.api.espn.com/apis/site/v2/sports/soccer/all/scoreboard?dates=20261218",
+   "competition": null,
+   "evenement": "Bayern Munich – Werder Bremen",
+   "debut_source": "2026-12-18T19:30Z",
+   "statut_source": "STATUS_FULL_TIME",
+   "inverse": false,
+   "score": "2-0",
+   "detail": null,
+   "verifie_le": "2026-12-18T21:23:35+00:00"
+  },
+  "regle_le": "2026-12-18T21:23:35+00:00"
  },
  {
   "id": "live_pauses_v2|pinnacle|1641846068|1ère mi-temps|TOTAL|4.5|PLUS",
