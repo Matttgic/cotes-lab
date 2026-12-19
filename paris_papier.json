@@ -1,5 +1,43 @@
 [
  {
+  "id": "live_pauses_v2|pinnacle|1642148874|timeout|VAINQUEUR|None|DOM",
+  "strategie": "live_pauses_v2",
+  "type_pari": "simple",
+  "sport": "hockey",
+  "ligue": "",
+  "match_nom": "Assat - K-Espoo",
+  "domicile": "Assat",
+  "exterieur": "K-Espoo",
+  "debut": "2026-12-19T15:00:00+00:00",
+  "bookmaker": "OlyBet Live",
+  "marche": "VAINQUEUR",
+  "periode": "MATCH",
+  "ligne": null,
+  "issue": "DOM",
+  "selection": "[PAUSE: timeout] VAINQUEUR DOM ()",
+  "cote": 1.78,
+  "proba_juste": 0.67072,
+  "cote_juste": 1.491,
+  "ev": 0.1939,
+  "mise": 16.19,
+  "statut": "en_cours",
+  "profit": null,
+  "detecte_le": "2026-12-19T15:38:34+00:00",
+  "note": "V2 (EV>=10%, 1/match) | Pause=timeout | Score=1-1 | vs Pinnacle Live",
+  "comparaison_books": [
+   {
+    "bookmaker": "OlyBet Live",
+    "cote": 1.78,
+    "ev": 0.1939
+   },
+   {
+    "bookmaker": "Vbet Live",
+    "cote": 1.66,
+    "ev": 0.1134
+   }
+  ]
+ },
+ {
   "id": "mutualise_fdj_v2|wina|7004309|2111222",
   "strategie": "mutualise_fdj_v2",
   "type_pari": "grille_winamax",
