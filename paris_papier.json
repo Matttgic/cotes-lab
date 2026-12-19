@@ -1,5 +1,81 @@
 [
  {
+  "id": "live_pauses_v2|pinnacle|1642231965|timeout|VAINQUEUR|None|EXT",
+  "strategie": "live_pauses_v2",
+  "type_pari": "simple",
+  "sport": "hockey",
+  "ligue": "",
+  "match_nom": "Wilkes-Barre/Scranton Penguins - Hershey Bears",
+  "domicile": "Wilkes-Barre/Scranton Penguins",
+  "exterieur": "Hershey Bears",
+  "debut": "2026-12-19T00:05:00+00:00",
+  "bookmaker": "OlyBet Live",
+  "marche": "VAINQUEUR",
+  "periode": "MATCH",
+  "ligne": null,
+  "issue": "EXT",
+  "selection": "[PAUSE: timeout] VAINQUEUR EXT ()",
+  "cote": 3.65,
+  "proba_juste": 0.35029,
+  "cote_juste": 2.855,
+  "ev": 0.2785,
+  "mise": 9.23,
+  "statut": "en_cours",
+  "profit": null,
+  "detecte_le": "2026-12-19T00:45:45+00:00",
+  "note": "V2 (EV>=10%, 1/match) | Pause=timeout | Score=4-2 | vs Pinnacle Live",
+  "comparaison_books": [
+   {
+    "bookmaker": "OlyBet Live",
+    "cote": 3.65,
+    "ev": 0.2785
+   },
+   {
+    "bookmaker": "Vbet Live",
+    "cote": 3.2,
+    "ev": 0.1209
+   }
+  ]
+ },
+ {
+  "id": "live_pauses_v2|pinnacle|1642100886|timeout|VAINQUEUR|None|EXT",
+  "strategie": "live_pauses_v2",
+  "type_pari": "simple",
+  "sport": "hockey",
+  "ligue": "",
+  "match_nom": "Philadelphia Flyers - Detroit Red Wings",
+  "domicile": "Philadelphia Flyers",
+  "exterieur": "Detroit Red Wings",
+  "debut": "2026-12-19T00:09:00+00:00",
+  "bookmaker": "OlyBet Live",
+  "marche": "VAINQUEUR",
+  "periode": "MATCH",
+  "ligne": null,
+  "issue": "EXT",
+  "selection": "[PAUSE: timeout] VAINQUEUR EXT ()",
+  "cote": 1.95,
+  "proba_juste": 0.63243,
+  "cote_juste": 1.581,
+  "ev": 0.2332,
+  "mise": 17.56,
+  "statut": "en_cours",
+  "profit": null,
+  "detecte_le": "2026-12-19T00:45:45+00:00",
+  "note": "V2 (EV>=10%, 1/match) | Pause=timeout | Score=1-1 | vs Pinnacle Live",
+  "comparaison_books": [
+   {
+    "bookmaker": "OlyBet Live",
+    "cote": 1.95,
+    "ev": 0.2332
+   },
+   {
+    "bookmaker": "Vbet Live",
+    "cote": 1.83,
+    "ev": 0.1574
+   }
+  ]
+ },
+ {
   "id": "props_us|basket|sanders|k||Points|9.5|MOINS",
   "strategie": "props_us",
   "type_pari": "simple",
@@ -24,7 +100,8 @@
   "statut": "en_cours",
   "profit": null,
   "detecte_le": "2026-12-18T23:58:10+00:00",
-  "note": "Exact consensus (fanduel,pinnacle)"
+  "note": "Exact consensus (fanduel,pinnacle)",
+  "cote_cloture": 1.8662
  },
  {
   "id": "props_us_v2|basket|sanders|k||Points|9.5|MOINS",
@@ -51,7 +128,8 @@
   "statut": "en_cours",
   "profit": null,
   "detecte_le": "2026-12-18T23:58:10+00:00",
-  "note": "V2 Exact (fanduel,pinnacle)"
+  "note": "V2 Exact (fanduel,pinnacle)",
+  "cote_cloture": 1.8662
  },
  {
   "id": "combo_freebets_outrights|COMBO4|2026-12-18|00151af857",
@@ -1181,7 +1259,8 @@
   "statut": "en_cours",
   "profit": null,
   "detecte_le": "2026-12-18T17:38:54+00:00",
-  "note": "Exact consensus (pinnacle)"
+  "note": "Exact consensus (pinnacle)",
+  "cote_cloture": 1.9126
  },
  {
   "id": "props_us_v2|basket|smith|j||Points|11.5|MOINS",
@@ -1208,7 +1287,8 @@
   "statut": "en_cours",
   "profit": null,
   "detecte_le": "2026-12-18T17:38:54+00:00",
-  "note": "V2 Exact (pinnacle)"
+  "note": "V2 Exact (pinnacle)",
+  "cote_cloture": 1.9126
  },
  {
   "id": "mutualise_pmu_turf_v2|18122026|R1C5|8|SG",
