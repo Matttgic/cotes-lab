@@ -2861,8 +2861,8 @@
   "cote_juste": 2.058,
   "ev": 0.0448,
   "mise": 3.91,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -3.91,
   "detecte_le": "2026-12-19T03:50:25+00:00",
   "note": "Cote Betclic (EarlyWin +2)=2.15 | P(victoire)=47.0% -> P(EP+2)=48.6% (+1.59 pts gratuits)",
   "comparaison_books": [
@@ -2876,7 +2876,21 @@
     "cote": 2.05,
     "ev": -0.0038
    }
-  ]
+  ],
+  "resultat": {
+   "source": "ESPN",
+   "url": "https://www.espn.com/soccer/match/_/gameId/401937598/st-ouen-laumone-les-ulis",
+   "api": "https://site.api.espn.com/apis/site/v2/sports/soccer/all/scoreboard?dates=20261219",
+   "competition": null,
+   "evenement": "Les Ulis – St-Ouen L'Aumone",
+   "debut_source": "2026-12-19T12:00Z",
+   "statut_source": "STATUS_FULL_TIME",
+   "inverse": false,
+   "score": "1-0",
+   "detail": "n'a jamais mené de 2 buts",
+   "verifie_le": "2026-12-19T13:56:19+00:00"
+  },
+  "regle_le": "2026-12-19T13:56:19+00:00"
  },
  {
   "id": "live_pauses_v2|pinnacle|1642231993|timeout|RESULTAT_1N2|None|EXT",
@@ -5207,10 +5221,24 @@
   "cote_juste": 2.868,
   "ev": 0.0982,
   "mise": 4.59,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "gagne",
+  "profit": 9.87,
   "detecte_le": "2026-12-18T11:40:08+00:00",
-  "note": "Cote Winamax (1N2 · EP +2 inclus)=3.15 | P(victoire)=33.3% -> P(EP+2)=34.9% (+1.52 pts gratuits)"
+  "note": "Cote Winamax (1N2 · EP +2 inclus)=3.15 | P(victoire)=33.3% -> P(EP+2)=34.9% (+1.52 pts gratuits)",
+  "resultat": {
+   "source": "ESPN",
+   "url": "https://www.espn.com/soccer/match/_/gameId/401937598/st-ouen-laumone-les-ulis",
+   "api": "https://site.api.espn.com/apis/site/v2/sports/soccer/all/scoreboard?dates=20261219",
+   "competition": null,
+   "evenement": "Les Ulis – St-Ouen L'Aumone",
+   "debut_source": "2026-12-19T12:00Z",
+   "statut_source": "STATUS_FULL_TIME",
+   "inverse": false,
+   "score": "1-0",
+   "detail": null,
+   "verifie_le": "2026-12-19T13:56:19+00:00"
+  },
+  "regle_le": "2026-12-19T13:56:19+00:00"
  },
  {
   "id": "combo_freebets_outrights|FREEBET|pinnacle|1641690713|CS|0-0",
