@@ -58,8 +58,8 @@
   "cote_juste": 1.538,
   "ev": 0.2679,
   "mise": 17.56,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -17.56,
   "detecte_le": "2026-12-19T01:45:55+00:00",
   "note": "V2 (EV>=10%, 1/match) | Pause=timeout | Score=3-3 | vs Pinnacle Live",
   "comparaison_books": [
@@ -73,7 +73,21 @@
     "cote": 1.83,
     "ev": 0.1899
    }
-  ]
+  ],
+  "resultat": {
+   "source": "ESPN",
+   "url": "https://www.espn.com/nhl/game/_/gameId/401892957/kraken-penguins",
+   "api": "https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/scoreboard?dates=20261218",
+   "competition": null,
+   "evenement": "Pittsburgh Penguins – Seattle Kraken",
+   "debut_source": "2026-12-19T00:00Z",
+   "statut_source": "STATUS_FINAL",
+   "inverse": false,
+   "score": "5-4",
+   "detail": "Temps réglementaire 4-4",
+   "verifie_le": "2026-12-19T02:48:29+00:00"
+  },
+  "regle_le": "2026-12-19T02:48:29+00:00"
  },
  {
   "id": "live_pauses_v2|pinnacle|1642231965|timeout|VAINQUEUR|None|EXT",
@@ -96,8 +110,8 @@
   "cote_juste": 2.855,
   "ev": 0.2785,
   "mise": 9.23,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -9.23,
   "detecte_le": "2026-12-19T00:45:45+00:00",
   "note": "V2 (EV>=10%, 1/match) | Pause=timeout | Score=4-2 | vs Pinnacle Live",
   "comparaison_books": [
@@ -111,7 +125,21 @@
     "cote": 3.2,
     "ev": 0.1209
    }
-  ]
+  ],
+  "resultat": {
+   "source": "LiveScore",
+   "url": "https://www.livescore.com/en/hockey/usa/ahl/wilkes-barre-scranton-penguins-vs-hershey-bears/1833451/",
+   "api": "https://prod-public-api.livescore.com/v1/api/app/date/hockey/20261219/0?locale=en",
+   "competition": "USA · AHL",
+   "evenement": "Wilkes-Barre/Scranton Penguins – Hershey Bears",
+   "debut_source": "2026-12-19T00:05:00+00:00",
+   "statut_source": "FT",
+   "inverse": false,
+   "score": "9-6",
+   "detail": null,
+   "verifie_le": "2026-12-19T02:48:29+00:00"
+  },
+  "regle_le": "2026-12-19T02:48:29+00:00"
  },
  {
   "id": "live_pauses_v2|pinnacle|1642100886|timeout|VAINQUEUR|None|EXT",
