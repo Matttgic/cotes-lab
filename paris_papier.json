@@ -20,10 +20,24 @@
   "cote_juste": 4.492,
   "ev": 0.1353,
   "mise": 2.69,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -2.69,
   "detecte_le": "2026-12-19T04:52:16+00:00",
-  "note": "V2 (EV>=10%, 1/match) | Pause=1ère mi-temps | Score=1-2 | vs Pinnacle Live"
+  "note": "V2 (EV>=10%, 1/match) | Pause=1ère mi-temps | Score=1-2 | vs Pinnacle Live",
+  "resultat": {
+   "source": "ESPN",
+   "url": "https://www.espn.com/soccer/match/_/gameId/401892121/auckland-fc-wellington-phoenix",
+   "api": "https://site.api.espn.com/apis/site/v2/sports/soccer/all/scoreboard?dates=20261218",
+   "competition": null,
+   "evenement": "Wellington Phoenix – Auckland FC",
+   "debut_source": "2026-12-19T04:00Z",
+   "statut_source": "STATUS_FULL_TIME",
+   "inverse": false,
+   "score": "1-3",
+   "detail": null,
+   "verifie_le": "2026-12-19T05:57:55+00:00"
+  },
+  "regle_le": "2026-12-19T05:57:55+00:00"
  },
  {
   "id": "regles_speciales|pinnacle|1641749627|EP2|EXT",
@@ -87,8 +101,8 @@
   "cote_juste": 1.436,
   "ev": 0.2884,
   "mise": 16.32,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -16.32,
   "detecte_le": "2026-12-19T03:50:25+00:00",
   "note": "V2 (EV>=10%, 1/match) | Pause=timeout | Score=1-1 | vs Pinnacle Live",
   "comparaison_books": [
@@ -102,7 +116,21 @@
     "cote": 1.77,
     "ev": 0.2326
    }
-  ]
+  ],
+  "resultat": {
+   "source": "LiveScore",
+   "url": "https://www.livescore.com/en/hockey/usa/ahl/bakersfield-condors-vs-san-jose-barracuda/1833469/",
+   "api": "https://prod-public-api.livescore.com/v1/api/app/date/hockey/20261219/0?locale=en",
+   "competition": "USA · AHL",
+   "evenement": "Bakersfield Condors – San Jose Barracuda",
+   "debut_source": "2026-12-19T03:10:00+00:00",
+   "statut_source": "OT",
+   "inverse": false,
+   "score": "4-3",
+   "detail": "Temps réglementaire 3-3 · après prolongation",
+   "verifie_le": "2026-12-19T05:57:55+00:00"
+  },
+  "regle_le": "2026-12-19T05:57:55+00:00"
  },
  {
   "id": "live_pauses_v2|pinnacle|1642100909|timeout|RESULTAT_1N2|None|EXT",
