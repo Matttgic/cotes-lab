@@ -1,5 +1,84 @@
 [
  {
+  "id": "regles_speciales|pinnacle|1641749627|EP2|EXT",
+  "strategie": "regles_speciales",
+  "type_pari": "simple",
+  "sport": "football",
+  "ligue": "Coupe de France",
+  "match_nom": "Ulis CO - AS Saint-Ouen-l'Aumône",
+  "domicile": "Ulis CO",
+  "exterieur": "AS Saint-Ouen-l'Aumône",
+  "debut": "2026-12-19T12:00:00+00:00",
+  "bookmaker": "Betclic (EarlyWin +2)",
+  "marche": "EARLY_PAYOUT_2BUTS",
+  "periode": "MATCH",
+  "ligne": 2.0,
+  "issue": "EXT",
+  "selection": "Early Payout +2 · AS Saint-Ouen-l'Aumône",
+  "cote": 2.15,
+  "p_win": 0.47002,
+  "p_ep2": 0.48595,
+  "bonus_ep": 0.01593,
+  "proba_juste": 0.48595,
+  "cote_juste": 2.058,
+  "ev": 0.0448,
+  "mise": 3.91,
+  "statut": "en_cours",
+  "profit": null,
+  "detecte_le": "2026-12-19T03:50:25+00:00",
+  "note": "Cote Betclic (EarlyWin +2)=2.15 | P(victoire)=47.0% -> P(EP+2)=48.6% (+1.59 pts gratuits)",
+  "comparaison_books": [
+   {
+    "bookmaker": "Betclic (EarlyWin +2)",
+    "cote": 2.15,
+    "ev": 0.0448
+   },
+   {
+    "bookmaker": "Winamax (1N2 · EP +2 inclus)",
+    "cote": 2.05,
+    "ev": -0.0038
+   }
+  ]
+ },
+ {
+  "id": "live_pauses_v2|pinnacle|1642231993|timeout|RESULTAT_1N2|None|EXT",
+  "strategie": "live_pauses_v2",
+  "type_pari": "simple",
+  "sport": "hockey",
+  "ligue": "",
+  "match_nom": "Condors de Bakersfield - San Jose Barracuda",
+  "domicile": "Condors de Bakersfield",
+  "exterieur": "San Jose Barracuda",
+  "debut": "2026-12-19T03:10:00+00:00",
+  "bookmaker": "OlyBet Live",
+  "marche": "RESULTAT_1N2",
+  "periode": "TEMPS_REG",
+  "ligne": null,
+  "issue": "EXT",
+  "selection": "[PAUSE: timeout] RESULTAT_1N2 EXT ()",
+  "cote": 1.85,
+  "proba_juste": 0.69641,
+  "cote_juste": 1.436,
+  "ev": 0.2884,
+  "mise": 16.32,
+  "statut": "en_cours",
+  "profit": null,
+  "detecte_le": "2026-12-19T03:50:25+00:00",
+  "note": "V2 (EV>=10%, 1/match) | Pause=timeout | Score=1-1 | vs Pinnacle Live",
+  "comparaison_books": [
+   {
+    "bookmaker": "OlyBet Live",
+    "cote": 1.85,
+    "ev": 0.2884
+   },
+   {
+    "bookmaker": "Vbet Live",
+    "cote": 1.77,
+    "ev": 0.2326
+   }
+  ]
+ },
+ {
   "id": "live_pauses_v2|pinnacle|1642100909|timeout|RESULTAT_1N2|None|EXT",
   "strategie": "live_pauses_v2",
   "type_pari": "simple",
