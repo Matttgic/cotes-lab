@@ -496,10 +496,24 @@
   "cote_juste": 2.511,
   "ev": 0.2744,
   "mise": 10.1,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -10.1,
   "detecte_le": "2026-12-19T14:55:59+00:00",
-  "note": "V2 (EV>=10%, 1/match) | Pause=1ère mi-temps | Score=0-1 | vs Pinnacle Live"
+  "note": "V2 (EV>=10%, 1/match) | Pause=1ère mi-temps | Score=0-1 | vs Pinnacle Live",
+  "resultat": {
+   "source": "LiveScore",
+   "url": "https://www.livescore.com/en/football/portugal/segunda-liga/amarante-fc-vs-chaves/1816801/",
+   "api": "https://prod-public-api.livescore.com/v1/api/app/date/soccer/20261219/0?locale=en",
+   "competition": "Portugal · Liga Portugal 2",
+   "evenement": "Amarante FC – Chaves",
+   "debut_source": "2026-12-19T14:00:00+00:00",
+   "statut_source": "FT",
+   "inverse": false,
+   "score": "0-2",
+   "detail": "Mi-temps 0-1",
+   "verifie_le": "2026-12-19T16:02:13+00:00"
+  },
+  "regle_le": "2026-12-19T16:02:13+00:00"
  },
  {
   "id": "live_pauses_v2|pinnacle|1642131155|timeout|RESULTAT_1N2|None|NUL",
