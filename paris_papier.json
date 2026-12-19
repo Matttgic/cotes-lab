@@ -1446,11 +1446,26 @@
   "cote_juste": 1.863,
   "ev": 0.0412,
   "mise": 5.85,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -5.85,
   "detecte_le": "2026-12-18T17:38:54+00:00",
   "note": "Exact consensus (pinnacle)",
-  "cote_cloture": 1.9126
+  "cote_cloture": 1.9126,
+  "resultat": {
+   "source": "ESPN",
+   "url": "https://www.espn.com/nba/game/_/gameId/401910144/bulls-spurs",
+   "api": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261218",
+   "competition": null,
+   "evenement": "San Antonio Spurs – Chicago Bulls",
+   "debut_source": "2026-12-19T01:00Z",
+   "statut_source": "STATUS_FINAL",
+   "inverse": false,
+   "score": "107-111",
+   "detail": "Jalen Smith (Chicago Bulls) : 13 points en 28 min",
+   "stat_joueur": 13.0,
+   "verifie_le": "2026-12-19T03:36:04+00:00"
+  },
+  "regle_le": "2026-12-19T03:36:04+00:00"
  },
  {
   "id": "props_us_v2|basket|smith|j||Points|11.5|MOINS",
@@ -1474,11 +1489,26 @@
   "cote_juste": 1.863,
   "ev": 0.0412,
   "mise": 4.45,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "perdu",
+  "profit": -4.45,
   "detecte_le": "2026-12-18T17:38:54+00:00",
   "note": "V2 Exact (pinnacle)",
-  "cote_cloture": 1.9126
+  "cote_cloture": 1.9126,
+  "resultat": {
+   "source": "ESPN",
+   "url": "https://www.espn.com/nba/game/_/gameId/401910144/bulls-spurs",
+   "api": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261218",
+   "competition": null,
+   "evenement": "San Antonio Spurs – Chicago Bulls",
+   "debut_source": "2026-12-19T01:00Z",
+   "statut_source": "STATUS_FINAL",
+   "inverse": false,
+   "score": "107-111",
+   "detail": "Jalen Smith (Chicago Bulls) : 13 points en 28 min",
+   "stat_joueur": 13.0,
+   "verifie_le": "2026-12-19T03:36:04+00:00"
+  },
+  "regle_le": "2026-12-19T03:36:04+00:00"
  },
  {
   "id": "mutualise_pmu_turf_v2|18122026|R1C5|8|SG",
