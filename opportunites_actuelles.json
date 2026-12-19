@@ -1,28 +1,43 @@
 [
  {
-  "id": "live_pauses_v2|pinnacle|1642110870|1ère mi-temps|TOTAL|2.5|MOINS",
-  "strategie": "live_pauses_v2",
+  "id": "regles_speciales|pinnacle|1641749627|EP2|EXT",
+  "strategie": "regles_speciales",
   "type_pari": "simple",
   "sport": "football",
-  "ligue": "J1-Ligue",
-  "match_nom": "V-Varen Nagasaki - Urawa Red Diamonds",
-  "domicile": "V-Varen Nagasaki",
-  "exterieur": "Urawa Red Diamonds",
-  "debut": "2026-12-19T05:33:00+00:00",
-  "bookmaker": "PMU",
-  "marche": "TOTAL",
+  "ligue": "Coupe de France",
+  "match_nom": "Ulis CO - AS Saint-Ouen-l'Aumône",
+  "domicile": "Ulis CO",
+  "exterieur": "AS Saint-Ouen-l'Aumône",
+  "debut": "2026-12-19T12:00:00+00:00",
+  "bookmaker": "Betclic (EarlyWin +2)",
+  "marche": "EARLY_PAYOUT_2BUTS",
   "periode": "MATCH",
-  "ligne": 2.5,
-  "issue": "MOINS",
-  "selection": "[PAUSE: 1ère mi-temps] TOTAL MOINS (2.5)",
-  "cote": 1.78,
-  "proba_juste": 0.68533,
-  "cote_juste": 1.459,
-  "ev": 0.2199,
-  "mise": 15.94,
+  "ligne": 2.0,
+  "issue": "EXT",
+  "selection": "Early Payout +2 · AS Saint-Ouen-l'Aumône",
+  "cote": 2.15,
+  "p_win": 0.47002,
+  "p_ep2": 0.48595,
+  "bonus_ep": 0.01593,
+  "proba_juste": 0.48595,
+  "cote_juste": 2.058,
+  "ev": 0.0448,
+  "mise": 3.91,
   "statut": "en_cours",
   "profit": null,
-  "detecte_le": "2026-12-19T06:21:40+00:00",
-  "note": "V2 (EV>=10%, 1/match) | Pause=1ère mi-temps | Score=0-1 | vs Pinnacle Live"
+  "detecte_le": "2026-12-19T06:26:37+00:00",
+  "note": "Cote Betclic (EarlyWin +2)=2.15 | P(victoire)=47.0% -> P(EP+2)=48.6% (+1.59 pts gratuits)",
+  "comparaison_books": [
+   {
+    "bookmaker": "Betclic (EarlyWin +2)",
+    "cote": 2.15,
+    "ev": 0.0448
+   },
+   {
+    "bookmaker": "Winamax (1N2 · EP +2 inclus)",
+    "cote": 2.05,
+    "ev": -0.0038
+   }
+  ]
  }
 ]
