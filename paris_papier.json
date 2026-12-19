@@ -732,8 +732,8 @@
   "cote_juste": 1.762,
   "ev": 0.0441,
   "mise": 5.33,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "rembourse",
+  "profit": 0.0,
   "detecte_le": "2026-12-18T18:31:08+00:00",
   "note": "V2 Exact (draftkings,fanduel,pinnacle)",
   "comparaison_books": [
@@ -748,7 +748,21 @@
     "ev": -0.1205
    }
   ],
-  "cote_cloture": 1.775
+  "cote_cloture": 1.775,
+  "resultat": {
+   "source": "ESPN",
+   "url": "https://www.espn.com/nba/game/_/gameId/401910138/cavaliers-pistons",
+   "api": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261218",
+   "competition": null,
+   "evenement": "Detroit Pistons – Cleveland Cavaliers",
+   "debut_source": "2026-12-19T00:30Z",
+   "statut_source": "STATUS_FINAL",
+   "inverse": false,
+   "score": "118-109",
+   "detail": "Jalen Duren n'a pas joué (pari remboursé)",
+   "verifie_le": "2026-12-19T03:07:26+00:00"
+  },
+  "regle_le": "2026-12-19T03:07:26+00:00"
  },
  {
   "id": "props_us|basket|duren|j||Rebounds|7.5|MOINS",
@@ -772,8 +786,8 @@
   "cote_juste": 1.762,
   "ev": 0.0441,
   "mise": 7.0,
-  "statut": "en_cours",
-  "profit": null,
+  "statut": "rembourse",
+  "profit": 0.0,
   "detecte_le": "2026-12-18T18:31:07+00:00",
   "note": "Exact consensus (draftkings,fanduel,pinnacle)",
   "comparaison_books": [
@@ -788,7 +802,21 @@
     "ev": -0.1205
    }
   ],
-  "cote_cloture": 1.775
+  "cote_cloture": 1.775,
+  "resultat": {
+   "source": "ESPN",
+   "url": "https://www.espn.com/nba/game/_/gameId/401910138/cavaliers-pistons",
+   "api": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261218",
+   "competition": null,
+   "evenement": "Detroit Pistons – Cleveland Cavaliers",
+   "debut_source": "2026-12-19T00:30Z",
+   "statut_source": "STATUS_FINAL",
+   "inverse": false,
+   "score": "118-109",
+   "detail": "Jalen Duren n'a pas joué (pari remboursé)",
+   "verifie_le": "2026-12-19T03:07:26+00:00"
+  },
+  "regle_le": "2026-12-19T03:07:26+00:00"
  },
  {
   "id": "mutualise_fdj_v2|wina|7004308|1N1N2N1",
